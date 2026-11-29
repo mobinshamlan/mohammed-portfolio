@@ -384,6 +384,23 @@
   background: transparent;
   color: var(--ip-ink);
   cursor: pointer;
+  transition: background-color var(--t-ui) var(--ease-out);
+}
+
+.pf-tm-follow button:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.pf-tm-follow button[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.pf-tm-ask {
+  color: var(--accent);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* Narrow columns and phones: the rule on top, the phone under it. */

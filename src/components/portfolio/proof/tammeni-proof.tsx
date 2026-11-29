@@ -159,6 +159,7 @@ export function TammeniProof() {
               </div>
               <div className="pf-tm-follow">
                 <button type="button" aria-expanded={asked} aria-controls={`${id}-follow`} onClick={() => setAsked((open) => !open)}>
+                  <span className="pf-tm-ask" aria-hidden="true">{asked ? "You asked" : "Tap to ask Lulwa"}</span>
                   <span className="pf-tm-ar" lang="ar" dir="rtl">سجّلتوا ريم حاضرة؟</span>
                   <span className="pf-tm-gloss" lang="en">Was Reem marked present?</span>
                 </button>
