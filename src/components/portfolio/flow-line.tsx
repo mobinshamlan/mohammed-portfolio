@@ -151,6 +151,8 @@ export function FlowLine() {
     build();
     const observer = new ResizeObserver(build);
     observer.observe(work);
+    // A try-it that grows inside its chapter moves its own knot.
+    for (const node of work.querySelectorAll(".vb-proj-visual")) observer.observe(node);
     const openingThread = document.querySelector(".vb-open-thread");
     openingThread?.addEventListener("animationend", build);
     window.addEventListener("resize", build);

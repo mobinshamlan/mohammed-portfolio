@@ -81,11 +81,16 @@ export function AmanahProof() {
               </span>
               <span id="amanah-q">What colour is the handle?</span>
             </li>
+            {/* The owner's reply keeps its place in the thread before it arrives, so nothing jumps. */}
             {chosen ? (
               <li className="vb-ap-msg" data-from="owner" key={chosen.id}>
                 <span>{chosen.label}</span>
               </li>
-            ) : null}
+            ) : (
+              <li className="vb-ap-msg vb-ap-slot" data-from="owner" aria-hidden="true">
+                <span>The owner&rsquo;s answer</span>
+              </li>
+            )}
           </ol>
 
           <div className="vb-ap-chips" role="group" aria-labelledby="amanah-q">
