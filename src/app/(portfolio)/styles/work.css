@@ -423,166 +423,10 @@
   }
 }
 
-/* The return address and local time sit on the other half of the postcard. */
+/* Contact section padding (layout lives in .vb-reach-* in home.css). */
 .vb .vb-talk {
   display: block;
   padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) clamp(3.25rem, 7vw, 6rem);
-}
-
-.vb-talk-panel {
-  display: grid;
-  background: var(--dusk-2);
-  border-radius: 0.6rem;
-}
-
-.vb-talk-main,
-.vb-talk-postmark {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: 1.25rem;
-  min-width: 0;
-  padding: clamp(1.5rem, 5vw, 4.5rem);
-}
-
-.vb-talk-title {
-  font-size: clamp(2.15rem, 1.4rem + 4vw, 5rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.vb-talk-lead {
-  max-width: 40ch;
-  color: var(--sand);
-  font-size: clamp(1rem, 0.91rem + 0.55vw, 1.35rem);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.vb-talk-status {
-  display: inline-block;
-  margin-bottom: 0.55rem;
-  color: var(--ribbon);
-  font-size: 0.82em;
-  font-weight: 700;
-}
-
-.vb-talk-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  gap: 0.55rem 0.75rem;
-}
-
-.vb .vb-talk-mail,
-.vb .vb-talk-copy {
-  min-height: 3rem;
-  padding: 0.5rem 1.15rem;
-  border-radius: 0.25rem;
-  font-family: var(--text);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.vb .vb-talk-copy {
-  border: 1px solid var(--ember);
-  background: transparent;
-  color: var(--sand);
-  cursor: pointer;
-}
-
-.vb .vb-talk-copy:hover {
-  background: var(--dusk-3);
-}
-
-.vb-talk-mailbox {
-  max-width: 100%;
-  color: var(--sand-2);
-  font-size: var(--step-small);
-  overflow-wrap: anywhere;
-}
-
-.vb-talk-feedback {
-  color: var(--ember);
-}
-
-.vb .vb-talk-feedback:not(:empty) {
-  margin-top: 0.35rem;
-}
-
-.vb-talk-postmark {
-  gap: 0.75rem;
-  border-radius: 0 0 0.6rem 0.6rem;
-  background: var(--sand);
-  color: var(--dusk);
-}
-
-.vb-talk-city {
-  color: var(--dusk);
-  font-family: var(--display);
-  font-size: clamp(1.65rem, 1.1rem + 2vw, 3rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-}
-
-.vb-talk-city span {
-  display: block;
-  margin-top: 0.4rem;
-  color: color-mix(in srgb, var(--dusk) 72%, var(--sand));
-  font-family: var(--text);
-  font-size: var(--step-small);
-  font-weight: 400;
-  letter-spacing: normal;
-}
-
-.vb-talk-time {
-  color: var(--ribbon);
-  font-size: var(--step-small);
-  font-variant-numeric: tabular-nums;
-}
-
-.vb-talk-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.4rem;
-  margin: 0.7rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vb-talk-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--dusk);
-  font-size: 1rem;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-}
-
-.vb-talk-links a:hover {
-  color: var(--ribbon);
-}
-
-@media (min-width: 850px) {
-  .vb-talk-panel {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  }
-
-  .vb-talk-postmark {
-    align-content: center;
-    padding-inline: clamp(1.75rem, 4vw, 3.5rem);
-    border-radius: 0 0.6rem 0.6rem 0;
-  }
-}
-
-@media (max-width: 849px) {
-  .vb-talk-postmark {
-    border-radius: 0 0 0.6rem 0.6rem;
-  }
 }
 
 /* Phones: the first name only, so it never runs under Jump to. */
@@ -604,7 +448,7 @@
 }
 
 /* A shared cue for links that open an external tab. */
-:is(.vb-proj-links, .vb-talk-links, .vb-case-links, .vb-footer-grid, .vb-dialog-foot) a[target="_blank"]::after {
+:is(.vb-proj-links, .vb-case-links, .vb-footer-grid, .vb-dialog-foot) a[target="_blank"]::after {
   content: "";
   display: inline-block;
   width: 0.7em;
