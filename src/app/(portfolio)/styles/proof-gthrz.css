@@ -523,11 +523,23 @@
 /* Tablets: the column is wider than the card needs, so Sara's map grows
    to fill the space under the card and the lead stays short. */
 @media (min-width: 600px) and (max-width: 899px) {
+  .vb-gz {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
   .vb-gz-area-map {
     width: min(100%, 14.5rem);
   }
   .vb-gz-area-label {
     font-size: 0.95rem;
+  }
+
+  /* Keep the ring against its lead after approval; scaling it inside the map
+     box leaves a visible break below the vertical connector. */
+  .vb-gz-area[data-state="approved"] .vb-gz-area-ring,
+  .vb-gz-area[data-state="approved"] .vb-gz-area-inner {
+    scale: 1;
   }
 }
 
