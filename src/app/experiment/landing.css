@@ -134,105 +134,94 @@
   outline: none;
 }
 
-/* Showcase: two browser windows */
+/* Each screenshot and its caption share a single column. */
 
 .vl-stage {
   display: grid;
-  grid-template-columns: 46fr 54fr;
-  column-gap: 0;
+  gap: 2.5rem;
   padding: 2.25rem var(--vl-pad) 1rem;
 }
 
 .vl-cell {
-  display: contents;
+  min-width: 0;
 }
 
 .vl-win {
-  --rx: 0deg;
-  --ry: 0deg;
-  --scrub: 0;
-  position: relative;
+  --vl-window: var(--vl-navy);
   display: block;
-  padding: 5px;
-  border-radius: 1.5rem;
-  background: var(--vl-ink);
-  box-shadow: 0 1.2rem 2.4rem rgb(28 28 26 / 22%);
-  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry))
-    rotate(var(--rest, 0deg));
-  transform-origin: center;
+  background: var(--vl-window);
+  border-radius: 0.55rem;
+  overflow: hidden;
 }
 
-.vl-win-a {
-  --rest: -2deg;
-  grid-column: 1;
-  grid-row: 1;
-  z-index: 1;
-  margin-top: 2.5rem;
-}
-
-.vl-win-b {
-  --rest: 1deg;
-  grid-column: 2;
-  grid-row: 1;
-  z-index: 2;
-  margin-left: -8%;
-  box-shadow: 0 1.8rem 3.4rem rgb(78 36 40 / 34%);
+.vl-cell-b .vl-win {
+  --vl-window: var(--vl-wine);
 }
 
 .vl-win-bar {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.6rem clamp(0.75rem, 1.6vw, 1.4rem);
+  color: var(--vl-paper);
+}
+
+.vl-win-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.8rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.vl-win-version {
+  color: #c5d7e1;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.vl-cell-b .vl-win-version {
+  color: var(--vl-rose);
+}
+
+.vl-win-action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.vl-win:hover .vl-win-action,
+.vl-win:focus-visible .vl-win-action {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .vl-win-view {
+  --scrub: 0;
   display: block;
-  aspect-ratio: 9 / 17;
+  aspect-ratio: 5 / 8;
   overflow: hidden;
-  border-radius: 1.2rem;
   container-type: size;
-  background: #fff;
 }
 
 .vl-shot {
   display: block;
   width: 100%;
   height: auto;
-  translate: 0 calc(var(--scrub) * (100cqh - 100%));
-  will-change: translate;
-}
-
-.vl-label {
-  padding-top: 1.25rem;
-}
-
-.vl-cell-a .vl-label {
-  grid-column: 1 / -1;
-  grid-row: 2;
-}
-
-.vl-cell-b .vl-label {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  padding-top: 1.75rem;
-}
-
-.vl-label-title {
-  margin: 0.4rem 0 0;
-  font-family: var(--vl-display);
-  font-size: clamp(2rem, 9vw, 2.6rem);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.vl-cell-b .vl-label-title {
-  font-size: clamp(2.6rem, 13vw, 3.4rem);
 }
 
 .vl-label-blurb {
-  max-width: 34ch;
-  margin: 0.7rem 0 0;
-  font-size: 0.98rem;
+  max-width: 44ch;
+  margin: 0.85rem 0 0;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -245,16 +234,6 @@
   border: 1px solid var(--vl-ink);
   border-radius: 999px;
   font-size: 0.95rem;
-}
-
-.vl-cell-b .vl-cta {
-  border-color: var(--vl-wine);
-  background: var(--vl-wine);
-  color: var(--vl-paper);
-}
-
-.vl-cell-b .vl-cta:focus-visible {
-  outline-color: var(--vl-wine);
 }
 
 /* Evolution */
@@ -449,15 +428,14 @@
   margin: 0;
 }
 
-/* Curtain: the clicked window grows into the page it opens. */
+/* The selected desktop preview opens into its route. */
 
 .vl-curtain {
   position: fixed;
   inset: 0;
   z-index: 100;
   overflow: hidden;
-  clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl) round 1.2rem);
-  transition: clip-path 0.56s cubic-bezier(0.7, 0, 0.2, 1);
+  animation: vl-open-window 0.48s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 
 .vl-curtain-a {
@@ -472,19 +450,30 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: auto;
-  transform: translate(var(--il), var(--it)) scale(var(--is));
   transform-origin: 0 0;
-  transition: transform 0.56s cubic-bezier(0.7, 0, 0.2, 1);
+  animation: vl-open-image 0.48s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 
-.vl-curtain[data-go="true"] {
-  clip-path: inset(0 0 0 0 round 0);
+@keyframes vl-open-window {
+  from {
+    clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl));
+  }
+
+  to {
+    clip-path: inset(0);
+  }
 }
 
-.vl-curtain[data-go="true"] .vl-curtain-img {
-  transform: translate(0, 0) scale(1);
+@keyframes vl-open-image {
+  from {
+    transform: translate(var(--il), var(--it)) scale(var(--is));
+  }
+
+  to {
+    transform: none;
+  }
 }
 
 /* Motion */
@@ -493,8 +482,7 @@
   .vl-title span,
   .vl-intro,
   .vl-open,
-  .vl-win,
-  .vl-label {
+  .vl-win {
     animation: vl-rise 0.9s var(--vl-ease) both;
   }
 
@@ -510,24 +498,19 @@
     animation-delay: 0.3s;
   }
 
-  .vl-win-a {
+  .vl-cell-a .vl-win {
     animation-delay: 0.35s;
   }
 
-  .vl-win-b {
+  .vl-cell-b .vl-win {
     animation-delay: 0.5s;
   }
 
   /* Text rises without fading, so it stays legible throughout; only the previews fade in. */
   .vl-title span,
   .vl-intro,
-  .vl-open,
-  .vl-label {
+  .vl-open {
     animation-name: vl-rise-only;
-  }
-
-  .vl-label {
-    animation-delay: 0.65s;
   }
 
   .vl-cta,
@@ -584,10 +567,16 @@
   }
 }
 
+@media (min-width: 760px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vl-shot {
+    translate: 0 calc(var(--scrub) * (100cqh - 100%));
+    transition: translate 0.65s var(--vl-ease);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .vl-curtain,
-  .vl-curtain-img {
-    transition: none;
+  .vl-curtain {
+    display: none;
   }
 }
 
@@ -612,109 +601,18 @@
   }
 
   .vl-stage {
-    grid-template-columns: 46fr 57fr;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
     padding-top: 3rem;
   }
 
-  .vl-cell {
-    position: relative;
-    display: block;
-    min-width: 0;
-  }
-
   .vl-cell-a {
-    z-index: 1;
-    padding-top: 3.5rem;
-  }
-
-  .vl-cell-b {
-    z-index: 2;
-    margin-left: -4%;
-  }
-
-  .vl-cell[data-hover="true"] {
-    z-index: 3;
-  }
-
-  .vl-stage[data-hover="a"] .vl-cell-b .vl-win,
-  .vl-stage[data-hover="b"] .vl-cell-a .vl-win {
-    filter: brightness(0.94);
-  }
-
-  .vl-win {
-    grid-column: auto;
-    grid-row: auto;
-    margin: 0;
-    padding: 0;
-    border-radius: 0.9rem;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 1.4rem 2.8rem rgb(28 28 26 / 20%);
-  }
-
-  .vl-win-b {
-    margin: 0;
-    box-shadow: 0 2rem 4rem rgb(78 36 40 / 32%);
-  }
-
-  .vl-win-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    height: 2.1rem;
-    padding: 0 0.9rem;
-    font-size: 0.72rem;
-  }
-
-  .vl-win-a .vl-win-bar {
-    background: var(--vl-navy);
-    color: #d5e0e6;
-  }
-
-  .vl-win-b .vl-win-bar {
-    background: var(--vl-paper);
-    border-bottom: 1px solid var(--vl-beige);
-    color: var(--vl-muted);
-  }
-
-  .vl-win-dots {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: currentcolor;
-    box-shadow:
-      0.9rem 0 currentcolor,
-      1.8rem 0 currentcolor;
-    margin-right: 1.8rem;
-    opacity: 0.55;
+    padding-top: clamp(1rem, 3.8vw, 3.5rem);
   }
 
   .vl-win-view {
     aspect-ratio: 16 / 10;
-    border-radius: 0;
-  }
-
-  .vl-cell-a .vl-label,
-  .vl-cell-b .vl-label {
-    grid-column: auto;
-    grid-row: auto;
-    padding: 1.5rem 0 0;
-  }
-
-  .vl-cell-a .vl-label {
-    padding-right: 6%;
-  }
-
-  .vl-cell-b .vl-label {
-    padding-left: 5%;
-  }
-
-  .vl-label-title {
-    font-size: clamp(1.8rem, 2.6vw, 2.5rem);
-  }
-
-  .vl-cell-b .vl-label-title {
-    font-size: clamp(2.4rem, 4.2vw, 4.4rem);
   }
 
   .vl-ev-title {

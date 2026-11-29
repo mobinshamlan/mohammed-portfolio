@@ -1,9 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { appPath, publicUrl } from "@/lib/site";
+import { useRouter } from "next/navigation";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
+import { publicUrl } from "@/lib/site";
 
 type Side = "a" | "b";
 
@@ -16,6 +23,7 @@ type Version = {
   title: string;
   blurb: string;
   cta: string;
+  alt: string;
   desktop: Shot;
   mobile: Shot;
 };
@@ -25,9 +33,10 @@ const versions: Version[] = [
     side: "a",
     href: "/version-a",
     kicker: "Version A",
-    title: "The first draft.",
+    title: "First draft",
     blurb: "Built from a single, simple prompt, and kept exactly as it came out.",
     cta: "Open Version A",
+    alt: "Version A homepage with a text-led introduction on a deep blue background.",
     desktop: {
       src: publicUrl("/images/landing/a-desktop.webp"),
       width: 800,
@@ -43,10 +52,11 @@ const versions: Version[] = [
     side: "b",
     href: "/",
     kicker: "Version B",
-    title: "The live portfolio.",
+    title: "Current portfolio",
     blurb:
       "Built through structured prompts, a clear design direction and browser reviews. This is the current site.",
     cta: "Open Version B",
+    alt: "Current portfolio homepage with a bold title and a graduation portrait.",
     desktop: {
       src: publicUrl("/images/landing/b-desktop.webp"),
       width: 800,
@@ -60,150 +70,95 @@ const versions: Version[] = [
   },
 ];
 
+type Vars = CSSProperties & Record<`--${string}`, string | number>;
+
 type Leaving = {
   side: Side;
   href: string;
   src: string;
-  view: DOMRect;
-  image: DOMRect;
-  go: boolean;
+  style: Vars;
 };
 
-type Vars = CSSProperties & Record<`--${string}`, string | number>;
+const desktopMotion =
+  "(min-width: 760px) and (hover: hover) and (prefers-reduced-motion: no-preference)";
 
-/** Eases a window's tilt and page scroll toward the pointer. */
-function useTilt(ref: React.RefObject<HTMLElement | null>) {
-  const target = useRef({ x: 0, y: 0, scrub: 0 });
-  const current = useRef({ x: 0, y: 0, scrub: 0 });
-  const frame = useRef(0);
-  const reduced = useRef(false);
-
-  useEffect(() => {
-    reduced.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-  }, []);
-
-  function loop() {
-    const node = ref.current;
-    if (!node) {
-      return;
-    }
-    const t = target.current;
-    const c = current.current;
-    const still = reduced.current;
-    c.x += (t.x - c.x) * (still ? 0 : 0.1);
-    c.y += (t.y - c.y) * (still ? 0 : 0.1);
-    c.scrub += (t.scrub - c.scrub) * (still ? 1 : 0.08);
-    node.style.setProperty("--ry", `${c.x * 7}deg`);
-    node.style.setProperty("--rx", `${-c.y * 5}deg`);
-    node.style.setProperty("--scrub", c.scrub.toFixed(4));
-    const settled = still
-      ? true
-      : Math.abs(t.x - c.x) +
-          Math.abs(t.y - c.y) +
-          Math.abs(t.scrub - c.scrub) <
-        0.002;
-    frame.current = settled ? 0 : requestAnimationFrame(loop);
-  }
-
-  function aim(x: number, y: number, scrub: number) {
-    target.current = reduced.current ? { x: 0, y: 0, scrub } : { x, y, scrub };
-    if (!frame.current) {
-      frame.current = requestAnimationFrame(loop);
-    }
-  }
-
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
-
-  return aim;
+function Arrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="vl-arrow"
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3.5 8h8.75M8.5 4.25 12.25 8 8.5 11.75" />
+    </svg>
+  );
 }
 
 function Showcase({
   version,
-  hovered,
-  onHover,
   onOpen,
 }: {
   version: Version;
-  hovered: Side | null;
-  onHover: (side: Side | null) => void;
-  onOpen: (
-    event: React.MouseEvent,
-    version: Version,
-    window: HTMLElement,
-  ) => void;
+  onOpen: (event: MouseEvent<HTMLAnchorElement>, version: Version) => void;
 }) {
-  const window = useRef<HTMLAnchorElement>(null);
-  const aim = useTilt(window);
   const { side } = version;
 
-  // Phones have no pointer, so each frame scrolls its page once as it arrives.
-  useEffect(() => {
-    const node = window.current;
-    if (!node || !globalThis.matchMedia("(max-width: 759px)").matches) {
+  function scrub(event: PointerEvent<HTMLSpanElement>) {
+    if (
+      event.pointerType !== "mouse" ||
+      !window.matchMedia(desktopMotion).matches
+    ) {
       return;
     }
-    if (globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          aim(0, 0, side === "b" ? 0.5 : 0.35);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [aim, side]);
-
-  function move(event: React.PointerEvent<HTMLAnchorElement>) {
-    if (event.pointerType !== "mouse") {
-      return;
-    }
-    const box = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - box.left) / box.width;
-    const y = (event.clientY - box.top) / box.height;
-    aim(x - 0.5, y - 0.5, Math.min(1, Math.max(0, y)));
-    onHover(side);
-  }
-
-  function leave() {
-    aim(0, 0, 0);
-    onHover(null);
+    const view = event.currentTarget;
+    const { top, height } = view.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (event.clientY - top) / height));
+    view.style.setProperty("--scrub", progress.toFixed(4));
   }
 
   return (
-    <article
-      className={`vl-cell vl-cell-${side}`}
-      data-hover={hovered === side}
-    >
-      {/* No prefetching: this page stays light, and each version loads on click. */}
+    <article className={`vl-cell vl-cell-${side}`}>
       <Link
-        ref={window}
         href={version.href}
         prefetch={false}
-        className={`vl-win vl-win-${side}`}
-        tabIndex={-1}
-        aria-hidden="true"
-        onPointerMove={move}
-        onPointerLeave={leave}
-        onClick={(event) => onOpen(event, version, event.currentTarget)}
+        className="vl-win"
+        aria-labelledby={`vl-open-${side} vl-title-${side}`}
+        aria-describedby={`vl-caption-${side}`}
+        onClick={(event) => onOpen(event, version)}
       >
-        <span className="vl-win-bar">
-          <span className="vl-win-dots" aria-hidden="true" />
-          <span className="vl-win-url">{version.href}</span>
-        </span>
-        <span className="vl-win-view">
-          {/* One picture per version: the browser downloads only the variant it shows. */}
+        <div className="vl-win-bar">
+          <h2 className="vl-win-title" id={`vl-title-${side}`}>
+            <span className="vl-win-version">{version.kicker}</span>
+            <span>{version.title}</span>
+          </h2>
+          <span className="vl-win-action" id={`vl-open-${side}`}>
+            Open <Arrow />
+          </span>
+        </div>
+        <span
+          className="vl-win-view"
+          onPointerMove={scrub}
+          onPointerLeave={(event) =>
+            event.currentTarget.style.removeProperty("--scrub")
+          }
+        >
           <picture>
-            <source media="(max-width: 759px)" srcSet={version.mobile.src} />
+            <source
+              media="(width < 760px)"
+              srcSet={version.mobile.src}
+              width={version.mobile.width}
+              height={version.mobile.height}
+            />
             <img
               src={version.desktop.src}
-              alt=""
+              alt={version.alt}
               width={version.desktop.width}
               height={version.desktop.height}
               className="vl-shot"
@@ -212,33 +167,9 @@ function Showcase({
           </picture>
         </span>
       </Link>
-
-      <div className="vl-label">
-        <p className="vl-kicker">{version.kicker}</p>
-        <h2 className="vl-label-title">{version.title}</h2>
-        <p className="vl-label-blurb">{version.blurb}</p>
-        <Link
-          href={version.href}
-          prefetch={false}
-          className="vl-cta"
-          onFocus={() => {
-            onHover(side);
-            aim(0, 0, 0.3);
-          }}
-          onBlur={() => {
-            onHover(null);
-            aim(0, 0, 0);
-          }}
-          onClick={(event) => {
-            const node = window.current;
-            if (node) {
-              onOpen(event, version, node);
-            }
-          }}
-        >
-          {version.cta} <span aria-hidden="true">↗</span>
-        </Link>
-      </div>
+      <p className="vl-label-blurb" id={`vl-caption-${side}`}>
+        {version.blurb}
+      </p>
     </article>
   );
 }
@@ -356,31 +287,8 @@ function Evolution() {
 
 export function Landing() {
   const router = useRouter();
-  const pathname = usePathname();
-  const [hovered, setHovered] = useState<Side | null>(null);
   const [leaving, setLeaving] = useState<Leaving | null>(null);
-  const [seenPath, setSeenPath] = useState(pathname);
-
-  // Once the route has changed the curtain has done its job. Clear it, so the
-  // back button never finds it still raised.
-  if (pathname !== seenPath) {
-    setSeenPath(pathname);
-    if (appPath(pathname) !== "/experiment" && leaving) {
-      setLeaving(null);
-    }
-  }
-
-  // Warm the full-size previews so the open transition never waits on a download.
-  useEffect(() => {
-    const phone = window.matchMedia("(max-width: 759px)").matches;
-    const warm = () =>
-      versions.forEach((version) => {
-        const image = new window.Image();
-        image.src = publicUrl(phone ? version.mobile.src : version.desktop.src);
-      });
-    const id = window.setTimeout(warm, 1800);
-    return () => window.clearTimeout(id);
-  }, []);
+  const leavingHref = leaving?.href;
 
   // Coming back from the browser history can restore this page with the curtain still up.
   useEffect(() => {
@@ -394,62 +302,49 @@ export function Landing() {
   }, []);
 
   useEffect(() => {
-    if (!leaving) {
+    if (!leavingHref) {
       return;
     }
-    const frame = requestAnimationFrame(() =>
-      requestAnimationFrame(() =>
-        setLeaving((state) => (state ? { ...state, go: true } : state)),
-      ),
-    );
-    const timer = window.setTimeout(() => router.push(leaving.href), 580);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-    };
-  }, [leaving?.href, router]); // eslint-disable-line react-hooks/exhaustive-deps
+    const timer = window.setTimeout(() => router.push(leavingHref), 480);
+    return () => window.clearTimeout(timer);
+  }, [leavingHref, router]);
 
-  function open(event: React.MouseEvent, version: Version, node: HTMLElement) {
+  function open(event: MouseEvent<HTMLAnchorElement>, version: Version) {
     const modified =
       event.metaKey ||
       event.ctrlKey ||
       event.shiftKey ||
       event.altKey ||
+      event.detail === 0 ||
       event.button !== 0;
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (modified || reduced) {
+    if (modified || !window.matchMedia(desktopMotion).matches) {
       return;
     }
+    const node = event.currentTarget;
     const view = node.querySelector<HTMLElement>(".vl-win-view");
-    const shot = node.querySelector<HTMLElement>(".vl-shot");
-    if (!view || !shot) {
+    const shot = node.querySelector<HTMLImageElement>(".vl-shot");
+    if (!view || !shot?.naturalWidth) {
       return;
     }
+
     event.preventDefault();
-    const mobile = window.matchMedia("(max-width: 759px)").matches;
+    const frame = view.getBoundingClientRect();
+    const image = shot.getBoundingClientRect();
     setLeaving({
       side: version.side,
       href: version.href,
-      src: mobile ? version.mobile.src : version.desktop.src,
-      view: view.getBoundingClientRect(),
-      image: shot.getBoundingClientRect(),
-      go: false,
+      src: shot.currentSrc,
+      style: {
+        "--cl": `${frame.left}px`,
+        "--ct": `${frame.top}px`,
+        "--cr": `${window.innerWidth - frame.right}px`,
+        "--cb": `${window.innerHeight - frame.bottom}px`,
+        "--il": `${image.left}px`,
+        "--it": `${image.top}px`,
+        "--is": image.width / window.innerWidth,
+      },
     });
   }
-
-  const curtainStyle: Vars | undefined = leaving
-    ? {
-        "--cl": `${leaving.view.left}px`,
-        "--ct": `${leaving.view.top}px`,
-        "--cr": `${window.innerWidth - leaving.view.right}px`,
-        "--cb": `${window.innerHeight - leaving.view.bottom}px`,
-        "--il": `${leaving.image.left}px`,
-        "--it": `${leaving.image.top}px`,
-        "--is": leaving.image.width / window.innerWidth,
-      }
-    : undefined;
 
   return (
     <>
@@ -490,15 +385,9 @@ export function Landing() {
           </div>
         </header>
 
-        <div className="vl-stage" data-hover={hovered ?? undefined}>
+        <div className="vl-stage">
           {versions.map((version) => (
-            <Showcase
-              key={version.side}
-              version={version}
-              hovered={hovered}
-              onHover={setHovered}
-              onOpen={open}
-            />
+            <Showcase key={version.side} version={version} onOpen={open} />
           ))}
         </div>
 
@@ -538,12 +427,11 @@ export function Landing() {
       {leaving ? (
         <div
           className={`vl-curtain vl-curtain-${leaving.side}`}
-          data-go={leaving.go}
-          style={curtainStyle}
+          style={leaving.style}
           aria-hidden="true"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={publicUrl(leaving.src)} alt="" className="vl-curtain-img" />
+          <img src={leaving.src} alt="" className="vl-curtain-img" />
         </div>
       ) : null}
     </>
