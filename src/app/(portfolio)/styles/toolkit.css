@@ -159,7 +159,8 @@
 }
 
 @media (max-width: 599px) {
-  /* Each link starts on the same rail, including on rows with six products. */
+  /* Phones keep the wide layout's row: the tool, then its products on one
+     wrapping line, with taps still well over the 24px minimum. */
   .vb-tools-cover {
     align-items: start;
   }
@@ -169,30 +170,16 @@
   }
   .vb-tools-index {
     grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
   }
-
   .vb-tools-row {
-    grid-template-columns: minmax(6.25rem, 0.75fr) minmax(0, 1.25fr);
-    align-items: start;
-    column-gap: 0.65rem;
+    padding-block: 0.6rem 0.25rem;
   }
   .vb-tools-uses {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 0.35rem;
-    padding-inline-start: 0;
-  }
-  .vb-tools-name,
-  .vb .vb-tools-project {
-    min-block-size: 44px;
+    column-gap: 1.1rem;
   }
   .vb .vb-tools-project {
-    min-inline-size: 44px;
-  }
-}
-
-@media (max-width: 379px) {
-  .vb-tools-uses {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-block-size: 2rem;
+    font-size: 0.9375rem;
   }
 }
