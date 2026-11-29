@@ -6,9 +6,9 @@ import { JumpLink } from "./jump-link";
 
 /** The graduation portrait lifted off its studio backdrop, sized for the opening. */
 const cutout = {
-  src: publicUrl("/images/graduation/hero-cutout-sm.webp"),
-  width: 384,
-  height: 700,
+  src: publicUrl("/images/graduation/hero-cutout.webp"),
+  width: 620,
+  height: 1130,
 } as const;
 
 export function Hero() {
