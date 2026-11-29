@@ -121,7 +121,7 @@ export function Certs() {
       <div className="vb-certs-head">
         <h2 id="certs-title" className="vb-certs-title">Courses and certificates</h2>
         <p className="vb-certs-hint" aria-hidden="true">
-          {frames.length} frames on the rail · swipe along
+          Swipe to see all {frames.length}
         </p>
       </div>
       <ul className="vb-certs-frames" aria-label="Certificates">
