@@ -24,6 +24,7 @@
     ". figure";
   column-gap: 0.5rem;
   overflow: hidden;
+  min-height: calc(100svh - var(--nav-h));
   padding: 1.5rem var(--gutter) var(--sink);
   background: var(--dusk);
 }
@@ -197,8 +198,21 @@
   }
 }
 
-/* ---------- Wide screens: text at the left, the figure standing at the right ---------- */
+/* Keep the figure present in the taller phone and tablet opening. */
 
+@media (max-width: 599px) {
+  .vb-open {
+    --fig-w: clamp(10rem, 42vw, 12rem);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .vb-open {
+    --fig-w: clamp(15rem, 34vw, 18rem);
+  }
+}
+
+/* ---------- Wide screens: text at the left, the figure standing at the right ---------- */
 @media (min-width: 900px) {
   .vb-open {
     --fig-w: clamp(15rem, 21vw, 20.5rem);
@@ -210,7 +224,7 @@
       "actions figure"
       ". figure";
     column-gap: clamp(2rem, 4vw, 5rem);
-    min-height: min(calc(100svh - var(--nav-h)), 46rem);
+    min-height: calc(100svh - var(--nav-h));
     padding-top: 1.5rem;
   }
 

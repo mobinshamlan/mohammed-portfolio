@@ -121,8 +121,9 @@
 .vb-road-when {
   order: -1;
   color: var(--ember);
-  font-size: var(--step-small);
-  font-weight: 500;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  font-weight: 650;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
 
@@ -240,7 +241,8 @@
 .vb-road-chip-text {
   display: grid;
   gap: 0.12rem;
-  font-size: var(--step-small);
+  font-size: 1rem;
+  font-weight: 500;
   line-height: 1.25;
 }
 
@@ -275,7 +277,7 @@
 @media (min-width: 600px) and (max-width: 899px) {
   .vb-road-stop:is([data-kind="home"], :has(.vb-road-doc), :has(.vb-road-work)) {
     grid-template-columns: minmax(0, 34ch) auto;
-    justify-content: start;
+    justify-content: space-between;
     column-gap: 2rem;
   }
 
