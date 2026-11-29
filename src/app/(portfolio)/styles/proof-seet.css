@@ -23,7 +23,7 @@
   --wa-muted: #8696a0;
   --wa-green: #00a884;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
   align-items: start;
   gap: clamp(0.75rem, 2vw, 1.25rem);
   margin: 0;
@@ -399,7 +399,7 @@ button.pf-seet-linkcard:hover {
 .pf-seet-week i {
   max-width: 100%;
   font-style: normal;
-  font-size: 0.6875rem;
+  font-size: clamp(0.5625rem, 4.2cqw, 0.6875rem);
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
