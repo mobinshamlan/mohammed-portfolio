@@ -1043,3 +1043,10 @@ html:has(.vb dialog:modal) {
   align-items: baseline;
   gap: 0 0.5em;
 }
+
+/* Touch screens have no keyboard shortcut to show. */
+@media (hover: none) {
+  .vb-jump-open kbd {
+    display: none;
+  }
+}
