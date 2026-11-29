@@ -405,8 +405,9 @@ html:has(.vb) {
     background-color var(--t-hover) ease;
 }
 
+/* A lighter step of the same blue, so hover never changes the button's colour. */
 .vb .vb-btn:hover {
-  background: #f3b161;
+  background: color-mix(in srgb, var(--ember) 80%, #fff);
 }
 
 .vb-btn:active {
