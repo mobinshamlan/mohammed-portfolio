@@ -260,6 +260,16 @@
   cursor: pointer;
 }
 
+.vb-kp-foot button:hover:not(:disabled) {
+  background: var(--kp-tile);
+}
+
+/* Already on the best night: nothing to reset. */
+.vb-kp-foot button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
