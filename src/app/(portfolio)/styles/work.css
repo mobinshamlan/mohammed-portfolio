@@ -134,17 +134,36 @@
     grid-template-areas: "head head" "foot visual";
     grid-template-rows: auto auto;
     row-gap: 1.5rem;
-    padding-bottom: calc(clamp(3.5rem, 7vw, 7rem) + var(--edge) + 7rem);
+    /* Clear the towers (the city is min(20.83vw, 18.75rem) tall) so the links never sit on a spire. */
+    padding-bottom: calc(min(20.83vw, 18.75rem) + var(--edge) + 2.5rem);
   }
+  /* The masthead reads as one line: the name, its Arabic on the same
+     baseline, and the line about it set close beside them. */
   .vb-proj[data-id="seet"] .vb-proj-head {
-    grid-template-columns: subgrid;
-    align-items: end;
-    column-gap: normal;
-    padding-bottom: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem clamp(1.75rem, 3vw, 3rem);
+    padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--field-ink);
   }
   .vb-proj[data-id="seet"] .vb-proj-name {
-    font-size: clamp(5rem, 2rem + 7vw, 10rem);
+    display: flex;
+    align-items: baseline;
+    gap: 0.22em;
+    font-size: clamp(5rem, 2rem + 6vw, 8.5rem);
+    line-height: 0.9;
+  }
+  .vb-proj[data-id="seet"] .vb-proj-name span[lang="ar"] {
+    margin: 0;
+    font-size: 0.56em;
+    line-height: 1;
+  }
+  .vb-proj[data-id="seet"] .vb-proj-tagline {
+    max-width: 25ch;
+    padding-inline-start: clamp(1.25rem, 2vw, 1.75rem);
+    padding-bottom: 0.35rem;
+    border-inline-start: 2px solid var(--field-ink);
   }
   .vb-proj[data-id="seet"] .vb-proj-foot {
     align-self: start;
@@ -253,6 +272,11 @@
   --accent: #e0bb66;
   color: var(--field-ink);
   padding-bottom: calc(clamp(3.5rem, 7vw, 7rem) + 5rem);
+}
+
+/* طمّني ends in a deep descender; it needs the room the other names get for free. */
+.vb-proj[data-id="tammeni"] .vb-proj-name span[lang="ar"] {
+  margin-bottom: 0.28em;
 }
 
 /* Tammeni keeps its exercise-book page; its school-day line would cross the links. */
