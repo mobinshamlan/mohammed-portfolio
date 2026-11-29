@@ -6,8 +6,8 @@ import { DocumentViewer } from "./document-viewer";
 import { JumpLink } from "./jump-link";
 import { MusicShelf } from "./music-shelf";
 import { SectionTitle } from "./section-title";
-import { RouteMap } from "./story-map";
-import { RouteStop } from "./story-route";
+import { RoadMap } from "./story-map";
+import { RoadStop } from "./story-route";
 
 const homeWork: { id: ProjectId; use: string }[] = [
   { id: "tammeni", use: "School updates for parents" },
@@ -20,36 +20,43 @@ export function Story() {
     <section id="about" className="vb-story" aria-labelledby="about-title">
       <SectionTitle id="about-title" en="Where I come from" />
 
-      <RouteMap>
-        <RouteStop
+      <RoadMap label="My road so far, from Saudi Arabia to now">
+        <RoadStop
           id="story-home"
           kind="home"
-          code="KSA"
+          side="down"
+          when="Home"
           place="Saudi Arabia"
-          when="Where I grew up"
-          flyToNext
           art={
             <Image
-              className="vb-route-child"
+              className="vb-road-child"
               src={childhood.src}
               alt={childhood.alt}
               width={childhood.width}
               height={childhood.height}
-              sizes="(min-width: 1024px) 14rem, (min-width: 600px) 10rem, 7.5rem"
+              sizes="(min-width: 900px) 7.5rem, 6rem"
             />
           }
-        />
+        >
+          <p className="vb-road-line">Where I grew up.</p>
+        </RoadStop>
 
-        <RouteStop
+        <RoadStop side="up" when="Six months" place="Brighton">
+          <p className="vb-road-line">I studied English.</p>
+        </RoadStop>
+
+        <RoadStop side="down" when="Foundation year" place="Kaplan International College London">
+          <p className="vb-road-line">One year to get ready for university.</p>
+        </RoadStop>
+
+        <RoadStop
           id="journey"
-          kind="london"
-          code="LHR"
-          place="London"
-          when="University"
-          flyToNext
+          side="up"
+          when="BSc Computer Science"
+          place="Queen Mary University of London"
           art={
             <DocumentViewer
-              triggerClassName="vb-route-doc"
+              triggerClassName="vb-road-doc"
               src={degree.src}
               width={degree.width}
               height={degree.height}
@@ -58,51 +65,36 @@ export function Story() {
               subtitle="Computer science, Queen Mary University of London"
               href={degree.src}
             >
-              <span className="vb-route-doc-img" aria-hidden="true">
-                <Image
-                  src={degree.src}
-                  alt=""
-                  width={degree.width}
-                  height={degree.height}
-                  sizes="(min-width: 1024px) 6rem, 4.5rem"
-                />
+              <span className="vb-road-doc-img" aria-hidden="true">
+                <Image src={degree.src} alt="" width={degree.width} height={degree.height} sizes="4rem" />
               </span>
-              <span className="vb-route-doc-cap">View degree certificate</span>
+              <span className="vb-road-doc-cap">View degree certificate</span>
             </DocumentViewer>
           }
         >
-          <p className="vb-route-line">
-            I earned a <strong>BSc in computer science</strong> at Queen Mary University of London on a full Saudi government scholarship.
-          </p>
-          <p className="vb-route-note">
-            Before university, I studied English in Brighton for six months and completed a
-            foundation year at Kaplan International College London.
-          </p>
-        </RouteStop>
+          <p className="vb-road-line">On a full Saudi government scholarship.</p>
+        </RoadStop>
 
-        <RouteStop
+        <RoadStop
           id="story-now"
-          kind="return"
-          code="KSA"
-          place="Back in Saudi Arabia"
-          when="AI bootcamp · 18 Oct–12 Nov 2026"
+          side="down"
+          when="18 Oct – 12 Nov 2026"
+          place="Tuwaiq Academy"
           art={
-            <ul className="vb-route-work" aria-label="Products built for life in Saudi Arabia">
+            <ul className="vb-road-work" aria-label="Products I built at the bootcamp">
               {homeWork.map(({ id, use }) => {
                 const project = projectById[id];
                 return (
                   <li key={id}>
                     <JumpLink
-                      className="vb-route-chip"
+                      className="vb-road-chip"
                       to={id}
-                      style={
-                        { "--chip": project.field, "--chip-ink": project.fieldInk } as CSSProperties
-                      }
+                      style={{ "--chip": project.field, "--chip-ink": project.fieldInk } as CSSProperties}
                     >
-                      <span className="vb-route-swatch" lang="ar" dir="rtl" aria-hidden="true">
+                      <span className="vb-road-swatch" lang="ar" dir="rtl" aria-hidden="true">
                         {project.arabic}
                       </span>
-                      <span className="vb-route-chip-text">
+                      <span className="vb-road-chip-text">
                         <strong>{project.name}</strong>
                         <span>{use}</span>
                       </span>
@@ -113,11 +105,16 @@ export function Story() {
             </ul>
           }
         >
-          <p className="vb-route-line">
-            I completed an AI bootcamp using Meta tools at Tuwaiq Academy, where I built products for everyday life in Saudi Arabia.
-          </p>
-        </RouteStop>
-      </RouteMap>
+          <p className="vb-road-line">AI Bootcamp using Meta tools. I built:</p>
+        </RoadStop>
+
+        <RoadStop kind="end" side="up" when="Next" place="Open to work">
+          <p className="vb-road-line">Looking for a job in software or AI products.</p>
+          <JumpLink className="vb-road-go" to="contact">
+            Get in touch
+          </JumpLink>
+        </RoadStop>
+      </RoadMap>
 
       <details className="vb-details vb-story-music">
         <summary className="vb-details-summary">What I listen to</summary>
