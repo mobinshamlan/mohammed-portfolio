@@ -49,10 +49,25 @@
 .vb-gz-area {
   --gz-area: #8b6cf0;
   display: grid;
+  grid-template-rows: minmax(1.25rem, 1fr) auto auto;
   justify-items: center;
-  align-self: end;
+  align-self: stretch;
   gap: 0.6rem;
   padding-bottom: 0.5rem;
+}
+
+/* A dashed lead from the host's card to Sara's map: the card's answer travels down it. */
+.vb-gz-area::before {
+  content: "";
+  width: 0;
+  height: 100%;
+  margin-bottom: -0.6rem;
+  border-inline-start: 2px dotted rgb(139 108 240 / 0.7);
+}
+
+.vb-gz-area[data-state="approved"]::before {
+  border-inline-start-style: solid;
+  border-color: rgb(164 143 245 / 0.85);
 }
 
 .vb-gz-area-map {
@@ -503,6 +518,17 @@
 
 .vb-gz-going {
   color: var(--ip-ink);
+}
+
+/* Tablets: the column is wider than the card needs, so Sara's map grows
+   to fill the space under the card and the lead stays short. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .vb-gz-area-map {
+    width: min(100%, 14.5rem);
+  }
+  .vb-gz-area-label {
+    font-size: 0.95rem;
+  }
 }
 
 /* Phones and narrow columns: the host's card above Sara's phone. */
