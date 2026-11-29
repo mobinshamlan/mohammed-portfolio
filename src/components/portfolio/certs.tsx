@@ -120,6 +120,9 @@ export function Certs() {
     <section id="certificates" className="vb-certs vb-certs-wall" aria-labelledby="certs-title">
       <div className="vb-certs-head">
         <h2 id="certs-title" className="vb-certs-title">Courses and certificates</h2>
+        <p className="vb-certs-hint" aria-hidden="true">
+          {frames.length} frames on the rail · swipe along
+        </p>
       </div>
       <ul className="vb-certs-frames" aria-label="Certificates">
         {frames.map((item) => (
