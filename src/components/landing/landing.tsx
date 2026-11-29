@@ -29,12 +29,12 @@ const versions: Version[] = [
     blurb: "Built from a single, simple prompt, and kept exactly as it came out.",
     cta: "Open Version A",
     desktop: {
-      src: publicUrl("/images/landing/a-desktop.jpg"),
+      src: publicUrl("/images/landing/a-desktop.webp"),
       width: 800,
-      height: 2137,
+      height: 2138,
     },
     mobile: {
-      src: publicUrl("/images/landing/a-mobile.jpg"),
+      src: publicUrl("/images/landing/a-mobile.webp"),
       width: 300,
       height: 3275,
     },
@@ -43,19 +43,19 @@ const versions: Version[] = [
     side: "b",
     href: "/",
     kicker: "Version B",
-    title: "The portfolio you came from.",
+    title: "The live portfolio.",
     blurb:
-      "Built through structured prompts, a design direction and rounds of refinement. It is now the site itself.",
+      "Built through structured prompts, a clear design direction and browser reviews. This is the current site.",
     cta: "Open Version B",
     desktop: {
-      src: publicUrl("/images/landing/b-desktop.jpg"),
+      src: publicUrl("/images/landing/b-desktop.webp"),
       width: 800,
-      height: 3333,
+      height: 5484,
     },
     mobile: {
-      src: publicUrl("/images/landing/b-mobile.jpg"),
+      src: publicUrl("/images/landing/b-mobile.webp"),
       width: 300,
-      height: 4615,
+      height: 11074,
     },
   },
 ];
@@ -257,8 +257,8 @@ const milestones = [
     text: "Each product told with its own screens, the decision that shaped it, and working links.",
   },
   {
-    title: "A redesign",
-    text: "A desert-night identity, Arabic names set right to left, and six products added as they were built.",
+    title: "A visual direction",
+    text: "A desert-night palette, Arabic names written right to left, and six projects shaped into stories.",
   },
   {
     title: "The route",
@@ -471,9 +471,9 @@ export function Landing() {
           <div className="vl-lede">
             <p className="vl-intro">
               The same portfolio, built twice. Version A came from one simple
-              prompt and is kept as it was. Version B came from structured
-              prompts, a design direction and rounds of refinement, and became
-              the site you arrived from. Open either, or compare both.
+              prompt and is kept as it was. Version B is the current portfolio,
+              shaped through structured prompts, a clear design direction and
+              browser reviews. Open either, or compare both.
             </p>
             <p className="vl-open">
               {versions.map((version) => (
