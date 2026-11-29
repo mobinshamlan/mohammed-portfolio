@@ -364,29 +364,23 @@
   }
 }
 
-/* ---------- Phones: the week scrolls as a strip of full-size tiles; the
-   next night always peeks in at the edge so the strip reads as more ---------- */
+/* ---------- Phones: the whole week at once, in two rows. Four nights on
+   top and three below share one 12-column grid, so both rows run edge to
+   edge and every tile stays a full-size target ---------- */
 
 @media (max-width: 599px) {
   .vb-kp-week {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 4.5rem;
-    gap: 0.5rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.45rem;
     padding: 0.85rem 1rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1rem;
-    scrollbar-width: none;
-  }
-  .vb-kp-week::-webkit-scrollbar {
-    display: none;
   }
   .vb .vb-kp-week button {
-    min-height: 4.75rem;
+    grid-column: span 3;
+    min-height: 4.5rem;
     padding-inline: 0;
-    scroll-snap-align: start;
+  }
+  .vb .vb-kp-week button:nth-child(n + 5) {
+    grid-column: span 4;
   }
   .vb-kp-week > button > span:not(.vb-sr),
   .vb-kp-best {
