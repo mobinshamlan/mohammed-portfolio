@@ -19,7 +19,7 @@ const sans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Prompt experiment: one brief, two prompts",
   description:
-    "The same portfolio built twice: Version A from one simple prompt, Version B through structured prompts, design direction and iteration.",
+    "Compare the first portfolio draft with the current site, shaped through structured prompts, a design direction and browser reviews.",
 };
 
 export default function ExperimentPage() {

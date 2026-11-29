@@ -30,8 +30,20 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Cache Chromium
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
       - name: Build static site
         run: npm run build
+
+      - name: Capture experiment previews
+        run: npm run capture:experiment
 
       - name: Allow GitHub Pages to serve _next
         run: touch out/.nojekyll
