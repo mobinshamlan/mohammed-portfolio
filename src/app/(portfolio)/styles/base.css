@@ -249,13 +249,21 @@ html:has(.vb) {
   display: none;
   padding: 0.6rem 0;
   font-size: var(--step-small);
-  opacity: 0.7;
+  color: color-mix(in srgb, currentColor 82%, transparent);
   text-decoration: none;
+  transition: color var(--t-hover) ease;
 }
 
 .vb-nav-back:hover {
-  opacity: 1;
+  color: inherit;
   text-decoration: underline;
+}
+
+/* The nav's two buttons use the links' type, not the body size every button inherits. */
+.vb-nav :is(.vb-jump-open, .vb-menu-toggle) {
+  font-size: var(--step-small);
+  font-weight: 500;
+  line-height: 1;
 }
 
 .vb-menu-toggle {
@@ -563,8 +571,13 @@ html:has(.vb) {
 }
 
 .vb-jump-open kbd {
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: color-mix(in srgb, currentColor 75%, transparent);
   font-family: var(--text);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  line-height: 1;
 }
 
 .vb-jump {
