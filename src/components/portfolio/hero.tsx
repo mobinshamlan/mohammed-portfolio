@@ -39,18 +39,19 @@ export function Hero() {
           alt={graduation.alt}
           width={cutout.width}
           height={cutout.height}
-          sizes="(max-width: 899px) 7.5rem, 12rem"
+          sizes="(max-width: 899px) 40vw, 21rem"
           preload
           className="vb-open-img"
         />
+        {/* The ribbon trails off the diploma, out past the sleeve and down to the dune. */}
         <svg
           className="vb-open-thread"
-          viewBox="0 0 120 100"
+          viewBox="0 0 170 100"
           preserveAspectRatio="none"
           aria-hidden="true"
           focusable="false"
         >
-          <path d="M 41 0 C 34 24 9 35 10 57 C 11 76 37 83 60 100" />
+          <path d="M 102 39.5 C 96 45 86 47.5 73 49 C 50 52 38 66 42 80 C 45 90 48 96 48 104" />
         </svg>
       </figure>
     </section>
