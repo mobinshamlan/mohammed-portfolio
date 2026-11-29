@@ -71,7 +71,7 @@ export function TammeniProof() {
 
   return (
     <Reveal className="pf-tammeni">
-      <div className="pf-tammeni-stage">
+      <div className="pf-tammeni-stage" data-way={shown.id}>
         {/* The rule, as the parent set it in Tammeni. */}
         <fieldset className="pf-tm-rule" data-ui="" disabled={!hydrated}>
           <legend className="pf-tm-rule-head">
@@ -100,7 +100,7 @@ export function TammeniProof() {
         {/* The parent's phone, one minute after the school marked Reem present. */}
         <IPhone
           time="7:06"
-          label="The parent's phone"
+          label={`The parent's phone · ${shown.label}`}
           className="pf-tm-phone"
           screenProps={{ className: "pf-tm-screen", "data-kind": shown.id }}
         >
@@ -137,9 +137,7 @@ export function TammeniProof() {
             <div className="pf-tm-call" key="call">
               <div className="pf-tm-caller">
                 <span className="pf-tm-ring" aria-hidden="true">
-                  <span className="pf-tm-avatar" lang="ar">
-                    ل
-                  </span>
+                  <span className="pf-tm-avatar">L</span>
                 </span>
                 <strong>Lulwa</strong>
                 <span>Tammeni · sample call</span>
