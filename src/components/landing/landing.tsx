@@ -19,10 +19,9 @@ type Shot = { src: string; width: number; height: number };
 type Version = {
   side: Side;
   href: string;
-  kicker: string;
+  name: string;
   title: string;
   blurb: string;
-  cta: string;
   alt: string;
   desktop: Shot;
   mobile: Shot;
@@ -32,10 +31,9 @@ const versions: Version[] = [
   {
     side: "a",
     href: "/version-a",
-    kicker: "Version A",
+    name: "Version A",
     title: "First draft",
-    blurb: "Built from a single, simple prompt, and kept exactly as it came out.",
-    cta: "Open Version A",
+    blurb: "The result of one simple prompt, kept exactly as it came out.",
     alt: "Version A homepage with a text-led introduction on a deep blue background.",
     desktop: {
       src: publicUrl("/images/landing/a-desktop.webp"),
@@ -51,11 +49,10 @@ const versions: Version[] = [
   {
     side: "b",
     href: "/",
-    kicker: "Version B",
+    name: "Version B",
     title: "Current portfolio",
     blurb:
-      "Built through structured prompts, a clear design direction and browser reviews. This is the current site.",
-    cta: "Open Version B",
+      "Built with structured prompts, a clear design direction and browser reviews.",
     alt: "Current portfolio homepage with a bold title and a graduation portrait.",
     desktop: {
       src: publicUrl("/images/landing/b-desktop.webp"),
@@ -135,7 +132,7 @@ function Showcase({
       >
         <div className="vl-win-bar">
           <h2 className="vl-win-title" id={`vl-title-${side}`}>
-            <span className="vl-win-version">{version.kicker}</span>
+            <span className="vl-win-version">{version.name}</span>
             <span>{version.title}</span>
           </h2>
           <span className="vl-win-action" id={`vl-open-${side}`}>
@@ -176,47 +173,45 @@ function Showcase({
 
 const milestones = [
   {
-    title: "A design brief",
-    text: "Palette, type and an editorial direction, set before anything was built.",
+    title: "The design brief",
+    text: "The palette, type and editorial direction were set before building.",
   },
   {
     title: "Selected work",
-    text: "Projects as an index and a stage, not a list.",
+    text: "An index to scan the projects and a stage to explore them.",
   },
   {
     title: "Case studies",
-    text: "Each product told with its own screens, the decision that shaped it, and working links.",
+    text: "Each product has its own screens, the decision that shaped it, and working links.",
   },
   {
-    title: "A visual direction",
-    text: "A desert-night palette, Arabic names written right to left, and six projects shaped into stories.",
+    title: "Visual direction",
+    text: "A desert-night palette, Arabic names set right to left, and six projects told as stories.",
   },
   {
-    title: "The route",
-    text: "Education as a journey from Saudi Arabia to Brighton, London and back home.",
+    title: "The education route",
+    text: "A journey from Saudi Arabia to Brighton, London and back home.",
   },
   {
     title: "The details",
-    text: "Skills with evidence, certificates as documents, a contact form with real states.",
+    text: "Evidence for skills, certificates shown as documents, and a contact form with clear states.",
   },
 ];
 
 function Evolution() {
-  const root = useRef<HTMLElement>(null);
-  // null until hydration: the milestones show by default and animate only once JS can reveal them.
-  const [seen, setSeen] = useState<boolean | null>(null);
+  const track = useRef<HTMLOListElement>(null);
+  const [seen, setSeen] = useState<boolean>();
 
   useEffect(() => {
-    const node = root.current;
-    if (!node) {
+    const node = track.current;
+    if (
+      !node ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      node.getBoundingClientRect().top < window.innerHeight
+    ) {
       return;
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    if (node.getBoundingClientRect().top < window.innerHeight) {
-      return;
-    }
+
     setSeen(false);
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -225,61 +220,52 @@ function Evolution() {
           observer.disconnect();
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.15 },
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section
-      ref={root}
-      className="vl-ev"
-      data-seen={seen === null ? undefined : seen}
-      aria-labelledby="ev-title"
-    >
-      <div className="vl-ev-head">
-        <p className="vl-kicker">How they evolved</p>
-        <h2 id="ev-title" className="vl-ev-title">
-          One prompt. Then a process.
-        </h2>
-      </div>
-
-      <div className="vl-lane vl-lane-a">
-        <p className="vl-lane-name">Version A</p>
-        <div className="vl-track">
-          <span className="vl-line vl-line-a" aria-hidden="true" />
-          <div className="vl-step" style={{ "--i": 0 } as Vars}>
-            <span className="vl-dot" aria-hidden="true" />
-            <h3>One prompt, one pass</h3>
+    <section className="vl-ev" aria-labelledby="vl-ev-title">
+      <div className="vl-frame vl-ev-inner">
+        <div>
+          <h2 id="vl-ev-title" className="vl-ev-title">
+            <span>One prompt.</span>
+            <span>Then a process.</span>
+          </h2>
+          <div className="vl-lane vl-lane-a">
+            <h3 className="vl-lane-title">
+              <span>Version A</span> One pass
+            </h3>
             <p>
-              A complete portfolio in a single go: About, Education, Skills,
-              Projects, Interests and Contact.
+              A single pass produced About, Education, Skills, Projects,
+              Interests and Contact.
             </p>
           </div>
         </div>
-      </div>
 
-      <div className="vl-lane vl-lane-b">
-        <p className="vl-lane-name">Version B</p>
-        <ol className="vl-track vl-track-b">
-          <li className="vl-line vl-line-b" aria-hidden="true" />
-          {milestones.map((item, index) => (
-            <li
-              key={item.title}
-              className="vl-step"
-              style={{ "--i": index + 1 } as Vars}
-            >
-              <span className="vl-dot" aria-hidden="true" />
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="vl-method">
-          Each step followed the same loop: propose a direction, approve it,
-          build it, then check it in the browser.
-        </p>
+        <div className="vl-lane vl-lane-b">
+          <h3 className="vl-lane-title">
+            <span>Version B</span> Build and review
+          </h3>
+          <p>
+            Each round followed the same loop. Propose a direction, approve it,
+            build it, then check the result in the browser.
+          </p>
+          <ol ref={track} className="vl-track" role="list" data-seen={seen}>
+            {milestones.map((item, index) => (
+              <li
+                key={item.title}
+                className="vl-step"
+                style={{ "--step": index } as Vars}
+              >
+                <h4>{item.title}</h4>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -351,78 +337,58 @@ export function Landing() {
       <a href="#experiment" className="vl-skip">
         Skip to the experiment
       </a>
+      <header className="vl-frame vl-masthead">
+        <Link href="/" prefetch={false} className="vl-back">
+          <Arrow /> Mohammed Bin Shamlan
+        </Link>
+        <p>Build notes · 2026</p>
+      </header>
+
       <main id="experiment" className="vl-main" tabIndex={-1}>
-        <header className="vl-head">
-          <p className="vl-eyebrow">
-            <Link href="/" prefetch={false}>
-              Mohammed Bin Shamlan
-            </Link>
-            <span>Prompt experiment / 2026</span>
-          </p>
+        <header className="vl-frame vl-head">
           <h1 className="vl-title">
             <span>One brief.</span>
-            <span>Two prompts.</span>
+            <span>Two builds.</span>
           </h1>
           <div className="vl-lede">
             <p className="vl-intro">
-              The same portfolio, built twice. Version A came from one simple
-              prompt and is kept as it was. Version B is the current portfolio,
-              shaped through structured prompts, a clear design direction and
-              browser reviews. Open either, or compare both.
+              I built the same portfolio twice. A simple prompt produced the
+              first draft. Structured prompts and browser reviews guided the
+              second build.
             </p>
-            <p className="vl-open">
-              {versions.map((version) => (
-                <Link
-                  key={version.side}
-                  href={version.href}
-                  prefetch={false}
-                  className={`vl-cta vl-open-${version.side}`}
-                >
-                  {version.cta}
-                </Link>
-              ))}
-            </p>
+            <a href="#comparison" className="vl-cta">
+              Compare the builds <Arrow />
+            </a>
           </div>
         </header>
 
-        <div className="vl-stage">
+        <section
+          className="vl-frame vl-stage"
+          id="comparison"
+          tabIndex={-1}
+          aria-label="Compare the two builds"
+        >
           {versions.map((version) => (
             <Showcase key={version.side} version={version} onOpen={open} />
           ))}
-        </div>
+        </section>
 
         <Evolution />
-
-        <nav className="vl-end" aria-label="Choose a version">
-          <p className="vl-kicker">Where to start</p>
-          <ul>
-            {versions.map((version) => (
-              <li key={version.side}>
-                <Link
-                  href={version.href}
-                  prefetch={false}
-                  className="vl-end-row"
-                >
-                  <span className="vl-end-name">{version.kicker}</span>
-                  <span className="vl-end-title">{version.title}</span>
-                  <span className="vl-end-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <footer className="vl-foot">
-          <p>
-            <Link href="/" prefetch={false}>
-              Mohammed Bin Shamlan
-            </Link>
-          </p>
-          <p>Prompt experiment / 2026</p>
-        </footer>
       </main>
+
+      <footer className="vl-frame vl-foot">
+        <h2 id="vl-end-title" className="vl-end-title">
+          See both versions
+        </h2>
+        <nav className="vl-end-links" aria-labelledby="vl-end-title">
+          <Link href="/version-a" prefetch={false}>
+            Open the first draft <Arrow />
+          </Link>
+          <Link href="/" prefetch={false}>
+            Back to the portfolio <Arrow />
+          </Link>
+        </nav>
+      </footer>
 
       {leaving ? (
         <div
