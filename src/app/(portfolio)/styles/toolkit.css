@@ -159,27 +159,51 @@
 }
 
 @media (max-width: 599px) {
-  /* Phones keep the wide layout's row: the tool, then its products on one
-     wrapping line, with taps still well over the 24px minimum. */
+  /* Phones read the ledger as a two-column table: the tool on the left, its
+     products beside it, so most tools take a single line and every one stays
+     in view. */
   .vb-tools-cover {
     align-items: start;
+    margin-block-end: 1.5rem;
   }
   .vb-tools-key {
     gap: 0.35rem;
     padding: 0;
   }
+  .vb .vb-tools-key-item {
+    min-block-size: 2.5rem;
+  }
   .vb-tools-index {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.25rem;
+    gap: 1.75rem;
+  }
+  .vb-tools-group-title {
+    margin-block-end: 0.25rem;
+    padding-block-end: 0.5rem;
   }
   .vb-tools-row {
-    padding-block: 0.6rem 0.25rem;
+    grid-template-columns: 9.75rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 0.75rem;
+    padding-block: 0.3rem;
+  }
+  .vb-tools-name {
+    align-items: start;
+    gap: 0.5rem;
+    padding-block-start: 0.3rem;
+    font-size: 0.9375rem;
+  }
+  .vb-tools-mark {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    margin-block-start: 0.05rem;
   }
   .vb-tools-uses {
-    column-gap: 1.1rem;
+    column-gap: 0.8rem;
+    padding-inline-start: 0;
   }
   .vb .vb-tools-project {
-    min-block-size: 2rem;
-    font-size: 0.9375rem;
+    min-block-size: 1.85rem;
+    font-size: 0.875rem;
   }
 }
