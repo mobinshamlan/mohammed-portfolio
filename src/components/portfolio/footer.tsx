@@ -9,17 +9,8 @@ export function Footer() {
           <p className="vb-footer-name">Mohammed Bin&nbsp;Shamlan</p>
           <p className="vb-footer-place">Software &amp; AI product developer, based in Riyadh</p>
         </div>
-        <nav className="vb-footer-nav" aria-label="Footer">
+        <nav className="vb-footer-nav" aria-label="Site details">
           <ul>
-            <li>
-              <Link href="/">Home</Link>
-            </li>
-            <li>
-              <Link href="/#work">Work</Link>
-            </li>
-            <li>
-              <Link href="/#contact">Contact</Link>
-            </li>
             <li>
               <Link href="/experiment" prefetch={false}>
                 How this site was built

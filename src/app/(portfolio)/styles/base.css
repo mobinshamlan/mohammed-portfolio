@@ -926,13 +926,45 @@ html:has(.vb) {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 1.5rem;
+  gap: 0.5rem 1.5rem;
   color: var(--dawn-muted);
   font-size: 0.875rem;
 }
 
 .vb-footer-end > p {
   padding-block: 0.75rem;
+}
+
+@media (max-width: 599px) {
+  .vb-footer {
+    padding-block: 2.75rem 2.5rem;
+  }
+
+  .vb-footer-top {
+    gap: 1.5rem;
+  }
+
+  .vb-footer-knot {
+    margin-top: 2rem;
+  }
+
+  .vb .vb-footer-place {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .vb-footer-end {
+    row-gap: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .vb .vb-footer .vb-footer-out a {
+    font-size: 0.9375rem;
+  }
+
+  .vb-footer-end > p {
+    padding-block: 1rem;
+  }
 }
 
 .vb-footer .vb-footer-out a {
