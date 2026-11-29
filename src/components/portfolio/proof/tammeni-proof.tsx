@@ -94,6 +94,17 @@ export function TammeniProof() {
               </label>
             ))}
           </div>
+          {/* On a call the parent can ask back. The question sits right under
+              the choice, so the next step is in reach; Lulwa answers on the phone. */}
+          {shown.id === "call" ? (
+            <div className="pf-tm-follow">
+              <p className="pf-tm-ask">{asked ? "You asked Lulwa" : "Ask Lulwa on the call"}</p>
+              <button type="button" aria-expanded={asked} aria-controls={`${id}-answer`} onClick={() => setAsked((open) => !open)}>
+                <span className="pf-tm-ar" lang="ar" dir="rtl">سجّلتوا ريم حاضرة؟</span>
+                <span className="pf-tm-q-en">Was Reem marked present?</span>
+              </button>
+            </div>
+          ) : null}
           <p className="pf-tm-rule-note">Sample family</p>
         </fieldset>
 
@@ -134,7 +145,7 @@ export function TammeniProof() {
               </span>
             </div>
           ) : (
-            <div className="pf-tm-call" key="call">
+            <div className="pf-tm-call" key="call" data-asked={asked ? "true" : undefined}>
               <div className="pf-tm-caller">
                 <span className="pf-tm-ring" aria-hidden="true">
                   <span className="pf-tm-avatar">L</span>
@@ -155,20 +166,17 @@ export function TammeniProof() {
                 </span>
                 <p className="pf-tm-gloss">{shown.en}</p>
               </div>
-              <div className="pf-tm-follow">
-                <button type="button" aria-expanded={asked} aria-controls={`${id}-follow`} onClick={() => setAsked((open) => !open)}>
-                  <span className="pf-tm-ask" aria-hidden="true">{asked ? "You asked" : "Tap to ask Lulwa"}</span>
-                  <span className="pf-tm-ar" lang="ar" dir="rtl">سجّلتوا ريم حاضرة؟</span>
-                  <span className="pf-tm-gloss" lang="en">Was Reem marked present?</span>
-                </button>
-                <div id={`${id}-follow`} role="status">
-                  {asked ? (
-                    <>
-                      <p className="pf-tm-ar pf-tm-said" lang="ar" dir="rtl">لولوة: إيه، سجّلنا ريم حاضرة الساعة ٧:٠٥ الصبح.</p>
-                      <p className="pf-tm-gloss" lang="en">Lulwa: Yes, Reem was marked present at 7:05 am.</p>
-                    </>
-                  ) : null}
-                </div>
+              <div id={`${id}-answer`} className="pf-tm-answer" role="status">
+                {asked ? (
+                  <>
+                    <p className="pf-tm-you">
+                      <span className="vb-sr">You: </span>
+                      <span className="pf-tm-ar" lang="ar" dir="rtl">سجّلتوا ريم حاضرة؟</span>
+                    </p>
+                    <p className="pf-tm-ar pf-tm-said" lang="ar" dir="rtl">لولوة: إيه، سجّلنا ريم حاضرة الساعة ٧:٠٥ الصبح.</p>
+                    <p className="pf-tm-gloss" lang="en">Lulwa: Yes, Reem was marked present at 7:05 am.</p>
+                  </>
+                ) : null}
               </div>
             </div>
           )}

@@ -259,7 +259,7 @@
 
 .pf-tm-gloss {
   padding-inline: 0.2rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   color: var(--tm-muted);
 }
@@ -378,45 +378,108 @@
   font-size: 0.875rem;
 }
 
+/* The question back, on the card under the chosen way: the paper's own ink. */
 .pf-tm-follow {
   display: grid;
   gap: 0.35rem;
-  font-size: 0.8125rem;
-  line-height: 1.35;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--tm-method-border);
 }
 
-.pf-tm-follow [role="status"]:not(:empty) {
-  display: grid;
-  gap: 0.25rem;
+.pf-tm-ask {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--field) 80%, var(--field-ink));
 }
 
-.pf-tm-follow button {
+.pf-tammeni .pf-tm-follow button {
   display: grid;
   gap: 0.15rem;
   min-block-size: 2.75rem;
-  padding: 0.35rem 0.55rem;
-  border: 1px solid var(--accent);
-  border-radius: 0.65rem;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--field);
+  border-radius: 10px;
   background: transparent;
-  color: var(--ip-ink);
+  color: var(--field);
+  font: inherit;
+  text-align: start;
   cursor: pointer;
   transition: background-color var(--t-ui) var(--ease-out);
 }
 
-.pf-tm-follow button:hover {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+.pf-tammeni .pf-tm-follow button:hover {
+  background: color-mix(in srgb, var(--field) 8%, transparent);
 }
 
-.pf-tm-follow button[aria-expanded="true"] {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+.pf-tammeni .pf-tm-follow button[aria-expanded="true"] {
+  background: var(--tm-method-selected);
 }
 
-.pf-tm-ask {
-  color: var(--accent);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.pf-tammeni .pf-tm-follow button:focus-visible {
+  outline: 2px solid var(--field);
+  outline-offset: 2px;
+}
+
+.pf-tm-follow .pf-tm-ar {
+  font-size: 1rem;
+}
+
+.pf-tm-q-en {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--field) 85%, var(--field-ink));
+}
+
+/* On the phone: the parent's question, then Lulwa's answer. */
+.pf-tm-answer:not(:empty) {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.pf-tm-you {
+  display: grid;
+  justify-self: end;
+  gap: 0.1rem;
+  max-width: 90%;
+  margin-bottom: 0.2rem !important;
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px 12px 4px 12px;
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* Once the parent asks, Lulwa's name and ring step to one line at the top
+   so the whole exchange fits on the screen. */
+.pf-tm-call[data-asked="true"] .pf-tm-caller {
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.6rem;
+  text-align: start;
+}
+
+.pf-tm-call[data-asked="true"] .pf-tm-ring {
+  grid-row: span 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+}
+
+.pf-tm-call[data-asked="true"] .pf-tm-avatar {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.2rem;
+}
+
+.pf-tm-call[data-asked="true"] .pf-tm-caller strong {
+  font-size: 1.15rem;
+}
+
+.pf-tm-call[data-asked="true"] .pf-tm-wave {
+  display: none;
 }
 
 /* Narrow columns and phones: the rule on top, the phone under it. */
@@ -453,6 +516,12 @@
 /* Motion: the text slides down onto the lock screen; the call rings and Lulwa
    speaks. Reduced motion: the screen simply changes. */
 @media (prefers-reduced-motion: no-preference) {
+  .pf-tm-answer:not(:empty) > * {
+    animation: pf-tm-in 420ms var(--ease-expo) both;
+  }
+  .pf-tm-answer > :nth-child(n + 2) {
+    animation-delay: 220ms;
+  }
   .pf-tm-lock > *,
   .pf-tm-call > * {
     animation: pf-tm-in 480ms var(--ease-expo) both;
