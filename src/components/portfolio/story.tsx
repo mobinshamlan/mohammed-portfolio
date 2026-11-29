@@ -24,7 +24,7 @@ export function Story() {
         <RoadStop
           id="story-home"
           kind="home"
-          side="down"
+          side="up"
           when="Home"
           place="Saudi Arabia"
           art={
@@ -41,17 +41,17 @@ export function Story() {
           <p className="vb-road-line">Where I grew up.</p>
         </RoadStop>
 
-        <RoadStop side="up" when="Six months" place="Brighton">
+        <RoadStop side="down" when="Six months" place="Brighton">
           <p className="vb-road-line">I studied English.</p>
         </RoadStop>
 
-        <RoadStop side="down" when="Foundation year" place="Kaplan International College London">
+        <RoadStop side="up" when="Foundation year" place="Kaplan International College London">
           <p className="vb-road-line">One year to get ready for university.</p>
         </RoadStop>
 
         <RoadStop
           id="journey"
-          side="up"
+          side="down"
           when="BSc Computer Science"
           place="Queen Mary University of London"
           art={
@@ -77,7 +77,7 @@ export function Story() {
 
         <RoadStop
           id="story-now"
-          side="down"
+          side="up"
           when="18 Oct – 12 Nov 2026"
           place="Tuwaiq Academy"
           art={
@@ -108,7 +108,7 @@ export function Story() {
           <p className="vb-road-line">AI Bootcamp using Meta tools. I built:</p>
         </RoadStop>
 
-        <RoadStop kind="end" side="up" when="Next" place="Open to work">
+        <RoadStop kind="end" side="down" when="Next" place="Open to work">
           <p className="vb-road-line">Looking for a job in software or AI products.</p>
           <JumpLink className="vb-road-go" to="contact">
             Get in touch
