@@ -195,6 +195,18 @@
   background: #34c759;
 }
 
+/* After the call: one quiet button that puts the sample back as it was. */
+.pf-ip-call-reset i {
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  color: var(--ip-ink);
+}
+
+.pf-ip-call-reset svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
 .vb button.pf-ip-call {
   cursor: pointer;
 }
@@ -296,9 +308,55 @@
   fill: currentColor;
 }
 
+/* Before the report nobody has been counted: each camel waits in outline. */
+.pf-nq-fig[data-report="waiting"] .pf-nq-marks li {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--field-ink) 22%, transparent);
+  color: color-mix(in srgb, var(--field-ink) 28%, var(--field));
+}
+
 .pf-nq-marks li[data-lit="true"] {
   color: var(--field);
   background: var(--accent);
+  box-shadow: 0 0.5rem 1.1rem -0.5rem color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+.pf-nq-tally {
+  flex-basis: 100%;
+  color: var(--field-ink) !important;
+  font-family: var(--display) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+}
+
+.pf-nq-tally:not([data-in]) {
+  color: var(--field-muted) !important;
+  font-weight: 500 !important;
+}
+
+.pf-nq-tally b {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-nq-tally b:first-child {
+  color: var(--field-ink);
+}
+
+/* The cue that points at the phone: across on wide screens, up when the phone sits above. */
+.pf-nq-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--field-ink);
+  font-weight: 500;
+}
+
+.pf-nq-cue-arrow {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
 }
 
 .pf-nq-marks li[data-lit="true"] .naqah-mark {
@@ -526,10 +584,45 @@
   .pf-nq-lines li {
     animation: pf-nq-in 420ms var(--ease-expo) both;
   }
-  .pf-nq-marks li[data-lit="true"] {
+  /* The report lands camel by camel along the trough. */
+  .pf-nq-marks li {
     transition:
-      background-color 300ms var(--ease-out),
-      color 300ms var(--ease-out);
+      background-color 320ms var(--ease-out),
+      color 320ms var(--ease-out),
+      box-shadow 320ms var(--ease-out);
+  }
+  .pf-nq-fig[data-report="in"] .pf-nq-marks li {
+    transition-delay: calc(var(--i) * 45ms);
+    animation: pf-nq-count 420ms var(--ease-expo) both;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+  .pf-nq-fig[data-report="in"] .pf-nq-marks li[data-lit="true"] {
+    animation-name: pf-nq-flag;
+    animation-duration: 640ms;
+  }
+  .pf-nq-tally[data-in] {
+    animation: pf-nq-in 420ms var(--ease-expo) 560ms both;
+  }
+  .pf-nq-fig[data-state="ringing"] .pf-nq-cue-arrow {
+    animation: pf-nq-nudge 1.4s ease-in-out 3;
+  }
+  @keyframes pf-nq-count {
+    from {
+      transform: scale(0.86);
+    }
+  }
+  @keyframes pf-nq-flag {
+    from {
+      transform: scale(0.86);
+    }
+    55% {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes pf-nq-nudge {
+    50% {
+      translate: var(--nudge, 0.3rem 0);
+    }
   }
   .pf-nq-wave[data-on="true"] i {
     animation: pf-nq-wave 700ms ease-in-out infinite alternate;
@@ -586,6 +679,10 @@
   }
   .pf-nq-marks li {
     padding-inline: 0.2rem;
+  }
+  .pf-nq-cue-arrow {
+    --nudge: 0 -0.3rem;
+    rotate: -90deg;
   }
 }
 

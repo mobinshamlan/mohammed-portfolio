@@ -98,3 +98,10 @@
     mask-image: radial-gradient(ellipse 80% 70% at 75% 20%, #000 20%, transparent 100%);
   }
 }
+
+/* Wider screens draw the hidden area beside the host's card instead. */
+@media (min-width: 600px) {
+  .gz-spot {
+    display: none;
+  }
+}

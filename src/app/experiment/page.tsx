@@ -5,7 +5,7 @@ import "./landing.css";
 
 const display = Oswald({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "700",
   variable: "--font-vl-display",
   display: "swap",
 });
@@ -17,9 +17,9 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Prompt experiment: one brief, two prompts",
+  title: "How this site was built",
   description:
-    "Compare the first portfolio draft with the current site, shaped through structured prompts, a design direction and browser reviews.",
+    "One brief, two builds. Compare the first portfolio draft with the current site, shaped through structured prompts, a design direction and browser reviews.",
 };
 
 export default function ExperimentPage() {

@@ -335,6 +335,7 @@ button.pf-seet-linkcard:hover {
 /* ---------- The influencer's calendar in Seet ---------- */
 
 .pf-seet-cal {
+  container-type: inline-size;
   display: grid;
   grid-template-rows: auto auto 1fr;
   gap: 0.75rem;
@@ -389,7 +390,8 @@ button.pf-seet-linkcard:hover {
 
 .pf-seet-week b {
   font-family: var(--display);
-  font-size: 1.05rem;
+  /* Five days share a narrow card on wide screens: the names shrink to keep their margins. */
+  font-size: clamp(0.78rem, 5cqw, 1.05rem);
   color: var(--seet-cream);
 }
 

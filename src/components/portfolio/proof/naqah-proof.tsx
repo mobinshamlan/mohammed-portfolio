@@ -1,10 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Reveal } from "../reveal";
 import { CamelMark } from "../scenes/naqah-scene";
 import { CallEndIcon, CallIcon, IPhone } from "./iphone";
+
+function ResetIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg className="pf-nq-cue-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 /*
  * Naqah on the home page: the owner's iPhone at seven in the evening, with
@@ -58,29 +81,44 @@ export function NaqahProof() {
   const speaking = live && lines.some((l) => tick >= l.at && tick < l.at + 2);
   const clock = `0:${String(tick).padStart(2, "0")}`;
 
+  // Accept starts the call, End stops it, and once it has ended the same
+  // button puts everything back the way it was: ringing, board unreported.
   function handleCall() {
     setCall((current) => {
+      if (current.phase === "ringing") return { phase: "live", tick: 0 };
       if (current.phase === "live") return { ...current, phase: "ended" };
-      return { phase: "live", tick: 0 };
+      return { phase: "ringing", tick: 0 };
     });
   }
 
   return (
     <Reveal className="pf-nq">
-      <figure className="pf-nq-fig" data-state={phase}>
+      <figure className="pf-nq-fig" data-state={phase} data-report={flagged ? "in" : "waiting"}>
         {/* The herd, as the ranch's record keeps it: one mark per camel. */}
         <div className="pf-nq-herd">
           <p className="pf-nq-herd-title">
             Tonight at the trough <span>12 camels · sample</span>
+            {/* Always on its own line, so the board never shifts when the count lands. */}
+            <span className="pf-nq-tally" data-in={flagged ? "true" : undefined}>
+              {flagged ? (
+                <>
+                  <b>11</b> drank · <b>1</b> did not
+                </>
+              ) : (
+                "Not counted yet"
+              )}
+            </span>
           </p>
           <ul className="pf-nq-marks" role="list" aria-label="Herd tonight">
             {Array.from({ length: HERD }, (_, i) => {
               const wadha = flagged && i === WADHA;
               return (
-                <li key={i} data-lit={wadha ? "true" : undefined}>
+                <li key={i} data-lit={wadha ? "true" : undefined} style={{ "--i": i } as CSSProperties}>
                   <CamelMark />
                   <span className="vb-sr">
-                    {wadha ? "Wadha, did not drink" : `Camel ${i + 1}${flagged ? ", drank" : ""}`}
+                    {wadha
+                      ? "Wadha, did not drink"
+                      : `Camel ${i + 1}${flagged ? ", drank" : ", not reported yet"}`}
                   </span>
                   {wadha ? (
                     <span className="pf-nq-name" lang="ar" aria-hidden="true">
@@ -98,7 +136,16 @@ export function NaqahProof() {
                 <span className="pf-nq-source-ar" lang="ar" dir="rtl">كلها شربت إلا وضحى.</span>
                 <span className="pf-nq-source-en">All drank but Wadha.</span>
               </>
-            ) : ended ? "The call ended before the report." : "Waiting for tonight’s report."}
+            ) : ended ? (
+              "The call ended before the report. Start over to hear it."
+            ) : live ? (
+              "Naqah is reading tonight’s report…"
+            ) : (
+              <span className="pf-nq-cue">
+                Accept the call on the owner&rsquo;s phone. Tonight&rsquo;s report fills this board.
+                <ArrowIcon />
+              </span>
+            )}
           </p>
         </div>
 
@@ -146,11 +193,11 @@ export function NaqahProof() {
               {hydrated ? (
                 <button
                   type="button"
-                  className={`pf-ip-call ${live ? "pf-ip-call-end" : "pf-ip-call-go"}`}
+                  className={`pf-ip-call ${live ? "pf-ip-call-end" : ended ? "pf-ip-call-reset" : "pf-ip-call-go"}`}
                   onClick={handleCall}
                 >
-                  <i>{live ? <CallEndIcon /> : <CallIcon />}</i>
-                  {ringing ? "Accept" : live ? "End call" : "Call again"}
+                  <i>{live ? <CallEndIcon /> : ended ? <ResetIcon /> : <CallIcon />}</i>
+                  {ringing ? "Accept" : live ? "End call" : "Start over"}
                 </button>
               ) : null}
             </div>

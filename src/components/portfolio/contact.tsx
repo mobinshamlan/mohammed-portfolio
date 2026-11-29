@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { contact } from "@/lib/contact";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Reveal } from "./reveal";
@@ -22,6 +22,44 @@ function useRiyadhTime() {
     subscribeMinute,
     () => riyadhClock.format(new Date()),
     () => null,
+  );
+}
+
+const profiles = [
+  { name: "LinkedIn", ...contact.linkedin },
+  { name: "GitHub", ...contact.github },
+] as const;
+
+function OutArrow() {
+  return (
+    <svg className="vb-reach-arrow" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true" focusable="false">
+      <path d="M4 2h6v6M10 2 2.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** A round postmark: the city around the rim, the local time in the middle. */
+function Postmark({ time }: { time: string | null }) {
+  const rim = useId();
+  return (
+    <div className="vb-reach-stamp" aria-hidden="true">
+      <svg viewBox="0 0 120 120" focusable="false">
+        <defs>
+          <path id={rim} d="M 60 60 m -45 0 a 45 45 0 1 1 90 0 a 45 45 0 1 1 -90 0" />
+        </defs>
+        <circle cx="60" cy="60" r="57" className="vb-reach-stamp-ring" />
+        <circle cx="60" cy="60" r="34" className="vb-reach-stamp-ring vb-reach-stamp-inner" />
+        <text className="vb-reach-stamp-rim">
+          <textPath href={`#${rim}`} textLength="282" lengthAdjust="spacing">
+            RIYADH · SAUDI ARABIA · RIYADH · SAUDI ARABIA ·
+          </textPath>
+        </text>
+      </svg>
+      <span className="vb-reach-stamp-time">
+        {time ?? "Riyadh"}
+        {time ? <small>local time</small> : null}
+      </span>
+    </div>
   );
 }
 
@@ -48,48 +86,50 @@ export function Contact() {
 
   return (
     <section id="contact" className="vb-contact vb-talk" aria-labelledby="contact-title">
-      <Reveal className="vb-talk-panel">
-        <div className="vb-talk-main">
-          <h2 id="contact-title" className="vb-talk-title">Get in touch</h2>
-          <p className="vb-talk-lead">
-            <span className="vb-talk-status">{contact.status}</span>
-            <br />
+      <Reveal className="vb-reach">
+        <div className="vb-reach-note">
+          <p className="vb-reach-status">{contact.status}</p>
+          <h2 id="contact-title" className="vb-reach-title">Get in touch</h2>
+          <p className="vb-reach-lead">
             I&rsquo;m looking for a job in software or AI products. Let&rsquo;s keep in touch.
           </p>
-          <div className="vb-talk-actions">
-            <a href={`mailto:${contact.email}`} className="vb-btn vb-talk-mail">
+          <div className="vb-reach-actions">
+            <a href={`mailto:${contact.email}`} className="vb-btn vb-reach-mail">
               Email me
             </a>
             {hydrated ? (
-              <button type="button" className="vb-talk-copy" onClick={copyEmail}>
+              <button type="button" className="vb-btn vb-btn-quiet vb-reach-copy" onClick={copyEmail}>
                 Copy address
               </button>
             ) : null}
           </div>
-          <div className="vb-talk-mailbox">
-            <p ref={address} className="vb-talk-address">{contact.email}</p>
-            <p className="vb-talk-feedback" role="status">{feedback}</p>
+          <div className="vb-reach-mailbox">
+            <p ref={address} className="vb-reach-address">{contact.email}</p>
+            <p className="vb-reach-feedback" role="status">{feedback}</p>
           </div>
         </div>
 
-        <div className="vb-talk-postmark">
-          <p className="vb-talk-city">
-            Saudi Arabia<span>Based in Riyadh</span>
-          </p>
-          {time ? <p className="vb-talk-time">{time} local time</p> : null}
-          <ul className="vb-talk-links">
-            <li>
-              <a href={contact.linkedin.href} target="_blank" rel="noreferrer">
-                LinkedIn profile
-                <span className="vb-sr"> (opens in a new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a href={contact.github.href} target="_blank" rel="noreferrer">
-                Code on GitHub
-                <span className="vb-sr"> (opens in a new tab)</span>
-              </a>
-            </li>
+        <div className="vb-reach-card">
+          <div className="vb-reach-place">
+            <p className="vb-reach-label">From</p>
+            <p className="vb-reach-city">Saudi Arabia</p>
+            <p className="vb-reach-based">
+              Based in Riyadh
+              {time ? <span className="vb-sr">, {time} local time</span> : null}
+            </p>
+          </div>
+          <Postmark time={time} />
+          <ul className="vb-reach-links">
+            {profiles.map((profile) => (
+              <li key={profile.name}>
+                <a href={profile.href} target="_blank" rel="noreferrer">
+                  <span className="vb-reach-link-name">{profile.name}</span>
+                  <span className="vb-reach-link-handle">{profile.label}</span>
+                  <OutArrow />
+                  <span className="vb-sr"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </Reveal>

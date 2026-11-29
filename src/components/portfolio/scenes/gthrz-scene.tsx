@@ -1,8 +1,9 @@
 /*
  * Gthrz keeps the address hidden until the host reveals it. Behind the phones
- * lies a quiet street map in the app's violet; one area of it is fogged and
- * ringed, with a dashed map pin. Approving the request brings the area into
- * view while the exact address still waits for the host’s chosen time.
+ * lies a quiet street map in the app's violet. On phones one area of it is
+ * fogged and ringed, with a dashed map pin; wider screens draw that area under
+ * the host's card. Approving the request brings the area into view while the
+ * exact address still waits for the host’s chosen time.
  */
 
 function seeded(seed: number) {

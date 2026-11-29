@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { kashtaExample, kashtaLimits, kashtaRamp, kashtaRating, kashtaWeights } from "@/lib/kashta-example";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Reveal } from "../reveal";
@@ -32,7 +32,7 @@ const nights: Night[] = [
   { day: "Sat", wind: 44, rain: 45, dust: 300, cloud: 60, why: "Gusty, dusty, and a 45% chance of rain. Possible, not pleasant." },
   { day: "Sun", wind: 18, rain: 0, dust: 120, cloud: 70, why: "Overcast, which counts little for a kashta. Calm and dry otherwise." },
   { day: "Mon", wind: 34, rain: 0, dust: 110, cloud: 5, why: "A light breeze and little dust. Nearly as good as Wednesday." },
-  { day: "Tue", wind: 26, rain: 65, dust: 90, cloud: 85, why: "A 65% chance of rain under heavy cloud. Stay home." },
+  { day: "Tue", wind: 26, rain: 65, dust: 90, cloud: 85, why: "A 65% chance of rain under heavy cloud costs points. Calm wind keeps it a good night." },
 ];
 
 const ratingWords = { excellent: "Excellent night", good: "Good night", fair: "Fair night", poor: "Poor night" } as const;
@@ -137,6 +137,7 @@ function Camp() {
 export function KashtaProof() {
   const hydrated = useHydrated();
   const [picked, setPicked] = useState(bestIndex);
+  const bestButton = useRef<HTMLButtonElement>(null);
   const night = scored[picked];
   const weather = {
     "--dust": fraction(night.dust, kashtaLimits.dust.good, kashtaLimits.dust.bad),
@@ -158,6 +159,7 @@ export function KashtaProof() {
           {scored.map((n, index) => (
             <button
               key={n.day}
+              ref={index === bestIndex ? bestButton : undefined}
               type="button"
               disabled={!hydrated}
               aria-pressed={picked === index}
@@ -187,7 +189,15 @@ export function KashtaProof() {
         <figcaption className="vb-kp-foot">
           <span>Wednesday uses a recorded forecast and the other nights use example readings.</span>
           {hydrated ? (
-            <button type="button" onClick={() => setPicked(bestIndex)}>
+            <button
+              type="button"
+              disabled={picked === bestIndex}
+              onClick={() => {
+                setPicked(bestIndex);
+                // The reset disables itself, so focus moves to the night it picked.
+                bestButton.current?.focus();
+              }}
+            >
               Reset to {scored[bestIndex].day}
             </button>
           ) : null}

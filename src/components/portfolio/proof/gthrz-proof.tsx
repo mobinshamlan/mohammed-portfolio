@@ -164,6 +164,30 @@ function EventScreen({ approved, guests }: { approved: boolean; guests: Ref<HTML
   );
 }
 
+const AREA_PIN = "M0 0 C -4 -10, -16 -18, -16 -30 A 16 16 0 1 1 16 -30 C 16 -18, 4 -10, 0 0 Z";
+
+/**
+ * What Sara can see of the address, drawn under the host's card: a fogged,
+ * ringed area with a dashed pin while she waits, the area itself once the host
+ * approves. The exact pin still waits for the host's reveal time.
+ */
+function AddressArea({ approved }: { approved: boolean }) {
+  return (
+    <div className="vb-gz-area" data-state={approved ? "approved" : "waiting"} aria-hidden="true">
+      <svg className="vb-gz-area-map" viewBox="-100 -100 200 200" focusable="false">
+        <circle className="vb-gz-area-fog" r="96" />
+        <circle className="vb-gz-area-ring" r="96" />
+        <circle className="vb-gz-area-inner" r="62" />
+        <path className="vb-gz-area-pin" d={AREA_PIN} transform="translate(0 18)" />
+      </svg>
+      <p className="vb-gz-area-label">
+        <span>Sara&rsquo;s map</span>
+        {approved ? "Area shown · exact pin later" : "Address hidden"}
+      </p>
+    </div>
+  );
+}
+
 export function GthrzProof() {
   const hydrated = useHydrated();
   const [approved, setApproved] = useState(false);
@@ -182,46 +206,49 @@ export function GthrzProof() {
   return (
     <Reveal className="vb-gz">
       <div ref={ref} className="vb-gz-pair">
-        <div className="vb-gz-host" data-ui="">
-          <p className="vb-gz-host-head">
-            <span>Host view</span>
-            <span className="vb-gz-sample">Sample event</span>
-          </p>
-          <div className="vb-gz-req" data-state={state}>
-            <p className="vb-gz-req-who">
-              <strong>Sara A.</strong>
-              <span>{approved ? "Approved" : "Asked to join"}</span>
+        <div className="vb-gz-side">
+          <div className="vb-gz-host" data-ui="">
+            <p className="vb-gz-host-head">
+              <span>Host view</span>
+              <span className="vb-gz-sample">Sample event</span>
             </p>
-            <button
-              type="button"
-              className="vb-gz-approve"
-              disabled={!hydrated}
-              aria-label={approved ? "Undo approval for Sara" : "Approve Sara"}
-              onClick={() => setApproved((a) => !a)}
-            >
-              {approved ? "Undo" : "Approve"}
-            </button>
+            <div className="vb-gz-req" data-state={state}>
+              <p className="vb-gz-req-who">
+                <strong>Sara A.</strong>
+                <span>{approved ? "Approved" : "Asked to join"}</span>
+              </p>
+              <button
+                type="button"
+                className="vb-gz-approve"
+                disabled={!hydrated}
+                aria-label={approved ? "Undo approval for Sara" : "Approve Sara"}
+                onClick={() => setApproved((a) => !a)}
+              >
+                {approved ? "Undo" : "Approve"}
+              </button>
+            </div>
+            <p className="vb-gz-status" role="status">
+              {approved ? <PinIcon /> : <LockIcon />}
+              <span>
+                {approved
+                  ? "Sara sees the area. The exact address is still hidden."
+                  : "Approved guests get the address 2 hours before the event."}
+              </span>
+            </p>
+            {approved ? (
+              <button
+                type="button"
+                className="vb-gz-view-guests"
+                onClick={() => {
+                  guests.current?.focus({ preventScroll: true });
+                  guests.current?.scrollIntoView({ block: "center", behavior: "instant" });
+                }}
+              >
+                View guest photos ↓
+              </button>
+            ) : null}
           </div>
-          <p className="vb-gz-status" role="status">
-            {approved ? <PinIcon /> : <LockIcon />}
-            <span>
-              {approved
-                ? "Sara sees the area. The exact address is still hidden."
-                : "Approved guests get the address 2 hours before the event."}
-            </span>
-          </p>
-          {approved ? (
-            <button
-              type="button"
-              className="vb-gz-view-guests"
-              onClick={() => {
-                guests.current?.focus({ preventScroll: true });
-                guests.current?.scrollIntoView({ block: "center", behavior: "instant" });
-              }}
-            >
-              View guest photos ↓
-            </button>
-          ) : null}
+          <AddressArea approved={approved} />
         </div>
 
         <EventScreen approved={approved} guests={guests} />

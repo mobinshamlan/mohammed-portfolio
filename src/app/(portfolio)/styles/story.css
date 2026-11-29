@@ -266,7 +266,9 @@
 }
 
 .vb-story-music {
-  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+  border-top: 1px solid color-mix(in srgb, var(--sand) 12%, transparent);
 }
 
 /* Mid widths: the road still runs down the left; pictures sit beside the words. */
@@ -285,7 +287,7 @@
 /* ---------- Wide screens: one road winding across, stops above and below ---------- */
 @media (min-width: 900px) {
   .vb-road {
-    margin-top: clamp(3rem, 5vw, 4.5rem);
+    margin-top: clamp(2rem, 3vw, 3rem);
   }
 
   .vb-road-stops {
@@ -345,5 +347,32 @@
 
   .vb-road-stop[data-reached="true"] .vb-road-pin {
     transform: none;
+  }
+}
+
+/* Wide enough for three tiles: Tuwaiq's products sit side by side, so the
+   stop ends near its neighbours and the road keeps a level floor. */
+@media (min-width: 1360px) {
+  .vb-road-work {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 30rem;
+  }
+
+  .vb-road-chip {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.5rem;
+  }
+
+  .vb-road-swatch {
+    width: 100%;
+    max-width: 5.5rem;
+    height: 2.6rem;
+    font-size: 1.1rem;
+  }
+
+  .vb-road-chip-text {
+    gap: 0.2rem;
   }
 }

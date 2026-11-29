@@ -11,10 +11,12 @@
 }
 
 .pf-tammeni-stage {
+  --tm-gap: clamp(1rem, 3vw, 2rem);
+  --tm-pad: 1.15rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 15.5rem;
   align-items: center;
-  gap: clamp(1rem, 3vw, 2rem);
+  gap: var(--tm-gap);
 }
 
 .pf-tm-methods svg,
@@ -39,7 +41,7 @@
   --tm-method-border: color-mix(in srgb, var(--field) 25%, var(--field-ink));
   min-width: 0;
   margin: 0;
-  padding: 1.1rem 1.15rem 1rem;
+  padding: 1.1rem var(--tm-pad) 1rem;
   border: 0;
   border-radius: 14px;
   background: var(--field-ink);
@@ -95,6 +97,7 @@
 }
 
 .pf-tm-methods label > span {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -109,6 +112,19 @@
   transition:
     background-color 200ms var(--ease-out),
     border-color 200ms var(--ease-out);
+}
+
+/* The chosen way runs a cord out of the card to the phone: green across the
+   paper, gold across the gap, so the choice visibly feeds the screen. */
+.pf-tm-methods input:checked + span::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 100%;
+  width: calc(var(--tm-pad) + var(--tm-gap) + 2px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--field) 0 calc(var(--tm-pad) + 1px), var(--accent) 0);
+  pointer-events: none;
 }
 
 .pf-tm-methods label > span::after {
@@ -384,17 +400,54 @@
   background: transparent;
   color: var(--ip-ink);
   cursor: pointer;
+  transition: background-color var(--t-ui) var(--ease-out);
+}
+
+.pf-tm-follow button:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.pf-tm-follow button[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.pf-tm-ask {
+  color: var(--accent);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* Narrow columns and phones: the rule on top, the phone under it. */
 @media (max-width: 599px) {
   .pf-tammeni-stage {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto var(--tm-gap) auto;
     justify-items: center;
+    gap: 0;
   }
   .pf-tm-rule {
     width: 100%;
+    grid-row: 1;
   }
+  /* The chosen rule continues to the phone as a short, visible signal. */
+  .pf-tammeni-stage::after {
+    content: "";
+    grid-row: 2;
+    justify-self: center;
+    width: 2px;
+    height: 100%;
+    background: var(--accent);
+  }
+  .pf-tm-phone {
+    grid-row: 3;
+  }
+}
+
+/* The phone's caption carries the chosen way in gold. */
+.pf-tm-phone .pf-ip-label {
+  color: var(--accent);
 }
 
 /* Motion: the text slides down onto the lock screen; the call rings and Lulwa
@@ -416,6 +469,16 @@
   .pf-tm-banner {
     animation: pf-tm-drop 560ms var(--ease-expo) both;
     animation-delay: 80ms;
+  }
+
+  .pf-tm-methods input:checked + span::before {
+    transform-origin: left center;
+    animation: pf-tm-cord 420ms var(--ease-expo) both;
+  }
+  @keyframes pf-tm-cord {
+    from {
+      scale: 0 1;
+    }
   }
 
   .pf-tm-ring::before {
