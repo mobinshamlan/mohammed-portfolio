@@ -541,6 +541,10 @@
   .vb-gz-area[data-state="approved"] .vb-gz-area-inner {
     scale: 1;
   }
+
+  .vb-gz-area[data-state="approved"]::before {
+    height: calc(100% + 1rem);
+  }
 }
 
 /* Phones and narrow columns: the host's card above Sara's phone. */
