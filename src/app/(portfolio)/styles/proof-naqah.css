@@ -590,7 +590,7 @@
 /* A soft halo marks Accept as the one thing to press. */
 .pf-nq-dock .pf-ip-call-go i {
   box-shadow:
-    0 0 0 0.4rem rgb(52 199 89 / 0.18),
+    0 0 0 0.4rem rgb(52 199 89 / 0.3),
     0 0.6rem 1.4rem -0.4rem rgb(52 199 89 / 0.55);
 }
 
