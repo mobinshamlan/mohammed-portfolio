@@ -222,6 +222,15 @@
   }
 }
 
+/* Small laptops: Gthrz's try-it holds two pieces side by side (the host's
+   card and Sara's phone), so it takes a little more of the row. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .vb-proj[data-id="gthrz"] .vb-proj-inner {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    column-gap: 2.5rem;
+  }
+}
+
 /* ---------- Phones: name, the try-it, then the answers and the links ---------- */
 @media (max-width: 899px) {
   .vb-proj .vb-proj-head {
