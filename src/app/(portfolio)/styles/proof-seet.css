@@ -512,41 +512,96 @@ button.pf-seet-linkcard:hover {
 }
 
 /* Small laptops: the try-it column is too narrow for the chat and the
-   calendar side by side, so the calendar runs under a shorter chat, its week
-   and Tuesday's card beside each other: the deposit link and Tuesday's state
-   share one screen. */
+   calendar side by side. Tuesday's state leads as a slim bar, the week beside
+   it, and the chat below shows the whole exchange. */
 @media (min-width: 900px) and (max-width: 1199px) {
   .pf-seet-stage {
     grid-template-columns: minmax(0, 1fr);
   }
   .pf-seet-chat {
-    block-size: 20rem;
+    block-size: auto;
+    max-block-size: 26rem;
+  }
+  .pf-seet-stamp {
+    display: none;
   }
   .pf-seet-cal {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    column-gap: 1rem;
+    order: -1;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "day week";
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem;
   }
   .pf-seet-cal-head {
-    grid-column: 1 / -1;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
-}
-
-/* Phones: a shorter chat that opens on the deposit link, then a compact week,
-   so the action and Tuesday's state share one screen. */
-@media (max-width: 599px) {
-  .pf-seet-stage {
-    grid-template-columns: minmax(0, 1fr);
+  .pf-seet-day {
+    grid-area: day;
   }
-  .pf-seet-chat {
-    block-size: 19rem;
+  .pf-seet-week {
+    grid-area: week;
   }
   .pf-seet-week li {
     min-height: 2.9rem;
     padding-block: 0.3rem 0.2rem;
   }
+}
+
+/* Phones: Tuesday's state leads as a slim bar, then the chat with the whole
+   exchange, question, reply and deposit link, in one screen. The week and the
+   calendar's heading stay for screen readers. */
+@media (max-width: 599px) {
+  .pf-seet-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-seet-chat {
+    block-size: auto;
+    max-block-size: 30rem;
+  }
+  .pf-seet-stamp {
+    display: none;
+  }
   .pf-seet-msg {
     max-width: 94%;
+  }
+  .pf-seet-cal {
+    order: -1;
+    grid-template-rows: auto;
+    gap: 0;
+    padding: 0.5rem;
+    border-radius: 16px;
+  }
+  .pf-seet-cal-head,
+  .pf-seet-week,
+  .pf-seet-day-who {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pf-seet-day {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.6rem;
+    row-gap: 0.15rem;
+    padding: 0.55rem 0.7rem;
+  }
+  .pf-seet-pill {
+    margin-bottom: 0;
+  }
+  .pf-seet-day-money {
+    grid-column: 1 / -1;
+    margin-top: 0.1rem;
+    padding-top: 0.35rem;
   }
 }
 
