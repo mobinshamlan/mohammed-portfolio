@@ -206,6 +206,20 @@
   }
 }
 
+/* The narrowest phones: the text takes the full width and he stands below it. */
+@media (max-width: 379px) {
+  .vb-open {
+    --fig-w: 9.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "name"
+      "role"
+      "actions"
+      "figure";
+  }
+}
+
 @media (min-width: 600px) and (max-width: 899px) {
   .vb-open {
     --fig-w: clamp(15rem, 34vw, 18rem);
