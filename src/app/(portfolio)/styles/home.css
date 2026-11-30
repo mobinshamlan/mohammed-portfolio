@@ -463,9 +463,26 @@
   border-radius: 50%;
 }
 
+@media (min-width: 700px) and (max-width: 899px) {
+  .vb-mu-shelf {
+    --music-columns: 4;
+  }
+}
+
 @media (max-width: 699px) {
   .vb-mu-shelf {
     --music-columns: 3;
+  }
+}
+
+/* The narrowest phones: closer columns so each name keeps to two lines. */
+@media (max-width: 379px) {
+  .vb-mu-shelf {
+    column-gap: 0.4rem;
+  }
+
+  .vb-mu-name {
+    font-size: 0.8125rem;
   }
 }
 
