@@ -178,11 +178,11 @@ export function SeetProof() {
             <strong>Calendar</strong>
             <span>Sample week</span>
           </p>
-          <ol className="pf-seet-week" aria-hidden="true">
+          <ol className="pf-seet-week" aria-label="Sample week">
             {WEEK.map((d) => (
               <li key={d.day} data-slot={"slot" in d ? "true" : undefined} data-taken={"taken" in d ? "true" : undefined}>
                 <b>{d.day}</b>
-                {"slot" in d ? <i>{paid ? "Booked" : "Held"}</i> : "taken" in d ? <i>{d.taken}</i> : null}
+                {"slot" in d ? <i>{paid ? "Booked" : "Held"}</i> : "taken" in d ? <i>{d.taken}</i> : <span className="vb-sr">Free</span>}
               </li>
             ))}
           </ol>
