@@ -50,7 +50,8 @@ export function SeetProof() {
 
   useEffect(() => {
     const messages = chat.current;
-    if (messages && !checkout) messages.scrollTop = paid ? messages.scrollHeight : 0;
+    // Like any chat, it opens on the latest message: the deposit link, or the payment.
+    if (messages && !checkout) messages.scrollTop = messages.scrollHeight;
     if (checkout) {
       checkoutControls.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
       action.current?.focus({ preventScroll: true });
