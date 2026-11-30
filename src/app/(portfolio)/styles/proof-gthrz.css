@@ -293,7 +293,7 @@
   --gz-event-panel: #15161a;
   --gz-event-raised: #1c2025;
   --gz-event-rule: #282b31;
-  --gz-event-muted: #a9abb1;
+  --gz-event-muted: #c4c6cc;
   --gz-event-accent: #ae9bff;
   --gz-event-gutter: 0.85rem;
   font-family: -apple-system, BlinkMacSystemFont, sans-serif;
@@ -407,8 +407,12 @@
 .vb-gz-event-label,
 .vb-gz-guest-label {
   color: var(--gz-event-muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.35;
+}
+
+.vb-gz-nowrap {
+  white-space: nowrap;
 }
 
 .vb-gz p.vb-gz-when,
