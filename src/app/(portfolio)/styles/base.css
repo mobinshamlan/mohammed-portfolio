@@ -91,6 +91,12 @@ html:has(.vb) {
   outline-offset: 3px;
 }
 
+/* A heading focused after a jump keeps its ring around the words, not the full row. */
+.vb :is(h1, h2, h3)[tabindex="-1"]:focus-visible {
+  width: fit-content;
+  max-width: 100%;
+}
+
 .vb img {
   display: block;
   max-width: 100%;
