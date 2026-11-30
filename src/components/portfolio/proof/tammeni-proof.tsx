@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Reveal } from "../reveal";
 import { IPhone } from "./iphone";
@@ -68,6 +68,13 @@ export function TammeniProof() {
   const [asked, setAsked] = useState(false);
   const id = useId();
   const shown = ways.find((w) => w.id === way) ?? ways[0];
+
+  // Where the card sits above the phone, bring Lulwa's answer into view once asked.
+  useEffect(() => {
+    if (!asked || !window.matchMedia("(max-width: 899px)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(`${id}-answer`)?.scrollIntoView({ block: "nearest", behavior: reduced ? "instant" : "smooth" });
+  }, [asked, id]);
 
   return (
     <Reveal className="pf-tammeni">

@@ -165,7 +165,7 @@
 .pf-tm-screen {
   --ip-bg: radial-gradient(110% 60% at 50% 100%, #1f5c4c 0%, #0b2e27 55%, #06201b 100%);
   --ip-ink: #f1ead9;
-  --tm-muted: rgb(241 234 217 / 0.7);
+  --tm-muted: rgb(241 234 217 / 0.88);
 }
 
 .pf-tm-screen .pf-ip-body {
