@@ -254,6 +254,11 @@
   aspect-ratio: 6 / 7;
 }
 
+/* The current portfolio's phone capture shows its whole first screen, portrait included. */
+.vl-cell-b .vl-win-view {
+  aspect-ratio: 390 / 844;
+}
+
 .vl-shot {
   display: block;
   width: 100%;
@@ -465,7 +470,8 @@
   }
 
   .vl-win-view,
-  .vl-cell-a .vl-win-view {
+  .vl-cell-a .vl-win-view,
+  .vl-cell-b .vl-win-view {
     aspect-ratio: 32 / 19;
   }
 
