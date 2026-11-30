@@ -213,6 +213,7 @@
 .vl-win-title {
   display: flex;
   flex-wrap: wrap;
+  min-width: 0;
   align-items: baseline;
   column-gap: 0.75rem;
   margin: 0;
@@ -451,21 +452,6 @@
     font-size: clamp(4.4rem, 9.35vw, 8rem);
   }
 
-  .vl-stage {
-    grid-template-columns: var(--vl-columns);
-    gap: 1rem var(--vl-column-gap);
-  }
-
-  .vl-cell {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-  }
-
-  .vl-win {
-    align-self: end;
-  }
-
   /* On wide screens, each preview frames exactly one 1440×900 first screen. */
   .vl-win-view,
   .vl-cell-a .vl-win-view,
@@ -479,6 +465,24 @@
 
   .vl-step {
     grid-template-columns: minmax(8rem, 0.45fr) minmax(0, 1fr);
+  }
+}
+
+/* Side by side only where each preview stays large enough to read. */
+@media (min-width: 1100px) {
+  .vl-stage {
+    grid-template-columns: var(--vl-columns);
+    gap: 1rem var(--vl-column-gap);
+  }
+
+  .vl-cell {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .vl-win {
+    align-self: end;
   }
 }
 
@@ -543,5 +547,26 @@
 @media (prefers-reduced-motion: reduce) {
   .vl-curtain {
     display: none;
+  }
+}
+
+/* The narrowest phones keep each preview's label on one line. */
+@media (max-width: 379px) {
+  .vl-win-bar {
+    gap: 0.5rem;
+    padding-inline: 0.65rem;
+  }
+
+  .vl-win-title {
+    column-gap: 0.45rem;
+    font-size: 0.875rem;
+  }
+
+  .vl-win-version {
+    font-size: 0.75rem;
+  }
+
+  .vl-win-action {
+    font-size: 0.8125rem;
   }
 }
