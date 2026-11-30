@@ -506,13 +506,14 @@ button.pf-seet-linkcard:hover {
 }
 
 /* Small laptops: the try-it column is too narrow for the chat and the
-   calendar side by side, so the calendar runs under the chat, its week and
-   Tuesday's card beside each other. */
+   calendar side by side, so the calendar sits above the chat, its week and
+   Tuesday's card beside each other, and the booking's state shows first. */
 @media (min-width: 900px) and (max-width: 1199px) {
   .pf-seet-stage {
     grid-template-columns: minmax(0, 1fr);
   }
   .pf-seet-cal {
+    order: -1;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto;
     column-gap: 1rem;
@@ -522,10 +523,13 @@ button.pf-seet-linkcard:hover {
   }
 }
 
-/* Phones and narrow columns: the chat on top, the calendar under it. */
+/* Phones: the calendar leads, so Tuesday's state is in view beside the chat that changes it. */
 @media (max-width: 599px) {
   .pf-seet-stage {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-seet-cal {
+    order: -1;
   }
   .pf-seet-msg {
     max-width: 94%;
