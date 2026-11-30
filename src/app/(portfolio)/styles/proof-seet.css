@@ -118,7 +118,7 @@
   display: grid;
   align-content: start;
   gap: 0.65rem;
-  block-size: 24rem;
+  block-size: 25rem;
   margin: 0;
   padding: 0.85rem 0.85rem 1rem;
   overflow-y: auto;
@@ -132,10 +132,22 @@
   outline-offset: -2px;
 }
 
-@container (width < 22rem) {
+/* Narrower chats wrap more, so they grow until the deposit link is in view. */
+@container (width < 24rem) {
   .pf-seet-chat {
     block-size: 30rem;
   }
+}
+
+@container (width < 19rem) {
+  .pf-seet-chat {
+    block-size: 33rem;
+  }
+}
+
+/* A light ring reads on both the dark chat and the green bubbles. */
+.pf-seet .pf-seet-msg :focus-visible {
+  outline-color: var(--wa-ink);
 }
 
 .pf-seet-stamp {
@@ -183,8 +195,8 @@
   justify-content: flex-end;
   gap: 0.2rem;
   margin-top: -0.1rem;
-  font-size: 0.625rem;
-  color: color-mix(in srgb, var(--wa-ink) 55%, transparent);
+  font-size: 0.6875rem;
+  color: color-mix(in srgb, var(--wa-ink) 78%, transparent);
 }
 
 .pf-seet-ticks {
