@@ -250,11 +250,8 @@
   container-type: size;
 }
 
-.vl-cell-a .vl-win-view {
-  aspect-ratio: 6 / 7;
-}
-
-/* The current portfolio's phone capture shows its whole first screen, portrait included. */
+/* Both phone previews show the same thing: each build's whole first screen. */
+.vl-cell-a .vl-win-view,
 .vl-cell-b .vl-win-view {
   aspect-ratio: 390 / 844;
 }
@@ -469,10 +466,11 @@
     align-self: end;
   }
 
+  /* On wide screens, each preview frames exactly one 1440×900 first screen. */
   .vl-win-view,
   .vl-cell-a .vl-win-view,
   .vl-cell-b .vl-win-view {
-    aspect-ratio: 32 / 19;
+    aspect-ratio: 16 / 10;
   }
 
   .vl-label-blurb {
