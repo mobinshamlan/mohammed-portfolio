@@ -613,7 +613,7 @@
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   font-weight: 650;
   line-height: 1.4;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .vb .vb-reach-address {

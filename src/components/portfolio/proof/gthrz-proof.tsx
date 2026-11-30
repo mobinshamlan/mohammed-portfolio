@@ -120,7 +120,9 @@ function EventScreen({ approved, guests }: { approved: boolean; guests: Ref<HTML
           </ul>
 
           <p className="vb-gz-title">Pizza Night</p>
-          <p className="vb-gz-when">Gathering · Sun · SEP 5 · 10:00 PM</p>
+          <p className="vb-gz-when">
+            Gathering · Sun · <span className="vb-gz-nowrap">SEP 5 · 10:00 PM</span>
+          </p>
           <p className="vb-gz-where">
             {approved ? <PinIcon /> : <LockIcon />}
             {approved ? "Al-Malqa, Riyadh · exact pin 2h before" : "Location hidden until the host approves"}

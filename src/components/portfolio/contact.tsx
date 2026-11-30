@@ -104,7 +104,11 @@ export function Contact() {
             ) : null}
           </div>
           <div className="vb-reach-mailbox">
-            <p ref={address} className="vb-reach-address">{contact.email}</p>
+            <p ref={address} className="vb-reach-address">
+              {/* If the address has to wrap, it breaks after the @, never mid-word. */}
+              {contact.email.split("@")[0]}@<wbr />
+              {contact.email.split("@")[1]}
+            </p>
             <p className="vb-reach-feedback" role="status">{feedback}</p>
           </div>
         </div>
