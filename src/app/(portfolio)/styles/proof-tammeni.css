@@ -158,7 +158,7 @@
   margin-top: 0.75rem;
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: color-mix(in srgb, var(--field) 70%, var(--field-ink));
+  color: color-mix(in srgb, var(--field) 82%, var(--field-ink));
 }
 
 /* ---- The parent's phone: the iOS lock screen, deep green wallpaper ---- */
