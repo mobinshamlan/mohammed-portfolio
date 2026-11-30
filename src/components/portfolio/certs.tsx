@@ -83,6 +83,8 @@ function Frame({
 export function Certs() {
   const hydrated = useHydrated();
   const [openId, setOpenId] = useState<string | null>(null);
+  const [activeFrame, setActiveFrame] = useState(0);
+  const rail = useRef<HTMLUListElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -97,6 +99,36 @@ export function Certs() {
     if (isOpen && !node.open) node.showModal();
     if (!isOpen && node.open) node.close();
   }, [isOpen]);
+
+  useEffect(() => {
+    const node = rail.current;
+    if (!node) return;
+
+    function updateActiveFrame() {
+      const railNode = rail.current;
+      if (!railNode) return;
+      const start = railNode.getBoundingClientRect().left + Number.parseFloat(getComputedStyle(railNode).paddingLeft || "0");
+      let nearest = 0;
+      let distance = Number.POSITIVE_INFINITY;
+      Array.from(railNode.children).forEach((child, index) => {
+        const nextDistance = Math.abs(child.getBoundingClientRect().left - start);
+        if (nextDistance < distance) {
+          nearest = index;
+          distance = nextDistance;
+        }
+      });
+      setActiveFrame((currentIndex) => currentIndex === nearest ? currentIndex : nearest);
+    }
+
+    updateActiveFrame();
+    node.addEventListener("scroll", updateActiveFrame, { passive: true });
+    const observer = new ResizeObserver(updateActiveFrame);
+    observer.observe(node);
+    return () => {
+      node.removeEventListener("scroll", updateActiveFrame);
+      observer.disconnect();
+    };
+  }, []);
 
   function open(item: Certificate, from: HTMLElement) {
     opener.current = from;
@@ -120,17 +152,34 @@ export function Certs() {
     <section id="certificates" className="vb-certs vb-certs-wall" aria-labelledby="certs-title">
       <div className="vb-certs-head">
         <h2 id="certs-title" className="vb-certs-title">Courses and certificates</h2>
-        <p className="vb-certs-hint" aria-hidden="true">
-          Swipe to see all {frames.length}
-        </p>
+        <div className="vb-certs-guidance" id="certs-guidance">
+          <p className="vb-certs-hint">Swipe to browse; select a frame to open.</p>
+          <p className="vb-certs-progress" role="status" aria-live="polite" aria-atomic="true">
+            {activeFrame + 1} of {frames.length}
+          </p>
+        </div>
       </div>
-      <ul className="vb-certs-frames" aria-label="Certificates">
-        {frames.map((item) => (
-          <li key={item.id} className="vb-certs-slot">
-            <Frame item={item} hydrated={hydrated} onOpen={open} />
-          </li>
-        ))}
-      </ul>
+      <div
+        className="vb-certs-carousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Certificates"
+        aria-describedby="certs-guidance"
+      >
+        <ul ref={rail} className="vb-certs-frames" role="list" aria-label="Certificate slides" tabIndex={0}>
+          {frames.map((item, index) => (
+            <li
+              key={item.id}
+              className="vb-certs-slot"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${frames.length}: ${plain[item.id]?.title ?? item.name}`}
+            >
+              <Frame item={item} hydrated={hydrated} onOpen={open} />
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <dialog
         ref={dialog}

@@ -60,8 +60,9 @@
 .vb-gz-area::before {
   content: "";
   width: 0;
-  height: 100%;
-  margin-bottom: -0.6rem;
+  /* Runs past the row gap to touch the top of Sara's ring. */
+  height: calc(100% + 0.85rem);
+  margin-bottom: -1.45rem;
   border-inline-start: 2px dotted rgb(139 108 240 / 0.7);
 }
 
@@ -102,19 +103,19 @@
   stroke-dasharray: 3 3;
 }
 
-/* Approved: the area comes into focus, the ring draws in, the pin stays an outline. */
+/* Approved: the area comes into focus and the ring closes; the pin fills in
+   but stays an area marker, not the exact address. The ring keeps its size so
+   it stays joined to the lead from the host's card. */
 .vb-gz-area[data-state="approved"] .vb-gz-area-fog {
   fill: rgb(139 108 240 / 0.2);
 }
 
 .vb-gz-area[data-state="approved"] .vb-gz-area-ring {
   stroke-dasharray: none;
-  scale: 0.78;
 }
 
 .vb-gz-area[data-state="approved"] .vb-gz-area-inner {
   opacity: 0.6;
-  scale: 0.78;
 }
 
 .vb-gz-area[data-state="approved"] .vb-gz-area-pin {
@@ -143,7 +144,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .vb-gz-area-map :is(circle, path) {
     transition:
-      scale 900ms cubic-bezier(0.16, 1, 0.3, 1),
       fill 500ms ease,
       stroke 500ms ease,
       opacity 500ms ease;
@@ -534,31 +534,61 @@
   .vb-gz-area-label {
     font-size: 0.95rem;
   }
-
-  /* Keep the ring against its lead after approval; scaling it inside the map
-     box leaves a visible break below the vertical connector. */
-  .vb-gz-area[data-state="approved"] .vb-gz-area-ring,
-  .vb-gz-area[data-state="approved"] .vb-gz-area-inner {
-    scale: 1;
-  }
-
-  .vb-gz-area[data-state="approved"]::before {
-    height: calc(100% + 1rem);
-  }
 }
 
-/* Phones and narrow columns: the host's card above Sara's phone. */
+/* Phones and narrow columns: the host's card full width, Sara's map beside
+   its answer, then Sara's phone. The tap, the map and the screen read top
+   to bottom in that order. */
 @media (max-width: 599px) {
   .vb-gz-pair {
     grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
+    gap: 1.5rem;
   }
-  /* Phones: the chapter's own map marks the hidden area beside the name. */
   .vb-gz-side {
+    width: 100%;
+    gap: 0.9rem;
     padding-top: 0;
   }
+  .vb-gz-guest {
+    justify-self: center;
+  }
+  .vb-gz-host {
+    padding: 1rem 1rem 1.1rem;
+  }
+  .vb-gz-status {
+    min-height: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
   .vb-gz-area {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-rows: auto;
+    justify-items: start;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+  .vb-gz-area::before {
     display: none;
+  }
+  .vb-gz-area-map {
+    width: 5rem;
+  }
+  /* At this size the strokes need more weight to read. */
+  .vb-gz-area-ring,
+  .vb-gz-area-pin {
+    stroke-width: 3.5;
+  }
+  .vb-gz-area-fog {
+    fill: rgb(139 108 240 / 0.14);
+  }
+  .vb-gz-area-label {
+    justify-items: start;
+    font-size: 1rem;
+    text-align: start;
+  }
+  .vb-gz-area-label span {
+    font-size: 0.8125rem;
   }
 }
 

@@ -591,14 +591,16 @@
 .vb-reach-mailbox {
   align-self: stretch;
   margin-top: auto;
-  padding-top: 2rem;
-  color: var(--sand-2);
-  font-size: var(--step-small);
+  padding-top: 1.5rem;
+  color: var(--sand);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 650;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .vb .vb-reach-address {
-  padding-top: 1rem;
+  padding-top: 1.25rem;
   border-top: 1px solid color-mix(in srgb, var(--sand) 12%, transparent);
 }
 

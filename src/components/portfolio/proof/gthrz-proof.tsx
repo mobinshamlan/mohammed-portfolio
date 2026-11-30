@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type Ref } from "react";
+import { useId, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { publicUrl } from "@/lib/site";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Reveal } from "../reveal";
@@ -12,7 +12,7 @@ import { IPhone } from "./iphone";
  * side by side. Sara asked to join Pizza Night. On her screen (the real app
  * screen, continued) the address is hidden. The host's one tap, Approve,
  * is what puts the area on Sara's screen; the exact pin still waits for the
- * host's reveal time. The street map behind the chapter answers the same tap.
+ * host's reveal time; Sara's map under the host's card answers the same tap.
  * Without JavaScript it shows the hidden state, which is the app's default.
  */
 
@@ -191,21 +191,13 @@ function AddressArea({ approved }: { approved: boolean }) {
 export function GthrzProof() {
   const hydrated = useHydrated();
   const [approved, setApproved] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
   const guests = useRef<HTMLDivElement>(null);
-
-  // The chapter's map scene answers the same tap.
-  useEffect(() => {
-    const chapter = ref.current?.closest<HTMLElement>(".vb-proj");
-    if (!chapter) return;
-    chapter.dataset.reveal = approved ? "true" : "false";
-  }, [approved]);
 
   const state = approved ? "approved" : "waiting";
 
   return (
     <Reveal className="vb-gz">
-      <div ref={ref} className="vb-gz-pair">
+      <div className="vb-gz-pair">
         <div className="vb-gz-side">
           <div className="vb-gz-host" data-ui="">
             <p className="vb-gz-host-head">

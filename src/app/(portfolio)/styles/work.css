@@ -222,6 +222,27 @@
   }
 }
 
+/* Small laptops: the Gthrz and Tammeni try-its each hold two pieces side by
+   side (a card and a phone), so they take more of the row. Gthrz keeps just
+   enough copy width for its two links to share one line. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .vb-proj[data-id="gthrz"] .vb-proj-inner {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 2.5rem;
+  }
+  .vb-proj[data-id="gthrz"] .vb-proj-actions {
+    column-gap: 0.875rem;
+  }
+  .vb .vb-proj[data-id="gthrz"] .vb-proj-actions .vb-btn-field {
+    padding-inline: 1rem;
+    font-size: 1rem;
+  }
+  .vb-proj[data-id="tammeni"] .vb-proj-inner {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    column-gap: 2.5rem;
+  }
+}
+
 /* ---------- Phones: name, the try-it, then the answers and the links ---------- */
 @media (max-width: 899px) {
   .vb-proj .vb-proj-head {

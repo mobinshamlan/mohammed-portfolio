@@ -553,6 +553,47 @@
   padding-bottom: 0.4rem;
 }
 
+/* While it rings, Accept sits right under the caller, in easy reach of a
+   thumb and the eye, instead of at the foot of the screen. Once the call is
+   live the captions take that room and the dock settles at the bottom. */
+.pf-nq-fig[data-state="ringing"] .pf-nq-screen .pf-ip-body {
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+}
+
+.pf-nq-fig[data-state="ringing"] .pf-nq-lines {
+  overflow: visible;
+}
+
+.pf-nq-fig[data-state="ringing"] .pf-nq-dock {
+  align-self: start;
+  padding-top: 0.75rem;
+}
+
+.vb .pf-nq-dock .pf-ip-call {
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pf-nq-dock .pf-ip-call i {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+
+.pf-nq-dock .pf-ip-call-go svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* A soft halo marks Accept as the one thing to press. */
+.pf-nq-dock .pf-ip-call-go i {
+  box-shadow:
+    0 0 0 0.4rem rgb(52 199 89 / 0.3),
+    0 0.6rem 1.4rem -0.4rem rgb(52 199 89 / 0.55);
+}
+
 /* Five bars that move while Naqah speaks. */
 .pf-nq-wave {
   display: flex;
