@@ -95,7 +95,7 @@ export const gthrzShots = {
 /**
  * What a guest can read at each state, for an event whose host chose
  * "reveal the address later" and left guest names on. Title, time and
- * category are always visible. The database checks access to the other details.
+ * category are always visible in the app. These rows describe the app's current view.
  */
 export const gthrzVisibility = {
   columns: ["Area", "Exact address", "Guest list"],
