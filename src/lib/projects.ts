@@ -402,7 +402,7 @@ export const projects: Project[] = [
         {
           kind: "commits",
           value: "91 of 91",
-          label: "commits are mine, 23 Oct to 24 Nov 2026.",
+          label: "commits are mine, 23 Oct to 25 Nov 2026.",
           source: { label: "Commit history", href: "https://github.com/mobinshamlan/Amanah/commits/main" },
           checked: "1 Dec 2026",
         },
