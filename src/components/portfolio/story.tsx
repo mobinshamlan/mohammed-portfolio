@@ -13,6 +13,7 @@ const homeWork: { id: ProjectId; use: string }[] = [
   { id: "tammeni", use: "School updates for parents" },
   { id: "kashta", use: "Finding a place to camp" },
   { id: "naqah", use: "Daily updates for ranch owners" },
+  { id: "amanah", use: "A private lost-and-found desk" },
 ];
 
 export function Story() {
