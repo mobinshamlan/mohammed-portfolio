@@ -301,7 +301,7 @@ export const projects: Project[] = [
       { label: "The trouble", text: "An event invite can give away a home address before the host knows who's coming." },
       { label: "What it does", text: "Guests ask to join. The host can approve them and share the address closer to the event." },
       { label: "My part", text: "I built the app on my own, including the privacy settings and the AI planner." },
-      { label: "The line I drew", text: "Hosts can keep the exact address for approved guests. Gthrz checks who can see it before sharing it." },
+      { label: "The line I drew", text: "Hosts can set when the app shows the exact address and choose whether guest names and photos appear." },
     ],
     proof: {
       title: "What a guest can see",
@@ -319,12 +319,12 @@ export const projects: Project[] = [
       tradeoff:
         "Requiring approval means guests wait. That gives the host time to decide who can come.",
       shipped:
-        "I built event privacy settings for the address, guest names and photos. The database checks those settings before sending private details to a guest's phone.",
+        "I built app settings for when to show the exact address and whether guest names and photos appear in the event view.",
       changed:
         "An approved guest can plan around the area before the exact address is shared.",
     },
     tagline: "Plan a gathering. Decide who joins and when they get the address.",
-    status: "Open source",
+    status: "Code on GitHub",
     year: "2025",
     kind: "Mobile app · React Native",
     role: "Developer",
@@ -401,10 +401,10 @@ export const projects: Project[] = [
         },
         {
           kind: "commits",
-          value: "90 of 90",
-          label: "commits are mine, 23 Oct to 24 Nov 2026.",
+          value: "91 of 91",
+          label: "commits are mine, 23 Oct to 25 Nov 2026.",
           source: { label: "Commit history", href: "https://github.com/mobinshamlan/Amanah/commits/main" },
-          checked: EVIDENCE_CHECKED,
+          checked: "1 Dec 2026",
         },
       ],
     },
