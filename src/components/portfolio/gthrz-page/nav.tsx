@@ -64,7 +64,16 @@ export function GthrzNav() {
   }, [open]);
 
   return (
-    <header ref={header} className="gzp-nav" data-open={open || undefined}>
+    <header
+      ref={header}
+      className="gzp-nav"
+      data-open={open || undefined}
+      // Tabbing out of the header closes the menu, so it can't cover what gets focus next.
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (open && next instanceof Node && !event.currentTarget.contains(next)) setOpen(false);
+      }}
+    >
       <a href="#top" className="gzp-nav-brand" onClick={() => setOpen(false)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={publicUrl("/images/projects/gthrz/logo.svg")} alt="" width={32} height={32} />

@@ -90,9 +90,18 @@ export function GthrzBuilt() {
           </figure>
         </Reveal>
 
+        <Reveal delay={0.03} className="gzp-gaps">
+          <h3 className="gzp-h3">Not done yet</h3>
+          <ul>
+            {gaps.map((gap) => (
+              <li key={gap}>{gap}</li>
+            ))}
+          </ul>
+        </Reveal>
+
         <Reveal delay={0.06} className="gzp-rule">
           <h3 className="gzp-h3">The rule, in SQL</h3>
-          <pre className="gzp-code" tabIndex={0} aria-label="Excerpt from the privacy migration">
+          <pre className="gzp-code" role="region" tabIndex={0} aria-label="Excerpt from the privacy migration">
             <code>
               <span className="gzp-code-c">-- The address never travels with the event.</span>
               {"\n"}REVOKE SELECT ON public.events FROM anon, authenticated;
@@ -144,15 +153,6 @@ export function GthrzBuilt() {
           </p>
         </Reveal>
       </div>
-
-      <Reveal className="gzp-gaps">
-        <h3 className="gzp-h3">Not done yet</h3>
-        <ul>
-          {gaps.map((gap) => (
-            <li key={gap}>{gap}</li>
-          ))}
-        </ul>
-      </Reveal>
     </section>
   );
 }

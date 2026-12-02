@@ -64,13 +64,11 @@ export function GthrzHero() {
       <dl className="gzp-hero-facts">
         <div>
           <dt>My part</dt>
-          <dd>Solo build: app, database, AI planner</dd>
+          <dd>Solo build by Mohammed Bin Shamlan: app, database, AI planner</dd>
         </div>
         <div>
           <dt>When</dt>
-          <dd>
-            {project.dates}; database privacy rules added Dec 2026
-          </dd>
+          <dd>{project.dates} · privacy rules Dec 2026</dd>
         </div>
         <div>
           <dt>Built with</dt>

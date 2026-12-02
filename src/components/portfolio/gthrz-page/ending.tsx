@@ -15,14 +15,7 @@ const gallery = [
   gthrzShots.profile,
 ];
 
-const work = [
-  { title: "The app", text: "Every screen, React Native + Expo" },
-  { title: "Privacy rules", text: "Row-level security + address function" },
-  { title: "Smart Planner", text: "Edge function + inline suggestions" },
-  { title: "Backend", text: "Phone sign-in, live updates, push, tests" },
-];
-
-/** The app's other screens, then the work split into parts. */
+/** The app's other screens, then one line on who built it and the way out. */
 export function GthrzEnding() {
   return (
     <>
@@ -67,16 +60,8 @@ export function GthrzEnding() {
       <section className="gzp-section gzp-part" aria-labelledby="part-title">
         <Reveal className="gzp-part-band">
           <h2 id="part-title" className="gzp-part-title">
-            My part
+            Built solo by Mohammed Bin Shamlan · app, privacy rules, AI planner.
           </h2>
-          <ul className="gzp-part-list">
-            {work.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-                <span>{item.text}</span>
-              </li>
-            ))}
-          </ul>
           <div className="gzp-part-actions">
             <a href={project.links[0].href} className="gzp-btn" target="_blank" rel="noreferrer">
               Code on GitHub

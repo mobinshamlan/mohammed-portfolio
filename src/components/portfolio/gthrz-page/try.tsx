@@ -171,7 +171,7 @@ function explain(view: GuestView, name: string, settings: DemoSettings, status: 
   if (view.kind === "hidden-event") {
     return "Private event: only people with the code can find it.";
   }
-  const who = name === "" ? "Someone browsing" : name;
+  const who = name === "" ? "A stranger" : name;
   if (view.address === "shown") {
     if (status === "going") {
       return settings.reveal === "now" ? `${who} is going, and you share it now.` : `${who} is going, and it's past the reveal time.`;
@@ -238,16 +238,19 @@ export function GthrzTry() {
   const tasks = [
     { done: statuses.sara === "going", text: "Approve Sara" },
     { done: visited.clock && (settings.reveal === "now" || hours <= settings.reveal), text: "Move the clock past the reveal time" },
-    { done: visited.browser, text: "Look as someone browsing" },
+    { done: visited.browser, text: "Look as a stranger" },
   ];
+  // The first two steps are done, so point at the last one.
+  const cueBrowser = tasks[0].done && tasks[1].done && !visited.browser;
 
-  function decide(id: string, next: RsvpStatus) {
+  /** `byPointer`: a tap or click. Keyboard presses keep the page still so the focused button stays visible. */
+  function decide(id: string, next: RsvpStatus, byPointer: boolean) {
     setStatuses((s) => ({ ...s, [id]: next }));
     setViewer(id);
     setFocusNext((f) => ({ id, to: next === "pending" ? "approve" : "undo", n: (f?.n ?? 0) + 1 }));
-    // Phones: the guest's phone sits far below the requests, so bring it into view.
+    // Phones: the guest's phone sits far below the requests, so a tap brings it into view.
     // Scrolling only; focus stays on the request row.
-    if (window.matchMedia("(max-width: 699px)").matches) {
+    if (byPointer && window.matchMedia("(max-width: 699px)").matches) {
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       requestAnimationFrame(() => phone.current?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }));
     }
@@ -261,7 +264,7 @@ export function GthrzTry() {
     setVisited({ clock: false, browser: false });
   }
 
-  const viewers = [...demoGuests.map((g) => ({ id: g.id, label: g.name })), { id: BROWSER, label: "Someone browsing" }];
+  const viewers = [...demoGuests.map((g) => ({ id: g.id, label: g.name })), { id: BROWSER, label: "A stranger" }];
   const reveal = settings.reveal;
 
   return (
@@ -318,7 +321,7 @@ export function GthrzTry() {
                           data-tone="violet"
                           ref={requestRef(g.id, "approve")}
                           disabled={!hydrated}
-                          onClick={() => decide(g.id, "going")}
+                          onClick={(event) => decide(g.id, "going", event.detail > 0)}
                         >
                           Approve<span className="vb-sr"> {g.name}</span>
                         </button>
@@ -327,7 +330,7 @@ export function GthrzTry() {
                           className="gzp-mini"
                           ref={requestRef(g.id, "decline")}
                           disabled={!hydrated}
-                          onClick={() => decide(g.id, "declined")}
+                          onClick={(event) => decide(g.id, "declined", event.detail > 0)}
                         >
                           Decline<span className="vb-sr"> {g.name}</span>
                         </button>
@@ -338,7 +341,7 @@ export function GthrzTry() {
                         className="gzp-mini"
                         ref={requestRef(g.id, "undo")}
                         disabled={!hydrated}
-                        onClick={() => decide(g.id, "pending")}
+                        onClick={(event) => decide(g.id, "pending", event.detail > 0)}
                       >
                         Undo<span className="vb-sr"> for {g.name}</span>
                       </button>
@@ -353,49 +356,18 @@ export function GthrzTry() {
           </p>
         </div>
 
-        <div className="gzp-why">
-          {/* Only the short result is announced; the check and the database line stay quiet. */}
-          <p className="vb-sr" role="status">
-            {guest?.name ?? "Someone browsing"}:{" "}
-            {view.kind === "event" ? (view.address === "shown" ? "address shown." : "address hidden.") : "event hidden."}{" "}
-            {why}
-          </p>
-          {view.kind === "event" ? (
-            <ol className="gzp-eq" aria-label="Address check">
-              <li className="gzp-eq-allowed" data-ok={allowed || undefined}>
-                {allowed ? <CheckIcon /> : <LockIcon />}
-                {allowedLabel}
-                <span className="vb-sr">{allowed ? ": allowed" : ": not allowed"}</span>
-              </li>
-              <li className="gzp-eq-op" aria-hidden="true">+</li>
-              <li className="gzp-eq-time" data-ok={onTime || undefined}>
-                {onTime ? <CheckIcon /> : <ClockIcon />}
-                {timeLabel}
-                <span className="vb-sr">{onTime ? ": reveal time passed" : ": too early"}</span>
-              </li>
-              <li className="gzp-eq-op gzp-eq-equals" aria-hidden="true">=</li>
-              <li className="gzp-eq-result" data-ok={view.address === "shown" || undefined}>
-                {view.address === "shown" ? <PinIcon /> : <LockIcon />}
-                {view.address === "shown" ? "Address shown" : "Address hidden"}
-              </li>
-            </ol>
-          ) : null}
-          <p aria-hidden="true">{why}</p>
-          <p className="gzp-why-db">
-            <span>Database</span>
-            <code>get_event_exact_location()</code> → <code data-empty={dbAnswer === "null" || undefined}>{dbAnswer}</code>
-          </p>
-        </div>
-
         <div className="gzp-viewer">
           <div className="gzp-clock">
-            <label htmlFor="gzp-clock" className="gzp-clock-label">
-              <ClockIcon />
-              Time now
-              <output htmlFor="gzp-clock">
+            <div className="gzp-clock-top">
+              <label htmlFor="gzp-clock" className="gzp-clock-label">
+                <ClockIcon />
+                Time now
+              </label>
+              {/* Visual only: the slider's value text already says it. */}
+              <output htmlFor="gzp-clock" aria-hidden="true">
                 <strong>{clockStops[clock].label}</strong> · {clockStops[clock].note}
               </output>
-            </label>
+            </div>
             <input
               id="gzp-clock"
               type="range"
@@ -404,6 +376,7 @@ export function GthrzTry() {
               step={1}
               value={clock}
               disabled={!hydrated}
+              aria-label="Time now"
               aria-valuetext={`${clockStops[clock].label}, ${clockStops[clock].note}`}
               onChange={(event) => {
                 setClock(Number(event.target.value));
@@ -411,9 +384,6 @@ export function GthrzTry() {
               }}
               style={{ "--gzp-fill": `${(clock / (clockStops.length - 1)) * 100}%` } as React.CSSProperties}
             />
-            <a className="gzp-clock-jump" href="#gzp-reveal">
-              Change reveal time <span aria-hidden="true">↓</span>
-            </a>
             <div className="gzp-clock-scale" aria-hidden="true">
               {clockStops.map((stop) => (
                 <span
@@ -424,6 +394,9 @@ export function GthrzTry() {
                 </span>
               ))}
             </div>
+            <a className="gzp-clock-jump" href="#gzp-reveal">
+              Change reveal time <span aria-hidden="true">↓</span>
+            </a>
           </div>
 
           <div className="gzp-view-as" role="radiogroup" aria-label="See the event as">
@@ -431,7 +404,7 @@ export function GthrzTry() {
               See it as
             </span>
             {viewers.map((v) => (
-              <label key={v.id}>
+              <label key={v.id} data-cue={(v.id === BROWSER && cueBrowser) || undefined}>
                 <input
                   type="radio"
                   name="gzp-viewer"
@@ -445,6 +418,40 @@ export function GthrzTry() {
                 <span>{v.label}</span>
               </label>
             ))}
+          </div>
+
+          <div className="gzp-why">
+            {/* Only the short result is announced; the check and the database line stay quiet. */}
+            <p className="vb-sr" role="status">
+              {guest?.name ?? "A stranger"}:{" "}
+              {view.kind === "event" ? (view.address === "shown" ? "address shown." : "address hidden.") : "event hidden."}{" "}
+              {why}
+            </p>
+            {view.kind === "event" ? (
+              <ol className="gzp-eq" aria-label="Address check">
+                <li className="gzp-eq-allowed" data-ok={allowed || undefined}>
+                  {allowed ? <CheckIcon /> : <LockIcon />}
+                  {allowedLabel}
+                  <span className="vb-sr">{allowed ? ": allowed" : ": not allowed"}</span>
+                </li>
+                <li className="gzp-eq-op" aria-hidden="true">+</li>
+                <li className="gzp-eq-time" data-ok={onTime || undefined}>
+                  {onTime ? <CheckIcon /> : <ClockIcon />}
+                  {timeLabel}
+                  <span className="vb-sr">{onTime ? ": reveal time passed" : ": too early"}</span>
+                </li>
+                <li className="gzp-eq-op gzp-eq-equals" aria-hidden="true">=</li>
+                <li className="gzp-eq-result" data-ok={view.address === "shown" || undefined}>
+                  {view.address === "shown" ? <PinIcon /> : <LockIcon />}
+                  {view.address === "shown" ? "Address shown" : "Address hidden"}
+                </li>
+              </ol>
+            ) : null}
+            <p aria-hidden="true">{why}</p>
+            <p className="gzp-why-db">
+              <span>Database</span>
+              <code>get_event_exact_location()</code> → <code data-empty={dbAnswer === "null" || undefined}>{dbAnswer}</code>
+            </p>
           </div>
 
           {/* Phones: the check's answer right above the phone the page scrolls to.
@@ -463,7 +470,11 @@ export function GthrzTry() {
             <IPhone
               time={clockStops[clock].time}
               label={guest ? `${guest.name}’s phone` : "A stranger’s phone"}
-              screenProps={{ className: "gzp-phone-screen", "aria-label": `What ${guest?.name ?? "someone browsing"} sees` }}
+              screenProps={{
+                className: "gzp-phone-screen",
+                role: "group",
+                "aria-label": `What ${guest?.name ?? "a stranger"} sees`,
+              }}
             >
               <GuestScreen view={view} settings={settings} />
             </IPhone>

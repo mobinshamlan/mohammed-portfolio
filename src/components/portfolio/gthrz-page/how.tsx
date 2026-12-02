@@ -77,7 +77,7 @@ const lanes = [
   { who: "Host", on: [true, true] },
   { who: "Approved guest", on: [false, true] },
   { who: "Waiting guest", on: [false, false] },
-  { who: "Someone browsing", on: [false, false], star: true },
+  { who: "A stranger", on: [false, false], star: true },
 ];
 
 function Cell({ on, star }: { on: boolean; star?: boolean }) {

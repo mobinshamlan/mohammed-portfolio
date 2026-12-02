@@ -1,36 +1,114 @@
 /* The host try-it: layout fixes layered over gthrz.css. */
 
-/* The address check sits right under the requests, so the answer is beside
-   the action: left column on desktop, under the requests on phones. */
-.gzp .gzp-try-grid > .gzp-why {
-  grid-area: why;
-  align-self: start;
+/* The address check lives in the viewer column, between "See it as" and the
+   guest's phone, so the answer sits right above the screen it explains.
+   A plain panel like its neighbours. */
+.gzp .gzp-viewer {
+  gap: 0.65rem;
 }
 
-@media (min-width: 1000px) {
-  .gzp .gzp-try-grid {
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-      "req view set"
-      "why view set"
-      ".   view set";
+.gzp .gzp-viewer .gzp-why {
+  order: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--gzp-line);
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.gzp .gzp-viewer .gzp-why .gzp-eq {
+  margin-bottom: 0.5rem;
+}
+
+.gzp .gzp-viewer .gzp-why-db {
+  margin-top: 0.4rem;
+}
+
+/* The clock, tighter, with its value on the label's row (outside the label). */
+.gzp .gzp-clock {
+  padding: 0.7rem 0.9rem 0.5rem;
+}
+
+.gzp .gzp-clock-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.gzp .gzp-clock-top output {
+  margin-left: auto;
+  color: var(--gzp-ink);
+}
+
+.gzp .gzp-clock-top output strong {
+  font-weight: 500;
+}
+
+/* The unfilled track at about 3:1 against the panel. */
+.gzp .gzp-clock input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--gzp-violet) var(--gzp-fill), rgb(243 238 230 / 0.35) var(--gzp-fill));
+}
+
+.gzp .gzp-clock input[type="range"]::-moz-range-track {
+  background: linear-gradient(90deg, var(--gzp-violet) var(--gzp-fill), rgb(243 238 230 / 0.35) var(--gzp-fill));
+}
+
+/* Amber means the address only: waiting reads neutral. */
+.gzp .gzp-request-status[data-status="pending"],
+.gzp .gzp-screen-action[data-state="waiting"] {
+  color: var(--gzp-muted);
+}
+
+.gzp .gzp-why-db code:last-child {
+  color: var(--gzp-ink);
+}
+
+/* 44px targets for the viewer and privacy chips. */
+.gzp .gzp-view-as label > span,
+.gzp .gzp-choice-options span {
+  min-height: 2.75rem;
+}
+
+/* The next step, once the first two are done: a quiet violet ring. */
+.gzp .gzp-view-as label[data-cue] input:not(:checked) + span {
+  border-color: var(--gzp-violet);
+  color: var(--gzp-ink);
+  box-shadow: 0 0 0 3px rgb(139 108 240 / 0.25);
+  animation: gzp-cue 2.4s ease-in-out infinite;
+}
+
+@keyframes gzp-cue {
+  50% {
+    box-shadow: 0 0 0 5px rgb(139 108 240 / 0.12);
   }
 }
 
-@media (min-width: 700px) and (max-width: 999px) {
-  .gzp .gzp-try-grid {
-    grid-template-rows: auto auto auto 1fr;
-    grid-template-areas:
-      "req view"
-      "why view"
-      "set view"
-      ".   view";
+@media (prefers-reduced-motion: reduce) {
+  .gzp .gzp-view-as label[data-cue] input:not(:checked) + span {
+    animation: none;
   }
 }
 
+/* Phones: the compact check sits above the phone, so the full chips go and
+   the reason and database line follow the phone as its caption. */
 @media (max-width: 699px) {
-  .gzp .gzp-try-grid > .gzp-why {
-    grid-area: auto;
+  .gzp .gzp-viewer .gzp-why {
+    order: 1;
+  }
+
+  .gzp .gzp-viewer .gzp-why .gzp-eq {
+    display: none;
+  }
+
+  /* "See it as" over one row of four chips. */
+  .gzp .gzp-view-as .gzp-view-as-label {
+    flex-basis: 100%;
+  }
+
+  .gzp .gzp-view-as label > span {
+    padding: 0 0.7rem;
   }
 }
 
@@ -150,7 +228,7 @@
     align-items: center;
     gap: 0.25rem;
     min-height: 2.75rem;
-    margin-top: 0.1rem;
+    margin-top: 0.15rem;
     color: var(--gzp-violet-ink);
     font-size: 0.8125rem;
     text-decoration: underline;
@@ -215,11 +293,4 @@
 /* The chosen viewer snaps to its colours; a fade caught mid-way read as blank. */
 .gzp .gzp-view-as input:checked + span {
   transition: none;
-}
-
-/* Phones show the check above the guest's phone, so the copy here goes. */
-@media (max-width: 699px) {
-  .gzp .gzp-why .gzp-eq {
-    display: none;
-  }
 }

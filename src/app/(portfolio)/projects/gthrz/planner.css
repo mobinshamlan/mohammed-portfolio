@@ -20,17 +20,52 @@
   padding: clamp(1.1rem, 2.5vw, 1.75rem);
 }
 
+/* Desktop: the sentence, Generate, the draft and the session links stack on
+   the left; the results fill the right. The 1fr row soaks up the results'
+   extra height, so both sides stay even. */
 @media (min-width: 960px) {
   .gzp .gzp-pl {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 2.5rem;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "input output"
+      "draft output"
+      "session output";
+    gap: 1.25rem 2.5rem;
     align-items: start;
   }
 
+  .gzp .gzp-pl-input {
+    grid-area: input;
+  }
+
+  .gzp .gzp-pl-draft {
+    grid-area: draft;
+  }
+
+  .gzp .gzp-pl-session {
+    grid-area: session;
+  }
+
   .gzp .gzp-pl-output {
+    grid-area: output;
+    align-self: stretch;
     padding-left: 2.5rem;
     border-left: 1px solid var(--gzp-line);
   }
+
+  /* Before Generate, the empty box fills the column beside the input. */
+  .gzp .gzp-pl-output:has(> .gzp-pl-empty) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .gzp .gzp-pl-output > .gzp-pl-empty {
+    align-content: center;
+  }
+}
+
+.gzp .gzp-pl-session {
+  min-width: 0;
 }
 
 .gzp .gzp-pl-input,
@@ -115,6 +150,7 @@
 .gzp .gzp-pl-option > span {
   display: grid;
   gap: 0.3rem;
+  min-height: 2.75rem;
   padding: 0.8rem 0.95rem;
   border: 1px solid var(--gzp-line-2);
   border-radius: 0.9rem;
@@ -153,6 +189,15 @@
 
 .gzp .gzp-pl-go .gzp-icon {
   color: #fff;
+}
+
+/* After the first run, Generate steps back so step 3 reads as next. */
+.gzp .gzp-pl-go.gzp-btn-quiet {
+  justify-self: start;
+}
+
+.gzp .gzp-pl-go.gzp-btn-quiet .gzp-icon {
+  color: var(--gzp-violet-ink);
 }
 
 .gzp .gzp-pl-note {
@@ -278,7 +323,7 @@
 }
 
 .gzp .gzp-pl-conf[data-conf="medium"] {
-  color: var(--gzp-amber);
+  color: var(--gzp-muted);
 }
 
 .gzp .gzp-pl-actions {
@@ -289,8 +334,18 @@
 }
 
 .gzp .gzp-pl-actions .gzp-mini {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0 0.85rem;
+}
+
+/* Outlined, so "Keep all" stays the one filled button in step 3. */
+.gzp .gzp-pl-actions .gzp-pl-keep {
+  border-color: var(--gzp-violet);
+  color: var(--gzp-violet-ink);
+}
+
+.gzp .gzp-pl-actions .gzp-pl-keep:hover:not(:disabled) {
+  background: var(--gzp-violet-deep);
 }
 
 .gzp .gzp-pl-done {
@@ -306,7 +361,7 @@
 }
 
 .gzp .gzp-pl-undo {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0 0.5rem;
   border: 0;
   background: none;
@@ -322,24 +377,103 @@
   color: var(--gzp-ink);
 }
 
+/* Phones: label, then value, then the actions, each on its own line. */
 @media (max-width: 599px) {
   .gzp .gzp-pl-row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
   }
 
-  .gzp .gzp-pl-label {
-    grid-column: 1 / -1;
+  .gzp .gzp-pl-actions {
+    justify-content: flex-start;
+  }
+
+  .gzp .gzp-pl-actions:empty {
+    display: none;
   }
 }
 
-/* What the planner never fills. */
+/* Your draft: the kept fields, in the form's order. */
+.gzp .gzp-pl-draft {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 0.9rem;
+  background: var(--gzp-ground-2);
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+.gzp .gzp-pl-draft-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.gzp .gzp-pl-draft-count {
+  color: var(--gzp-faint);
+  font-family: var(--text);
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.gzp .gzp-pl-draft-empty {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px dashed var(--gzp-line-2);
+  border-radius: 0.6rem;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
+.gzp .gzp-pl-draft-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.gzp .gzp-pl-draft-list > div {
+  min-width: 0;
+  animation: gzp-pl-in 240ms var(--ease-out) both;
+}
+
+.gzp .gzp-pl-draft-list > div[data-wide] {
+  grid-column: 1 / -1;
+}
+
+.gzp .gzp-pl-draft-list dt {
+  color: var(--gzp-faint);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+}
+
+.gzp .gzp-pl-draft-list dd {
+  margin: 0;
+  overflow: hidden;
+  color: var(--gzp-violet-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What the planner never fills: the host adds these. */
 .gzp .gzp-pl-never {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 0.6rem;
-  margin-top: 0.25rem;
-  font-size: 0.8125rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--gzp-line);
+  font-size: 0.75rem;
 }
 
 .gzp .gzp-pl-never p {
@@ -351,120 +485,171 @@
 }
 
 .gzp .gzp-pl-never .gzp-icon {
-  color: var(--gzp-amber);
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--gzp-muted);
 }
 
 .gzp .gzp-pl-never ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.3rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .gzp .gzp-pl-never li {
-  padding: 0.15rem 0.6rem;
+  padding: 0.1rem 0.5rem;
   border: 1px dashed var(--gzp-line-2);
   border-radius: 999px;
   color: var(--gzp-faint);
 }
 
+/* Start over and See the JSON: one row of links. The JSON block opens
+   full width underneath. */
 .gzp .gzp-pl-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0 1.5rem;
+  display: flow-root;
 }
 
-/* The JSON gets its own full-width row under "Start over", so the code
-   block lines up with the list and scrolls inside itself on phones. */
+.gzp .gzp-pl .gzp-reset,
+.gzp .gzp-pl .gzp-planner-json summary {
+  min-height: 2.75rem;
+  margin: 0;
+  color: var(--gzp-violet-ink);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.gzp .gzp-pl .gzp-reset:hover,
+.gzp .gzp-pl .gzp-planner-json summary:hover {
+  color: var(--gzp-violet-ink);
+  text-decoration-thickness: 2px;
+}
+
+.gzp .gzp-pl-foot .gzp-reset {
+  float: left;
+  margin-right: 1.5rem;
+}
+
 .gzp .gzp-pl-foot .gzp-planner-json {
-  flex: 1 1 100%;
   min-width: 0;
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
 }
 
-.gzp .gzp-planner-flow {
-  display: block;
-  color: var(--gzp-faint);
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+.gzp .gzp-pl-foot .gzp-planner-json summary {
+  width: max-content;
+}
+
+.gzp .gzp-pl-foot .gzp-planner-json pre {
+  clear: both;
+}
+
+/* Intro: the path from sentence to draft, as a small diagram. */
+.gzp .gzp-pl-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gzp .gzp-pl-flow li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--gzp-muted);
   font-size: 0.8125rem;
 }
 
+.gzp .gzp-pl-flow li + li::before {
+  content: "→" / "";
+  color: var(--gzp-violet-ink);
+}
+
+.gzp .gzp-pl-flow span {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 999px;
+  background: var(--gzp-ground-2);
+  white-space: nowrap;
+}
+
+/* The last chip is the result. */
+.gzp .gzp-pl-flow li:last-child span {
+  border-color: var(--gzp-violet);
+  color: var(--gzp-violet-ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .gzp .gzp-pl-list {
+  .gzp .gzp-pl-list,
+  .gzp .gzp-pl-draft-list > div {
     animation: none;
   }
 }
 
-/* In the app: the three real screens */
+/* In the app: three small screens, secondary to the demo above. */
 .gzp .gzp-planner-app {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: clamp(1.5rem, 3vw, 2rem);
 }
 
 .gzp .gzp-planner-app-title {
-  margin: 0 0 1rem;
-  color: var(--gzp-muted);
-  font-size: var(--step-small);
+  margin: 0 0 0.6rem;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
 .gzp .gzp-planner-shots {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.25rem;
+  grid-auto-flow: column;
+  grid-auto-columns: 11rem;
+  gap: 0.75rem;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0.25rem;
+  overflow-x: auto;
   list-style: none;
+  scroll-snap-type: x proximity;
+}
+
+.gzp .gzp-planner-shots > li {
+  scroll-snap-align: start;
 }
 
 .gzp .gzp-planner-shots figure {
   display: grid;
-  gap: 0.7rem;
+  gap: 0.35rem;
   margin: 0;
 }
 
 .gzp .gzp-planner-shots img {
   display: block;
   width: 100%;
-  max-width: 446px;
   height: auto;
+  aspect-ratio: 446 / 300;
+  object-fit: cover;
+  object-position: top;
   border: 1px solid var(--gzp-line);
-  border-radius: 1rem;
+  border-radius: 0.6rem;
 }
 
 .gzp .gzp-planner-shots figcaption {
-  display: grid;
-  gap: 0.15rem;
-  font-size: 0.875rem;
-}
-
-.gzp .gzp-planner-shots figcaption strong {
-  font-weight: 500;
-}
-
-.gzp .gzp-planner-shots figcaption span {
   color: var(--gzp-muted);
+  font-size: 0.75rem;
 }
 
-/* Phones: the three app captures sit in one row that scrolls sideways. */
+/* Phones: the row bleeds to the edges and scrolls sideways. */
 @media (max-width: 699px) {
   .gzp .gzp-planner-shots {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 78%;
+    grid-auto-columns: 9.5rem;
     margin-inline: calc(var(--gutter) * -1);
-    padding: 0 var(--gutter) 0.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    padding-inline: var(--gutter);
     scroll-padding-inline: var(--gutter);
-  }
-
-  .gzp .gzp-planner-shots > li {
-    scroll-snap-align: start;
   }
 }
 
@@ -523,15 +708,6 @@
   }
 }
 
-/* Desktop: the sentence and Generate travel with the long results list,
-   unless the column is taller than the window. */
-@media (min-width: 960px) and (min-height: 640px) {
-  .gzp .gzp-pl-input {
-    position: sticky;
-    top: calc(var(--nav-h) + 1.5rem);
-  }
-}
-
 /* The sample label sits right under Generate, so the demo's nature is clear at a glance. */
 .gzp .gzp-pl-sample {
   display: flex;
@@ -540,7 +716,7 @@
   gap: 0.35rem 0.5rem;
   margin: 0;
   padding: 0.55rem 0.75rem;
-  border: 1px dashed rgb(240 180 90 / 0.45);
+  border: 1px dashed rgb(139 108 240 / 0.45);
   border-radius: 0.7rem;
   color: var(--gzp-muted);
   font-size: 0.8125rem;
@@ -550,8 +726,8 @@
 .gzp .gzp-pl-sample-tag {
   padding: 0.05rem 0.5rem;
   border-radius: 999px;
-  background: var(--gzp-amber-deep);
-  color: #ffd9a0;
+  background: var(--gzp-violet-deep);
+  color: var(--gzp-violet-ink);
   font-size: 0.75rem;
   font-weight: 500;
 }

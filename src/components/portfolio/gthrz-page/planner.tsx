@@ -40,6 +40,8 @@ const fields: { key: FieldKey; label: string; name: string; wide?: boolean }[] =
 
 const neverSuggested = ["Date & time", "Location", "Invite code", "Cover photo"];
 
+const flow = ["Sentence", "Edge Function", "gpt-5-mini", "9 fields"];
+
 const confidenceWords: Record<Confidence, string> = {
   high: "High confidence",
   medium: "Medium confidence",
@@ -138,9 +140,9 @@ const waitingAll = (): Record<FieldKey, Decision> =>
   Object.fromEntries(fields.map((f) => [f.key, "waiting"])) as Record<FieldKey, Decision>;
 
 const shots = [
-  { shot: gthrzShots.plannerStart, step: "Start", note: "The planner sits at the top of New Event." },
-  { shot: gthrzShots.plannerPrompt, step: "Describe", note: "One sentence, up to 300 characters." },
-  { shot: gthrzShots.plannerSuggestions, step: "Review", note: "Each suggestion waits under its field." },
+  { shot: gthrzShots.plannerStart, step: "Start" },
+  { shot: gthrzShots.plannerPrompt, step: "Describe" },
+  { shot: gthrzShots.plannerSuggestions, step: "Review" },
 ];
 
 export function GthrzPlanner() {
@@ -150,6 +152,10 @@ export function GthrzPlanner() {
   const [decisions, setDecisions] = useState<Record<FieldKey, Decision>>(waitingAll);
   const [announcement, setAnnouncement] = useState("");
   const output = useRef<HTMLDivElement>(null);
+  const draft = useRef<HTMLDivElement>(null);
+  const goButton = useRef<HTMLButtonElement>(null);
+  // "Start over" removes itself, so focus moves to Generate once the reset is on screen.
+  const [resets, setResets] = useState(0);
   // Keep and Dismiss swap places with Undo, so focus follows to the button that replaced them.
   const actionButtons = useRef(new Map<string, HTMLButtonElement>());
   const [focusNext, setFocusNext] = useState<{ key: FieldKey; to: "keep" | "undo"; n: number } | null>(null);
@@ -158,6 +164,10 @@ export function GthrzPlanner() {
   useEffect(() => {
     if (focusNext) actionButtons.current.get(`${focusNext.key}-${focusNext.to}`)?.focus();
   }, [focusNext]);
+
+  useEffect(() => {
+    if (resets > 0) goButton.current?.focus();
+  }, [resets]);
 
   const actionRef = (key: FieldKey, to: "keep" | "undo") => (node: HTMLButtonElement | null) => {
     if (node) actionButtons.current.set(`${key}-${to}`, node);
@@ -170,6 +180,10 @@ export function GthrzPlanner() {
     if (sample.output[f.key].value === null) counts.none += 1;
     else counts[decisions[f.key]] += 1;
   }
+
+  const kept = generated
+    ? fields.filter((f) => sample.output[f.key].value !== null && decisions[f.key] === "accepted")
+    : [];
 
   const offeredFor = (s: Sample) => fields.filter((f) => s.output[f.key].value !== null).length;
 
@@ -186,10 +200,11 @@ export function GthrzPlanner() {
     setGenerated(true);
     setDecisions(waitingAll());
     setAnnouncement(`${offeredFor(sample)} suggestions ready. Nothing is used until you keep it.`);
-    // Stacked layout: the results sit below the button, so bring them into view.
+    // Stacked layout: the draft and results sit below the button, so bring them into view.
     if (window.matchMedia("(max-width: 959px)").matches) {
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      requestAnimationFrame(() => output.current?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }));
+      const target = draft.current ?? output.current;
+      requestAnimationFrame(() => target?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }));
     }
   }
 
@@ -230,6 +245,7 @@ export function GthrzPlanner() {
     setGenerated(false);
     setDecisions(waitingAll());
     setAnnouncement("Draft cleared.");
+    setResets((n) => n + 1);
   }
 
   return (
@@ -239,12 +255,13 @@ export function GthrzPlanner() {
         <h2 id="planner-title" className="gzp-h2">
           Describe the event. AI drafts the form.
         </h2>
-        <p className="gzp-intro">
-          <span className="gzp-planner-flow">
-            Sentence <span aria-hidden="true">→</span> Edge Function <span aria-hidden="true">→</span> OpenAI gpt-5-mini{" "}
-            <span aria-hidden="true">→</span> 9 fields
-          </span>
-        </p>
+        <ol className="gzp-pl-flow" aria-label="How a draft is made">
+          {flow.map((step) => (
+            <li key={step}>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
       <div className="gzp-panel gzp-pl" data-ui="">
@@ -278,7 +295,13 @@ export function GthrzPlanner() {
             <span className="gzp-pl-num">2</span>
             Generate
           </p>
-          <button type="button" className="gzp-btn gzp-pl-go" disabled={!hydrated} onClick={generate}>
+          <button
+            ref={goButton}
+            type="button"
+            className={generated ? "gzp-btn gzp-btn-quiet gzp-pl-go" : "gzp-btn gzp-pl-go"}
+            disabled={!hydrated}
+            onClick={generate}
+          >
             <SparkIcon />
             {generated ? "Generate again" : "Generate suggestions"}
           </button>
@@ -286,6 +309,39 @@ export function GthrzPlanner() {
             <span className="gzp-pl-sample-tag">Sample</span>
             Pre-written output in the function&rsquo;s real format. No AI request is made.
           </p>
+        </div>
+
+        {/* Fills in as suggestions are kept. Under Generate on desktop, above the list on phones. */}
+        <div ref={draft} className="gzp-pl-draft">
+          <p className="gzp-pl-draft-head">
+            Your draft
+            <span className="gzp-pl-draft-count">
+              {kept.length} / {fields.length}
+            </span>
+          </p>
+          {kept.length > 0 ? (
+            <dl className="gzp-pl-draft-list">
+              {kept.map((f) => (
+                <div key={f.key} data-wide={f.wide ? "" : undefined}>
+                  <dt>{f.label}</dt>
+                  <dd>{shown(f.key, sample.output[f.key].value)}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="gzp-pl-draft-empty">Kept suggestions appear here.</p>
+          )}
+          <div className="gzp-pl-never">
+            <p>
+              <LockIcon />
+              Added by the host, never suggested
+            </p>
+            <ul aria-label="Fields the planner never suggests">
+              {neverSuggested.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div ref={output} className="gzp-pl-output">
@@ -338,8 +394,7 @@ export function GthrzPlanner() {
                           <button
                             ref={actionRef(f.key, "keep")}
                             type="button"
-                            className="gzp-mini"
-                            data-tone="violet"
+                            className="gzp-mini gzp-pl-keep"
                             disabled={!hydrated}
                             onClick={() => decide(f.key, "accepted")}
                           >
@@ -398,50 +453,36 @@ export function GthrzPlanner() {
             </p>
           ) : null}
 
-          <div className="gzp-pl-never">
-            <p>
-              <LockIcon />
-              Never suggested
-            </p>
-            <ul aria-label="Fields the planner never suggests">
-              {neverSuggested.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
-            </ul>
-          </div>
-
-          {generated ? (
-            <div className="gzp-pl-foot">
-              <button type="button" className="gzp-reset" onClick={reset} disabled={!hydrated}>
-                Start over
-              </button>
-              <details className="gzp-planner-json">
-                <summary>See the JSON</summary>
-                <pre tabIndex={0}>
-                  <code>{JSON.stringify(sample.output, null, 2)}</code>
-                </pre>
-              </details>
-            </div>
-          ) : null}
-
           <p className="vb-sr" role="status" aria-live="polite">
             {announcement}
           </p>
         </div>
+
+        {/* After the results on phones; under the draft on desktop. */}
+        {generated ? (
+          <div className="gzp-pl-session gzp-pl-foot">
+            <button type="button" className="gzp-reset" onClick={reset} disabled={!hydrated}>
+              Start over
+            </button>
+            <details className="gzp-planner-json">
+              <summary>See the JSON</summary>
+              <pre tabIndex={0}>
+                <code>{JSON.stringify(sample.output, null, 2)}</code>
+              </pre>
+            </details>
+          </div>
+        ) : null}
       </div>
 
       <div className="gzp-planner-app">
         <p className="gzp-planner-app-title">The same steps in the app</p>
         <ol className="gzp-planner-shots" tabIndex={0} aria-label="Smart Planner in the app, three screens">
-          {shots.map(({ shot, step, note }, index) => (
+          {shots.map(({ shot, step }, index) => (
             <li key={step}>
               <figure>
-                <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 900px) 30vw, 90vw" />
+                <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="176px" />
                 <figcaption>
-                  <strong>
-                    {index + 1} · {step}
-                  </strong>
-                  <span>{note}</span>
+                  {index + 1} · {step}
                 </figcaption>
               </figure>
             </li>
