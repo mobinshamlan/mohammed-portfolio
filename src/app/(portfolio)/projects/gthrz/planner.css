@@ -365,3 +365,34 @@
     scroll-snap-align: start;
   }
 }
+
+.gzp .gzp-planner-none {
+  margin-top: 0.5rem;
+}
+
+.gzp .gzp-planner-json {
+  margin-top: 1rem;
+  border-top: 1px solid var(--gzp-line);
+  padding-top: 0.75rem;
+}
+
+.gzp .gzp-planner-json summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--gzp-violet-ink);
+  font-size: var(--step-small);
+  cursor: pointer;
+}
+
+.gzp .gzp-planner-json pre {
+  max-height: 22rem;
+  margin: 0.5rem 0 0;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  background: #0d0c10;
+  color: var(--gzp-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  overflow: auto;
+}

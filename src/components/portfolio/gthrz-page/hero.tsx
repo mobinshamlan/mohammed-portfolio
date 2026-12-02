@@ -25,12 +25,16 @@ export function GthrzHero() {
           <img src={publicUrl("/images/projects/gthrz/logo.svg")} alt="" width={48} height={48} />
           Gthrz
         </h1>
+        {/* Phones get the app's event screen beside the first lines; wider screens show it on the right. */}
+        <div className="gzp-hero-thumb" aria-hidden="true">
+          <GthrzImg shot={gthrzShots.details} sizes="8rem" decorative />
+        </div>
         <p className="gzp-hero-lead">
           A phone app for hosting gatherings without handing your address to strangers.
         </p>
         <p className="gzp-hero-text">
-          Guests ask to join or use an invite code. The host approves each one, and the exact address
-          appears only for approved guests, at the time the host picks.
+          Guests find an event or use an invite code to join. The host can require approval for each guest,
+          and chooses who sees the exact address and when. By default, only guests who are going see it.
         </p>
         <div className="gzp-hero-actions">
           <a href="#try" className="gzp-btn">
@@ -43,24 +47,6 @@ export function GthrzHero() {
             <span className="vb-sr"> (opens in a new tab)</span>
           </a>
         </div>
-        <dl className="gzp-hero-facts">
-          <div>
-            <dt>My part</dt>
-            <dd>Built it on my own: app, database rules, AI planner</dd>
-          </div>
-          <div>
-            <dt>When</dt>
-            <dd>{project.dates}</dd>
-          </div>
-          <div>
-            <dt>Built with</dt>
-            <dd>React Native, Expo, TypeScript, Supabase</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>Not in the app stores yet. The code is public; the demo below runs on sample data.</dd>
-          </div>
-        </dl>
       </div>
 
       <figure className="gzp-hero-art">
@@ -89,6 +75,25 @@ export function GthrzHero() {
           &ldquo;Location revealed 2h before&rdquo; until the host&rsquo;s chosen time.
         </figcaption>
       </figure>
+
+      <dl className="gzp-hero-facts">
+        <div>
+          <dt>My part</dt>
+          <dd>Built it on my own: app, database rules, AI planner</dd>
+        </div>
+        <div>
+          <dt>When</dt>
+          <dd>{project.dates}</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>React Native, Expo, TypeScript, Supabase</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>Not in the app stores yet. The code is public; the demo below runs on sample data.</dd>
+        </div>
+      </dl>
     </header>
   );
 }

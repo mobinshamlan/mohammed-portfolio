@@ -57,21 +57,21 @@ const steps: Step[] = [
   {
     actor: "Guest",
     title: "Asks to join",
-    text: "Finds a public event in Discover, or types the six-character invite code the host shared. Either way it’s a request, not a seat.",
+    text: "Finds a public event in Discover, or types the six-character invite code the host shared. If the host requires approval, that’s a request, not a seat.",
     shot: gthrzShots.discover,
     caption: "Discover lists public events only.",
   },
   {
     actor: "Host",
     title: "Approves or declines",
-    text: "Each request waits for the host. A declined guest can ask again; an approved guest is marked going and counts toward the guest limit.",
+    text: "With approval on, each request waits for the host. A declined guest can ask again; an approved guest is marked going. With it off, guests are going straight away.",
     art: <RequestCard />,
     caption: "Drawn from the app’s request wording.",
   },
   {
     actor: "Guest",
     title: "Gets the address on time",
-    text: "Until the host’s chosen time, approved guests see when the address will appear. Then the exact address shows up on the event page.",
+    text: "Until the host’s chosen time, going guests see when the address will appear. Then the exact address shows up on the event page.",
     shot: gthrzShots.details,
     caption: "“Location revealed 2h before”, from the app.",
   },
@@ -121,7 +121,7 @@ export function GthrzHow() {
       <Reveal className="gzp-lanes-wrap">
         <figure className="gzp-lanes">
           <figcaption id="lanes-title" className="gzp-lanes-title">
-            Who can read the exact address, with the reveal set to 2 hours before
+            Who can read the exact address, with approval on, “Going only” and the reveal set to 2 hours before
           </figcaption>
           <table aria-labelledby="lanes-title">
             <thead>

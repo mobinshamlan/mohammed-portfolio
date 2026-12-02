@@ -233,8 +233,8 @@ export function GthrzTry() {
           Host Pizza Night and watch what each guest sees.
         </h2>
         <p className="gzp-intro">
-          A made-up event with three made-up guests, running on this page with the app&rsquo;s own rules.
-          Nothing is sent anywhere.
+          A made-up event with three made-up guests, running on this page with the app&rsquo;s own rules. Pizza
+          Night requires approval, so every guest waits for you. Nothing is sent anywhere.
         </p>
         <ol className="gzp-tasks" aria-label="Things to try">
           {tasks.map((task, index) => (

@@ -1653,3 +1653,55 @@
     padding: 0 0.75rem;
   }
 }
+
+/* Hero order: copy and facts on the left, the app on the right. */
+.gzp .gzp-hero-thumb {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .gzp .gzp-hero {
+    grid-template-areas:
+      "copy art"
+      "facts art";
+    row-gap: 0;
+  }
+
+  .gzp .gzp-hero-copy { grid-area: copy; align-self: end; }
+  .gzp .gzp-hero-art { grid-area: art; }
+  .gzp .gzp-hero-facts { grid-area: facts; align-self: start; }
+}
+
+/* Phones: a small capture of the guest's event screen sits beside the
+   opening lines, so the app shows on the first screen; the large one goes. */
+@media (max-width: 899px) {
+  .gzp .gzp-hero {
+    gap: 0;
+  }
+
+  .gzp .gzp-hero-thumb {
+    display: block;
+    float: right;
+    width: 6.5rem;
+    margin: 0.4rem 0 0.5rem 1rem;
+    filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.5));
+  }
+
+  .gzp .gzp-hero-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gzp .gzp-hero-lead {
+    font-size: 1.4rem;
+  }
+
+  .gzp .gzp-hero-actions {
+    clear: both;
+  }
+
+  .gzp .gzp-hero-art {
+    display: none;
+  }
+}

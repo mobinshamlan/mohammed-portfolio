@@ -17,7 +17,9 @@ type FieldKey =
   | "dressCode"
   | "audience"
   | "bringItems";
-type Suggestion = { value: string; confidence: Confidence; explanation: string };
+/** One field as `smart-planner` returns it: a typed value, or null when confidence is low. */
+type PlanValue = string | number | boolean | string[] | null;
+type Suggestion = { value: PlanValue; confidence: Confidence; explanation: string };
 type Decision = "waiting" | "accepted" | "dismissed";
 type Sample = { id: string; label: string; prompt: string; output: Record<FieldKey, Suggestion> };
 
@@ -44,26 +46,30 @@ const confidenceWords: Record<Confidence, string> = {
   low: "Low confidence",
 };
 
-/** Written for this page in the shape `smart-planner` returns. Not real model output. */
+/**
+ * Written for this page to match the `smart-planner` output contract: lowercase
+ * event types, booleans, integers, string arrays, and a null value whenever
+ * confidence is low. Not real model output.
+ */
 const samples: Sample[] = [
   {
     id: "birthday",
     label: "Birthday movie night",
     prompt: "Alex's Birthday, 45 people, pizza, drinks and movie night",
     output: {
-      title: { value: "Alex's Birthday Movie Night", confidence: "high", explanation: "Names the person and the plan from your sentence." },
+      title: { value: "Alex's Birthday Movie Night", confidence: "high", explanation: "Names the person and the plan from the request." },
       details: {
         value: "Celebrate Alex's birthday with pizza, drinks and a movie night.",
         confidence: "medium",
-        explanation: "One line built from what you listed.",
+        explanation: "A short guest-facing line built from the request.",
       },
-      eventType: { value: "Birthday", confidence: "high", explanation: "You wrote \"Birthday\"." },
-      visibility: { value: "Private", confidence: "medium", explanation: "Birthdays are usually for invited friends." },
-      approvalRequired: { value: "Not required", confidence: "low", explanation: "A private event already needs the invite code." },
-      capacityValue: { value: "45", confidence: "high", explanation: "You wrote 45 people." },
-      dressCode: { value: "Casual", confidence: "medium", explanation: "A movie night at home sounds relaxed." },
-      audience: { value: "Mixed", confidence: "low", explanation: "Your sentence doesn't say, so this is a guess." },
-      bringItems: { value: "Snacks, Blankets", confidence: "low", explanation: "Pizza and drinks are covered; these fit a movie night." },
+      eventType: { value: "birthday", confidence: "high", explanation: "The request says it's a birthday." },
+      visibility: { value: "private", confidence: "medium", explanation: "Birthdays are usually for invited friends." },
+      approvalRequired: { value: null, confidence: "low", explanation: "The request doesn't say whether to screen guests." },
+      capacityValue: { value: 45, confidence: "high", explanation: "The request says 45 people." },
+      dressCode: { value: "Casual", confidence: "medium", explanation: "A movie night usually means relaxed clothes." },
+      audience: { value: null, confidence: "low", explanation: "The request doesn't say who is coming." },
+      bringItems: { value: ["Snacks", "Blankets"], confidence: "medium", explanation: "Pizza and drinks are covered; these suit a movie night." },
     },
   },
   {
@@ -71,19 +77,19 @@ const samples: Sample[] = [
     label: "Small dinner",
     prompt: "Dinner at my place for 8 close friends, formal, everyone brings a dish",
     output: {
-      title: { value: "Dinner with Close Friends", confidence: "medium", explanation: "A plain title from your sentence." },
+      title: { value: "Dinner with Close Friends", confidence: "medium", explanation: "A plain title from the request." },
       details: {
-        value: "A formal dinner at home for close friends. Everyone brings a dish to share.",
+        value: "A formal dinner for close friends. Everyone brings a dish to share.",
         confidence: "medium",
-        explanation: "Keeps the details you gave.",
+        explanation: "Keeps the details the host gave.",
       },
-      eventType: { value: "Dinner", confidence: "high", explanation: "You wrote \"Dinner\"." },
-      visibility: { value: "Private", confidence: "high", explanation: "It's at your place, for close friends." },
-      approvalRequired: { value: "Not required", confidence: "medium", explanation: "You know everyone on the list." },
-      capacityValue: { value: "8", confidence: "high", explanation: "You wrote 8 friends." },
-      dressCode: { value: "Formal", confidence: "high", explanation: "You wrote \"formal\"." },
-      audience: { value: "Mixed", confidence: "low", explanation: "Your sentence doesn't say, so this is a guess." },
-      bringItems: { value: "A dish to share", confidence: "high", explanation: "You wrote that everyone brings a dish." },
+      eventType: { value: "dinner", confidence: "high", explanation: "The request says dinner." },
+      visibility: { value: "private", confidence: "high", explanation: "It's for close friends at home." },
+      approvalRequired: { value: false, confidence: "medium", explanation: "The host already knows everyone invited." },
+      capacityValue: { value: 8, confidence: "high", explanation: "The request says 8 friends." },
+      dressCode: { value: "Formal", confidence: "high", explanation: "The request says formal." },
+      audience: { value: null, confidence: "low", explanation: "The request doesn't say who is coming." },
+      bringItems: { value: ["A dish to share"], confidence: "high", explanation: "The request says everyone brings a dish." },
     },
   },
   {
@@ -95,18 +101,38 @@ const samples: Sample[] = [
       details: {
         value: "A gathering to celebrate Noura's class graduating.",
         confidence: "medium",
-        explanation: "One line built from your sentence.",
+        explanation: "A short guest-facing line built from the request.",
       },
-      eventType: { value: "Graduation", confidence: "high", explanation: "You wrote \"Graduation\"." },
-      visibility: { value: "Public", confidence: "low", explanation: "Open to the class, with requests checked by you." },
-      approvalRequired: { value: "Required", confidence: "high", explanation: "You wrote \"ask before joining\"." },
-      capacityValue: { value: "30", confidence: "medium", explanation: "You wrote around 30." },
-      dressCode: { value: "Smart casual", confidence: "low", explanation: "A common choice for a graduation." },
-      audience: { value: "Women only", confidence: "high", explanation: "You wrote 30 women." },
-      bringItems: { value: "Flowers, A card", confidence: "low", explanation: "Small things guests often bring to a graduation." },
+      eventType: { value: "graduation", confidence: "high", explanation: "The request says graduation." },
+      visibility: { value: null, confidence: "low", explanation: "The request doesn't say who should find it." },
+      approvalRequired: { value: true, confidence: "high", explanation: "The request says to ask before joining." },
+      capacityValue: { value: 30, confidence: "medium", explanation: "The request says around 30." },
+      dressCode: { value: "Smart casual", confidence: "medium", explanation: "A common choice for a graduation gathering." },
+      audience: { value: "Women only", confidence: "high", explanation: "The request says 30 women." },
+      bringItems: { value: null, confidence: "low", explanation: "Nothing in the request points to shared items." },
     },
   },
 ];
+
+const typeNames: Record<string, string> = {
+  party: "Party",
+  rave: "Rave",
+  gathering: "Gathering",
+  birthday: "Birthday",
+  dinner: "Dinner",
+  wedding: "Wedding",
+  graduation: "Graduation",
+};
+
+/** How the app's form shows each typed value. */
+function shown(key: FieldKey, value: PlanValue) {
+  if (value === null) return "";
+  if (key === "eventType") return typeNames[String(value)] ?? String(value);
+  if (key === "visibility") return value === "private" ? "Private" : "Public";
+  if (key === "approvalRequired") return value ? "Manual approval" : "Auto approve";
+  if (Array.isArray(value)) return value.join(", ");
+  return String(value);
+}
 
 const waitingAll = (): Record<FieldKey, Decision> =>
   Object.fromEntries(fields.map((f) => [f.key, "waiting"])) as Record<FieldKey, Decision>;
@@ -125,8 +151,11 @@ export function GthrzPlanner() {
   const [announcement, setAnnouncement] = useState("");
 
   const sample = samples.find((s) => s.id === sampleId) ?? samples[0];
-  const counts = { accepted: 0, dismissed: 0, waiting: 0 };
-  for (const f of fields) counts[decisions[f.key]] += 1;
+  const counts = { accepted: 0, dismissed: 0, waiting: 0, none: 0 };
+  for (const f of fields) {
+    if (sample.output[f.key].value === null) counts.none += 1;
+    else counts[decisions[f.key]] += 1;
+  }
 
   function pick(id: string) {
     if (id === sampleId) return;
@@ -139,12 +168,13 @@ export function GthrzPlanner() {
   function generate() {
     setGenerated(true);
     setDecisions(waitingAll());
-    setAnnouncement(`${fields.length} suggestions ready. Nothing is filled in until you accept one.`);
+    const offered = fields.filter((f) => sample.output[f.key].value !== null).length;
+    setAnnouncement(`${offered} suggestions ready. Nothing is filled in until you accept one.`);
   }
 
   function decide(key: FieldKey, next: Decision) {
     const field = fields.find((f) => f.key === key);
-    const value = sample.output[key].value;
+    const value = shown(key, sample.output[key].value);
     setDecisions((d) => ({ ...d, [key]: next }));
     if (!field) return;
     setAnnouncement(
@@ -171,7 +201,8 @@ export function GthrzPlanner() {
         </h2>
         <p className="gzp-intro">
           The host writes one sentence. A Supabase Edge Function sends it to OpenAI&rsquo;s gpt-5-mini and gets back a
-          suggestion for each form field. The host accepts or dismisses each one; nothing is applied on its own.
+          suggestion for each of nine form fields, or none where it isn&rsquo;t confident. The host accepts or dismisses
+          each one; nothing is applied on its own.
         </p>
       </div>
 
@@ -212,7 +243,7 @@ export function GthrzPlanner() {
           </button>
 
           <p className="gzp-planner-note">
-            Sample output written for this page in the shape the function returns; nothing is sent to an AI.
+            Sample output written for this page to the function&rsquo;s output contract. Nothing is sent to an AI.
           </p>
 
           <div className="gzp-planner-never">
@@ -234,7 +265,7 @@ export function GthrzPlanner() {
             <span>New event · draft</span>
             <span className="gzp-panel-sub">
               {generated
-                ? `${counts.accepted} kept · ${counts.dismissed} dismissed · ${counts.waiting} waiting`
+                ? `${counts.accepted} kept · ${counts.dismissed} dismissed · ${counts.waiting} waiting · ${counts.none} left blank`
                 : "Empty until you generate. Suggestions never overwrite what the host typed."}
             </span>
           </p>
@@ -244,12 +275,13 @@ export function GthrzPlanner() {
               const s = sample.output[f.key];
               const decision = generated ? decisions[f.key] : "waiting";
               const filled = generated && decision === "accepted";
+              const none = s.value === null;
               return (
                 <li key={f.key} className="gzp-planner-field" data-wide={f.wide || undefined} data-state={generated ? decision : "empty"}>
                   <p className="gzp-planner-label">{f.label}</p>
                   <p className="gzp-planner-value" data-empty={!filled || undefined}>
                     {filled ? (
-                      s.value
+                      shown(f.key, s.value)
                     ) : (
                       <span>
                         Empty<span className="vb-sr"> {f.label}</span>
@@ -257,12 +289,21 @@ export function GthrzPlanner() {
                     )}
                   </p>
 
-                  {generated && decision === "waiting" ? (
+                  {generated && none ? (
+                    <p className="gzp-planner-why gzp-planner-none">
+                      <span className="gzp-planner-conf" data-conf="low">
+                        No suggestion
+                      </span>{" "}
+                      Low confidence, so the function returns null. {s.explanation}
+                    </p>
+                  ) : null}
+
+                  {generated && !none && decision === "waiting" ? (
                     <div className="gzp-planner-suggest" key={`${sampleId}-${f.key}`}>
                       <p className="gzp-planner-suggest-line">
                         <SparkIcon />
                         <span>
-                          Suggested: <strong>{s.value}</strong>
+                          Suggested: <strong>{shown(f.key, s.value)}</strong>
                         </span>
                       </p>
                       <p className="gzp-planner-why">
@@ -293,7 +334,7 @@ export function GthrzPlanner() {
                     </div>
                   ) : null}
 
-                  {generated && decision !== "waiting" ? (
+                  {generated && !none && decision !== "waiting" ? (
                     <p className="gzp-planner-done">
                       {decision === "accepted" ? (
                         <>
@@ -321,6 +362,15 @@ export function GthrzPlanner() {
             <button type="button" className="gzp-reset" onClick={reset} disabled={!hydrated}>
               Start over
             </button>
+          ) : null}
+
+          {generated ? (
+            <details className="gzp-planner-json">
+              <summary>The JSON behind these suggestions</summary>
+              <pre tabIndex={0}>
+                <code>{JSON.stringify(sample.output, null, 2)}</code>
+              </pre>
+            </details>
           ) : null}
 
           <p className="vb-sr" role="status" aria-live="polite">
