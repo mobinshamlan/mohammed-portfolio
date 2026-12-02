@@ -27,9 +27,8 @@
   color: var(--gzp-ink);
 }
 
-/* The shared nav, menu, jump dialog and footer take Gthrz's colours on this
-   page only: the portfolio's tokens are re-pointed for the page's root. The
-   ribbon becomes the host's violet; the footer's knot becomes the address amber. */
+/* The page has its own header and footer; the portfolio's tokens are
+   re-pointed for its root so anything shared (the skip link, dialogs) matches. */
 .vb:has(> main.gzp) {
   --dusk: #1b1820;
   --dusk-2: #1f1b25;
@@ -48,14 +47,6 @@
   --ember-ink: #140f26;
   --ribbon: #8b6cf0;
   --focus: #b9a6ff;
-}
-
-.vb:has(> main.gzp) .vb-footer-knot::after {
-  background: #f0b45a;
-}
-
-.vb:has(> main.gzp) .vb-footer .vb-footer-knot {
-  background: repeating-linear-gradient(90deg, #8b6cf0 0 7px, transparent 7px 14px);
 }
 
 .gzp :focus-visible {
@@ -1773,4 +1764,250 @@
 
 .gzp .gzp-lanes td .gzp-icon {
   display: inline-block;
+}
+
+/* ---------- Gthrz header ---------- */
+
+.vb .gzp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  min-height: var(--nav-h);
+  padding: 0 var(--gutter);
+  border-top: 3px solid #8b6cf0;
+  background: rgb(20 18 22 / 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgb(243 238 230 / 0.09);
+  color: #f3eee6;
+}
+
+.vb .gzp-nav :focus-visible {
+  outline: 2px solid #b9a6ff;
+  outline-offset: 3px;
+}
+
+.vb .gzp-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  color: inherit;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.vb .gzp-nav-brand img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px rgb(243 238 230 / 0.16);
+}
+
+.vb .gzp-nav-toggle {
+  display: none;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(243 238 230 / 0.1);
+  color: inherit;
+  font: inherit;
+  font-size: var(--step-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vb .gzp-nav-menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.vb .gzp-nav-links {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-small);
+}
+
+.vb .gzp-nav-links a {
+  display: inline-block;
+  padding: 0.6rem 0;
+  color: #b5aeb8;
+  text-decoration: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+  white-space: nowrap;
+  transition: color var(--t-hover) ease;
+}
+
+.vb .gzp-nav-links a:hover,
+.vb .gzp-nav-links a[aria-current] {
+  color: #f3eee6;
+}
+
+.vb .gzp-nav-links a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: #8b6cf0;
+}
+
+.vb .gzp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vb .gzp-nav-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #8d8693;
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.vb .gzp-nav-back:hover {
+  color: #f3eee6;
+  text-decoration: underline;
+}
+
+.vb .gzp-nav .gzp-nav-code {
+  min-height: 2.5rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  background: #8b6cf0;
+  color: #fff;
+  font-size: var(--step-small);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.vb .gzp-nav .gzp-nav-code:hover {
+  background: color-mix(in srgb, #8b6cf0 85%, #fff);
+}
+
+/* Phones and narrow tablets: a Menu button folds the sections, the code
+   link and the way back into a panel under the bar. */
+@media (max-width: 999px) {
+  .vb .gzp-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .vb .gzp-nav-menu {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 0.5rem 0 1.25rem;
+  }
+
+  .vb .gzp-nav[data-open] .gzp-nav-menu {
+    display: flex;
+  }
+
+  .vb .gzp-nav-links {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+
+  .vb .gzp-nav-links a {
+    display: block;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgb(243 238 230 / 0.09);
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .vb .gzp-nav-actions {
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Gthrz footer ---------- */
+
+.vb .gzp-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 2rem var(--gutter) 2.5rem;
+  border-top: 1px solid rgb(243 238 230 / 0.09);
+  background: #141216;
+  color: #b5aeb8;
+  font-size: 0.875rem;
+}
+
+.vb .gzp-footer p {
+  margin: 0;
+}
+
+.vb .gzp-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f3eee6;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.vb .gzp-footer-brand img {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.45rem;
+}
+
+.vb .gzp-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.vb .gzp-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #f3eee6;
+  text-underline-offset: 0.2em;
+}
+
+.vb .gzp-footer-links a:hover {
+  text-decoration-color: #8b6cf0;
+  text-decoration-thickness: 2px;
+}
+
+.vb .gzp-footer :focus-visible {
+  outline: 2px solid #b9a6ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 599px) {
+  .vb .gzp-footer-links {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
 }

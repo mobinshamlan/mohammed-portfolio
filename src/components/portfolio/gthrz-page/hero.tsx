@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { gthrzShots } from "@/lib/gthrz";
 import { projectById } from "@/lib/projects";
 import { publicUrl } from "@/lib/site";
@@ -15,11 +14,8 @@ const repo = project.links[0].href;
  */
 export function GthrzHero() {
   return (
-    <header className="gzp-hero">
+    <header id="top" className="gzp-hero">
       <div className="gzp-hero-copy">
-        <p className="vb-crumbs">
-          <Link href="/#work"><span aria-hidden="true">← </span>All work</Link>
-        </p>
         <h1 className="gzp-hero-name">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={publicUrl("/images/projects/gthrz/logo.svg")} alt="" width={48} height={48} />

@@ -1,7 +1,5 @@
-import Link from "next/link";
-import type { CSSProperties } from "react";
 import { gthrzShots } from "@/lib/gthrz";
-import { fieldStyle, nextProject, previousProject, projectById, projectPage } from "@/lib/projects";
+import { projectById } from "@/lib/projects";
 import { DocumentViewer } from "../document-viewer";
 import { GthrzImg } from "../gthrz-img";
 import { Reveal } from "../reveal";
@@ -24,13 +22,11 @@ const work = [
   { title: "Backend", text: "Phone sign-in, live updates, push, tests" },
 ];
 
-/** The app's other screens, the work split into parts, then the way on to other projects. */
+/** The app's other screens, then the work split into parts. */
 export function GthrzEnding() {
-  const previous = previousProject(project.id);
-  const next = nextProject(project.id);
   return (
     <>
-      <section className="gzp-section gzp-screens" aria-labelledby="screens-title">
+      <section id="screens" className="gzp-section gzp-screens" aria-labelledby="screens-title">
         <Reveal>
           <p className="gzp-kicker">More of the app</p>
           <h2 id="screens-title" className="gzp-h2">
@@ -97,31 +93,6 @@ export function GthrzEnding() {
         </Reveal>
       </section>
 
-      <nav
-        className="vb-case-next"
-        aria-label="More projects"
-        style={{ "--first-field": previous.field } as CSSProperties}
-      >
-        {[
-          { item: previous, label: "Previous" },
-          { item: next, label: "Next" },
-        ].map(({ item, label }) => (
-          <Link
-            key={label}
-            href={projectPage(item)}
-            prefetch={item.id === "experiment" ? false : undefined}
-            className="vb-case-next-link"
-            style={fieldStyle(item)}
-          >
-            <span>{label}</span>
-            <strong>
-              {item.name}
-              {item.arabic ? <span lang="ar">{item.arabic}</span> : null}
-            </strong>
-            <em>{item.tagline}</em>
-          </Link>
-        ))}
-      </nav>
     </>
   );
 }
