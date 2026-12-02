@@ -133,7 +133,7 @@ async function capture(browser, origin, capture) {
   if (capture.side === "b") {
     const name = await page.locator("#hero-title").innerText();
     const role = await page.locator(".vb-open-role").innerText();
-    if (!name.includes("Mohammed") || !role.includes("Software & AI product developer") || !role.includes("Open to work")) {
+    if (!name.includes("Mohammed") || !role.includes("Software engineer building AI products") || !role.includes("Open to work")) {
       throw new Error("Version B opening is missing the current name, role, or Open to work status.");
     }
   }

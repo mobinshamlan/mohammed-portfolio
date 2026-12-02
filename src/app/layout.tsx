@@ -7,7 +7,7 @@ import "./globals.css";
 // the experiment in src/app/experiment/page.tsx, Version A in src/app/version-a/layout.tsx.
 
 const description =
-  "Software developer in Saudi Arabia. Six products so far: Naqah, Gthrz, Amanah, Kashta, Seet and Tammeni.";
+  "Software engineer in Riyadh building AI products. Six so far: Naqah, Gthrz, Amanah, Kashta, Seet and Tammeni.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Mohammed Bin Shamlan",
-    title: "Mohammed Bin Shamlan — Software & AI product developer",
+    title: "Mohammed Bin Shamlan — Software engineer building AI products",
     description,
     images: [
       {

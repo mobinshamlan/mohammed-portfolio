@@ -19,7 +19,7 @@ export function Hero() {
       </h1>
 
       <p className="vb-open-role" data-rise="2">
-        Software &amp; AI product developer
+        Software engineer building AI products
         <span className="vb-open-status">{contact.status}</span>
       </p>
 

@@ -109,8 +109,8 @@ export function Story() {
           <p className="vb-road-line">AI Bootcamp using Meta tools. I built:</p>
         </RoadStop>
 
-        <RoadStop kind="end" side="down" when="Next" place="Open to work">
-          <p className="vb-road-line">Looking for a job in software or AI products.</p>
+        <RoadStop kind="end" side="down" when="Since Aug 2026" place="Independent">
+          <p className="vb-road-line">Building my own AI products toward launch, and open to a job in software or AI products.</p>
           <JumpLink className="vb-road-go" to="contact">
             Get in touch
           </JumpLink>

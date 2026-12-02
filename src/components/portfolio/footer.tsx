@@ -7,7 +7,7 @@ export function Footer() {
       <div className="vb-footer-top">
         <div className="vb-footer-sign">
           <p className="vb-footer-name">Mohammed Bin&nbsp;Shamlan</p>
-          <p className="vb-footer-place">Software &amp; AI product developer, based in Riyadh</p>
+          <p className="vb-footer-place">Software engineer building AI products, based in Riyadh</p>
         </div>
         <nav className="vb-footer-nav" aria-label="Site details">
           <ul>
