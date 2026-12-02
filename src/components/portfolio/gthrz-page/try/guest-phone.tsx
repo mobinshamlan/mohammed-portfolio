@@ -136,11 +136,14 @@ function Screen({
           </p>
           <p className="gzt-seal-face gzt-seal-open" aria-hidden={view.address !== "shown" || undefined}>
             <span className="gzt-seal-key">Exact address</span>
-            <span className="gzt-pin">
-              <span className="gzt-pin-ripple" />
-              <PinIcon />
+            <span className="gzt-street">{demoEvent.street}</span>
+            {/* A strip of map under the street, with the pin dropping onto it. */}
+            <span className="gzt-map" aria-hidden="true">
+              <span className="gzt-pin">
+                <span className="gzt-pin-ripple" />
+                <PinIcon />
+              </span>
             </span>
-            <span>{demoEvent.street}</span>
           </p>
         </div>
         <div className="gzt-screen-guests">

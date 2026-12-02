@@ -416,7 +416,7 @@
   --ip-ink: #f3eee6;
   /* Type scales with the phone so both widths read the same, never under 11px. */
   --gzp-faint: #aaa3b1;
-  font-size: max(11px, calc(var(--ip-w) * 0.052));
+  font-size: max(11.5px, calc(var(--ip-w) * 0.052));
   font-family: -apple-system, BlinkMacSystemFont, var(--text), sans-serif;
 }
 
@@ -527,8 +527,16 @@
 /* The address row: a card with two faces. Sealed is grey with a lock or a
    clock; open is amber with the pin. It flips open like a gate. */
 .gzp .gzt-seal {
+  position: relative;
   display: grid;
   perspective: 40em;
+}
+
+/* Only the showing face sets the card's height; the other sits behind it. */
+.gzp .gzt-seal:not([data-open]) .gzt-seal-open,
+.gzp .gzt-seal[data-open] .gzt-seal-closed {
+  position: absolute;
+  inset: 0;
 }
 
 .gzp .gzt-seal-face {
@@ -537,6 +545,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.1em 0.4em;
+  font-size: 1.1em;
   padding: 0.5em 0.6em;
   border-radius: 0.6em;
   backface-visibility: hidden;
@@ -558,21 +567,48 @@
   color: var(--gzp-muted);
 }
 
+.gzp .gzt-street {
+  flex-basis: 100%;
+  font-family: var(--display);
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* A strip of streets in amber with the pin on the address. */
+.gzp .gzt-map {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-basis: 100%;
+  height: 2.6em;
+  margin-top: 0.25em;
+  border-radius: 0.4em;
+  background-color: rgb(240 180 90 / 0.08);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(240 180 90 / 0.28) 0 1px, transparent 1px 1.6em),
+    repeating-linear-gradient(0deg, rgb(240 180 90 / 0.28) 0 1px, transparent 1px 1.1em);
+  overflow: hidden;
+}
+
 .gzp .gzt-pin {
   position: relative;
-  display: inline-grid;
+  display: grid;
   place-items: center;
-  flex: none;
-  margin-top: 0.1em;
 }
 
 .gzp .gzt-pin .gzp-icon {
+  width: 1.5em;
+  height: 1.5em;
   margin: 0;
+  fill: rgb(240 180 90 / 0.35);
+  stroke-width: 2;
 }
 
 .gzp .gzt-pin-ripple {
   position: absolute;
-  inset: -0.15em;
+  inset: 0.15em;
   border: 1px solid var(--gzp-amber);
   border-radius: 50%;
   opacity: 0;
@@ -583,6 +619,7 @@
   background: var(--gzp-amber-deep);
   color: #ffd9a0;
   font-weight: 600;
+  overflow: hidden;
   opacity: 0;
   transform: rotateX(90deg);
 }
@@ -615,6 +652,7 @@
 
 .gzp .gzt-screen-muted {
   color: var(--gzp-faint);
+  font-size: 1.1em;
   font-style: italic;
 }
 
@@ -1170,8 +1208,9 @@
   }
 
   .gzp .gzt-tertiary {
-    min-height: 1.5rem;
-    padding: 0 0.2rem;
+    min-height: 2.75rem;
+    margin-block: -0.625rem;
+    padding: 0 0.3rem;
     font-size: 0.75rem;
   }
 
@@ -1230,12 +1269,14 @@
   }
 
   .gzp .gzt-tabs label > span {
-    display: grid;
-    justify-items: center;
-    gap: 0.3rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
     width: 100%;
     min-height: 2.75rem;
-    padding: 0.5rem 0.5rem;
+    padding: 0.25rem 0.5rem;
     border: 1px solid var(--gzp-line-2);
     border-radius: 1rem;
     color: var(--gzp-muted);
@@ -1259,10 +1300,17 @@
     outline-offset: 2px;
   }
 
-  /* Once the address has unlocked, the stranger's chip asks for a look. */
-  .gzp .gzt-tabs label[data-cue] input:not(:checked) + span {
-    border-color: var(--gzp-violet);
-    box-shadow: 0 0 0 3px rgb(139 108 240 / 0.25);
+  /* Once the address has unlocked, a small dot on the stranger's chip asks for a look. */
+  .gzp .gzt-tabs label[data-cue] input:not(:checked) + span::after {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    right: 0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--gzp-violet);
+    box-shadow: 0 0 0 2px var(--gzp-ground-2);
   }
 
   .gzp .gzt-tabs .gzt-badge {
@@ -1301,14 +1349,25 @@
     --gzt-ip: 13.5rem;
   }
 
-  /* The chip above names the phone, and a shallow cover brings the address row up. */
-  .gzp .gzt-phone .pf-ip-label {
+  /* The chip above names the phone; the mock nav goes and the cover is shallow,
+     so the address row sits above the pinned card on arrival. */
+  .gzp .gzt-phone .pf-ip-label,
+  .gzp .gzt-screen-nav,
+  .gzp .gzt-intro-long {
     display: none;
   }
 
+  .gzp .gzt-screen-body {
+    padding-top: 0.5em;
+  }
+
   .gzp .gzt-screen-cover {
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 2 / 1;
     object-position: 50% 88%;
+  }
+
+  .gzp .gzt-head .gzp-h2 {
+    font-size: 1.5rem;
   }
 
   .gzp .gzt-head .gzp-h2 {
@@ -1385,8 +1444,14 @@
     animation: gzt-pop 420ms var(--ease-expo) 200ms both;
   }
 
-  .gzp .gzt-tabs label[data-cue] input:not(:checked) + span {
-    animation: gzt-ring 2.2s ease-in-out 3;
+  .gzp .gzt-tabs label[data-cue] input:not(:checked) + span::after {
+    animation: gzt-blink 1.2s ease-in-out 3;
+  }
+
+  @keyframes gzt-blink {
+    50% {
+      opacity: 0.2;
+    }
   }
 
   @keyframes gzt-pop {
@@ -1427,5 +1492,13 @@
 @media (prefers-reduced-motion: reduce) {
   .gzp .gzt-seal-face {
     transition: opacity 150ms ease;
+  }
+}
+
+/* Wide screens: the phones take the middle of the space beside the card. */
+@media (min-width: 1600px) {
+  .gzp .gzt-phones {
+    justify-self: center;
+    padding-left: 0;
   }
 }

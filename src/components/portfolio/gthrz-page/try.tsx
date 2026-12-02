@@ -27,6 +27,7 @@ const briefLabels: Record<string, string> = {
   rules: "Rules ↓",
   phones: "Phones ↑",
   decline: "Decline",
+  approve: "Approve",
   reset: "Replay",
 };
 
@@ -128,7 +129,8 @@ export function GthrzTry() {
   const skipTo = revealStop(settings.reveal);
 
   function change<K extends keyof DemoSettings>(key: K, value: DemoSettings[K]) {
-    setSettings((s) => ({ ...s, [key]: value }));
+    // A private event can't use "All viewers", so switching to Private drops it rather than keeping it quietly.
+    setSettings((s) => ({ ...s, [key]: value, ...(key === "visibility" && value === "private" ? { exactAudience: "going" } : {}) }));
   }
 
   /** Back to the start of the story; the visitor's rule changes stay. */
@@ -190,7 +192,11 @@ export function GthrzTry() {
   const actions: Record<Action, () => void> = {
     approve: () => setStatus("going"),
     decline,
-    undo: () => setStatus("pending"),
+    // Undo puts Approve back where the button was, so focus goes there, not onto Decline.
+    undo: () => {
+      setStatus("pending");
+      requestAnimationFrame(() => primary.current?.focus({ preventScroll: true }));
+    },
     skip: () => setClock(skipTo),
     reset: replay,
     rules: openSettings,
@@ -214,11 +220,18 @@ export function GthrzTry() {
     primaryAction = { label: "Undo decline", run: "undo" };
     if (open && beat === 2) secondaryAction = skip;
     if (open && beat === 3) quiet = [{ label: "Replay the story", run: "reset" }];
+  } else if (open && status === "pending" && beat === 3) {
+    // "All viewers", past the reveal: the story is over; approving or declining Sara is a side note.
+    primaryAction = { label: "Replay the story", run: "reset" };
+    quiet = [
+      { label: `Approve ${guestName}`, run: "approve" },
+      { label: "Decline", run: "decline" },
+    ];
   } else if (open && status === "pending") {
     // "All viewers": the address doesn't wait for approval, but Sara still can be approved or declined.
     primaryAction = { label: `Approve ${guestName}`, run: "approve" };
-    secondaryAction = beat === 2 ? skip : null;
-    quiet = [{ label: "Decline", run: "decline" }, ...(beat === 3 ? [{ label: "Replay the story", run: "reset" as Action }] : [])];
+    secondaryAction = skip;
+    quiet = [{ label: "Decline", run: "decline" }];
   } else if (beat === 1) {
     primaryAction = { label: `Approve ${guestName}`, run: "approve" };
     secondaryAction = { label: "Decline", run: "decline" };
@@ -247,7 +260,9 @@ export function GthrzTry() {
           Host Pizza Night and watch what each guest sees.
         </h2>
         <p className="gzp-intro gzt-intro">
-          You&rsquo;re the host. Approve Sara, let the clock run, and the exact address unlocks on her phone only.
+          <span className="gzt-intro-long">
+            You&rsquo;re the host. Approve Sara, let the clock run, and the exact address unlocks on her phone only.{" "}
+          </span>
           Sample event, the app&rsquo;s real rules.
         </p>
       </div>
