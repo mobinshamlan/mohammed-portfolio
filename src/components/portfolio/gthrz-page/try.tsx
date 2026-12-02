@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   clockStops,
   defaultSettings,
@@ -35,6 +35,7 @@ const statusWords: Record<RsvpStatus, string> = {
 
 /** One labelled row of choices, like the app's own two-button settings. */
 function Choice<T extends string | number>({
+  id,
   legend,
   hint,
   value,
@@ -42,23 +43,26 @@ function Choice<T extends string | number>({
   onChange,
   disabled,
 }: {
+  id?: string;
   legend: string;
   hint: string;
   value: T;
-  options: { value: T; label: string }[];
+  /** An inactive option stays visible but can't be picked. */
+  options: { value: T; label: string; inactive?: boolean }[];
   onChange: (value: T) => void;
   disabled: boolean;
 }) {
   return (
-    <fieldset className="gzp-choice" disabled={disabled}>
+    <fieldset id={id} className="gzp-choice" disabled={disabled}>
       <legend>{legend}</legend>
       <div className="gzp-choice-options" data-count={options.length}>
         {options.map((option) => (
-          <label key={option.label}>
+          <label key={option.label} data-inactive={option.inactive || undefined}>
             <input
               type="radio"
               name={legend}
               checked={option.value === value}
+              disabled={option.inactive}
               onChange={() => onChange(option.value)}
             />
             <span>{option.label}</span>
@@ -190,6 +194,19 @@ export function GthrzTry() {
   const [viewer, setViewer] = useState("sara");
   const [visited, setVisited] = useState({ clock: false, browser: false });
   const phone = useRef<HTMLDivElement>(null);
+  // Approve and Decline swap places with Undo, so focus follows to the button that replaced them.
+  const requestButtons = useRef(new Map<string, HTMLButtonElement>());
+  const [focusNext, setFocusNext] = useState<{ id: string; to: "approve" | "undo"; n: number } | null>(null);
+
+  useEffect(() => {
+    // preventScroll: on phones the page is scrolling to the guest's phone.
+    if (focusNext) requestButtons.current.get(`${focusNext.id}-${focusNext.to}`)?.focus({ preventScroll: true });
+  }, [focusNext]);
+
+  const requestRef = (id: string, to: "approve" | "decline" | "undo") => (node: HTMLButtonElement | null) => {
+    if (node) requestButtons.current.set(`${id}-${to}`, node);
+    else requestButtons.current.delete(`${id}-${to}`);
+  };
 
   const hours = clockStops[clock].hours;
   const going = demoEvent.alreadyGoing + Object.values(statuses).filter((s) => s === "going").length;
@@ -227,6 +244,7 @@ export function GthrzTry() {
   function decide(id: string, next: RsvpStatus) {
     setStatuses((s) => ({ ...s, [id]: next }));
     setViewer(id);
+    setFocusNext((f) => ({ id, to: next === "pending" ? "approve" : "undo", n: (f?.n ?? 0) + 1 }));
     // Phones: the guest's phone sits far below the requests, so bring it into view.
     // Scrolling only; focus stays on the request row.
     if (window.matchMedia("(max-width: 699px)").matches) {
@@ -298,6 +316,7 @@ export function GthrzTry() {
                           type="button"
                           className="gzp-mini"
                           data-tone="violet"
+                          ref={requestRef(g.id, "approve")}
                           disabled={!hydrated}
                           onClick={() => decide(g.id, "going")}
                         >
@@ -306,6 +325,7 @@ export function GthrzTry() {
                         <button
                           type="button"
                           className="gzp-mini"
+                          ref={requestRef(g.id, "decline")}
                           disabled={!hydrated}
                           onClick={() => decide(g.id, "declined")}
                         >
@@ -316,6 +336,7 @@ export function GthrzTry() {
                       <button
                         type="button"
                         className="gzp-mini"
+                        ref={requestRef(g.id, "undo")}
                         disabled={!hydrated}
                         onClick={() => decide(g.id, "pending")}
                       >
@@ -341,13 +362,13 @@ export function GthrzTry() {
           </p>
           {view.kind === "event" ? (
             <ol className="gzp-eq" aria-label="Address check">
-              <li data-ok={allowed || undefined}>
+              <li className="gzp-eq-allowed" data-ok={allowed || undefined}>
                 {allowed ? <CheckIcon /> : <LockIcon />}
                 {allowedLabel}
                 <span className="vb-sr">{allowed ? ": allowed" : ": not allowed"}</span>
               </li>
               <li className="gzp-eq-op" aria-hidden="true">+</li>
-              <li data-ok={onTime || undefined}>
+              <li className="gzp-eq-time" data-ok={onTime || undefined}>
                 {onTime ? <CheckIcon /> : <ClockIcon />}
                 {timeLabel}
                 <span className="vb-sr">{onTime ? ": reveal time passed" : ": too early"}</span>
@@ -390,6 +411,9 @@ export function GthrzTry() {
               }}
               style={{ "--gzp-fill": `${(clock / (clockStops.length - 1)) * 100}%` } as React.CSSProperties}
             />
+            <a className="gzp-clock-jump" href="#gzp-reveal">
+              Change reveal time <span aria-hidden="true">↓</span>
+            </a>
             <div className="gzp-clock-scale" aria-hidden="true">
               {clockStops.map((stop) => (
                 <span
@@ -423,6 +447,18 @@ export function GthrzTry() {
             ))}
           </div>
 
+          {/* Phones: the check's answer right above the phone the page scrolls to.
+              Visual only; the status line above already announces it. */}
+          {view.kind === "event" ? (
+            <p className="gzp-phone-eq" aria-hidden="true" data-ok={view.address === "shown" || undefined}>
+              <span>{allowedLabel}</span> + <span>{timeLabel}</span> ={" "}
+              <strong>
+                {view.address === "shown" ? <PinIcon /> : <LockIcon />}
+                {view.address === "shown" ? "Address shown" : "Address hidden"}
+              </strong>
+            </p>
+          ) : null}
+
           <div ref={phone} className="gzp-viewer-phone">
             <IPhone
               time={clockStops[clock].time}
@@ -452,6 +488,7 @@ export function GthrzTry() {
             disabled={!hydrated}
           />
           <Choice
+            id="gzp-reveal"
             legend="When do guests see the address?"
             hint={reveal === "now" ? "Shown right away." : `Hidden until ${revealLabel(reveal)}.`}
             value={reveal}
@@ -461,10 +498,16 @@ export function GthrzTry() {
           />
           <Choice
             legend="Who sees exact location"
-            hint={settings.exactAudience === "going" ? "Going guests only." : "Anyone, on a public event."}
+            hint={
+              settings.visibility === "private"
+                ? "All viewers: only on public events."
+                : settings.exactAudience === "going"
+                  ? "Going guests only."
+                  : "Anyone, on a public event."
+            }
             value={settings.exactAudience}
             options={[
-              { value: "all", label: "All viewers" },
+              { value: "all", label: "All viewers", inactive: settings.visibility === "private" },
               { value: "going", label: "Going only" },
             ]}
             onChange={set("exactAudience")}

@@ -71,16 +71,25 @@
   font-weight: 500;
 }
 
-.gzp .gzp-pl-step .gzp-sample,
 .gzp .gzp-pl-tally {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem 0.75rem;
   margin-left: auto;
-}
-
-.gzp .gzp-pl-tally {
   color: var(--gzp-muted);
   font-family: var(--text);
   font-size: 0.8125rem;
   font-weight: 400;
+}
+
+.gzp .gzp-pl-all {
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  font-family: var(--text);
+  font-size: 0.875rem;
+  white-space: nowrap;
 }
 
 /* Step 1: three sample sentences, one chosen. */
@@ -380,7 +389,6 @@
 
 .gzp .gzp-planner-flow {
   display: block;
-  margin-top: 0.6rem;
   color: var(--gzp-faint);
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 0.8125rem;
@@ -489,6 +497,15 @@
   max-width: 100%;
 }
 
+/* Phones: long JSON lines wrap instead of scrolling sideways. */
+@media (max-width: 699px) {
+  .gzp .gzp-planner-json pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+  }
+}
+
 .gzp .gzp-pl-output {
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
@@ -501,6 +518,7 @@
 
   .gzp .gzp-pl-tally {
     flex-basis: 100%;
+    justify-content: flex-start;
     margin-left: 2.35rem;
   }
 }

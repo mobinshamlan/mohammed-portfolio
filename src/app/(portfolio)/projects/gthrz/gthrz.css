@@ -158,11 +158,12 @@
 /* ---------- Sections ---------- */
 
 .gzp .gzp-section {
-  --gzp-section-top: clamp(4rem, 9vw, 8rem);
+  /* About 88px on desktop, 44px on phones. */
+  --gzp-section-top: clamp(2.75rem, 6.5vw, 5.5rem);
   padding: var(--gzp-section-top) var(--gutter);
   border-top: 1px solid var(--gzp-line);
   /* A nav jump lands with the kicker 1.5rem under the sticky header
-     (the page already adds a 5rem scroll-padding-top). */
+     (the page already adds a 5rem scroll-padding-top), whatever the padding. */
   scroll-margin-top: calc(var(--nav-h) + 1.5rem - 5rem - var(--gzp-section-top));
 }
 
@@ -286,6 +287,8 @@
 }
 
 .gzp .gzp-hero-art {
+  /* The phone's width; the request card is placed from it. */
+  --gzp-phone-w: min(19rem, 66vw);
   position: relative;
   display: grid;
   justify-items: center;
@@ -293,7 +296,7 @@
 }
 
 .gzp .gzp-hero-phone {
-  width: min(19rem, 66vw);
+  width: var(--gzp-phone-w);
   filter: drop-shadow(0 2rem 3rem rgb(0 0 0 / 0.5));
 }
 
@@ -303,10 +306,12 @@
   height: auto;
 }
 
-/* The host's side of the same moment, laid over the guest's phone. */
+/* The host's side of the same moment, laid over the guest's phone. It sits
+   on the cover photo only (about 15%-51% of the screenshot's height, which is
+   2.09x its width), clear of the title, address line, guests and About. */
 .gzp .gzp-hero-request {
   position: absolute;
-  top: 64%;
+  top: calc(var(--gzp-phone-w) * 0.36);
   left: max(0rem, calc(50% - 20rem));
   width: min(15.5rem, 58vw);
   padding: 0.9rem;
@@ -369,8 +374,6 @@
 
 @media (max-width: 899px) {
   .gzp .gzp-hero-request {
-    top: auto;
-    bottom: 7rem;
     left: 0;
   }
 }
@@ -1545,6 +1548,29 @@
   rotate: 40deg;
 }
 
+.gzp .gzp-checks-more {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.gzp .gzp-checks-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--gzp-violet-ink);
+  font-size: var(--step-small);
+  cursor: pointer;
+}
+
+.gzp .gzp-checks-more summary:focus-visible {
+  outline: 2px solid var(--gzp-violet-ink);
+  outline-offset: 2px;
+  border-radius: 0.3rem;
+}
+
+.gzp .gzp-checks-more[open] summary {
+  margin-bottom: 0.25rem;
+}
+
 .gzp .gzp-gaps {
   max-width: 52rem;
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
@@ -1781,13 +1807,21 @@
     white-space: nowrap;
   }
 
-  .gzp .gzp-hero-phone {
+  .gzp .gzp-hero-art {
     /* 0.478 is the screenshot's width/height, so the phone stays under 60svh. */
-    width: min(19rem, 80vw, 28.7svh);
+    --gzp-phone-w: min(19rem, 80vw, 28.7svh);
   }
 
+  /* Smaller, so it still fits on the cover photo of a smaller phone. */
   .gzp .gzp-hero-request {
-    bottom: 6rem;
+    width: min(13.5rem, 58vw);
+    padding: 0.7rem;
+    font-size: 0.8125rem;
+  }
+
+  .gzp .gzp-hero-request .gzp-avatar {
+    width: 1.9rem;
+    height: 1.9rem;
   }
 }
 

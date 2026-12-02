@@ -56,7 +56,8 @@
   font-size: 0.8125rem;
 }
 
-/* The equation: the two conditions on one row, "= result" on the next. */
+/* The equation: the two conditions on one row, "= result" on its own row
+   under them, placed explicitly so it never wraps mid-sum. */
 .gzp .gzp-why .gzp-eq {
   display: grid;
   grid-template-columns: 1rem auto auto minmax(0, auto);
@@ -66,23 +67,24 @@
   gap: 0.4rem 0.35rem;
 }
 
-.gzp .gzp-why .gzp-eq > li:first-child {
-  grid-column: 2;
-}
+.gzp .gzp-why .gzp-eq .gzp-eq-allowed { grid-area: 1 / 2; }
+.gzp .gzp-why .gzp-eq > .gzp-eq-op:not(.gzp-eq-equals) { grid-area: 1 / 3; }
+.gzp .gzp-why .gzp-eq .gzp-eq-time { grid-area: 1 / 4; }
 
 .gzp .gzp-why .gzp-eq .gzp-eq-equals {
-  grid-column: 1;
+  grid-area: 2 / 1;
   justify-self: center;
 }
 
 .gzp .gzp-why .gzp-eq .gzp-eq-result {
-  grid-column: 2 / -1;
+  grid-area: 2 / 2 / auto / -1;
 }
 
 .gzp .gzp-why .gzp-eq li:not(.gzp-eq-op) {
   min-width: 0;
   padding-block: 0.25rem;
   line-height: 1.25;
+  white-space: nowrap;
 }
 
 /* 44px targets for approve, decline and undo. */
@@ -142,4 +144,84 @@
     grid-row: 1 / span 2;
     align-self: center;
   }
+}
+
+/* Phones: a jump from the clock to the reveal-time setting, and the check's
+   answer repeated right above the guest's phone. Both hidden on wider screens,
+   where the clock, the check and the settings sit side by side. */
+.gzp .gzp-clock-jump,
+.gzp .gzp-phone-eq {
+  display: none;
+}
+
+.gzp #gzp-reveal {
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+@media (max-width: 699px) {
+  .gzp .gzp-clock-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    margin-top: 0.1rem;
+    color: var(--gzp-violet-ink);
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .gzp .gzp-clock-jump:focus-visible {
+    outline: 2px solid var(--gzp-violet-ink);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  .gzp .gzp-phone-eq {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    margin: 0;
+    color: var(--gzp-faint);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .gzp .gzp-phone-eq span {
+    color: var(--gzp-muted);
+    white-space: nowrap;
+  }
+
+  .gzp .gzp-phone-eq strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--gzp-line-2);
+    border-radius: 999px;
+    color: var(--gzp-muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .gzp .gzp-phone-eq[data-ok] strong {
+    border-color: transparent;
+    background: var(--gzp-amber-deep);
+    color: #ffd9a0;
+  }
+}
+
+/* "All viewers" on a private event: shown, but inactive. */
+.gzp .gzp-choice-options label[data-inactive] input:disabled + span {
+  border-style: dashed;
+  background: none;
+  color: var(--gzp-faint);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.gzp .gzp-choice-options label[data-inactive] input {
+  cursor: not-allowed;
 }

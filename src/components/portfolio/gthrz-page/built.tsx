@@ -37,10 +37,10 @@ const ruleRows = [
 const ruleWidth = Math.max(...ruleRows.map((row) => row.who.length)) + 1;
 
 const gaps = [
-  "Guest limit: checked in the app, not the database",
-  "Smart Planner: no rate limit yet",
-  "Place name: hidden by the app only (address and pin are locked in the database)",
-  "Not in the app stores",
+  "Guest limit: app-side only",
+  "Smart Planner: no rate limit",
+  "Place name: app-side only (address and pin: database)",
+  "Not in app stores",
 ];
 
 function Ext({ href, children }: { href: string; children: string }) {
@@ -127,10 +127,18 @@ export function GthrzBuilt() {
 
           <h3 className="gzp-h3">9 database tests</h3>
           <ul className="gzp-checks">
-            {checks.map((check) => (
+            {checks.slice(0, 3).map((check) => (
               <li key={check}>{check}</li>
             ))}
           </ul>
+          <details className="gzp-checks-more">
+            <summary>See all {checks.length}</summary>
+            <ul className="gzp-checks">
+              {checks.slice(3).map((check) => (
+                <li key={check}>{check}</li>
+              ))}
+            </ul>
+          </details>
           <p className="gzp-rule-note">
             <Ext href={tests}>Tests</Ext> · <Ext href={planner}>Planner function</Ext>
           </p>

@@ -90,11 +90,14 @@ export function revealClock(reveal: Reveal) {
   return `at ${10 - reveal}:00 PM on Sep 5`;
 }
 
-/** The reveal moment as a short clock label, e.g. "8:00 PM Sep 5". */
+/**
+ * The reveal moment as a short clock label, e.g. "8 PM". Same-day times drop
+ * the date (the clock already shows "Sep 5"); the day-before time keeps it.
+ */
 export function revealShort(reveal: Reveal) {
   if (reveal === "now") return "now";
-  if (reveal === 24) return "10:00 PM Sep 4";
-  return `${10 - reveal}:00 PM Sep 5`;
+  if (reveal === 24) return "10 PM Sep 4";
+  return `${10 - reveal} PM`;
 }
 
 export type GuestView =

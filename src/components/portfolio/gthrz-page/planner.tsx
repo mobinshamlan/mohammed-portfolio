@@ -153,6 +153,7 @@ export function GthrzPlanner() {
   // Keep and Dismiss swap places with Undo, so focus follows to the button that replaced them.
   const actionButtons = useRef(new Map<string, HTMLButtonElement>());
   const [focusNext, setFocusNext] = useState<{ key: FieldKey; to: "keep" | "undo"; n: number } | null>(null);
+  const allButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (focusNext) actionButtons.current.get(`${focusNext.key}-${focusNext.to}`)?.focus();
@@ -170,19 +171,21 @@ export function GthrzPlanner() {
     else counts[decisions[f.key]] += 1;
   }
 
+  const offeredFor = (s: Sample) => fields.filter((f) => s.output[f.key].value !== null).length;
+
   function pick(id: string) {
     if (id === sampleId) return;
+    const next = samples.find((s) => s.id === id) ?? samples[0];
     setSampleId(id);
-    setGenerated(false);
     setDecisions(waitingAll());
-    setAnnouncement("");
+    // After Generate, switching the sentence shows that sentence's output.
+    setAnnouncement(generated ? `${offeredFor(next)} new suggestions for ${next.label.toLowerCase()}.` : "");
   }
 
   function generate() {
     setGenerated(true);
     setDecisions(waitingAll());
-    const offered = fields.filter((f) => sample.output[f.key].value !== null).length;
-    setAnnouncement(`${offered} suggestions ready. Nothing is used until you keep it.`);
+    setAnnouncement(`${offeredFor(sample)} suggestions ready. Nothing is used until you keep it.`);
     // Stacked layout: the results sit below the button, so bring them into view.
     if (window.matchMedia("(max-width: 959px)").matches) {
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -205,6 +208,24 @@ export function GthrzPlanner() {
     );
   }
 
+  // One button: "Keep all" while anything waits, "Undo all" once nothing does.
+  // It stays the same element, so focus stays on it.
+  function decideAll() {
+    if (counts.waiting > 0) {
+      const n = counts.waiting;
+      setDecisions((d) => {
+        const next = { ...d };
+        for (const f of fields) if (next[f.key] === "waiting") next[f.key] = "accepted";
+        return next;
+      });
+      setAnnouncement(`Kept all ${n} suggestions.`);
+    } else {
+      setDecisions(waitingAll());
+      setAnnouncement("All suggestions are back for review.");
+    }
+    allButton.current?.focus();
+  }
+
   function reset() {
     setGenerated(false);
     setDecisions(waitingAll());
@@ -219,7 +240,6 @@ export function GthrzPlanner() {
           Describe the event. AI drafts the form.
         </h2>
         <p className="gzp-intro">
-          Try it: pick a sentence, press Generate, then keep the suggestions you like.
           <span className="gzp-planner-flow">
             Sentence <span aria-hidden="true">→</span> Edge Function <span aria-hidden="true">→</span> OpenAI gpt-5-mini{" "}
             <span aria-hidden="true">→</span> 9 fields
@@ -232,7 +252,6 @@ export function GthrzPlanner() {
           <p className="gzp-pl-step" id="pl-step-1">
             <span className="gzp-pl-num">1</span>
             Pick a sentence
-            <span className="gzp-sample">Sample</span>
           </p>
           <div className="gzp-pl-options" role="radiogroup" aria-labelledby="pl-step-1">
             {samples.map((s) => (
@@ -275,7 +294,19 @@ export function GthrzPlanner() {
             Keep what you like
             {generated ? (
               <span className="gzp-pl-tally">
-                {counts.accepted} kept · {counts.waiting} to decide
+                <span>
+                  {counts.accepted} kept · {counts.dismissed} dismissed · {counts.waiting} to decide
+                </span>
+                <button
+                  ref={allButton}
+                  type="button"
+                  className="gzp-mini gzp-pl-all"
+                  data-tone={counts.waiting > 0 ? "violet" : undefined}
+                  disabled={!hydrated}
+                  onClick={decideAll}
+                >
+                  {counts.waiting > 0 ? "Keep all" : "Undo all"}
+                </button>
               </span>
             ) : null}
           </p>
