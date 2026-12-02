@@ -13,7 +13,7 @@ The site installs on a phone like an app: full screen, with its own icon, and pa
 - **iPhone (Safari):** Share → Add to Home Screen.
 - **Android (Chrome):** menu → Install app.
 
-The manifest is `src/app/manifest.ts`, the offline cache is `public/sw.js`, and the icons in `public/app/` are rendered from `public/app/icon.svg` with `node scripts/make-app-icons.mjs`.
+The manifest is `src/app/manifest.ts`, the offline cache is `public/sw.js`, and the icons and the link-preview card in `public/app/` are rendered with `node scripts/make-app-images.mjs`.
 
 ## Built with
 
