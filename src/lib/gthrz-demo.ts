@@ -174,8 +174,8 @@ export function explain(
     const saraToo =
       status === "declined" ? "even Sara, whom you declined" : status === "going" ? "Sara included" : "Sara included, approved or not";
     if (onTime) {
-      const now = settings.reveal === "now" ? "“All viewers” is on" : `“All viewers” is on and it’s ${time}`;
-      return `${now}: anyone who opens the event sees the exact address, ${saraToo}.`;
+      const since = settings.reveal === "now" ? "“All viewers” is on" : `Since ${time}, “All viewers” is on`;
+      return `${since}: anyone who opens the event sees the exact address, ${saraToo}.`;
     }
     return `“All viewers” is on, so anyone who opens the event gets the exact address at ${time}, ${saraToo}.`;
   }
@@ -199,5 +199,5 @@ export function explain(
   if (settings.reveal === "now") {
     return `No wait: Sara sees the exact address as soon as you approve her. ${strangerSees}`;
   }
-  return `It’s ${time}: Sara’s phone shows the exact address. ${strangerSees}`;
+  return `Since ${time}, Sara’s phone shows the exact address. ${strangerSees}`;
 }

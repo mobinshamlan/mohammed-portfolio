@@ -315,6 +315,7 @@
 
 .gzp .gzt-phone {
   --gzt-ip: 15.25rem;
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 0.6rem;
@@ -325,6 +326,24 @@
 .gzp .gzt-phone .pf-ip-wrap {
   --ip-w: var(--gzt-ip);
   --field-muted: var(--gzp-muted);
+}
+
+/* The unlock: amber light spreads out behind the phone that got the address. */
+.gzp .gzt-phone::before {
+  content: "";
+  position: absolute;
+  inset: 5% -35% -5%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(240 180 90 / 0.34), rgb(240 180 90 / 0.1) 55%, transparent 100%);
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+.gzp .gzt-phone[data-state="shown"]::before {
+  opacity: 1;
+  transform: none;
 }
 
 .gzp .gzt-phone-sum {
@@ -869,18 +888,54 @@
   }
 }
 
-/* Room for bigger phones: the address row is the payoff. */
+/* Room for bigger phones: the address row is the payoff. The phones sit in
+   the middle of the space beside the card, and the lead runs out to them. */
 @media (min-width: 1280px) {
   .gzp .gzt-phone {
-    --gzt-ip: 15.5rem;
+    --gzt-ip: 16rem;
   }
 
   .gzp .gzt-stage {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .gzp .gzt-head .gzp-kicker {
+    margin-bottom: 0.25rem;
   }
 
   .gzp .gzt-phones {
+    justify-self: center;
     gap: 0.5rem;
+  }
+
+  /* The lead now runs from Sara's phone back to the card, however wide the gap. */
+  .gzp .gzt-host {
+    z-index: 1;
+  }
+
+  .gzp .gzt-host::after {
+    display: none;
+  }
+
+  .gzp .gzt-phone[data-who="sara"]::after {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 5.9rem;
+    width: 100vw;
+    border-top: 2px dotted rgb(139 108 240 / 0.6);
+    transition: border-color var(--t-ui) ease;
+    pointer-events: none;
+  }
+
+  .gzt[data-beat="2"] .gzt-phone[data-who="sara"]::after,
+  .gzt[data-beat="3"] .gzt-phone[data-who="sara"]::after {
+    border-top-style: solid;
+    border-color: rgb(164 143 245 / 0.85);
+  }
+
+  .gzp .gzt-stage {
+    overflow: clip;
   }
 }
 
@@ -908,8 +963,7 @@
     --gzt-ip: 16rem;
   }
 
-  /* The lead reaches Sara's phone across the centred column. */
-  .gzp .gzt-host::after {
+  .gzp .gzt-phone[data-who="sara"]::after {
     display: none;
   }
 
@@ -1033,8 +1087,19 @@
     scroll-margin-top: calc(var(--nav-h) + 0.5rem);
   }
 
+  .gzp .gzt-host {
+    max-width: 100vw;
+  }
+
   .gzp .gzt-actions .gzp-btn {
-    flex: 1 1 auto;
+    flex: 1 1 8rem;
+    min-width: 0;
+    padding-inline: 0.75rem;
+    white-space: normal;
+  }
+
+  .gzp .gzt-primary {
+    min-width: 0;
   }
 
   .gzp .gzt-phones {
@@ -1141,6 +1206,15 @@
     --gzt-ip: 13.5rem;
   }
 
+  /* The chip above names the phone, and a shallow cover brings the address row up. */
+  .gzp .gzt-phone .pf-ip-label {
+    display: none;
+  }
+
+  .gzp .gzt-screen-cover {
+    aspect-ratio: 16 / 6;
+  }
+
   .gzp .gzt-head .gzp-h2 {
     font-size: 1.6rem;
   }
@@ -1159,6 +1233,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .gzp .gzt-seal-face {
     transition: transform var(--gzt-seal-ms) var(--ease-expo), box-shadow var(--gzt-seal-ms) ease;
+  }
+
+  .gzp .gzt-phone::before {
+    transition: opacity 900ms ease 300ms, transform 1200ms var(--ease-expo) 300ms;
   }
 
   .gzp .gzt-seal[data-open] .gzt-seal-open {

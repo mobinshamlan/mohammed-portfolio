@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  approvalNotNeeded,
   clockStops,
   defaultSettings,
   demoEvent,
@@ -100,14 +101,21 @@ export function GthrzTry() {
     requestAnimationFrame(() => primary.current?.focus({ preventScroll: true }));
   }
 
-  /** Narrow screens: the host's card is pinned at the bottom, so a tap brings Sara's phone above it. */
-  function showPhone(byPointer: boolean) {
-    if (!byPointer || window.matchMedia(WIDE).matches) return;
+  /** A tap brings Sara's phone into view when it isn't already (narrow screens pin the host's card at the bottom). */
+  function showPhone(byPointer: boolean, force = false) {
+    if (!byPointer) return;
     setShown("sara");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    requestAnimationFrame(() =>
-      document.getElementById("gzt-sara")?.scrollIntoView({ block: "end", behavior: still ? "auto" : "smooth" }),
-    );
+    requestAnimationFrame(() => {
+      const phone = document.getElementById("gzt-sara");
+      if (!phone) return;
+      const rect = phone.getBoundingClientRect();
+      const pinned = window.matchMedia("(max-width: 999px)").matches ? (host.current?.offsetHeight ?? 0) : 0;
+      const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) * 16 || 68;
+      const inView = rect.top >= navH && rect.bottom <= window.innerHeight - pinned;
+      if (inView && !force) return;
+      phone.scrollIntoView({ block: pinned ? "end" : "nearest", behavior: still ? "auto" : "smooth" });
+    });
   }
 
   function openSettings() {
@@ -128,7 +136,7 @@ export function GthrzTry() {
     skip: () => setClock(skipTo),
     reset,
     rules: openSettings,
-    phones: () => showPhone(true),
+    phones: () => showPhone(true, true),
   };
 
   const primaryAction: { label: string; run: Action } =
@@ -140,10 +148,15 @@ export function GthrzTry() {
           ? { label: `Skip to ${revealTime(settings.reveal)}`, run: "skip" }
           : { label: "Start over", run: "reset" };
 
+  const open = approvalNotNeeded(settings);
   const secondaryAction: { label: string; run: Action } | null =
-    status === "declined" || (beat === 2 && status !== "going")
-      ? null
-      : beat === 1
+    open && status === "pending"
+      ? { label: "Decline", run: "decline" }
+      : open && status === "declined"
+        ? { label: "Undo", run: "undo" }
+        : status === "declined"
+          ? null
+          : beat === 1
         ? { label: "Decline", run: "decline" }
         : beat === 2
           ? { label: "Undo", run: "undo" }
@@ -241,7 +254,7 @@ export function GthrzTry() {
               }}
             >
               {primaryAction.label}
-              {beat === 2 && status !== "declined" ? <span aria-hidden="true">→</span> : null}
+              {primaryAction.run === "skip" ? <span aria-hidden="true">→</span> : null}
             </button>
             {secondaryAction ? (
               <button

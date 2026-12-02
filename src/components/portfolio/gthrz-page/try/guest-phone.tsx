@@ -133,7 +133,7 @@ function Screen({ view, settings, who }: { view: GuestView; settings: DemoSettin
             />
           ) : (
             <p className="gzt-screen-muted">
-              {view.guestList === "hidden-by-host" ? "Hidden by the host" : "Shown to going guests"}
+              {view.guestList === "hidden-by-host" ? "Hidden by the host" : "Only going guests see who’s coming"}
             </p>
           )}
         </div>
