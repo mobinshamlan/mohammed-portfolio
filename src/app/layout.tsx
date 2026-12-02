@@ -1,22 +1,63 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { AppWorker } from "@/components/app-worker";
+import { SITE_URL, publicUrl } from "@/lib/site";
 import "./globals.css";
 
 // Each area loads only its own faces: the portfolio in src/app/(portfolio)/layout.tsx,
 // the experiment in src/app/experiment/page.tsx, Version A in src/app/version-a/layout.tsx.
 
+const description =
+  "Software developer in Saudi Arabia. Six products so far: Naqah, Gthrz, Amanah, Kashta, Seet and Tammeni.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Mohammed Bin Shamlan",
     template: "%s — Mohammed Bin Shamlan",
   },
-  description:
-    "Software developer in Saudi Arabia. Six products so far: Naqah, Gthrz, Amanah, Kashta, Seet and Tammeni.",
+  description,
+  // The card shown when the link is shared in a chat or a post.
+  openGraph: {
+    type: "website",
+    siteName: "Mohammed Bin Shamlan",
+    title: "Mohammed Bin Shamlan — Software & AI product developer",
+    description,
+    images: [
+      {
+        // Resolved against metadataBase, which already holds the base path.
+        url: "/app/share-card.png",
+        width: 1200,
+        height: 630,
+        alt: "Mohammed Bin Shamlan in his graduation gown, beside his name and six products",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  applicationName: "Mohammed",
+  // Opened from the home screen, the site runs full screen like an app.
+  appleWebApp: {
+    capable: true,
+    title: "Mohammed",
+    statusBarStyle: "black",
+  },
+  icons: {
+    apple: publicUrl("/app/apple-touch-icon.png"),
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0f1d",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className="h-full antialiased">
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <AppWorker />
+      </body>
     </html>
   );
 }

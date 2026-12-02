@@ -1,5 +1,8 @@
-/** GitHub Pages project site lives under this path. Keep in sync with next.config.ts. */
+/** GitHub Pages project site lives under this path. Also written into public/app/offline.html. */
 export const BASE_PATH = "/mohammed-portfolio";
+
+/** Public address of the site, for link previews and the sitemap. */
+export const SITE_URL = `https://mobinshamlan.github.io${BASE_PATH}/`;
 
 /**
  * Prefix a public-folder or downloaded file URL, including next/image src
