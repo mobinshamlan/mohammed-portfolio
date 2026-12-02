@@ -8,6 +8,7 @@ import {
   demoEvent,
   explain,
   guestName,
+  phoneWhy,
   guestView,
   revealStop,
   revealSkip,
@@ -56,6 +57,9 @@ export function GthrzTry() {
   const [settings, setSettings] = useState<DemoSettings>(defaultSettings);
   const [status, setStatus] = useState<RsvpStatus>("pending");
   const [clock, setClock] = useState(0);
+  // The clock the phones show: it ticks through the hours toward `clock` instead of jumping,
+  // so the address flips only once the time has visibly passed. Backward moves are instant.
+  const [dial, setDial] = useState(0);
   const [shown, setShown] = useState<"sara" | "stranger">("sara");
   const [rulesOpen, setRulesOpen] = useState(false);
   const primary = useRef<HTMLButtonElement>(null);
@@ -119,7 +123,15 @@ export function GthrzTry() {
     };
   }, []);
 
-  const stop = clockStops[clock];
+  useEffect(() => {
+    if (dial === clock) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const jump = still || clock < dial;
+    const id = window.setTimeout(() => setDial((d) => (jump ? clock : d + 1)), jump ? 0 : 200);
+    return () => window.clearTimeout(id);
+  }, [clock, dial]);
+
+  const stop = clockStops[dial];
   const going = demoEvent.alreadyGoing + (status === "going" ? 1 : 0);
   // Sara found the event in Discover, or used the code when it's private.
   const sara = guestView(settings, status, true, stop.hours, going);
@@ -127,6 +139,8 @@ export function GthrzTry() {
   const beat = storyBeat(status, settings, stop.hours);
   const states = stepStates(status, settings, stop.hours);
   const line = explain(status, settings, stop.hours, sara, stranger);
+  // Phones show one line in the pinned bar: the fixed rule, or this after a decline.
+  const why = phoneWhy(status, settings);
   const skipTo = revealStop(settings.reveal);
 
   function change<K extends keyof DemoSettings>(key: K, value: DemoSettings[K]) {
@@ -161,10 +175,12 @@ export function GthrzTry() {
       const phone = document.getElementById("gzt-sara");
       if (!phone) return;
       // The address row and the badge under the phone are what change; if they're on screen, stay put.
+      // On wide screens the address row is the change; if it's in view, the page stays put.
+      const narrow = window.matchMedia("(max-width: 999px)").matches;
       const badge = phone.querySelector<HTMLElement>(".gzt-phone-sum");
-      const row = (badge && badge.offsetParent ? badge : phone.querySelector(".gzt-seal")) ?? phone;
+      const row = (narrow && badge && badge.offsetParent ? badge : phone.querySelector(".gzt-seal")) ?? phone;
       const rect = row.getBoundingClientRect();
-      const pinned = window.matchMedia("(max-width: 999px)").matches ? (host.current?.offsetHeight ?? 0) : 0;
+      const pinned = narrow ? (host.current?.offsetHeight ?? 0) : 0;
       const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) * 16 || 68;
       const inView = rect.top >= navH + 8 && rect.bottom <= window.innerHeight - pinned - 8;
       if (inView && !force) return;
@@ -221,7 +237,7 @@ export function GthrzTry() {
     primaryAction = { label: "Undo decline", run: "undo" };
     if (open && beat === 2) secondaryAction = skip;
     if (open && beat === 3) quiet = [{ label: "Replay the story", run: "reset" }];
-  } else if (open && status === "pending" && beat === 3 && clock > 0) {
+  } else if (open && status === "pending" && beat === 3 && dial > 0) {
     // "All viewers", past the reveal: the story is over; approving or declining Sara is a side note.
     primaryAction = { label: "Replay the story", run: "reset" };
     quiet = [
@@ -229,10 +245,16 @@ export function GthrzTry() {
       { label: "Decline", run: "decline" },
     ];
   } else if (open && status === "pending") {
-    // "All viewers": the address doesn't wait for approval, but Sara still can be approved or declined.
-    primaryAction = { label: `Approve ${guestName}`, run: "approve" };
-    secondaryAction = beat === 2 ? skip : null;
-    quiet = [{ label: "Decline", run: "decline" }];
+    // "All viewers": the address doesn't wait for approval, only for the clock. Sara can
+    // still be approved or declined, as a side note.
+    if (beat === 2) {
+      primaryAction = skip;
+      secondaryAction = { label: `Approve ${guestName}`, run: "approve" };
+      quiet = [{ label: "Decline", run: "decline" }];
+    } else {
+      primaryAction = { label: `Approve ${guestName}`, run: "approve" };
+      quiet = [{ label: "Decline", run: "decline" }];
+    }
   } else if (beat === 1) {
     primaryAction = { label: `Approve ${guestName}`, run: "approve" };
     secondaryAction = { label: "Decline", run: "decline" };
@@ -304,7 +326,7 @@ export function GthrzTry() {
             </span>
             <span className="gzt-req-who">
               <strong>{guestName}</strong>
-              <span>{settings.visibility === "public" ? "Found it in Discover" : `Used invite code ${demoEvent.code}`}</span>
+              <span>{settings.visibility === "public" ? "Asked to join" : `Asked with code ${demoEvent.code}`}</span>
             </span>
             <span className="gzt-req-status" data-status={status}>
               {status === "going" ? <CheckIcon /> : null}
@@ -318,6 +340,13 @@ export function GthrzTry() {
           <p className="gzt-line" role="status">
             {line}
           </p>
+
+          {/* Phones only: the sentence above is read out; this is its short visible form. */}
+          {why ? (
+            <p className="gzt-why" aria-hidden="true">
+              {why}
+            </p>
+          ) : null}
 
           {/* Phones: the two screens summed up in the pinned bar, for when they're scrolled away.
               Visual only; the sentence above says it. */}

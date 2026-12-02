@@ -65,14 +65,14 @@ const settings: Setting[] = [
     icon: <FindIcon />,
     label: "Who can find it",
     choices: [{ options: ["Public", "Invite code"] }],
-    note: "Public events are listed in Discover. Private ones open only with the code.",
+    note: "Private events open only with the code.",
   },
   {
     key: "join",
     icon: <DoorIcon />,
     label: "Who gets in",
     choices: [{ options: ["Auto approve", "Manual approval"] }],
-    note: "With manual approval, the host accepts or declines each request.",
+    note: "Manual: the host approves each request.",
   },
   {
     key: "address",
@@ -82,7 +82,7 @@ const settings: Setting[] = [
       { name: "When", options: ["Visible now", "Reveal later"] },
       { name: "To whom", options: ["Going only", "All viewers"] },
     ],
-    note: "Later hides it until a set time, like 2 hours before. All viewers works on public events only.",
+    note: "Later hides it until a set time. All viewers: public events only.",
   },
   {
     key: "guests",
@@ -92,7 +92,7 @@ const settings: Setting[] = [
       { name: "Names", options: ["Shown", "Hidden"] },
       { name: "Photos", options: ["Shown", "Hidden"] },
     ],
-    note: "Only going guests see the list, and only when names and photos are both shown.",
+    note: "Only going guests see it, and only if both are shown.",
   },
 ];
 
@@ -106,19 +106,47 @@ const flow = [
 export function GthrzHow() {
   return (
     <section id="how" className="gzp-section gzh" aria-labelledby="how-title">
+      {/* Phones: heading, the two screens, then the settings. Wide: the
+          screens stay beside the settings. */}
       <div className="gzh-grid">
-        <div className="gzh-text">
-          <Reveal>
-            <p className="gzp-kicker">How it works</p>
-            <h2 id="how-title" className="gzp-h2">
-              The host decides who sees what.
-            </h2>
-            <p className="gzp-intro">
-              Every event carries four privacy settings, chosen by the host.
-              The address is just one of them.
-            </p>
-          </Reveal>
+      <Reveal className="gzh-head">
+          <p className="gzp-kicker">How it works</p>
+          <h2 id="how-title" className="gzp-h2">
+            The host decides who sees what.
+          </h2>
+          <p className="gzp-intro">
+            Every event carries four privacy settings, chosen by the host.
+            The address is just one of them.
+          </p>
+        </Reveal>
 
+        <Reveal className="gzh-stage">
+          <figure className="gzh-phone gzh-phone-host">
+            <GthrzImg
+              shot={gthrzShots.privacy}
+              sizes="(min-width: 900px) 300px, 45vw"
+            />
+            <figcaption>
+              <span className="gzh-dot" aria-hidden="true" />
+              The host sets it
+            </figcaption>
+          </figure>
+          <figure className="gzh-phone gzh-phone-guest">
+            <GthrzImg
+              shot={{
+                ...gthrzShots.details,
+                alt: "A guest’s view of the event: Location revealed 2h before, with guest approval on.",
+              }}
+              sizes="(min-width: 900px) 260px, 45vw"
+            />
+            <figcaption>
+              <span className="gzh-dot" aria-hidden="true" />
+              A guest sees this
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        <div className="gzh-list">
           <ul className="gzh-settings">
             {settings.map((s, i) => (
               <li key={s.key} className="gzh-setting" data-kind={s.key}>
@@ -160,32 +188,6 @@ export function GthrzHow() {
             </p>
           </Reveal>
         </div>
-
-        <Reveal className="gzh-stage">
-          <figure className="gzh-phone gzh-phone-host">
-            <GthrzImg
-              shot={gthrzShots.privacy}
-              sizes="(min-width: 900px) 300px, 45vw"
-            />
-            <figcaption>
-              <span className="gzh-dot" aria-hidden="true" />
-              The host sets it
-            </figcaption>
-          </figure>
-          <figure className="gzh-phone gzh-phone-guest">
-            <GthrzImg
-              shot={{
-                ...gthrzShots.details,
-                alt: "A guest’s view of the event: Location revealed 2h before, with guest approval on.",
-              }}
-              sizes="(min-width: 900px) 260px, 45vw"
-            />
-            <figcaption>
-              <span className="gzh-dot" aria-hidden="true" />
-              A guest sees this
-            </figcaption>
-          </figure>
-        </Reveal>
       </div>
 
       <Reveal className="gzh-flow-wrap">

@@ -3,15 +3,26 @@
    header (.gzp-section, .gzp-kicker, .gzp-h2, .gzp-intro) come from gthrz.css.
    Violet marks the host's choices, amber the address, green what is enforced. */
 
+/* Phones: heading, the two screens, then the settings they show. */
 .gzp .gzh-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.5rem, 5vw, 4.5rem);
+  grid-template-areas: "head" "stage" "list";
+  gap: 2rem;
 }
 
+.gzp .gzh-head { grid-area: head; }
+.gzp .gzh-stage { grid-area: stage; }
+.gzp .gzh-list { grid-area: list; min-width: 0; }
+
+/* Wide: heading and settings on the left, the screens held beside them. */
 @media (min-width: 900px) {
   .gzp .gzh-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "head stage" "list stage";
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    row-gap: 0;
     align-items: start;
   }
 }
@@ -19,7 +30,7 @@
 /* ---------- The four settings ---------- */
 
 .gzp .gzh-settings {
-  margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--gzp-line);
@@ -180,6 +191,25 @@
   background: var(--gzp-violet);
 }
 
+@media (min-width: 900px) {
+  .gzp .gzh-settings {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+  }
+}
+
+/* Phones: a tighter frame so both screens and their labels fit one view. */
+@media (max-width: 899px) {
+  .gzp .gzh-stage {
+    gap: 0.75rem;
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  .gzp .gzh-phone figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+  }
+}
+
 /* Wide screens: the host's screen in front, the guest's view a step behind. */
 @media (min-width: 900px) {
   .gzp .gzh-stage {
@@ -266,16 +296,11 @@
   color: #fff;
 }
 
-/* Phones: a short vertical line joins the steps. */
+/* Phones: the hero and the try-it already tell this order, so the
+   summary row is left to wide screens and the page stays short. */
 @media (max-width: 899px) {
-  .gzp .gzh-flow-step:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 1.95rem;
-    left: calc(0.875rem - 0.5px);
-    width: 1px;
-    height: calc(100% - 1.4rem);
-    background: var(--gzp-line-2);
+  .gzp .gzh-flow-wrap {
+    display: none;
   }
 }
 

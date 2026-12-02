@@ -115,6 +115,16 @@ export function ruleLine(settings: DemoSettings) {
   return `${who} the exact address ${when}.`;
 }
 
+/**
+ * The pinned bar on phones has room for one line under the steps: the fixed
+ * rule, or this when the rule doesn't cover what just happened (a decline).
+ * With "All viewers" on, the rule itself already says anyone gets the address.
+ */
+export function phoneWhy(status: RsvpStatus, settings: DemoSettings): string | null {
+  if (status === "declined" && !approvalNotNeeded(settings)) return "You declined Sara: her phone shows only the area.";
+  return null;
+}
+
 export type GuestView =
   | { kind: "hidden-event" }
   | {

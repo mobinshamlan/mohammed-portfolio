@@ -1437,10 +1437,6 @@ export function GthrzPlanner() {
                 </li>
               ))}
             </ol>
-            <p className="gzp-pl-tech">
-              Built with OpenAI (gpt-5-mini), called through a Supabase
-              function.
-            </p>
           </div>
         </div>
       </div>

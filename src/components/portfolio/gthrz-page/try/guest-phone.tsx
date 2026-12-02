@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { demoEvent, revealAt, type ClockStop, type DemoSettings, type GuestView, type RsvpStatus } from "@/lib/gthrz-demo";
 import { publicUrl } from "@/lib/site";
 import { IPhone } from "../../proof/iphone";
@@ -145,6 +145,12 @@ function Screen({
               </span>
             </span>
           </p>
+          {/* The unlock: the logo's violet gate bar slides back and two doors swing open onto the amber address. */}
+          <span className="gzt-gate" aria-hidden="true">
+            <span className="gzt-door" data-side="l" />
+            <span className="gzt-door" data-side="r" />
+            <span className="gzt-bolt" />
+          </span>
         </div>
         <div className="gzt-screen-guests">
           <p className="gzt-screen-label">Guests</p>
@@ -191,8 +197,22 @@ export function GuestPhone({
   stop: ClockStop;
 }) {
   const state = addressState(view);
+  // The gate opens once per unlock: `fresh` is on for the moment the address opens, so
+  // showing the phone again later (the tabs on phones) lands on the open card at once.
+  const open = state === "shown";
+  const [wasOpen, setWasOpen] = useState(open);
+  const [fresh, setFresh] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    setFresh(open);
+  }
+  useEffect(() => {
+    if (!fresh) return;
+    const id = window.setTimeout(() => setFresh(false), 1800);
+    return () => window.clearTimeout(id);
+  }, [fresh]);
   return (
-    <div className="gzt-phone" id={id} data-who={id.replace("gzt-", "")} data-state={state}>
+    <div className="gzt-phone" id={id} data-who={id.replace("gzt-", "")} data-state={state} data-fresh={fresh || undefined}>
       <IPhone
         time={stop.time}
         label={`${possessive} phone`}

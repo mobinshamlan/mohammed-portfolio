@@ -31,7 +31,7 @@ const parts: Part[] = [
   {
     icon: <LockIcon />,
     title: "Address rules",
-    body: "Only the host and approved guests can read it, at the time the host picks. Or anyone, if the host opens a public event to all viewers.",
+    body: "Enforced in the database, not just hidden on screen.",
     detail: (
       <>
         <CheckIcon />9 automated tests check this
@@ -41,13 +41,13 @@ const parts: Part[] = [
   {
     icon: <SparkIcon />,
     title: "AI Smart Planner",
-    body: "One sentence in, suggestions out. The host accepts each one.",
-    detail: "OpenAI gpt-5-mini, called from a Supabase function",
+    body: "One sentence in, suggestions out.",
+    detail: "OpenAI gpt-5-mini via a Supabase function",
   },
   {
     icon: <BellIcon />,
     title: "Live updates",
-    body: "Event pages update live, and push alerts reach the phone.",
+    body: "Live event pages and push alerts.",
     detail: "Supabase Realtime · Expo Notifications",
   },
 ];
@@ -58,12 +58,8 @@ export function GthrzBuilt() {
       <Reveal>
         <p className="gzp-kicker">How it&rsquo;s built</p>
         <h2 id="built-title" className="gzp-h2">
-          The address is locked in the database.
+          Built alone, with Expo and Supabase.
         </h2>
-        <p className="gzp-intro">
-          A React Native app on Supabase, built alone. The database decides who can read the
-          address, so a phone never gets what it isn&rsquo;t allowed to show.
-        </p>
       </Reveal>
 
       <ul className="gzp-built-parts">

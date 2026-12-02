@@ -52,6 +52,11 @@
   --focus: #b9a6ff;
 }
 
+/* Taps act at once, without the double-tap zoom wait. */
+.gzp :is(a, button, label, [role="button"]) {
+  touch-action: manipulation;
+}
+
 .gzp :focus-visible {
   outline: 2px solid var(--gzp-violet-ink);
   outline-offset: 3px;
@@ -222,14 +227,13 @@
 
 /* ---------- Hero ----------
    Copy on the left, the guest's phone on the right with the host's request
-   card resting on its edge, so the two read as one picture. On phones the
-   copy comes first, then the app straight after. */
+   card in the clear space beside it, so the two read as one moment without
+   the card covering the real screen. On phones the copy comes first, then
+   the phone, with the card tucked under its foot. */
 
 .gzp .gzp-hero {
   /* The phone's width; the card and its overhang are sized from it. */
-  --gzp-phone-w: min(17rem, 70vw);
-  --gzp-card-w: min(10.25rem, 41vw);
-  --gzp-card-over: min(5.5rem, 22vw);
+  --gzp-phone-w: min(15rem, 62vw);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "copy" "art" "facts";
@@ -304,11 +308,14 @@
   margin: 0;
 }
 
-/* The phone, pushed right by the card's overhang so the pair stays centred. */
+/* Phones: the phone, then the card overlapping only its bottom bezel. */
 .gzp .gzp-hero-stage {
-  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.gzp .gzp-hero-phone {
   width: var(--gzp-phone-w);
-  margin-left: calc(var(--gzp-card-w) - var(--gzp-card-over));
 }
 
 .gzp .gzp-hero-phone {
@@ -321,20 +328,17 @@
   height: auto;
 }
 
-/* The host's side of the same moment. It rests on the phone's left edge
-   over the cover photo, clear of the title and the "Location revealed" line. */
+/* The host's side of the same moment, kept off the real screen. */
 .gzp .gzp-hero-request {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  top: 31%;
-  left: calc(var(--gzp-card-over) - var(--gzp-card-w));
-  width: var(--gzp-card-w);
-  padding: 0.75rem;
+  width: min(17rem, 100%);
+  margin-top: -1.25rem;
+  padding: 0.75rem 0.85rem;
   border: 1px solid var(--gzp-line-2);
   border-radius: 1rem;
-  background: rgb(34 30 41 / 0.96);
+  background: var(--gzp-raised);
   box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
-  backdrop-filter: blur(10px);
   font-size: 0.8125rem;
 }
 
@@ -348,6 +352,7 @@
   gap: 0.45rem;
   color: var(--gzp-muted);
   font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .gzp .gzp-hero-request-who {
@@ -375,6 +380,8 @@
 
 .gzp .gzp-hero-request-actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.4rem;
   margin-top: 0.7rem;
 }
@@ -415,11 +422,9 @@
    sized to the screen's height so the first screen holds all of it. */
 @media (min-width: 900px) {
   .gzp .gzp-hero {
-    --gzp-phone-w: clamp(16rem, calc(0.478 * (100svh - var(--nav-h) - 9.5rem)), 22rem);
-    --gzp-card-w: 15rem;
-    --gzp-card-over: 4.5rem;
-    grid-template-columns: minmax(0, 35rem) auto;
-    justify-content: start;
+    --gzp-phone-w: min(clamp(15rem, calc(0.478 * (100svh - var(--nav-h) - 9.5rem)), 21rem), 25vw);
+    --gzp-card-w: clamp(12.5rem, 15vw, 14.5rem);
+    grid-template-columns: minmax(0, 35rem) minmax(max-content, 1fr);
     /* The empty rows above and below centre the copy against the phone. */
     grid-template-areas:
       ". art"
@@ -436,8 +441,29 @@
       var(--gzp-ground);
   }
 
-  .gzp .gzp-hero-art { align-self: center; justify-items: start; }
-  .gzp .gzp-hero-art figcaption { justify-self: center; margin-left: calc(var(--gzp-card-w) - var(--gzp-card-over)); }
+  .gzp .gzp-hero-art { align-self: center; justify-items: center; }
+
+  /* The card stands in the open space left of the phone, level with the cover. */
+  .gzp .gzp-hero-stage {
+    grid-template-columns: var(--gzp-card-w) var(--gzp-phone-w);
+    align-items: center;
+    column-gap: 1.25rem;
+  }
+
+  .gzp .gzp-hero-phone { grid-column: 2; grid-row: 1; }
+
+  .gzp .gzp-hero-request {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    width: 100%;
+    /* Level with the cover photo, beside the phone rather than on it. */
+    margin-top: calc(var(--gzp-phone-w) * 0.42);
+    /* Nothing under it here, so no lift: a tone step is enough. */
+    box-shadow: none;
+  }
+
+  .gzp .gzp-hero-art figcaption { justify-self: end; width: var(--gzp-phone-w); }
 
   .gzp .gzp-hero-lead { max-width: 19ch; margin-top: 1.25rem; }
   .gzp .gzp-hero-text { margin-top: 1rem; }
@@ -1459,9 +1485,21 @@
   margin: 0;
 }
 
+/* Phones: two across, so the four parts read as one block. */
 @media (max-width: 599px) {
+  .gzp .gzp-built-parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+
   .gzp .gzp-built-part {
     padding: 1rem 0 1.15rem;
+  }
+
+  .gzp .gzp-built-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 }
 
@@ -1477,10 +1515,24 @@
   }
 }
 
-@media (min-width: 600px) and (max-width: 899px) {
+/* Below desktop: three across, so all six screens fit about one view.
+   Each opens full size. */
+@media (max-width: 899px) {
   .gzp .gzp-gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
     max-width: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .gzp .gzp-gallery .vb-gallery-label {
+    padding-inline: 0;
+    font-size: 0.875rem;
+  }
+
+  .gzp .gzp-gallery .vb-gallery-label svg {
+    display: none;
   }
 }
 
