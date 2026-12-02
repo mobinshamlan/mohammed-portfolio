@@ -9,6 +9,7 @@ import { GthrzFooter, GthrzNav } from "@/components/portfolio/gthrz-page/nav";
 import { MotionRoot } from "@/components/portfolio/reveal";
 import "./gthrz.css";
 import "./planner.css";
+import "./try.css";
 
 const description =
   "Gthrz, a React Native app for hosting gatherings: guests ask to join, and the host decides who sees the address and when. Try the host's side on sample data.";
