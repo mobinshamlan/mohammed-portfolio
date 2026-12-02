@@ -1070,13 +1070,21 @@
   text-decoration-thickness: 2px;
 }
 
+/* Source links: a full-height tap area without changing the line's look. */
+.gzp .gzp-ext {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding-block: 0.6rem;
+  line-height: 1.5;
+}
+
 /* ---------- How it works ---------- */
 
+/* Four steps, each a real screen with a number, a title and one line. */
 .gzp .gzp-steps {
-  position: relative;
   display: grid;
   gap: 2.5rem 1.5rem;
-  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1091,59 +1099,35 @@
   .gzp .gzp-steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-
-  /* The gate line: one violet thread through the four steps, at the step numbers. */
-  .gzp .gzp-steps::before {
-    content: "";
-    position: absolute;
-    top: var(--gzp-thread-top, 0);
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gzp-line-2) 8%, var(--gzp-line-2) 92%, transparent);
-  }
 }
 
 .gzp .gzp-step-art {
   display: grid;
-  justify-items: center;
-  align-content: end;
-  gap: 0.6rem;
-  height: clamp(20rem, 30vw, 27rem);
+  place-items: center;
+  height: clamp(19rem, 26vw, 24rem);
   margin: 0 0 1.25rem;
-  padding: 1rem 1rem 0.9rem;
+  padding: 1.25rem 1rem;
   border: 1px solid var(--gzp-line);
   border-radius: 1.25rem;
   background:
-    radial-gradient(18rem 12rem at 50% 30%, rgb(139 108 240 / 0.12), transparent 70%),
+    radial-gradient(16rem 12rem at 50% 35%, rgb(139 108 240 / 0.12), transparent 70%),
     var(--gzp-ground-2);
   overflow: hidden;
-}
-
-.gzp .gzp-step[data-actor="guest"] .gzp-step-art {
-  background:
-    radial-gradient(18rem 12rem at 50% 30%, rgb(240 180 90 / 0.08), transparent 70%),
-    var(--gzp-ground-2);
 }
 
 .gzp .gzp-step-art img {
   width: auto;
   max-width: 100%;
-  height: calc(100% - 2.2rem);
-  object-fit: contain;
+  height: 100%;
   min-height: 0;
-}
-
-.gzp .gzp-step-art figcaption {
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-  text-align: center;
+  object-fit: contain;
 }
 
 .gzp .gzp-step-actor {
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  margin: 0;
   color: var(--gzp-muted);
   font-size: var(--step-small);
 }
@@ -1160,15 +1144,6 @@
   font-weight: 500;
 }
 
-.gzp .gzp-step[data-actor="host"] .gzp-step-num {
-  background: var(--gzp-violet-fill);
-  color: #fff;
-}
-
-.gzp .gzp-step[data-actor="host"] .gzp-step-actor {
-  color: var(--gzp-violet-ink);
-}
-
 .gzp .gzp-step-title {
   margin: 0.6rem 0 0;
   font-family: var(--display);
@@ -1177,124 +1152,129 @@
   line-height: 1.2;
 }
 
-/* The request card drawn for step 3. */
-.gzp .gzp-how-card {
-  display: grid;
-  gap: 0.5rem;
-  align-self: center;
-  width: min(100%, 16rem);
-  margin-block: auto;
-  padding: 0.85rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 1rem;
-  background: var(--gzp-raised);
-  font-size: 0.85rem;
-}
-
-.gzp .gzp-how-card-head {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 0 0.2rem;
+.gzp .gzp-step-body {
+  max-width: 30ch;
+  margin: 0.4rem 0 0;
   color: var(--gzp-muted);
-  font-size: 0.8rem;
+  font-size: var(--step-small);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-.gzp .gzp-how-card-row {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.35rem 0.6rem;
-  align-items: center;
-  padding: 0.55rem;
-  border-radius: 0.7rem;
-  background: var(--gzp-raised-2);
+/* Phones: one row per step, the screen beside its words. */
+@media (max-width: 699px) {
+  .gzp .gzp-steps {
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .gzp .gzp-step-in {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .gzp .gzp-step-art {
+    height: 12rem;
+    margin: 0;
+    padding: 0.6rem 0.4rem;
+    border-radius: 1rem;
+  }
+
+  .gzp .gzp-step-title {
+    margin-top: 0.45rem;
+    font-size: 1.1rem;
+  }
 }
 
-.gzp .gzp-how-card-row .gzp-avatar {
-  width: 1.9rem;
-  height: 1.9rem;
-  font-size: 0.8rem;
-}
-
-.gzp .gzp-how-card-name {
-  display: grid;
-  line-height: 1.25;
-}
-
-.gzp .gzp-how-card-name small {
-  color: var(--gzp-muted);
-  font-size: 0.75rem;
-}
-
-.gzp .gzp-how-card-name small[data-state="going"] {
-  color: var(--gzp-ok);
-}
-
-.gzp .gzp-how-card-actions {
-  grid-column: 2;
-  display: flex;
-  gap: 0.35rem;
-}
-
-.gzp .gzp-how-card-actions .gzp-pill {
-  font-size: 0.6875rem;
-}
-
-/* Who can read the address: a table drawn as lanes over time. */
+/* Who can read the address: a small table with a lock or a pin in each cell. */
 .gzp .gzp-lanes-wrap {
-  margin-top: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .gzp .gzp-lanes {
   margin: 0;
-  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--gzp-line);
   border-radius: 1.25rem;
   background: var(--gzp-ground-2);
 }
 
 .gzp .gzp-lanes-title {
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.75rem;
   font-family: var(--display);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
+.gzp .gzp-lanes-sub {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--gzp-muted);
+  font-family: var(--text);
+  font-size: var(--step-small);
+  font-weight: 400;
+}
+
+/* Wide screens: the title on the left, the table on the right. */
+@media (min-width: 900px) {
+  .gzp .gzp-lanes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .gzp .gzp-lanes-title {
+    margin: 0;
+    padding-top: 0.2rem;
+    font-size: 1.4rem;
+  }
+}
+
 .gzp .gzp-lanes table {
   width: 100%;
   border-collapse: separate;
-  border-spacing: 0.35rem 0.45rem;
-  margin: 0 -0.35rem;
+  border-spacing: 0.3rem 0.35rem;
+  margin: 0 -0.3rem;
   font-size: var(--step-small);
   table-layout: fixed;
 }
 
 .gzp .gzp-lanes thead th {
-  padding: 0 0.2rem 0.3rem;
-  color: var(--gzp-faint);
+  padding: 0 0.2rem 0.15rem;
+  color: var(--gzp-muted);
   font-size: 0.8125rem;
   font-weight: 400;
   text-align: left;
 }
 
 .gzp .gzp-lanes thead th:first-child {
-  width: 30%;
+  width: 36%;
 }
 
 .gzp .gzp-lanes tbody th {
-  padding-right: 0.5rem;
+  padding-right: 0.4rem;
   font-weight: 500;
   text-align: left;
   line-height: 1.3;
 }
 
 .gzp .gzp-lanes td {
-  padding: 0.6rem 0.75rem;
+  padding: 0.5rem 0.65rem;
   border-radius: 0.6rem;
   background: rgb(243 238 230 / 0.05);
-  color: var(--gzp-faint);
+  color: var(--gzp-muted);
   line-height: 1.3;
+  white-space: nowrap;
+}
+
+.gzp .gzp-lanes td .gzp-icon {
+  display: inline-block;
+  margin-right: 0.4rem;
+  vertical-align: -0.15em;
 }
 
 .gzp .gzp-lanes td[data-on] {
@@ -1305,50 +1285,27 @@
 }
 
 .gzp .gzp-lanes-note {
-  max-width: 70ch;
-  margin: 0.9rem 0 0;
+  margin: 0.6rem 0 0;
   color: var(--gzp-faint);
   font-size: 0.8125rem;
 }
 
-@media (max-width: 599px) {
-  .gzp .gzp-lanes table,
-  .gzp .gzp-lanes tbody,
-  .gzp .gzp-lanes tr {
-    display: block;
-    margin: 0;
+@media (max-width: 449px) {
+  .gzp .gzp-lanes table {
+    font-size: 0.8125rem;
   }
 
-  .gzp .gzp-lanes thead {
-    display: none;
-  }
-
-  .gzp .gzp-lanes tr {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.35rem;
-    padding: 0.75rem 0;
-    border-top: 1px solid var(--gzp-line);
-  }
-
-  .gzp .gzp-lanes tbody th {
-    grid-column: 1 / -1;
+  .gzp .gzp-lanes thead th:first-child {
+    width: 34%;
   }
 
   .gzp .gzp-lanes td {
-    display: block;
+    padding: 0.45rem 0.5rem;
   }
 
-  .gzp .gzp-lanes td::before {
-    display: block;
-    margin-bottom: 0.15rem;
-    color: var(--gzp-faint);
-    font-size: 0.7rem;
-    font-weight: 400;
+  .gzp .gzp-lanes td .gzp-icon {
+    margin-right: 0.3rem;
   }
-
-  .gzp .gzp-lanes td:nth-of-type(1)::before { content: "Until 8 PM"; }
-  .gzp .gzp-lanes td:nth-of-type(2)::before { content: "From 8 PM"; }
 }
 
 /* ---------- How it's built ---------- */
@@ -1357,288 +1314,114 @@
   background: var(--gzp-ground-2);
 }
 
-.gzp .gzp-built-grid {
+/* Four plain tiles: an icon, a title, one line, and the tool in small type. */
+.gzp .gzp-built-parts {
   display: grid;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (min-width: 1000px) {
-  .gzp .gzp-built-grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    grid-template-rows: auto 1fr;
-    align-items: start;
-  }
-
-  .gzp .gzp-built-grid > .gzp-rule {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-}
-
-@media (max-width: 999px) {
-  .gzp .gzp-built-grid > .gzp-gaps {
-    order: 1;
-  }
-}
-
-.gzp .gzp-arch {
+.gzp .gzp-built-parts > li {
   display: grid;
-  justify-items: stretch;
-  margin: 0;
 }
 
-.gzp .gzp-arch-app,
-.gzp .gzp-arch-backend {
-  padding: 1.1rem 1.2rem;
-  border: 1px solid var(--gzp-line-2);
+.gzp .gzp-built-part {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--gzp-line);
   border-radius: 1.1rem;
   background: var(--gzp-raised);
 }
 
-.gzp .gzp-arch-app {
-  display: grid;
-  gap: 0.15rem;
-  justify-self: center;
-  width: min(100%, 20rem);
-  text-align: center;
+.gzp .gzp-built-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.35rem;
+  border-radius: 0.75rem;
+  background: var(--gzp-raised-2);
+  color: var(--gzp-ink);
+  font-size: 1.25rem;
 }
 
-.gzp .gzp-arch strong {
+.gzp .gzp-built-title {
+  margin: 0;
   font-family: var(--display);
   font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-.gzp .gzp-arch-app span {
+.gzp .gzp-built-body {
+  margin: 0;
   color: var(--gzp-muted);
-  font-size: 0.875rem;
+  font-size: var(--step-small);
+  line-height: 1.5;
 }
 
-.gzp .gzp-arch-link {
-  justify-self: center;
-  width: 2px;
-  height: 2.25rem;
-  background: linear-gradient(var(--gzp-violet), var(--gzp-line-2));
-}
-
-.gzp .gzp-arch-backend ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
-  gap: 0.4rem;
-  margin: 0.7rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gzp .gzp-arch-backend li {
-  display: grid;
-  gap: 0.05rem;
-  padding: 0.5rem 0.7rem;
-  border-radius: 0.6rem;
-  background: var(--gzp-raised-2);
+.gzp .gzp-built-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--gzp-line);
+  color: var(--gzp-muted);
   font-size: 0.8125rem;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-/* Row-level security is the heart of it: first, and full width. */
-.gzp .gzp-arch-backend li:nth-child(2) {
-  grid-column: 1 / -1;
-  order: -1;
-  box-shadow: inset 3px 0 0 var(--gzp-violet);
+.gzp .gzp-built-detail .gzp-icon {
+  color: var(--gzp-ok);
 }
 
-/* Phones: one slim row per service, name and detail side by side. */
+.gzp .gzp-built-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  margin-top: 1.25rem;
+  color: var(--gzp-muted);
+  font-size: var(--step-small);
+}
+
+.gzp .gzp-built-foot p {
+  margin: 0;
+}
+
+.gzp .gzp-built-foot .gzp-built-gaps {
+  flex-basis: 100%;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
 @media (max-width: 599px) {
-  .gzp .gzp-arch-app,
-  .gzp .gzp-arch-backend {
-    padding: 0.85rem 0.9rem;
+  .gzp .gzp-built-parts {
+    gap: 0.75rem;
   }
 
-  .gzp .gzp-arch-link {
-    height: 1.25rem;
-  }
-
-  .gzp .gzp-arch-backend ul {
-    gap: 0;
-    border-radius: 0.6rem;
-    background: var(--gzp-raised-2);
-    overflow: hidden;
-  }
-
-  .gzp .gzp-arch-backend li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 0.5rem;
-    padding: 0.45rem 0.7rem;
-    border-radius: 0;
-    background: none;
-  }
-
-  /* Postgres is drawn first (order: -1), so every other row gets a rule. */
-  .gzp .gzp-arch-backend li:not(:nth-child(2)) {
-    border-top: 1px solid var(--gzp-line);
-  }
-
-  .gzp .gzp-arch-backend li span {
-    font-size: 0.75rem;
-  }
-
-  .gzp .gzp-built-grid {
-    gap: 1.75rem;
-    margin-top: 1.75rem;
-  }
-
-  .gzp .gzp-rule {
-    gap: 0.7rem;
-  }
-
-  .gzp .gzp-rule-note {
-    margin-bottom: 0.25rem;
-  }
-
-  .gzp .gzp-gaps {
+  .gzp .gzp-built-part {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 0.3rem 0.9rem;
     padding: 1rem;
   }
-}
 
-.gzp .gzp-arch-backend b {
-  font-weight: 500;
-}
-
-.gzp .gzp-arch-backend li span {
-  color: var(--gzp-muted);
-}
-
-.gzp .gzp-rule {
-  display: grid;
-  gap: 0.9rem;
-  min-width: 0;
-}
-
-.gzp .gzp-code {
-  margin: 0;
-  padding: 1.1rem 1.2rem;
-  border: 1px solid var(--gzp-line);
-  border-radius: 1rem;
-  background: #0d0c10;
-  color: var(--gzp-ink);
-  font-size: 0.8125rem;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  line-height: 1.65;
-  overflow-x: auto;
-  white-space: pre;
-}
-
-/* Phones: smaller type, and a violet edge that shows there is more to the
-   right; it scrolls away once the reader reaches the end. */
-@media (max-width: 699px) {
-  .gzp .gzp-code {
-    padding: 0.9rem;
-    font-size: 0.6875rem;
-    background:
-      linear-gradient(to left, #0d0c10 40%, rgb(13 12 16 / 0)) right center / 2.5rem 100% no-repeat local,
-      linear-gradient(to left, rgb(185 166 255 / 0.28), rgb(185 166 255 / 0)) right center / 1.5rem 100% no-repeat scroll,
-      #0d0c10;
+  .gzp .gzp-built-icon {
+    grid-row: 1 / span 3;
+    margin: 0;
   }
-}
 
-.gzp .gzp-code-c {
-  color: var(--gzp-faint);
-}
-
-.gzp .gzp-code-k {
-  color: var(--gzp-violet-ink);
-}
-
-.gzp .gzp-rule-note {
-  margin: 0 0 0.75rem;
-  color: var(--gzp-muted);
-  font-size: var(--step-small);
-}
-
-.gzp .gzp-checks,
-.gzp .gzp-gaps ul {
-  display: grid;
-  gap: 0.45rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--step-small);
-}
-
-.gzp .gzp-checks li,
-.gzp .gzp-gaps li {
-  position: relative;
-  padding-left: 1.6rem;
-  line-height: 1.45;
-}
-
-.gzp .gzp-checks {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 0.45rem 1.5rem;
-}
-
-.gzp .gzp-checks li::before {
-  content: "";
-  position: absolute;
-  left: 0.15rem;
-  top: 0.3em;
-  width: 0.55rem;
-  height: 0.9rem;
-  border: solid var(--gzp-ok);
-  border-width: 0 2px 2px 0;
-  rotate: 40deg;
-}
-
-.gzp .gzp-checks-more {
-  margin: 0.25rem 0 0.75rem;
-}
-
-.gzp .gzp-checks-more summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--gzp-violet-ink);
-  font-size: var(--step-small);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.gzp .gzp-checks-more summary:hover {
-  text-decoration-thickness: 2px;
-}
-
-.gzp .gzp-checks-more summary:focus-visible {
-  outline: 2px solid var(--gzp-violet-ink);
-  outline-offset: 2px;
-  border-radius: 0.3rem;
-}
-
-.gzp .gzp-checks-more[open] summary {
-  margin-bottom: 0.25rem;
-}
-
-.gzp .gzp-gaps {
-  padding: 1.2rem 1.3rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 1.1rem;
-}
-
-.gzp .gzp-gaps ul {
-  margin-top: 0.75rem;
-  color: var(--gzp-muted);
-}
-
-.gzp .gzp-gaps li::before {
-  content: "";
-  position: absolute;
-  left: 0.2rem;
-  top: 0.65em;
-  width: 0.7rem;
-  height: 2px;
-  background: var(--gzp-faint);
+  .gzp .gzp-built-detail {
+    padding-top: 0.5rem;
+  }
 }
 
 /* ---------- Screens and my part ---------- */
@@ -1660,67 +1443,9 @@
   }
 }
 
-/* Phones: each step puts its picture beside its words, and the try-it's
-   requests stay compact so the guest's phone is close below them. */
+/* Phones: the try-it's requests stay compact so the guest's phone is close
+   below them. */
 @media (max-width: 699px) {
-  .gzp .gzp-step > .vb-reveal {
-    display: grid;
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    gap: 0 1rem;
-  }
-
-  .gzp .gzp-step-art {
-    grid-row: 1 / span 3;
-    height: auto;
-    margin: 0;
-    padding: 0.6rem 0.5rem;
-    align-content: start;
-  }
-
-  .gzp .gzp-step-art img {
-    width: 100%;
-    height: auto;
-  }
-
-  .gzp .gzp-step-art figcaption {
-    font-size: 0.6875rem;
-    line-height: 1.3;
-  }
-
-  .gzp .gzp-how-card {
-    padding: 0.45rem;
-    font-size: 0.7rem;
-  }
-
-  .gzp .gzp-how-card-head,
-  .gzp .gzp-how-card-actions {
-    display: none;
-  }
-
-  .gzp .gzp-how-card-row {
-    padding: 0.35rem;
-    gap: 0.4rem;
-  }
-
-  .gzp .gzp-how-card-row .gzp-avatar {
-    width: 1.4rem;
-    height: 1.4rem;
-    font-size: 0.65rem;
-  }
-
-  .gzp .gzp-how-card-name small {
-    font-size: 0.625rem;
-  }
-
-  .gzp .gzp-step-title {
-    margin-top: 0.35rem;
-  }
-
-  .gzp .gzp-steps {
-    gap: 2rem;
-  }
-
   .gzp .gzp-request-list li {
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
@@ -1856,34 +1581,11 @@
   color: var(--gzp-faint);
 }
 
-/* The address table, drawn with a lock or a pin in each cell. */
-.gzp .gzp-lanes td {
-  white-space: nowrap;
-}
-
-.gzp .gzp-lanes td .gzp-icon {
-  margin-right: 0.4rem;
-  vertical-align: -0.15em;
-}
-
-.gzp .gzp-lanes-setup {
-  display: block;
-  margin-top: 0.3rem;
-  color: var(--gzp-faint);
-  font-family: var(--text);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
 /* Phones: the address check sits right under the requests, before the clock. */
 @media (max-width: 699px) {
   .gzp .gzp-viewer .gzp-why {
     order: -1;
   }
-}
-
-.gzp .gzp-lanes td .gzp-icon {
-  display: inline-block;
 }
 
 /* ---------- Gthrz header ---------- */
@@ -2151,39 +1853,14 @@
   }
 }
 
-/* Source links: a full-height tap area without changing the line's look. */
-.gzp .gzp-ext {
-  display: inline-block;
-  min-height: 2.75rem;
-  padding-block: 0.6rem;
-  line-height: 1.5;
-}
-
-/* Phones: the four steps as a two-by-two grid of pictures, each with its
-   number and title underneath. */
+/* Phones: two facts are enough on the first screen ("Built with" and the
+   app-store status are repeated in "What's inside"), so the app shows sooner. */
 @media (max-width: 699px) {
-  .gzp .gzp-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 0.75rem;
+  .gzp .gzp-hero-facts > div:nth-child(n + 3) {
+    display: none;
   }
 
-  .gzp .gzp-step > .vb-reveal {
-    display: block;
-  }
-
-  .gzp .gzp-step-art {
-    aspect-ratio: 0.62;
-    margin-bottom: 0.6rem;
-    align-content: center;
-  }
-
-  .gzp .gzp-step-art img {
-    width: auto;
-    height: auto;
-    max-height: calc(100% - 1.6rem);
-  }
-
-  .gzp .gzp-step-title {
-    font-size: 1.05rem;
+  .gzp .gzp-hero {
+    gap: 1.1rem;
   }
 }

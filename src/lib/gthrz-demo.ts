@@ -1,6 +1,7 @@
 /**
- * The Gthrz try-it on its project page: a made-up event, three made-up
- * guests, and the same visibility rules the app and its database apply.
+ * The Gthrz try-it on its project page: a made-up event, one made-up guest
+ * (Sara) and a stranger browsing Discover, with the same visibility rules
+ * the app and its database apply.
  *
  * - Exact address: the host always; otherwise the viewer must be allowed
  *   (going, or "All viewers" on a public event) and the reveal time must have
@@ -21,15 +22,6 @@ export type DemoSettings = {
   photos: boolean;
 };
 
-export type DemoGuest = {
-  id: string;
-  name: string;
-  initial: string;
-  tone: string;
-  /** How they found the event. */
-  via: "discover" | "code";
-};
-
 export const demoEvent = {
   title: "Pizza Night",
   when: "Gathering · SEP 5 · 10:00 PM",
@@ -38,6 +30,9 @@ export const demoEvent = {
   /** Already going before the demo starts, so the count reads like a real event. */
   alreadyGoing: 4,
   code: "K7MPQ4",
+  /** The place name stays on the event for everyone; only the street address and pin are locked. */
+  place: "Al-Yasmin, Riyadh",
+  street: "18 Sample St",
   address: "18 Sample St, Al-Yasmin, Riyadh",
   /** Sample coordinates in north Riyadh, as get_event_exact_location() returns them. */
   lat: 24.82,
@@ -45,11 +40,7 @@ export const demoEvent = {
   about: "A simple pizza night at home with friends. We’ll order a few pizzas and put a film on.",
 } as const;
 
-export const demoGuests: DemoGuest[] = [
-  { id: "sara", name: "Sara", initial: "S", tone: "2", via: "discover" },
-  { id: "omar", name: "Omar", initial: "O", tone: "3", via: "code" },
-  { id: "lina", name: "Lina", initial: "L", tone: "4", via: "discover" },
-];
+export const guestName = "Sara";
 
 export const defaultSettings: DemoSettings = {
   visibility: "public",
@@ -61,13 +52,26 @@ export const defaultSettings: DemoSettings = {
 
 /** The demo clock: hours before the event starts at 10:00 PM on Sep 5. No weekdays, so no year is implied. */
 export const clockStops = [
-  { hours: 72, date: "Sep 2", label: "Sep 2, 10:00 PM", time: "10:00", note: "3 days before" },
-  { hours: 24, date: "Sep 4", label: "Sep 4, 10:00 PM", time: "10:00", note: "1 day before" },
-  { hours: 5, date: "Sep 5", label: "Sep 5, 5:00 PM", time: "5:00", note: "5 hours before" },
-  { hours: 2, date: "Sep 5", label: "Sep 5, 8:00 PM", time: "8:00", note: "2 hours before" },
-  { hours: 1, date: "Sep 5", label: "Sep 5, 9:00 PM", time: "9:00", note: "1 hour before" },
-  { hours: 0, date: "Sep 5", label: "Sep 5, 10:00 PM", time: "10:00", note: "Event starts" },
+  { hours: 72, date: "Sep 2", time: "10:00", note: "3 days before", short: "3 days" },
+  { hours: 24, date: "Sep 4", time: "10:00", note: "1 day before", short: "1 day" },
+  { hours: 5, date: "Sep 5", time: "5:00", note: "5 hours before", short: "5h" },
+  { hours: 2, date: "Sep 5", time: "8:00", note: "2 hours before", short: "2h" },
+  { hours: 1, date: "Sep 5", time: "9:00", note: "1 hour before", short: "1h" },
+  { hours: 0, date: "Sep 5", time: "10:00", note: "the event starts", short: "Start" },
 ] as const;
+
+export type ClockStop = (typeof clockStops)[number];
+
+/** The clock stop where the address opens for a given reveal setting. */
+export function revealStop(reveal: Reveal): number {
+  if (reveal === "now") return 0;
+  return clockStops.findIndex((stop) => stop.hours === reveal);
+}
+
+/** "Sep 5, 8:00 PM" for a stop. */
+export function stopLabel(stop: ClockStop) {
+  return `${stop.date}, ${stop.time} PM`;
+}
 
 export const revealOptions: { value: Reveal; label: string }[] = [
   { value: "now", label: "Visible now" },
@@ -83,20 +87,10 @@ export function revealLabel(reveal: Reveal) {
   return reveal === 24 ? "1 day before" : `${reveal}h before`;
 }
 
-/** When the address opens up, as a clock time before the demo event. */
-export function revealClock(reveal: Reveal) {
-  if (reveal === "now") return "as soon as they can see it";
-  if (reveal === 24) return "at 10:00 PM on Sep 4";
-  return `at ${10 - reveal}:00 PM on Sep 5`;
-}
-
-/**
- * The reveal moment as a short clock label, e.g. "8 PM". Same-day times drop
- * the date (the clock already shows "Sep 5"); the day-before time keeps it.
- */
-export function revealShort(reveal: Reveal) {
+/** The reveal moment as a clock time, e.g. "8 PM" or "10 PM on Sep 4". */
+export function revealTime(reveal: Reveal) {
   if (reveal === "now") return "now";
-  if (reveal === 24) return "10 PM Sep 4";
+  if (reveal === 24) return "10 PM on Sep 4";
   return `${10 - reveal} PM`;
 }
 
@@ -136,4 +130,49 @@ export function guestView(
           ? "declined"
           : "request";
   return { kind: "event", address, guestList, action, going };
+}
+
+/** The story's three beats: approve, let time pass, the address unlocks. */
+export type Beat = 1 | 2 | 3;
+
+export function storyBeat(status: RsvpStatus, settings: DemoSettings, hoursBefore: number): Beat {
+  if (status !== "going") return 1;
+  const onTime = settings.reveal === "now" || hoursBefore <= settings.reveal;
+  return onTime ? 3 : 2;
+}
+
+/** One plain sentence on what Sara and a stranger see right now. */
+export function explain(
+  status: RsvpStatus,
+  settings: DemoSettings,
+  hoursBefore: number,
+  sara: GuestView,
+  stranger: GuestView,
+): string {
+  const when = settings.reveal === "now" ? "" : ` until ${revealTime(settings.reveal)}, ${revealLabel(settings.reveal)} the start`;
+  const strangerSees =
+    stranger.kind === "hidden-event"
+      ? "A stranger can’t even find the event."
+      : stranger.address === "shown"
+        ? "A stranger sees it too: “All viewers” is on."
+        : "A stranger still sees only the area.";
+
+  if (status === "declined") {
+    return `You declined Sara. Her phone says she can request again, and shows only the area.`;
+  }
+  if (status === "pending") {
+    if (sara.kind === "event" && sara.address === "shown") {
+      return `Sara is still waiting, but “All viewers” is on, so anyone sees the exact address now.`;
+    }
+    return `Sara asked to join. Until you approve her, her phone shows only the area.`;
+  }
+  if (status === "none") {
+    return `Sara hasn’t asked to join yet. ${strangerSees}`;
+  }
+  // Going.
+  if (sara.kind === "event" && sara.address === "later") {
+    return `Sara is going. The exact address stays sealed${when}.`;
+  }
+  const nowLabel = settings.reveal === "now" ? "You share the exact address right away" : `It’s ${revealTime(settings.reveal)}`;
+  return `${nowLabel}: Sara’s phone shows the exact address. ${strangerSees}`;
 }

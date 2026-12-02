@@ -1,79 +1,44 @@
-import type { ReactNode } from "react";
 import { gthrzShots, type GthrzShot } from "@/lib/gthrz";
 import { GthrzImg } from "../gthrz-img";
 import { Reveal } from "../reveal";
-import { GateMark, LockIcon, PinIcon } from "./icons";
+import { LockIcon, PinIcon } from "./icons";
 
 type Step = {
   actor: "Host" | "Guest";
   title: string;
-  shot?: GthrzShot;
-  art?: ReactNode;
-  caption: string;
+  body: string;
+  shot: GthrzShot;
 };
-
-/** The host's request card, drawn with the app's own wording. */
-function RequestCard() {
-  return (
-    <div className="gzp-how-card" aria-hidden="true">
-      <p className="gzp-how-card-head">
-        <GateMark />
-        Requests
-      </p>
-      {[
-        { name: "Sara", tone: "2", state: "pending" },
-        { name: "Omar", tone: "3", state: "going" },
-        { name: "Lina", tone: "4", state: "pending" },
-      ].map((guest) => (
-        <div key={guest.name} className="gzp-how-card-row">
-          <span className="gzp-avatar" data-tone={guest.tone}>
-            {guest.name[0]}
-          </span>
-          <span className="gzp-how-card-name">
-            {guest.name}
-            <small data-state={guest.state}>{guest.state === "going" ? "Going" : "Waiting for approval"}</small>
-          </span>
-          {guest.state === "pending" ? (
-            <span className="gzp-how-card-actions">
-              <span className="gzp-pill" data-tone="violet">Approve</span>
-              <span className="gzp-pill">Decline</span>
-            </span>
-          ) : null}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 const steps: Step[] = [
   {
     actor: "Host",
-    title: "Sets the reveal time",
-    shot: gthrzShots.privacy,
-    caption: "New Event · privacy",
-  },
-  {
-    actor: "Guest",
-    title: "Finds it, asks to join",
-    shot: gthrzShots.discover,
-    caption: "Discover",
+    title: "Creates the event",
+    body: "Title, time, place, cover and a bring list. The AI planner can suggest the rest.",
+    shot: gthrzShots.create,
   },
   {
     actor: "Host",
-    title: "Approves or declines",
-    art: <RequestCard />,
-    caption: "Requests",
+    title: "Picks the privacy",
+    body: "Public or invite code only. When the address appears. Guest names and photos on or off.",
+    shot: gthrzShots.privacy,
+  },
+  {
+    actor: "Guest",
+    title: "Asks to join",
+    body: "Found in Discover or with an invite code. The host approves each guest.",
+    shot: gthrzShots.discover,
   },
   {
     actor: "Guest",
     title: "Gets the address on time",
+    body: "At the time the host chose, with the lineup and the shared bring list.",
     shot: gthrzShots.details,
-    caption: "“Location revealed 2h before”",
   },
 ];
 
-/** Who can read the exact address, across the time before the event. */
-const lanes = [
+/** Who can read the exact address, before and after the reveal time. */
+const rows = [
   { who: "Host", on: [true, true] },
   { who: "Approved guest", on: [false, true] },
   { who: "Waiting guest", on: [false, false] },
@@ -92,7 +57,11 @@ function Cell({ on, star }: { on: boolean; star?: boolean }) {
 
 export function GthrzHow() {
   return (
-    <section id="how" className="gzp-section gzp-how" aria-labelledby="how-title">
+    <section
+      id="how"
+      className="gzp-section gzp-how"
+      aria-labelledby="how-title"
+    >
       <Reveal>
         <p className="gzp-kicker">How it works</p>
         <h2 id="how-title" className="gzp-h2">
@@ -102,21 +71,26 @@ export function GthrzHow() {
 
       <ol className="gzp-steps">
         {steps.map((step, index) => (
-          <li key={step.title} className="gzp-step" data-actor={step.actor.toLowerCase()}>
-            <Reveal delay={index * 0.05}>
-              <figure className="gzp-step-art">
-                {step.shot ? (
-                  <GthrzImg shot={step.shot} sizes="(min-width: 1100px) 220px, (min-width: 700px) 30vw, 40vw" />
-                ) : (
-                  step.art
-                )}
-                <figcaption>{step.caption}</figcaption>
-              </figure>
-              <p className="gzp-step-actor">
-                <span className="gzp-step-num">{index + 1}</span>
-                {step.actor}
-              </p>
-              <h3 className="gzp-step-title">{step.title}</h3>
+          <li
+            key={step.title}
+            className="gzp-step"
+            data-actor={step.actor.toLowerCase()}
+          >
+            <Reveal delay={index * 0.05} className="gzp-step-in">
+              <div className="gzp-step-art">
+                <GthrzImg
+                  shot={step.shot}
+                  sizes="(min-width: 1100px) 200px, (min-width: 700px) 30vw, 30vw"
+                />
+              </div>
+              <div className="gzp-step-text">
+                <p className="gzp-step-actor">
+                  <span className="gzp-step-num">{index + 1}</span>
+                  {step.actor}
+                </p>
+                <h3 className="gzp-step-title">{step.title}</h3>
+                <p className="gzp-step-body">{step.body}</p>
+              </div>
             </Reveal>
           </li>
         ))}
@@ -126,31 +100,36 @@ export function GthrzHow() {
         <figure className="gzp-lanes">
           <figcaption id="lanes-title" className="gzp-lanes-title">
             Who sees the address
-            <span className="gzp-lanes-setup">Approval on · Going only · Event at 10 PM, reveal 2h before</span>
+            <span className="gzp-lanes-sub">
+              Before and after the reveal time the host set.
+            </span>
           </figcaption>
-          <table aria-labelledby="lanes-title">
-            <thead>
-              <tr>
-                <th scope="col">
-                  <span className="vb-sr">Who</span>
-                </th>
-                <th scope="col">Until 8 PM</th>
-                <th scope="col">From 8 PM</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lanes.map((lane) => (
-                <tr key={lane.who}>
-                  <th scope="row">{lane.who}</th>
-                  <Cell on={lane.on[0]} />
-                  <Cell on={lane.on[1]} star={lane.star} />
+          <div className="gzp-lanes-body">
+            <table aria-labelledby="lanes-title">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="vb-sr">Who</span>
+                  </th>
+                  <th scope="col">Before</th>
+                  <th scope="col">After</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="gzp-lanes-note">
-            *Unless the host picks &ldquo;All viewers&rdquo; on a public event.
-          </p>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.who}>
+                    <th scope="row">{row.who}</th>
+                    <Cell on={row.on[0]} />
+                    <Cell on={row.on[1]} star={row.star} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="gzp-lanes-note">
+              *Unless the host picks &ldquo;All viewers&rdquo; on a public
+              event.
+            </p>
+          </div>
         </figure>
       </Reveal>
     </section>

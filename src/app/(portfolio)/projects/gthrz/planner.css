@@ -1,124 +1,48 @@
-/* Smart Planner: three numbered steps. Pick a sentence, generate, then keep
-   or dismiss each suggestion. Before generating, the results side shows a
-   faint preview of the nine rows. */
+/* Smart Planner: pick a sentence, press Draft it, and the New Event form
+   fills with suggestions. Each suggestion is the field itself: tap to use. */
 
 .gzp .gzp-planner {
   background:
-    radial-gradient(44rem 28rem at 20% 40%, rgb(139 108 240 / 0.09), transparent 65%),
+    radial-gradient(44rem 28rem at 70% 55%, rgb(139 108 240 / 0.08), transparent 65%),
     var(--gzp-ground);
 }
 
-.gzp .gzp-planner-head {
-  max-width: 64rem;
+.gzp .gzp-planner .gzp-intro {
+  max-width: 46ch;
 }
 
 .gzp .gzp-pl {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-  margin-top: clamp(2rem, 4vw, 3rem);
-  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  gap: 2rem;
 }
 
-/* Desktop: the sentence, Generate, the draft and the session links stack on
-   the left; the results fill the right. The 1fr row soaks up the results'
-   extra height, so both sides stay even. */
 @media (min-width: 960px) {
   .gzp .gzp-pl {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-      "input output"
-      "draft output"
-      "session output";
-    gap: 1.25rem 2.5rem;
-    align-items: start;
-  }
-
-  .gzp .gzp-pl-input {
-    grid-area: input;
-  }
-
-  .gzp .gzp-pl-draft {
-    grid-area: draft;
-  }
-
-  .gzp .gzp-pl-session {
-    grid-area: session;
-  }
-
-  .gzp .gzp-pl-output {
-    grid-area: output;
-    align-self: stretch;
-    padding-left: 2.5rem;
-    border-left: 1px solid var(--gzp-line);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
   }
 }
 
-.gzp .gzp-pl-session {
-  min-width: 0;
-}
-
-.gzp .gzp-pl-input,
-.gzp .gzp-pl-output {
+/* ---- The sentence ---- */
+.gzp .gzp-pl-ask {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.85rem;
+  gap: 0.6rem;
   align-content: start;
   min-width: 0;
 }
 
-.gzp .gzp-pl-step {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  font-family: var(--display);
-  font-size: 1.1rem;
-  font-weight: 700;
+.gzp .gzp-pl-ask .gzp-intro {
+  margin-bottom: 0;
 }
 
-.gzp .gzp-pl-input .gzp-pl-step + .gzp-btn,
-.gzp .gzp-pl-input .gzp-pl-options + .gzp-pl-step {
-  margin-top: 0.4rem;
-}
-
-.gzp .gzp-pl-num {
-  display: inline-grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  flex: none;
-  border-radius: 50%;
-  background: var(--gzp-violet-fill);
-  color: #fff;
-  font-family: var(--text);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.gzp .gzp-pl-tally {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.25rem 0.75rem;
-  margin-left: auto;
+.gzp .gzp-pl-ask-title {
+  margin: clamp(1.25rem, 3vw, 2rem) 0 0.15rem;
   color: var(--gzp-muted);
-  font-family: var(--text);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-.gzp .gzp-pl-all {
-  min-height: 2.75rem;
-  padding: 0 0.95rem;
-  font-family: var(--text);
   font-size: 0.875rem;
-  white-space: nowrap;
 }
 
-/* Step 1: three sample sentences, one chosen. */
 .gzp .gzp-pl-options {
   display: grid;
   gap: 0.5rem;
@@ -139,13 +63,14 @@
 }
 
 .gzp .gzp-pl-option > span {
-  display: grid;
-  gap: 0.3rem;
+  display: block;
   min-height: 2.75rem;
-  padding: 0.8rem 0.95rem;
+  padding: 0.75rem 0.95rem;
   border: 1px solid var(--gzp-line-2);
-  border-radius: 0.9rem;
+  border-radius: 12px;
   background: var(--gzp-ground-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
   transition: border-color var(--t-hover) ease, background-color var(--t-hover) ease;
 }
 
@@ -163,23 +88,13 @@
   outline-offset: 2px;
 }
 
-.gzp .gzp-pl-quote {
-  font-size: 0.9375rem;
-  line-height: 1.4;
-}
-
-/* Step 2 */
 .gzp .gzp-pl-go {
-  justify-self: stretch;
+  justify-self: start;
+  margin-top: 0.6rem;
 }
 
 .gzp .gzp-pl-go .gzp-icon {
   color: #fff;
-}
-
-/* After the first run, Generate steps back so step 3 reads as next. */
-.gzp .gzp-pl-go.gzp-btn-quiet {
-  justify-self: start;
 }
 
 .gzp .gzp-pl-go.gzp-btn-quiet .gzp-icon {
@@ -192,438 +107,216 @@
   font-size: 0.8125rem;
 }
 
-/* Step 3: before generating, a faint preview of the nine rows and one
-   pointer back to the button. */
-.gzp .gzp-pl-empty {
+/* ---- The New Event card ---- */
+.gzp .gzp-pl-card {
   display: grid;
-  gap: 0.5rem;
-  align-content: start;
-}
-
-.gzp .gzp-pl-empty-hint {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: 0.5rem;
-  margin: 0;
-  color: var(--gzp-muted);
-  font-size: 0.875rem;
-}
-
-.gzp .gzp-pl-ghost {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gzp .gzp-pl-ghost li {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 0.9rem;
-  align-items: center;
-  min-height: 2.6rem;
-  border-bottom: 1px dashed var(--gzp-line);
-}
-
-.gzp .gzp-pl-ghost .gzp-pl-label {
-  color: var(--gzp-muted);
-}
-
-.gzp .gzp-pl-ghost-bar {
-  width: 45%;
-  height: 0.55rem;
-  border-radius: 999px;
-  background: var(--gzp-line-2);
-  opacity: 0.55;
-}
-
-.gzp .gzp-pl-ghost li:nth-child(even) .gzp-pl-ghost-bar {
-  width: 30%;
-}
-
-.gzp .gzp-pl-ghost-bar[data-wide] {
-  width: 80%;
-}
-
-/* Points at the Generate button: left beside it, up on phones. */
-.gzp .gzp-pl-arrow::before {
-  content: "←";
-  color: var(--gzp-violet-ink);
-  font-size: 1.1rem;
-}
-
-@media (max-width: 959px) {
-  .gzp .gzp-pl-arrow::before {
-    content: "↑";
-  }
-}
-
-/* Step 3: one row per form field. */
-.gzp .gzp-pl-list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  animation: gzp-pl-in 320ms var(--ease-out) both;
-}
-
-@keyframes gzp-pl-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.4rem);
-  }
-}
-
-.gzp .gzp-pl-row {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
-  gap: 0.35rem 0.9rem;
-  align-items: center;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--gzp-line);
-}
-
-.gzp .gzp-pl-label {
-  color: var(--gzp-muted);
-  font-size: 0.8125rem;
-}
-
-.gzp .gzp-pl-value {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2rem 0.55rem;
+  gap: 1rem;
   min-width: 0;
-  font-size: 0.9375rem;
-  line-height: 1.35;
-}
-
-.gzp .gzp-pl-value strong {
-  font-weight: 500;
-}
-
-.gzp .gzp-pl-row[data-state="none"] .gzp-pl-value {
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-  font-style: italic;
-}
-
-.gzp .gzp-pl-row[data-state="dismissed"] .gzp-pl-value {
-  color: var(--gzp-faint);
-  text-decoration: line-through;
-}
-
-.gzp .gzp-pl-conf {
-  color: var(--gzp-muted);
-  font-size: 0.75rem;
-}
-
-.gzp .gzp-pl-conf[data-conf="high"] {
-  font-weight: 600;
-}
-
-.gzp .gzp-pl-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.4rem;
-}
-
-.gzp .gzp-pl-actions .gzp-mini {
-  min-height: 2.75rem;
-  padding: 0 0.85rem;
-}
-
-/* Outlined, so "Keep all" stays the one filled button in step 3. */
-.gzp .gzp-pl-actions .gzp-pl-keep {
-  border-color: var(--gzp-violet);
-  color: var(--gzp-violet-ink);
-}
-
-.gzp .gzp-pl-actions .gzp-pl-keep:hover:not(:disabled) {
-  background: var(--gzp-violet-deep);
-}
-
-.gzp .gzp-pl-done {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--gzp-muted);
-  font-size: 0.8125rem;
-}
-
-.gzp .gzp-pl-row[data-state="accepted"] .gzp-pl-done {
-  color: var(--gzp-ok);
-}
-
-.gzp .gzp-pl-undo {
-  min-height: 2.75rem;
-  padding: 0 0.5rem;
-  border: 0;
-  background: none;
-  color: var(--gzp-muted);
-  font: inherit;
-  font-size: 0.8125rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.gzp .gzp-pl-undo:hover {
-  color: var(--gzp-ink);
-}
-
-/* Phones: the label, then the value, then its actions on the right. */
-@media (max-width: 699px) {
-  .gzp .gzp-pl-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
-    padding: 0.6rem 0;
-  }
-
-  .gzp .gzp-pl-actions {
-    gap: 0.25rem;
-  }
-
-  .gzp .gzp-pl-actions .gzp-mini {
-    padding: 0 0.7rem;
-  }
-
-  .gzp .gzp-pl-actions:empty {
-    display: none;
-  }
-
-  .gzp .gzp-pl-ghost li {
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    min-height: 2.3rem;
-  }
-}
-
-/* Your draft: the kept fields, in the form's order. */
-.gzp .gzp-pl-draft {
-  display: grid;
-  gap: 0.7rem;
-  min-width: 0;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 0.9rem;
-  background: var(--gzp-ground-2);
+  padding: clamp(1rem, 2.2vw, 1.4rem);
+  border: 1px solid var(--gzp-line);
+  border-radius: 16px;
+  background: var(--gzp-raised);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.8);
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
-.gzp .gzp-pl-draft-head {
+.gzp .gzp-pl-card-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
   margin: 0;
   font-family: var(--display);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
-.gzp .gzp-pl-draft-count {
-  color: var(--gzp-faint);
+.gzp .gzp-pl-card-head span {
+  color: var(--gzp-muted);
   font-family: var(--text);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
-.gzp .gzp-pl-draft-empty {
-  margin: 0;
-  padding: 0.55rem 0.7rem;
-  border: 1px dashed var(--gzp-line-2);
-  border-radius: 0.6rem;
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-}
-
-.gzp .gzp-pl-draft-list {
+.gzp .gzp-pl-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem 1rem;
+  gap: 0.75rem 0.85rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.gzp .gzp-pl-draft-list > div {
+.gzp .gzp-pl-fields > li {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
   min-width: 0;
-  animation: gzp-pl-in 240ms var(--ease-out) both;
 }
 
-.gzp .gzp-pl-draft-list > div[data-wide] {
+.gzp .gzp-pl-fields > li[data-wide] {
   grid-column: 1 / -1;
 }
 
-.gzp .gzp-pl-draft-list dt {
-  color: var(--gzp-faint);
-  font-size: 0.6875rem;
-  letter-spacing: 0.02em;
-}
-
-.gzp .gzp-pl-draft-list dd {
-  display: -webkit-box;
-  margin: 0;
-  overflow: hidden;
-  color: var(--gzp-ink);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
-/* What the planner never fills: the host adds these. */
-.gzp .gzp-pl-never {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.6rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--gzp-line);
+.gzp .gzp-pl-label {
+  color: var(--gzp-muted);
   font-size: 0.75rem;
 }
 
-.gzp .gzp-pl-never p {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin: 0;
-  color: var(--gzp-muted);
-}
-
-.gzp .gzp-pl-never .gzp-icon {
-  width: 0.9rem;
-  height: 0.9rem;
-  color: var(--gzp-muted);
-}
-
-.gzp .gzp-pl-never ul {
+/* A form field. Empty before the draft; after it, a suggestion to tap. */
+.gzp .gzp-pl-box {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gzp .gzp-pl-never li {
-  padding: 0.1rem 0.5rem;
-  border: 1px dashed var(--gzp-line-2);
-  border-radius: 999px;
-  color: var(--gzp-faint);
-}
-
-/* Start over and See the JSON: one row of links. The JSON block opens
-   full width underneath. */
-.gzp .gzp-pl-foot {
-  display: flow-root;
-}
-
-.gzp .gzp-pl .gzp-reset,
-.gzp .gzp-pl .gzp-planner-json summary {
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
   min-height: 2.75rem;
-  margin: 0;
-  color: var(--gzp-violet-ink);
-  font-size: 0.875rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.gzp .gzp-pl .gzp-reset:hover,
-.gzp .gzp-pl .gzp-planner-json summary:hover {
-  color: var(--gzp-violet-ink);
-  text-decoration-thickness: 2px;
-}
-
-.gzp .gzp-pl-foot .gzp-reset {
-  float: left;
-  margin-right: 1.5rem;
-}
-
-.gzp .gzp-pl-foot .gzp-planner-json {
-  min-width: 0;
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.gzp .gzp-pl-foot .gzp-planner-json summary {
-  width: max-content;
-}
-
-.gzp .gzp-pl-foot .gzp-planner-json pre {
-  clear: both;
-}
-
-/* Intro: the path from sentence to draft, as a small diagram. */
-.gzp .gzp-pl-flow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 1.1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gzp .gzp-pl-flow li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--gzp-muted);
-  font-size: 0.8125rem;
-  white-space: nowrap;
-}
-
-/* Each arrow rides with the chip before it, so a wrapped line never starts with one. */
-.gzp .gzp-pl-flow li:not(:last-child)::after {
-  content: "→" / "";
-  color: var(--gzp-faint);
-}
-
-.gzp .gzp-pl-flow span {
-  padding: 0.2rem 0.65rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 999px;
+  padding: 0.45rem 0.45rem 0.45rem 0.8rem;
+  border: 1px dashed var(--gzp-line-2);
+  border-radius: 12px;
   background: var(--gzp-ground-2);
-  white-space: nowrap;
-}
-
-/* The last chip is the result: brighter text, still neutral. */
-.gzp .gzp-pl-flow li:last-child span {
-  border-color: var(--gzp-muted);
   color: var(--gzp-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: start;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gzp .gzp-pl-list,
-  .gzp .gzp-pl-draft-list > div {
-    animation: none;
-  }
-}
-
-/* In the app: three small screens, secondary to the demo above. */
-.gzp .gzp-planner-app {
-  margin-top: clamp(1.5rem, 3vw, 2rem);
-}
-
-.gzp .gzp-planner-app-title {
-  margin: 0 0 0.6rem;
+.gzp .gzp-pl-box[data-empty] {
   color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
+.gzp button.gzp-pl-box {
+  cursor: pointer;
+  transition: border-color var(--t-hover) ease, background-color var(--t-hover) ease;
+}
+
+.gzp button.gzp-pl-box:hover:not(:disabled) {
+  border-color: var(--gzp-muted);
+}
+
+.gzp .gzp-pl-box[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--gzp-violet);
+  background: var(--gzp-violet-deep);
+}
+
+.gzp .gzp-pl-box[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--gzp-violet-ink);
+}
+
+.gzp .gzp-pl-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gzp .gzp-pl-use {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  color: var(--gzp-violet-ink);
   font-size: 0.8125rem;
   font-weight: 500;
 }
 
-/* Desktop: three equal frames across the panel, each opens larger. Every
-   screen shows whole, centered in a frame sized to the tallest capture. */
+.gzp .gzp-pl-box[aria-pressed="false"] .gzp-pl-use {
+  box-shadow: inset 0 0 0 1px rgb(185 166 255 / 0.45);
+}
+
+.gzp .gzp-pl-box[aria-pressed="true"] .gzp-pl-use {
+  background: var(--gzp-violet-fill);
+  color: #fff;
+}
+
+.gzp .gzp-pl-use .gzp-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* The draft arrives field by field. */
+.gzp .gzp-pl-card[data-drafted] .gzp-pl-fields > li {
+  animation: gzp-pl-in 360ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+@keyframes gzp-pl-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+}
+
+.gzp .gzp-pl-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--gzp-line);
+}
+
+.gzp .gzp-pl-card-foot p {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin: 0;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+}
+
+.gzp .gzp-pl-all {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+
+/* ---- For engineers, then the real screens ---- */
+/* Desktop: the note sits under the sentence column, the screens under the card. */
+.gzp .gzp-planner-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-top: 1px solid var(--gzp-line);
+}
+
+@media (min-width: 960px) {
+  .gzp .gzp-planner-app {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+.gzp .gzp-planner-app-text {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.gzp .gzp-planner-app-title {
+  margin: 0;
+  color: var(--gzp-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.gzp .gzp-pl-tech {
+  margin: 0;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
 .gzp .gzp-planner-shots {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -640,10 +333,9 @@
   height: auto;
   aspect-ratio: 446 / 355;
   object-fit: contain;
-  object-position: center;
   background: var(--gzp-ground-2);
   border: 1px solid var(--gzp-line);
-  border-radius: 0.6rem;
+  border-radius: 12px;
   transition: border-color var(--t-hover) ease;
 }
 
@@ -661,12 +353,16 @@
   font-size: 0.75rem;
 }
 
-/* Phones: the row bleeds to the edges and scrolls sideways. */
 @media (max-width: 699px) {
+  .gzp .gzp-pl-go {
+    justify-self: stretch;
+  }
+
+  /* The row bleeds to the edges and scrolls sideways. */
   .gzp .gzp-planner-shots {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 13rem;
+    grid-auto-columns: 11rem;
     margin-inline: calc(var(--gutter) * -1);
     padding: 0.25rem var(--gutter);
     overflow-x: auto;
@@ -679,101 +375,24 @@
   }
 }
 
-.gzp .gzp-planner-json {
-  margin-top: 1rem;
-  border-top: 1px solid var(--gzp-line);
-  padding-top: 0.75rem;
-}
-
-.gzp .gzp-planner-json summary {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--gzp-violet-ink);
-  font-size: var(--step-small);
-  cursor: pointer;
-}
-
-.gzp .gzp-planner-json pre {
-  max-height: 22rem;
-  margin: 0.5rem 0 0;
-  padding: 1rem;
-  border-radius: 0.8rem;
-  background: #0d0c10;
-  color: var(--gzp-muted);
-  font-size: 0.75rem;
-  line-height: 1.55;
-  overflow: auto;
-  overflow-x: auto;
-  max-width: 100%;
-}
-
-/* Phones: long JSON lines wrap instead of scrolling sideways. */
-@media (max-width: 699px) {
-  .gzp .gzp-planner-json pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    overflow-x: hidden;
+/* Phones: one field per row, so values and their Use button never squeeze. */
+@media (max-width: 599px) {
+  .gzp .gzp-pl-fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.gzp .gzp-pl-output {
-  scroll-margin-top: calc(var(--nav-h) + 1rem);
-}
-
-/* Kept count: only in the stacked layout, where the draft card scrolls out
-   of view. Beside the draft on desktop it would repeat the draft's count. */
-.gzp .gzp-pl-tally-kept {
-  color: var(--gzp-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (min-width: 960px) {
-  .gzp .gzp-pl-tally-kept {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .gzp .gzp-pl-card[data-drafted] .gzp-pl-fields > li {
+    animation: none;
   }
 }
 
-/* Phones: the tally and Keep all share one full-width row under the heading. */
-@media (max-width: 699px) {
-  .gzp .gzp-pl-step {
-    flex-wrap: wrap;
-  }
-
-  .gzp .gzp-pl-tally {
-    flex-basis: 100%;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    margin-left: 0;
-  }
-
-  /* Room for Kept and Keep all on one line. */
-  .gzp .gzp-pl-tally-dismissed {
-    display: none;
-  }
+/* One sentence per line, sized to fit beside the card. */
+.gzp .gzp-pl-ask .gzp-h2 {
+  font-size: clamp(1.9rem, 1.1rem + 2.2vw, 2.9rem);
 }
 
-/* The sample label sits right under Generate, so the demo's nature is clear at a glance. */
-.gzp .gzp-pl-sample {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.5rem;
-  margin: 0;
-  padding: 0.55rem 0.75rem;
-  border: 1px dashed var(--gzp-line-2);
-  border-radius: 0.7rem;
-  color: var(--gzp-muted);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-}
-
-.gzp .gzp-pl-sample-tag {
-  padding: 0.05rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--gzp-line-2);
-  background: var(--gzp-ground-2);
-  color: var(--gzp-ink);
-  font-size: 0.75rem;
-  font-weight: 500;
+.gzp .gzp-pl-ask .gzp-h2 > span {
+  display: block;
 }
