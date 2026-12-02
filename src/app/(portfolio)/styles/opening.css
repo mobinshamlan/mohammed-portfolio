@@ -84,6 +84,15 @@
   background: var(--ribbon);
 }
 
+/* What I'm doing meanwhile: the same chip in the quieter accent. */
+.vb-open-status[data-tone="now"] {
+  border-color: color-mix(in srgb, var(--ember) 55%, transparent);
+}
+
+.vb-open-status[data-tone="now"]::before {
+  background: var(--ember);
+}
+
 .vb-open-actions {
   grid-area: actions;
   display: flex;

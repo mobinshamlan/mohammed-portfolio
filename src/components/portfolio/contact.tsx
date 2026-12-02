@@ -88,10 +88,13 @@ export function Contact() {
     <section id="contact" className="vb-contact vb-talk" aria-labelledby="contact-title">
       <Reveal className="vb-reach">
         <div className="vb-reach-note">
-          <p className="vb-reach-status">{contact.status}</p>
+          <p className="vb-reach-statuses">
+            <span className="vb-reach-status">{contact.status}</span>
+            <span className="vb-reach-status" data-tone="now">{contact.now}</span>
+          </p>
           <h2 id="contact-title" className="vb-reach-title">Get in touch</h2>
           <p className="vb-reach-lead">
-            I&rsquo;m looking for a job in software or AI products. Let&rsquo;s keep in touch.
+            I&rsquo;m building my own AI products and open to a job in software or AI products. Let&rsquo;s keep in touch.
           </p>
           <div className="vb-reach-actions">
             <a href={`mailto:${contact.email}`} className="vb-btn vb-reach-mail">
