@@ -17,7 +17,7 @@ const gallery = [
 
 const work = [
   { title: "The app", text: "Every screen, in React Native + Expo" },
-  { title: "Privacy rules", text: "Row-level security + one address function" },
+  { title: "Privacy rules", text: "Row-level security + one address function, added Dec 2026" },
   { title: "Smart Planner", text: "Edge function + inline suggestions" },
   { title: "Backend", text: "Phone sign-in, live updates, push, tests" },
 ];

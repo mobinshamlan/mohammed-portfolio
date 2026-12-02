@@ -1649,10 +1649,6 @@
 }
 
 /* Hero order: copy and facts on the left, the app on the right. */
-.gzp .gzp-hero-thumb {
-  display: none;
-}
-
 @media (min-width: 900px) {
   .gzp .gzp-hero {
     grid-template-areas:
@@ -1666,25 +1662,11 @@
   .gzp .gzp-hero-facts { grid-area: facts; align-self: start; }
 }
 
-/* Phones: a small capture of the guest's event screen sits beside the
-   opening lines, so the app shows on the first screen; the large one goes. */
+/* Phones: the two buttons share a row, so the app's event screen starts on
+   the first screen, at the same size as on desktop. */
 @media (max-width: 899px) {
   .gzp .gzp-hero {
-    gap: 0;
-  }
-
-  .gzp .gzp-hero-thumb {
-    display: block;
-    float: right;
-    width: 6.5rem;
-    margin: 0.4rem 0 0.5rem 1rem;
-    filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.5));
-  }
-
-  .gzp .gzp-hero-thumb img {
-    display: block;
-    width: 100%;
-    height: auto;
+    gap: 2rem;
   }
 
   .gzp .gzp-hero-lead {
@@ -1692,11 +1674,24 @@
   }
 
   .gzp .gzp-hero-actions {
-    clear: both;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
   }
 
-  .gzp .gzp-hero-art {
-    display: none;
+  .gzp .gzp-hero-actions .gzp-btn {
+    min-height: 2.9rem;
+    padding: 0 0.85rem;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .gzp .gzp-hero-phone {
+    width: min(19rem, 80vw);
+  }
+
+  .gzp .gzp-hero-request {
+    bottom: 6rem;
   }
 }
 
@@ -2012,5 +2007,12 @@
   .vb .gzp-footer-links {
     margin-left: 0;
     flex-basis: 100%;
+  }
+}
+
+/* Very narrow phones: the two hero buttons stack again. */
+@media (max-width: 379px) {
+  .gzp .gzp-hero-actions {
+    flex-wrap: wrap;
   }
 }

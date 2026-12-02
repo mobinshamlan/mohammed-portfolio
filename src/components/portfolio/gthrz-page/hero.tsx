@@ -21,10 +21,6 @@ export function GthrzHero() {
           <img src={publicUrl("/images/projects/gthrz/logo.svg")} alt="" width={48} height={48} />
           Gthrz
         </h1>
-        {/* Phones get the app's event screen beside the first lines; wider screens show it on the right. */}
-        <div className="gzp-hero-thumb" aria-hidden="true">
-          <GthrzImg shot={gthrzShots.details} sizes="8rem" decorative />
-        </div>
         <p className="gzp-hero-lead">
           A phone app for hosting gatherings without handing your address to strangers.
         </p>
@@ -46,7 +42,7 @@ export function GthrzHero() {
 
       <figure className="gzp-hero-art">
         <div className="gzp-hero-phone">
-          <GthrzImg shot={gthrzShots.details} sizes="(min-width: 900px) 300px, 62vw" priority />
+          <GthrzImg shot={gthrzShots.details} sizes="(min-width: 900px) 300px, 80vw" priority />
         </div>
         <div className="gzp-hero-request" aria-hidden="true">
           <p className="gzp-hero-request-head">
@@ -77,7 +73,9 @@ export function GthrzHero() {
         </div>
         <div>
           <dt>When</dt>
-          <dd>{project.dates}</dd>
+          <dd>
+            {project.dates}; database privacy rules added Dec 2026
+          </dd>
         </div>
         <div>
           <dt>Built with</dt>
