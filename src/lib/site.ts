@@ -1,4 +1,4 @@
-/** GitHub Pages project site lives under this path. Keep in sync with next.config.ts. */
+/** GitHub Pages project site lives under this path. Also written into public/app/offline.html. */
 export const BASE_PATH = "/mohammed-portfolio";
 
 /**

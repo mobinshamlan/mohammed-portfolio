@@ -6,6 +6,15 @@ Software & AI product developer. This is the source of my portfolio site:
 
 The home page walks through six products I built or helped build — Naqah, Gthrz, Amanah, Kashta, Seet and Tammeni — each with a small try-it you can play with in the browser, then where I come from, my courses and certificates, the tools I use, and how to reach me.
 
+## Open it as an app
+
+The site installs on a phone like an app: full screen, with its own icon, and pages you've opened still work offline.
+
+- **iPhone (Safari):** Share → Add to Home Screen.
+- **Android (Chrome):** menu → Install app.
+
+The manifest is `src/app/manifest.ts`, the offline cache is `public/sw.js`, and the icons in `public/app/` are rendered from `public/app/icon.svg` with `node scripts/make-app-icons.mjs`.
+
 ## Built with
 
 - Next.js 16 (static export) and React 19, in TypeScript
