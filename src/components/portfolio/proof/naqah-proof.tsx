@@ -91,6 +91,11 @@ export function NaqahProof() {
     });
   }
 
+  // Declining a ringing call ends it before Naqah says anything.
+  function declineCall() {
+    setCall({ phase: "ended", tick: 0 });
+  }
+
   return (
     <Reveal className="pf-nq">
       <figure className="pf-nq-fig" data-state={phase} data-report={flagged ? "in" : "waiting"}>
@@ -190,6 +195,14 @@ export function NaqahProof() {
               </span>
             ) : null}
             <div className="pf-ip-calls">
+              {hydrated && ringing ? (
+                <button type="button" className="pf-ip-call pf-ip-call-end" onClick={declineCall}>
+                  <i>
+                    <CallEndIcon />
+                  </i>
+                  Decline
+                </button>
+              ) : null}
               {hydrated ? (
                 <button
                   type="button"
