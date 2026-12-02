@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { demoEvent, revealTime, type ClockStop, type DemoSettings, type GuestView, type RsvpStatus } from "@/lib/gthrz-demo";
+import { demoEvent, revealAt, type ClockStop, type DemoSettings, type GuestView, type RsvpStatus } from "@/lib/gthrz-demo";
 import { publicUrl } from "@/lib/site";
 import { IPhone } from "../../proof/iphone";
 import { CheckIcon, ClockIcon, LockIcon, PinIcon } from "../icons";
@@ -51,7 +51,7 @@ function Screen({ view, settings, status, who }: { view: GuestView; settings: De
   }
 
   // Why it's hidden, in this viewer's terms: the app's rule, read for them.
-  const at = settings.reveal === "now" ? "" : ` at ${revealTime(settings.reveal)}`;
+  const at = settings.reveal === "now" ? "" : ` ${revealAt(settings.reveal)}`;
   const sealed: Record<"going-only" | "later", ReactNode> = {
     "going-only": (
       <>
@@ -61,7 +61,7 @@ function Screen({ view, settings, status, who }: { view: GuestView; settings: De
             ? `Unlocks${at} once approved`
             : status === "declined"
               ? "Hidden · declined"
-              : "Hidden · not approved"}
+              : "Hidden · going guests only"}
         </span>
       </>
     ),

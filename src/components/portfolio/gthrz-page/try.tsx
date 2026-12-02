@@ -10,7 +10,7 @@ import {
   guestName,
   guestView,
   revealStop,
-  revealTime,
+  revealSkip,
   stepStates,
   stopLabel,
   storyBeat,
@@ -63,15 +63,41 @@ export function GthrzTry() {
   }, []);
 
   // Narrow screens: the host's card is pinned to the bottom; the phones keep clear of it.
+  // Wide screens: the lead from the Approve row to Sara's address row is drawn from these measurements.
   useEffect(() => {
     const node = host.current;
     const root = section.current;
     if (!node || !root || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(([entry]) => {
-      root.style.setProperty("--gzt-bar", `${Math.round(entry.contentRect.height)}px`);
-    });
+    const measure = () => {
+      root.style.setProperty("--gzt-bar", `${Math.round(node.offsetHeight)}px`);
+      const actions = node.querySelector(".gzt-actions");
+      const phone = document.getElementById("gzt-sara");
+      const row = phone?.querySelector(".gzt-seal");
+      if (!actions || !phone || !row) return;
+      const a = actions.getBoundingClientRect();
+      const p = phone.getBoundingClientRect();
+      const r = row.getBoundingClientRect();
+      root.style.setProperty("--gzt-run", `${Math.round(p.left - a.right)}px`);
+      root.style.setProperty("--gzt-drop", `${Math.round(r.top + r.height / 2 - (a.top + a.height / 2))}px`);
+      root.style.setProperty("--gzt-row", `${Math.round(r.top + r.height / 2 - p.top)}px`);
+    };
+    const observer = new ResizeObserver(measure);
     observer.observe(node);
-    return () => observer.disconnect();
+    observer.observe(root);
+    const phone = document.getElementById("gzt-sara");
+    if (phone) observer.observe(phone);
+    // The phones column is sticky on mid-width screens, so the lead follows the scroll.
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const stop = clockStops[clock];
@@ -108,20 +134,28 @@ export function GthrzTry() {
 
   /** A tap brings Sara's phone into view when it isn't already (narrow screens pin the host's card at the bottom). */
   function showPhone(byPointer: boolean, force = false) {
-    if (!byPointer) return;
     setShown("sara");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior = still ? "auto" : "smooth";
     requestAnimationFrame(() => {
       const phone = document.getElementById("gzt-sara");
       if (!phone) return;
-      // The address row is what changes; if it's already on screen, stay put.
-      const row = phone.querySelector(".gzt-seal") ?? phone;
+      // The address row and the badge under the phone are what change; if they're on screen, stay put.
+      const badge = phone.querySelector<HTMLElement>(".gzt-phone-sum");
+      const row = (badge && badge.offsetParent ? badge : phone.querySelector(".gzt-seal")) ?? phone;
       const rect = row.getBoundingClientRect();
       const pinned = window.matchMedia("(max-width: 999px)").matches ? (host.current?.offsetHeight ?? 0) : 0;
       const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) * 16 || 68;
       const inView = rect.top >= navH + 8 && rect.bottom <= window.innerHeight - pinned - 8;
       if (inView && !force) return;
-      phone.scrollIntoView({ block: pinned ? "end" : "start", behavior: still ? "auto" : "smooth" });
+      if (byPointer) {
+        phone.scrollIntoView({ block: pinned ? "end" : "start", behavior });
+        return;
+      }
+      // A key press: scroll just enough, and only while the focused button stays on screen.
+      const delta = rect.bottom - (window.innerHeight - pinned - 16);
+      const button = document.activeElement?.getBoundingClientRect();
+      if (delta > 0 && (!button || pinned || button.top - delta >= navH + 8)) window.scrollBy({ top: delta, behavior });
     });
   }
 
@@ -146,30 +180,35 @@ export function GthrzTry() {
     phones: () => showPhone(true, true),
   };
 
-  const primaryAction: { label: string; run: Action } =
-    status === "declined" && beat === 1
-      ? { label: "Undo", run: "undo" }
-      : beat === 1
-        ? { label: `Approve ${guestName}`, run: "approve" }
-        : beat === 2
-          ? { label: `Skip to ${revealTime(settings.reveal)}`, run: "skip" }
-          : { label: "Replay the story", run: "reset" };
-
+  type Act = { label: string; run: Action };
   const open = approvalNotNeeded(settings);
-  const secondaryAction: { label: string; run: Action } | null =
-    open && status === "pending"
-      ? { label: "Approve Sara", run: "approve" }
-      : open && status === "declined"
-        ? { label: "Undo", run: "undo" }
-        : status === "declined"
-          ? null
-          : beat === 1
-        ? { label: "Decline", run: "decline" }
-        : beat === 2
-          ? { label: "Undo", run: "undo" }
-          : rulesOpen
-            ? { label: "See the phones", run: "phones" }
-            : { label: "Change the rules", run: "rules" };
+  const rulesToggle: Act = rulesOpen ? { label: "See the phones", run: "phones" } : { label: "Change the rules", run: "rules" };
+  const skip: Act = { label: `Skip to ${revealSkip(settings.reveal)}`, run: "skip" };
+
+  // One primary, at most one secondary, and small quiet links for the rest.
+  let primaryAction: Act;
+  let secondaryAction: Act | null = null;
+  let quiet: Act[] = [];
+  if (status === "declined") {
+    primaryAction = { label: "Undo", run: "undo" };
+    if (open && beat === 2) secondaryAction = skip;
+    if (open && beat === 3) quiet = [{ label: "Replay the story", run: "reset" }];
+  } else if (open && status === "pending") {
+    // "All viewers": the address doesn't wait for approval, but Sara still can be approved or declined.
+    primaryAction = { label: `Approve ${guestName}`, run: "approve" };
+    secondaryAction = beat === 2 ? skip : null;
+    quiet = [{ label: "Decline", run: "decline" }, ...(beat === 3 ? [{ label: "Replay the story", run: "reset" as Action }] : [])];
+  } else if (beat === 1) {
+    primaryAction = { label: `Approve ${guestName}`, run: "approve" };
+    secondaryAction = { label: "Decline", run: "decline" };
+  } else if (beat === 2) {
+    primaryAction = skip;
+    secondaryAction = { label: "Undo approval", run: "undo" };
+  } else {
+    primaryAction = { label: "Replay the story", run: "reset" };
+    secondaryAction = { label: "Undo approval", run: "undo" };
+    quiet = [rulesToggle];
+  }
 
   return (
     <section
@@ -274,11 +313,18 @@ export function GthrzTry() {
                 {secondaryAction.label}
               </button>
             ) : null}
-            {open && status === "pending" ? (
-              <button type="button" className="gzt-tertiary" disabled={!hydrated} onClick={decline}>
-                Decline
+            {quiet.map((act) => (
+              <button
+                key={act.run}
+                type="button"
+                className="gzt-tertiary"
+                data-for={act.run}
+                disabled={!hydrated}
+                onClick={actions[act.run]}
+              >
+                {act.label}
               </button>
-            ) : null}
+            ))}
           </div>
         </div>
 
@@ -309,7 +355,7 @@ export function GthrzTry() {
                 />
                 <span>
                   <strong>{label}</strong>
-                  <AddressBadge view={view} />
+                  <AddressBadge view={view} short />
                 </span>
               </label>
             ))}

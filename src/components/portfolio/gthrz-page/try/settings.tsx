@@ -126,9 +126,7 @@ export function TrySettings({
           hint={
             settings.visibility === "private"
               ? "“All viewers” is for public events only."
-              : settings.exactAudience === "going"
-                ? "Approved guests, once the time comes."
-                : "Anyone who opens the event, once the time comes."
+              : `${settings.exactAudience === "going" ? "Approved guests" : "Anyone who opens the event"}, ${settings.reveal === "now" ? "right away" : "once the time comes"}.`
           }
           // A private event can't use "All viewers", so it reads as "Going only" there.
           value={settings.visibility === "private" ? "going" : settings.exactAudience}

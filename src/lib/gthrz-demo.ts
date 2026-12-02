@@ -90,6 +90,20 @@ export function revealLabel(reveal: Reveal) {
 /** The reveal moment as a clock time, e.g. "8 PM" or "10 PM on Sep 4". */
 export function revealTime(reveal: Reveal) {
   if (reveal === "now") return "now";
+  if (reveal === 24) return "10 PM on Sep 4";
+  return `${10 - reveal} PM`;
+}
+
+/** The same moment after "unlocks": "at 8 PM" or "on Sep 4 at 10 PM". */
+export function revealAt(reveal: Reveal) {
+  if (reveal === "now") return "";
+  if (reveal === 24) return "on Sep 4 at 10 PM";
+  return `at ${10 - reveal} PM`;
+}
+
+/** The same moment on the Skip button: "8 PM" or "Sep 4, 10 PM". */
+export function revealSkip(reveal: Reveal) {
+  if (reveal === "now") return "now";
   if (reveal === 24) return "Sep 4, 10 PM";
   return `${10 - reveal} PM`;
 }
@@ -174,8 +188,8 @@ export function explain(
     const saraToo =
       status === "declined" ? "even Sara, whom you declined" : status === "going" ? "Sara included" : "Sara included, approved or not";
     if (onTime) {
-      const since = settings.reveal === "now" ? "“All viewers” is on" : `Since ${time}, “All viewers” is on`;
-      return `${since}: anyone who opens the event sees the exact address, ${saraToo}.`;
+      const since = settings.reveal === "now" ? "“All viewers” is on, so" : `It’s past ${time} and “All viewers” is on, so`;
+      return `${since} anyone who opens the event sees the exact address, ${saraToo}.`;
     }
     return `“All viewers” is on, so anyone who opens the event gets the exact address at ${time}, ${saraToo}.`;
   }
