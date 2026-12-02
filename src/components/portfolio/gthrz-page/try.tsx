@@ -1,0 +1,457 @@
+"use client";
+
+import Image from "next/image";
+import { useState, type ReactNode } from "react";
+import {
+  clockStops,
+  defaultSettings,
+  demoEvent,
+  demoGuests,
+  guestView,
+  revealClock,
+  revealLabel,
+  revealOptions,
+  type DemoSettings,
+  type GuestView,
+  type RsvpStatus,
+} from "@/lib/gthrz-demo";
+import { publicUrl } from "@/lib/site";
+import { useHydrated } from "@/lib/use-hydrated";
+import { IPhone } from "../proof/iphone";
+import { CheckIcon, ClockIcon, GateMark, LockIcon, PinIcon } from "./icons";
+
+type Statuses = Record<string, RsvpStatus>;
+
+const BROWSER = "browser";
+const startStatuses: Statuses = { sara: "pending", omar: "pending", lina: "pending" };
+
+const statusWords: Record<RsvpStatus, string> = {
+  none: "No request",
+  pending: "Waiting for you",
+  going: "Approved · going",
+  declined: "Declined",
+};
+
+/** One labelled row of choices, like the app's own two-button settings. */
+function Choice<T extends string | number>({
+  legend,
+  hint,
+  value,
+  options,
+  onChange,
+  disabled,
+}: {
+  legend: string;
+  hint: string;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (value: T) => void;
+  disabled: boolean;
+}) {
+  return (
+    <fieldset className="gzp-choice" disabled={disabled}>
+      <legend>{legend}</legend>
+      <div className="gzp-choice-options" data-count={options.length}>
+        {options.map((option) => (
+          <label key={option.label}>
+            <input
+              type="radio"
+              name={legend}
+              checked={option.value === value}
+              onChange={() => onChange(option.value)}
+            />
+            <span>{option.label}</span>
+          </label>
+        ))}
+      </div>
+      <p className="gzp-choice-hint">{hint}</p>
+    </fieldset>
+  );
+}
+
+function GuestScreen({ view, settings }: { view: GuestView; settings: DemoSettings }) {
+  if (view.kind === "hidden-event") {
+    return (
+      <div className="gzp-screen-empty">
+        <LockIcon />
+        <p className="gzp-screen-empty-title">No event to show</p>
+        <p>Pizza Night is private. Only people with the invite code can find it, so it isn&rsquo;t in Discover.</p>
+        <p className="gzp-screen-code">Join with code</p>
+      </div>
+    );
+  }
+
+  const addressLine: Record<typeof view.address, ReactNode> = {
+    shown: (
+      <>
+        <PinIcon />
+        <span>{demoEvent.address}</span>
+      </>
+    ),
+    "going-only": (
+      <>
+        <LockIcon />
+        <span>Visible to going guests only</span>
+      </>
+    ),
+    later: (
+      <>
+        <ClockIcon />
+        <span>Location revealed {revealLabel(settings.reveal)}</span>
+      </>
+    ),
+  };
+
+  const action: Record<typeof view.action, ReactNode> = {
+    request: "Request to join",
+    "join-with-code": "Join with code",
+    waiting: "Waiting for approval",
+    going: (
+      <>
+        <CheckIcon /> Going
+      </>
+    ),
+    declined: "Declined by host · Request again",
+  };
+
+  return (
+    <div className="gzp-screen">
+      <Image
+        className="gzp-screen-cover"
+        src={publicUrl("/images/projects/gthrz/pizza-night-cover.webp")}
+        alt=""
+        width={344}
+        height={344}
+      />
+      <div className="gzp-screen-body">
+        <ul className="gzp-screen-chips" aria-label="Event details">
+          <li>Host: {demoEvent.host}</li>
+          <li>{settings.visibility === "public" ? "Public" : "Private"}</li>
+          <li>Approval</li>
+          <li>
+            {view.going}/{demoEvent.capacity}
+          </li>
+        </ul>
+        <p className="gzp-screen-title">{demoEvent.title}</p>
+        <p className="gzp-screen-when">{demoEvent.when}</p>
+        <p className="gzp-screen-where" data-state={view.address}>
+          {addressLine[view.address]}
+        </p>
+        <div className="gzp-screen-guests">
+          <p className="gzp-screen-label">Guests</p>
+          {view.guestList === "shown" ? (
+            <Image
+              className="gzp-screen-faces"
+              src={publicUrl("/images/projects/gthrz/pizza-night-guests.webp")}
+              alt="Guest photos"
+              width={174}
+              height={37}
+            />
+          ) : (
+            <p className="gzp-screen-muted">
+              {view.guestList === "hidden-by-host" ? "The host hides the guest list" : "Shown to going guests"}
+            </p>
+          )}
+        </div>
+        <p className="gzp-screen-about">{demoEvent.about}</p>
+      </div>
+      <p className="gzp-screen-action" data-state={view.action}>
+        {action[view.action]}
+      </p>
+    </div>
+  );
+}
+
+/** The plain-words reason for what the selected guest sees right now. */
+function explain(view: GuestView, name: string, settings: DemoSettings, status: RsvpStatus) {
+  if (view.kind === "hidden-event") {
+    return "Private events only show up for people with the invite code or an earlier request.";
+  }
+  const who = name === "" ? "Someone browsing" : name;
+  if (view.address === "shown") {
+    if (status === "going") {
+      return settings.reveal === "now"
+        ? `${who} is going and you share the address right away, so ${who} sees it.`
+        : `${who} is going and it's past the reveal time (${revealLabel(settings.reveal)}), so the address is showing.`;
+    }
+    return `You chose "All viewers" on a public event, so anyone can see the address once it's revealed.`;
+  }
+  if (view.address === "later") {
+    return `${who} is allowed to see the address, but not yet. It appears ${revealClock(settings.reveal)}.`;
+  }
+  if (status === "pending") return `${who} is still waiting for you. Approve the request to let ${who} see the address at the reveal time.`;
+  if (status === "declined") return `You declined ${who}. ${who} can ask again, but sees no address.`;
+  return `${who} hasn't asked to join. With "Going only", the address stays hidden from everyone who isn't approved.`;
+}
+
+export function GthrzTry() {
+  const hydrated = useHydrated();
+  const [settings, setSettings] = useState<DemoSettings>(defaultSettings);
+  const [statuses, setStatuses] = useState<Statuses>(startStatuses);
+  const [clock, setClock] = useState(0);
+  const [viewer, setViewer] = useState("sara");
+  const [visited, setVisited] = useState({ clock: false, browser: false });
+
+  const hours = clockStops[clock].hours;
+  const going = demoEvent.alreadyGoing + Object.values(statuses).filter((s) => s === "going").length;
+  const guest = demoGuests.find((g) => g.id === viewer);
+  const status: RsvpStatus = guest ? statuses[guest.id] : "none";
+  const view = guestView(settings, status, guest?.via === "code", hours, going);
+  const why = explain(view, guest?.name ?? "", settings, status);
+  const dbAnswer = view.kind === "event" && view.address === "shown" ? `{ "location_address": "${demoEvent.address}" }` : "null";
+
+  const set = <K extends keyof DemoSettings>(key: K) => (value: DemoSettings[K]) =>
+    setSettings((s) => ({ ...s, [key]: value }));
+
+  const tasks = [
+    { done: statuses.sara === "going", text: "Approve Sara" },
+    { done: visited.clock && (settings.reveal === "now" || hours <= settings.reveal), text: "Move the clock past the reveal time" },
+    { done: visited.browser, text: "Look as someone browsing" },
+  ];
+
+  function decide(id: string, next: RsvpStatus) {
+    setStatuses((s) => ({ ...s, [id]: next }));
+    setViewer(id);
+  }
+
+  function reset() {
+    setSettings(defaultSettings);
+    setStatuses(startStatuses);
+    setClock(0);
+    setViewer("sara");
+    setVisited({ clock: false, browser: false });
+  }
+
+  const viewers = [...demoGuests.map((g) => ({ id: g.id, label: g.name })), { id: BROWSER, label: "Someone browsing" }];
+  const reveal = settings.reveal;
+
+  return (
+    <section id="try" className="gzp-section gzp-try" aria-labelledby="try-title">
+      <div className="gzp-try-head">
+        <p className="gzp-kicker">Try it</p>
+        <h2 id="try-title" className="gzp-h2">
+          Host Pizza Night and watch what each guest sees.
+        </h2>
+        <p className="gzp-intro">
+          A made-up event with three made-up guests, running on this page with the app&rsquo;s own rules.
+          Nothing is sent anywhere.
+        </p>
+        <ol className="gzp-tasks" aria-label="Things to try">
+          {tasks.map((task, index) => (
+            <li key={task.text} data-done={task.done || undefined}>
+              <span className="gzp-task-mark" aria-hidden="true">
+                {task.done ? <CheckIcon /> : index + 1}
+              </span>
+              {task.text}
+              {task.done ? <span className="vb-sr"> (done)</span> : null}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="gzp-try-grid">
+        <div className="gzp-panel gzp-requests" data-ui="">
+          <p className="gzp-panel-head">
+            <GateMark />
+            <span>Requests to join</span>
+            <span className="gzp-sample">Sample</span>
+          </p>
+          <ul className="gzp-request-list">
+            {demoGuests.map((g) => {
+              const s = statuses[g.id];
+              return (
+                <li key={g.id} data-status={s} data-viewing={viewer === g.id || undefined}>
+                  <span className="gzp-avatar" data-tone={g.tone} aria-hidden="true">
+                    {g.initial}
+                  </span>
+                  <span className="gzp-request-who">
+                    <strong>{g.name}</strong>
+                    <span>{g.via === "code" ? `Used invite code ${demoEvent.code}` : "Found it in Discover"}</span>
+                    <span className="gzp-request-status" data-status={s}>
+                      {statusWords[s]}
+                    </span>
+                  </span>
+                  <span className="gzp-request-actions">
+                    {s === "pending" ? (
+                      <>
+                        <button
+                          type="button"
+                          className="gzp-mini"
+                          data-tone="violet"
+                          disabled={!hydrated}
+                          onClick={() => decide(g.id, "going")}
+                        >
+                          Approve<span className="vb-sr"> {g.name}</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="gzp-mini"
+                          disabled={!hydrated}
+                          onClick={() => decide(g.id, "declined")}
+                        >
+                          Decline<span className="vb-sr"> {g.name}</span>
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        className="gzp-mini"
+                        disabled={!hydrated}
+                        onClick={() => decide(g.id, "pending")}
+                      >
+                        Undo<span className="vb-sr"> for {g.name}</span>
+                      </button>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="gzp-panel-foot">
+            {going} of {demoEvent.capacity} places taken
+          </p>
+        </div>
+
+        <div className="gzp-viewer">
+          <div className="gzp-clock">
+            <label htmlFor="gzp-clock" className="gzp-clock-label">
+              <ClockIcon />
+              Time now
+              <output htmlFor="gzp-clock">
+                <strong>{clockStops[clock].label}</strong> · {clockStops[clock].note}
+              </output>
+            </label>
+            <input
+              id="gzp-clock"
+              type="range"
+              min={0}
+              max={clockStops.length - 1}
+              step={1}
+              value={clock}
+              disabled={!hydrated}
+              aria-valuetext={`${clockStops[clock].label}, ${clockStops[clock].note}`}
+              onChange={(event) => {
+                setClock(Number(event.target.value));
+                setVisited((v) => ({ ...v, clock: true }));
+              }}
+              style={{ "--gzp-fill": `${(clock / (clockStops.length - 1)) * 100}%` } as React.CSSProperties}
+            />
+            <div className="gzp-clock-scale" aria-hidden="true">
+              {clockStops.map((stop) => (
+                <span
+                  key={stop.hours}
+                  data-reveal={reveal !== "now" && stop.hours === reveal ? "true" : undefined}
+                >
+                  {stop.hours === 0 ? "Start" : stop.hours >= 24 ? `${stop.hours / 24}d` : `${stop.hours}h`}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="gzp-view-as" role="radiogroup" aria-label="See the event as">
+            <span className="gzp-view-as-label" aria-hidden="true">
+              See it as
+            </span>
+            {viewers.map((v) => (
+              <label key={v.id}>
+                <input
+                  type="radio"
+                  name="gzp-viewer"
+                  checked={viewer === v.id}
+                  disabled={!hydrated}
+                  onChange={() => {
+                    setViewer(v.id);
+                    if (v.id === BROWSER) setVisited((s) => ({ ...s, browser: true }));
+                  }}
+                />
+                <span>{v.label}</span>
+              </label>
+            ))}
+          </div>
+
+          <div className="gzp-viewer-phone">
+            <IPhone
+              time={clockStops[clock].label.split(" ").slice(1).join(" ").replace(" PM", "")}
+              label={guest ? `${guest.name}’s phone` : "A stranger’s phone"}
+              screenProps={{ className: "gzp-phone-screen", "aria-label": `What ${guest?.name ?? "someone browsing"} sees` }}
+            >
+              <GuestScreen view={view} settings={settings} />
+            </IPhone>
+          </div>
+
+          <div className="gzp-why" role="status">
+            <p>{why}</p>
+            <p className="gzp-why-db">
+              <span>Database</span>
+              <code>get_event_exact_location()</code> → <code data-empty={dbAnswer === "null" || undefined}>{dbAnswer}</code>
+            </p>
+          </div>
+        </div>
+
+        <div className="gzp-panel gzp-settings" data-ui="">
+          <p className="gzp-panel-head">
+            <span>Event privacy</span>
+            <span className="gzp-panel-sub">The same choices as the app&rsquo;s New Event form</span>
+          </p>
+          <Choice
+            legend="Who can join"
+            hint={settings.visibility === "public" ? "Visible in Discover." : `Only people with the code (${demoEvent.code}) can find it.`}
+            value={settings.visibility}
+            options={[
+              { value: "public", label: "Public" },
+              { value: "private", label: "Private" },
+            ]}
+            onChange={set("visibility")}
+            disabled={!hydrated}
+          />
+          <Choice
+            legend="When do guests see the address?"
+            hint={reveal === "now" ? "The address is visible right away." : `Hidden until ${revealLabel(reveal)} the event.`}
+            value={reveal}
+            options={revealOptions}
+            onChange={set("reveal")}
+            disabled={!hydrated}
+          />
+          <Choice
+            legend="Who sees exact location"
+            hint={settings.exactAudience === "going" ? "Only confirmed guests see the address." : "Anyone who can see a public event sees the address."}
+            value={settings.exactAudience}
+            options={[
+              { value: "all", label: "All viewers" },
+              { value: "going", label: "Going only" },
+            ]}
+            onChange={set("exactAudience")}
+            disabled={!hydrated}
+          />
+          <div className="gzp-choice-pair">
+            <Choice
+              legend="Guest names"
+              hint={settings.names ? "Guests can see names." : "Names hidden."}
+              value={settings.names ? "show" : "hide"}
+              options={[
+                { value: "show", label: "Show" },
+                { value: "hide", label: "Hide" },
+              ]}
+              onChange={(v) => set("names")(v === "show")}
+              disabled={!hydrated}
+            />
+            <Choice
+              legend="Guest photos"
+              hint={settings.photos ? "Guests can see photos." : "Photos hidden."}
+              value={settings.photos ? "show" : "hide"}
+              options={[
+                { value: "show", label: "Show" },
+                { value: "hide", label: "Hide" },
+              ]}
+              onChange={(v) => set("photos")(v === "show")}
+              disabled={!hydrated}
+            />
+          </div>
+          <button type="button" className="gzp-reset" onClick={reset} disabled={!hydrated}>
+            Start over
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
