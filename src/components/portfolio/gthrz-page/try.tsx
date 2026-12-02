@@ -11,6 +11,7 @@ import {
   revealClock,
   revealLabel,
   revealOptions,
+  revealShort,
   type DemoSettings,
   type GuestView,
   type RsvpStatus,
@@ -104,7 +105,6 @@ function GuestScreen({ view, settings }: { view: GuestView; settings: DemoSettin
 
   const action: Record<typeof view.action, ReactNode> = {
     request: "Request to join",
-    "join-with-code": "Join with code",
     waiting: "Waiting for approval",
     going: (
       <>
@@ -165,23 +165,21 @@ function GuestScreen({ view, settings }: { view: GuestView; settings: DemoSettin
 /** The plain-words reason for what the selected guest sees right now. */
 function explain(view: GuestView, name: string, settings: DemoSettings, status: RsvpStatus) {
   if (view.kind === "hidden-event") {
-    return "Private events only show up for people with the invite code or an earlier request.";
+    return "Private event: only people with the code can find it.";
   }
   const who = name === "" ? "Someone browsing" : name;
   if (view.address === "shown") {
     if (status === "going") {
-      return settings.reveal === "now"
-        ? `${who} is going and you share the address right away, so ${who} sees it.`
-        : `${who} is going and it's past the reveal time (${revealLabel(settings.reveal)}), so the address is showing.`;
+      return settings.reveal === "now" ? `${who} is going, and you share it now.` : `${who} is going, and it's past the reveal time.`;
     }
-    return `You chose "All viewers" on a public event, so anyone can see the address once it's revealed.`;
+    return `"All viewers" is on, so anyone sees it.`;
   }
   if (view.address === "later") {
-    return `${who} is allowed to see the address, but not yet. It appears ${revealClock(settings.reveal)}.`;
+    return `${who} sees it ${revealClock(settings.reveal)}.`;
   }
-  if (status === "pending") return `${who} is still waiting for you. Approve the request to let ${who} see the address at the reveal time.`;
-  if (status === "declined") return `You declined ${who}. ${who} can ask again, but sees no address.`;
-  return `${who} hasn't asked to join. With "Going only", the address stays hidden from everyone who isn't approved.`;
+  if (status === "pending") return `${who} is waiting for you to approve.`;
+  if (status === "declined") return `You declined ${who}.`;
+  return `${who} hasn't asked to join.`;
 }
 
 export function GthrzTry() {
@@ -198,6 +196,19 @@ export function GthrzTry() {
   const status: RsvpStatus = guest ? statuses[guest.id] : "none";
   const view = guestView(settings, status, guest?.via === "code", hours, going);
   const why = explain(view, guest?.name ?? "", settings, status);
+  // The two conditions the database checks, drawn as "allowed + on time = address".
+  const allowed = status === "going" || (settings.exactAudience === "all" && settings.visibility === "public");
+  const onTime = settings.reveal === "now" || hours <= settings.reveal;
+  const allowedLabel = allowed
+    ? status === "going"
+      ? "Going"
+      : "All viewers"
+    : status === "pending"
+      ? "Waiting"
+      : status === "declined"
+        ? "Declined"
+        : "Not going";
+  const timeLabel = settings.reveal === "now" ? "Shared now" : `${onTime ? "After" : "Before"} ${revealShort(settings.reveal)}`;
   const dbAnswer = view.kind === "event" && view.address === "shown" ? `{ "location_address": "${demoEvent.address}" }` : "null";
 
   const set = <K extends keyof DemoSettings>(key: K) => (value: DemoSettings[K]) =>
@@ -233,8 +244,7 @@ export function GthrzTry() {
           Host Pizza Night and watch what each guest sees.
         </h2>
         <p className="gzp-intro">
-          A made-up event with three made-up guests, running on this page with the app&rsquo;s own rules. Pizza
-          Night requires approval, so every guest waits for you. Nothing is sent anywhere.
+          Sample event, sample guests, the app&rsquo;s real rules.
         </p>
         <ol className="gzp-tasks" aria-label="Things to try">
           {tasks.map((task, index) => (
@@ -380,6 +390,26 @@ export function GthrzTry() {
           </div>
 
           <div className="gzp-why" role="status">
+            {view.kind === "event" ? (
+              <ol className="gzp-eq" aria-label="Address check">
+                <li data-ok={allowed || undefined}>
+                  {allowed ? <CheckIcon /> : <LockIcon />}
+                  {allowedLabel}
+                  <span className="vb-sr">{allowed ? ": allowed" : ": not allowed"}</span>
+                </li>
+                <li className="gzp-eq-op" aria-hidden="true">+</li>
+                <li data-ok={onTime || undefined}>
+                  {onTime ? <CheckIcon /> : <ClockIcon />}
+                  {timeLabel}
+                  <span className="vb-sr">{onTime ? ": reveal time passed" : ": too early"}</span>
+                </li>
+                <li className="gzp-eq-op" aria-hidden="true">=</li>
+                <li className="gzp-eq-result" data-ok={view.address === "shown" || undefined}>
+                  {view.address === "shown" ? <PinIcon /> : <LockIcon />}
+                  {view.address === "shown" ? "Address shown" : "Address hidden"}
+                </li>
+              </ol>
+            ) : null}
             <p>{why}</p>
             <p className="gzp-why-db">
               <span>Database</span>
@@ -391,11 +421,11 @@ export function GthrzTry() {
         <div className="gzp-panel gzp-settings" data-ui="">
           <p className="gzp-panel-head">
             <span>Event privacy</span>
-            <span className="gzp-panel-sub">The same choices as the app&rsquo;s New Event form</span>
+            <span className="gzp-panel-sub">Same choices as the app</span>
           </p>
           <Choice
             legend="Who can join"
-            hint={settings.visibility === "public" ? "Visible in Discover." : `Only people with the code (${demoEvent.code}) can find it.`}
+            hint={settings.visibility === "public" ? "Shown in Discover." : `Code only: ${demoEvent.code}`}
             value={settings.visibility}
             options={[
               { value: "public", label: "Public" },
@@ -406,7 +436,7 @@ export function GthrzTry() {
           />
           <Choice
             legend="When do guests see the address?"
-            hint={reveal === "now" ? "The address is visible right away." : `Hidden until ${revealLabel(reveal)} the event.`}
+            hint={reveal === "now" ? "Shown right away." : `Hidden until ${revealLabel(reveal)}.`}
             value={reveal}
             options={revealOptions}
             onChange={set("reveal")}
@@ -414,7 +444,7 @@ export function GthrzTry() {
           />
           <Choice
             legend="Who sees exact location"
-            hint={settings.exactAudience === "going" ? "Only confirmed guests see the address." : "Anyone who can see a public event sees the address."}
+            hint={settings.exactAudience === "going" ? "Going guests only." : "Anyone, on a public event."}
             value={settings.exactAudience}
             options={[
               { value: "all", label: "All viewers" },
@@ -426,7 +456,7 @@ export function GthrzTry() {
           <div className="gzp-choice-pair">
             <Choice
               legend="Guest names"
-              hint={settings.names ? "Guests can see names." : "Names hidden."}
+              hint={settings.names ? "Shown to going guests." : "Hidden."}
               value={settings.names ? "show" : "hide"}
               options={[
                 { value: "show", label: "Show" },
@@ -437,7 +467,7 @@ export function GthrzTry() {
             />
             <Choice
               legend="Guest photos"
-              hint={settings.photos ? "Guests can see photos." : "Photos hidden."}
+              hint={settings.photos ? "Shown to going guests." : "Hidden."}
               value={settings.photos ? "show" : "hide"}
               options={[
                 { value: "show", label: "Show" },

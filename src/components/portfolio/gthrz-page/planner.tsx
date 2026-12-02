@@ -197,12 +197,14 @@ export function GthrzPlanner() {
       <div className="gzp-planner-head">
         <p className="gzp-kicker">Smart Planner</p>
         <h2 id="planner-title" className="gzp-h2">
-          Describe the evening. Keep the suggestions you want.
+          One sentence in. Suggestions out.
         </h2>
         <p className="gzp-intro">
-          The host writes one sentence. A Supabase Edge Function sends it to OpenAI&rsquo;s gpt-5-mini and gets back a
-          suggestion for each of nine form fields, or none where it isn&rsquo;t confident. The host accepts or dismisses
-          each one; nothing is applied on its own.
+          The host keeps or dismisses each suggestion. Nothing fills in on its own.
+          <span className="gzp-planner-flow">
+            Sentence <span aria-hidden="true">→</span> Edge Function <span aria-hidden="true">→</span> OpenAI gpt-5-mini{" "}
+            <span aria-hidden="true">→</span> 9 fields
+          </span>
         </p>
       </div>
 
@@ -243,7 +245,7 @@ export function GthrzPlanner() {
           </button>
 
           <p className="gzp-planner-note">
-            Sample output written for this page to the function&rsquo;s output contract. Nothing is sent to an AI.
+            Sample output in the function&rsquo;s real format. Nothing is sent to an AI.
           </p>
 
           <div className="gzp-planner-never">
@@ -256,7 +258,6 @@ export function GthrzPlanner() {
                 <li key={name}>{name}</li>
               ))}
             </ul>
-            <p className="gzp-planner-never-hint">The host fills these. The function&rsquo;s instructions forbid them.</p>
           </div>
         </div>
 
@@ -294,7 +295,7 @@ export function GthrzPlanner() {
                       <span className="gzp-planner-conf" data-conf="low">
                         No suggestion
                       </span>{" "}
-                      Low confidence, so the function returns null. {s.explanation}
+                      Not sure, so it stays blank.
                     </p>
                   ) : null}
 
@@ -309,8 +310,7 @@ export function GthrzPlanner() {
                       <p className="gzp-planner-why">
                         <span className="gzp-planner-conf" data-conf={s.confidence}>
                           {confidenceWords[s.confidence]}
-                        </span>{" "}
-                        {s.explanation}
+                        </span>
                       </p>
                       <div className="gzp-planner-actions">
                         <button

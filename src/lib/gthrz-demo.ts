@@ -87,13 +87,20 @@ export function revealClock(reveal: Reveal) {
   return `at ${10 - reveal}:00 PM on Sunday`;
 }
 
+/** The reveal moment as a short clock label, e.g. "8:00 PM Sun". */
+export function revealShort(reveal: Reveal) {
+  if (reveal === "now") return "now";
+  if (reveal === 24) return "10:00 PM Sat";
+  return `${10 - reveal}:00 PM Sun`;
+}
+
 export type GuestView =
   | { kind: "hidden-event" }
   | {
       kind: "event";
       address: "shown" | "going-only" | "later";
       guestList: "shown" | "hidden-by-host" | "going-only";
-      action: "request" | "join-with-code" | "waiting" | "going" | "declined";
+      action: "request" | "waiting" | "going" | "declined";
       going: number;
     };
 
@@ -121,8 +128,6 @@ export function guestView(
         ? "waiting"
         : status === "declined"
           ? "declined"
-          : settings.visibility === "private"
-            ? "join-with-code"
-            : "request";
+          : "request";
   return { kind: "event", address, guestList, action, going };
 }

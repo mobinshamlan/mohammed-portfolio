@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { gthrzShots, type GthrzShot } from "@/lib/gthrz";
 import { GthrzImg } from "../gthrz-img";
 import { Reveal } from "../reveal";
-import { GateMark } from "./icons";
+import { GateMark, LockIcon, PinIcon } from "./icons";
 
 type Step = {
   actor: "Host" | "Guest";
@@ -50,40 +50,50 @@ const steps: Step[] = [
   {
     actor: "Host",
     title: "Creates the event",
-    text: "Title, time and place, then the privacy settings: public or invite-code only, when the address appears, and whether guests see each other’s names and photos.",
+    text: "Picks who can join and when the address appears.",
     shot: gthrzShots.privacy,
-    caption: "The privacy part of the New Event form.",
+    caption: "New Event · privacy",
   },
   {
     actor: "Guest",
     title: "Asks to join",
-    text: "Finds a public event in Discover, or types the six-character invite code the host shared. If the host requires approval, that’s a request, not a seat.",
+    text: "Finds it in Discover or enters a 6-character code.",
     shot: gthrzShots.discover,
-    caption: "Discover lists public events only.",
+    caption: "Discover",
   },
   {
     actor: "Host",
     title: "Approves or declines",
-    text: "With approval on, each request waits for the host. A declined guest can ask again; an approved guest is marked going. With it off, guests are going straight away.",
+    text: "Says yes or no to each request. Approval is optional.",
     art: <RequestCard />,
-    caption: "Drawn from the app’s request wording.",
+    caption: "Requests",
   },
   {
     actor: "Guest",
     title: "Gets the address on time",
-    text: "Until the host’s chosen time, going guests see when the address will appear. Then the exact address shows up on the event page.",
+    text: "Sees the address at the host’s chosen time.",
     shot: gthrzShots.details,
-    caption: "“Location revealed 2h before”, from the app.",
+    caption: "“Location revealed 2h before”",
   },
 ];
 
 /** Who can read the exact address, across the time before the event. */
 const lanes = [
-  { who: "Host", before: "Sees it", after: "Sees it", on: [true, true] },
-  { who: "Approved guest", before: "Hidden until the reveal time", after: "Sees it", on: [false, true] },
-  { who: "Guest waiting for approval", before: "Hidden", after: "Hidden", on: [false, false] },
-  { who: "Someone browsing", before: "Hidden", after: "Hidden*", on: [false, false] },
+  { who: "Host", on: [true, true] },
+  { who: "Approved guest", on: [false, true] },
+  { who: "Waiting guest", on: [false, false] },
+  { who: "Someone browsing", on: [false, false], star: true },
 ];
+
+function Cell({ on, star }: { on: boolean; star?: boolean }) {
+  return (
+    <td data-on={on || undefined}>
+      {on ? <PinIcon /> : <LockIcon />}
+      {on ? "Sees it" : "Hidden"}
+      {star ? "*" : null}
+    </td>
+  );
+}
 
 export function GthrzHow() {
   return (
@@ -91,7 +101,7 @@ export function GthrzHow() {
       <Reveal>
         <p className="gzp-kicker">How it works</p>
         <h2 id="how-title" className="gzp-h2">
-          Four steps, and the address is the last thing anyone gets.
+          The address comes last.
         </h2>
       </Reveal>
 
@@ -121,7 +131,8 @@ export function GthrzHow() {
       <Reveal className="gzp-lanes-wrap">
         <figure className="gzp-lanes">
           <figcaption id="lanes-title" className="gzp-lanes-title">
-            Who can read the exact address, with approval on, “Going only” and the reveal set to 2 hours before
+            Who sees the address
+            <span className="gzp-lanes-setup">Approval on · Going only · Reveal 2h before</span>
           </figcaption>
           <table aria-labelledby="lanes-title">
             <thead>
@@ -129,23 +140,22 @@ export function GthrzHow() {
                 <th scope="col">
                   <span className="vb-sr">Who</span>
                 </th>
-                <th scope="col">Days before → 2h before</th>
-                <th scope="col">2h before → start</th>
+                <th scope="col">Before 2h</th>
+                <th scope="col">Last 2h</th>
               </tr>
             </thead>
             <tbody>
               {lanes.map((lane) => (
                 <tr key={lane.who}>
                   <th scope="row">{lane.who}</th>
-                  <td data-on={lane.on[0] || undefined}>{lane.before}</td>
-                  <td data-on={lane.on[1] || undefined}>{lane.after}</td>
+                  <Cell on={lane.on[0]} />
+                  <Cell on={lane.on[1]} star={lane.star} />
                 </tr>
               ))}
             </tbody>
           </table>
           <p className="gzp-lanes-note">
-            *Unless the host picks &ldquo;All viewers&rdquo; on a public event. Guests see each other in the guest list only
-            once they&rsquo;re going, and only if the host shows both names and photos.
+            *Unless the host picks &ldquo;All viewers&rdquo; on a public event.
           </p>
         </figure>
       </Reveal>

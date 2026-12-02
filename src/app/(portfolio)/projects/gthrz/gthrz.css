@@ -1345,8 +1345,8 @@
     font-weight: 400;
   }
 
-  .gzp .gzp-lanes td:nth-of-type(1)::before { content: "Until 2h before"; }
-  .gzp .gzp-lanes td:nth-of-type(2)::before { content: "Last 2 hours"; }
+  .gzp .gzp-lanes td:nth-of-type(1)::before { content: "Before 2h"; }
+  .gzp .gzp-lanes td:nth-of-type(2)::before { content: "Last 2h"; }
 }
 
 /* ---------- How it's built ---------- */
@@ -1704,4 +1704,73 @@
   .gzp .gzp-hero-art {
     display: none;
   }
+}
+
+/* The address check: allowed + on time = address. */
+.gzp .gzp-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+.gzp .gzp-eq li:not(.gzp-eq-op) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 999px;
+  color: var(--gzp-muted);
+}
+
+.gzp .gzp-eq li[data-ok] {
+  border-color: rgb(143 211 165 / 0.45);
+  color: var(--gzp-ok);
+}
+
+.gzp .gzp-eq .gzp-eq-result[data-ok] {
+  border-color: transparent;
+  background: var(--gzp-amber-deep);
+  color: #ffd9a0;
+  font-weight: 500;
+}
+
+.gzp .gzp-eq-op {
+  color: var(--gzp-faint);
+}
+
+/* The address table, drawn with a lock or a pin in each cell. */
+.gzp .gzp-lanes td {
+  white-space: nowrap;
+}
+
+.gzp .gzp-lanes td .gzp-icon {
+  margin-right: 0.4rem;
+  vertical-align: -0.15em;
+}
+
+.gzp .gzp-lanes-setup {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--gzp-faint);
+  font-family: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* Phones: the address check sits right under the requests, before the clock. */
+@media (max-width: 699px) {
+  .gzp .gzp-viewer .gzp-why {
+    order: -1;
+  }
+}
+
+.gzp .gzp-lanes td .gzp-icon {
+  display: inline-block;
 }

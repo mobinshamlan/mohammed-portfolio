@@ -7,27 +7,27 @@ const planner = `${repo}/supabase/functions/smart-planner/index.ts`;
 
 /** The pieces of the app and what each one does, drawn as a stack of boxes. */
 const services = [
-  { name: "Auth", detail: "Sign-in with a phone number and a one-time SMS code." },
-  { name: "Postgres + row-level security", detail: "Who can read which event, request and guest is decided here." },
-  { name: "Realtime", detail: "The event page updates live when requests, guests or the bring list change." },
-  { name: "Edge function: smart-planner", detail: "Sends the host’s sentence to OpenAI (gpt-5-mini) and returns suggestions." },
-  { name: "Edge function: send-event-notification", detail: "Push alerts for join requests, approvals, declines and cancellations." },
+  { name: "Auth", detail: "Phone number + SMS code" },
+  { name: "Postgres + row-level security", detail: "Decides who can read what" },
+  { name: "Realtime", detail: "Live event page" },
+  { name: "smart-planner", detail: "Sentence → OpenAI → suggestions" },
+  { name: "send-event-notification", detail: "Push alerts" },
 ];
 
 const checks = [
-  "A guest can’t read the exact address before the reveal time, and can after it.",
-  "The host can always read it.",
-  "The address column can’t be selected from the events table at all.",
-  "Strangers and signed-out users can’t read private events.",
-  "Looking an event up by invite code leaves the address out.",
-  "Hiding names and photos hides other guests’ requests.",
+  "No address before the reveal time",
+  "Host always sees it",
+  "Address column can’t be selected",
+  "Strangers can’t read private events",
+  "Invite-code lookup leaves the address out",
+  "Hidden names hide other guests",
 ];
 
 const gaps = [
-  "The guest limit is checked in the app, not yet in the database.",
-  "Smart Planner has no rate limit yet.",
-  "The database locks the street address and map pin. The place name is hidden by the app.",
-  "It hasn’t been released to the app stores.",
+  "Guest limit: checked in the app, not the database",
+  "Smart Planner: no rate limit yet",
+  "Place name: hidden by the app only (address and pin are locked in the database)",
+  "Not in the app stores",
 ];
 
 function Ext({ href, children }: { href: string; children: string }) {
@@ -46,12 +46,11 @@ export function GthrzBuilt() {
       <Reveal>
         <p className="gzp-kicker">How it&rsquo;s built</p>
         <h2 id="built-title" className="gzp-h2">
-          The address rule lives in the database, not just the screen.
+          The database guards the address.
         </h2>
         <p className="gzp-intro">
-          Hiding the address in the app isn&rsquo;t enough if the app can still download it. So the events table never
-          hands out the address. One database function does, and only to the host, or to an allowed guest after the
-          reveal time.
+          The app can&rsquo;t download what it isn&rsquo;t allowed to show. One function hands out the address, and
+          only to the right people at the right time.
         </p>
       </Reveal>
 
@@ -94,19 +93,17 @@ export function GthrzBuilt() {
             </code>
           </pre>
           <p className="gzp-rule-note">
-            Simplified from <Ext href={migration}>the privacy migration</Ext>. The &ldquo;All viewers&rdquo; setting adds
-            a third case for public events.
+            Simplified from <Ext href={migration}>the migration</Ext>.
           </p>
 
-          <h3 className="gzp-h3">Checked by nine database tests</h3>
+          <h3 className="gzp-h3">9 database tests</h3>
           <ul className="gzp-checks">
             {checks.map((check) => (
               <li key={check}>{check}</li>
             ))}
           </ul>
           <p className="gzp-rule-note">
-            <Ext href={tests}>The test file</Ext> runs on pgTAP. The planner&rsquo;s prompt and output shape are in{" "}
-            <Ext href={planner}>its edge function</Ext>.
+            <Ext href={tests}>Tests</Ext> · <Ext href={planner}>Planner function</Ext>
           </p>
         </Reveal>
       </div>

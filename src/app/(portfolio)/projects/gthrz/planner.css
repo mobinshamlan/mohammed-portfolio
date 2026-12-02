@@ -396,3 +396,11 @@
   line-height: 1.55;
   overflow: auto;
 }
+
+.gzp .gzp-planner-flow {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--gzp-faint);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.8125rem;
+}

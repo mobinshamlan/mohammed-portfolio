@@ -18,10 +18,10 @@ const gallery = [
 ];
 
 const work = [
-  { title: "The app", text: "Every screen in React Native and TypeScript with Expo: sign-in, Discover, the event form, the event page, requests, profile." },
-  { title: "The privacy rules", text: "Per-event settings for the address, names and photos, enforced with row-level security and one function that hands out the address." },
-  { title: "Smart Planner", text: "The edge function, its prompt and output shape, and the inline suggestions the host accepts one by one." },
-  { title: "The rest of the backend", text: "Phone sign-in, live updates on the event page, push notifications, and the database tests." },
+  { title: "The app", text: "Every screen, in React Native + Expo" },
+  { title: "Privacy rules", text: "Row-level security + one address function" },
+  { title: "Smart Planner", text: "Edge function + inline suggestions" },
+  { title: "Backend", text: "Phone sign-in, live updates, push, tests" },
 ];
 
 /** The app's other screens, the work split into parts, then the way on to other projects. */
@@ -36,7 +36,7 @@ export function GthrzEnding() {
           <h2 id="screens-title" className="gzp-h2">
             Screens from the app
           </h2>
-          <p className="gzp-intro">Captures of the app on an iPhone screen. Select one to enlarge it.</p>
+          <p className="gzp-intro">Tap one to enlarge it.</p>
         </Reveal>
         <div className="vb-screens vb-screens-phones gzp-gallery">
           {gallery.map((shot, index) => (
@@ -72,7 +72,7 @@ export function GthrzEnding() {
         <Reveal>
           <p className="gzp-kicker">My part</p>
           <h2 id="part-title" className="gzp-h2">
-            I built it on my own, {project.dates.replace("–", " to ")}.
+            Built solo, {project.dates.replace("–", " to ")}.
           </h2>
         </Reveal>
         <ul className="gzp-part-list">

@@ -33,8 +33,7 @@ export function GthrzHero() {
           A phone app for hosting gatherings without handing your address to strangers.
         </p>
         <p className="gzp-hero-text">
-          Guests find an event or use an invite code to join. The host can require approval for each guest,
-          and chooses who sees the exact address and when. By default, only guests who are going see it.
+          Guests ask to join. The host decides who gets the address, and when.
         </p>
         <div className="gzp-hero-actions">
           <a href="#try" className="gzp-btn">
@@ -71,15 +70,14 @@ export function GthrzHero() {
           </p>
         </div>
         <figcaption>
-          The guest&rsquo;s event page from the app. The address line reads
-          &ldquo;Location revealed 2h before&rdquo; until the host&rsquo;s chosen time.
+          The guest&rsquo;s view in the app: &ldquo;Location revealed 2h before&rdquo;.
         </figcaption>
       </figure>
 
       <dl className="gzp-hero-facts">
         <div>
           <dt>My part</dt>
-          <dd>Built it on my own: app, database rules, AI planner</dd>
+          <dd>Solo build: app, database, AI planner</dd>
         </div>
         <div>
           <dt>When</dt>
@@ -91,7 +89,7 @@ export function GthrzHero() {
         </div>
         <div>
           <dt>Status</dt>
-          <dd>Not in the app stores yet. The code is public; the demo below runs on sample data.</dd>
+          <dd>Not in the app stores. Try the demo below.</dd>
         </div>
       </dl>
     </header>
