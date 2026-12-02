@@ -74,7 +74,8 @@ function Choice<T extends string | number>({
   );
 }
 
-function GuestScreen({ view, settings }: { view: GuestView; settings: DemoSettings }) {
+/** `today`: the demo clock's date, since the status bar shows only the hour. */
+function GuestScreen({ view, settings, today }: { view: GuestView; settings: DemoSettings; today: string }) {
   if (view.kind === "hidden-event") {
     return (
       <div className="gzp-screen-empty">
@@ -136,6 +137,7 @@ function GuestScreen({ view, settings }: { view: GuestView; settings: DemoSettin
             {view.going}/{demoEvent.capacity}
           </li>
         </ul>
+        <p className="gzp-screen-today">Today · {today}</p>
         <p className="gzp-screen-title">{demoEvent.title}</p>
         <p className="gzp-screen-when">{demoEvent.when}</p>
         <p className="gzp-screen-where" data-state={view.address}>
@@ -194,6 +196,9 @@ export function GthrzTry() {
   const [viewer, setViewer] = useState("sara");
   const [visited, setVisited] = useState({ clock: false, browser: false });
   const phone = useRef<HTMLDivElement>(null);
+  const phoneEq = useRef<HTMLParagraphElement>(null);
+  // Radio changes don't say what caused them, so the settings panel notes a pointer press first.
+  const settingsByPointer = useRef(false);
   // Approve and Decline swap places with Undo, so focus follows to the button that replaced them.
   const requestButtons = useRef(new Map<string, HTMLButtonElement>());
   const [focusNext, setFocusNext] = useState<{ id: string; to: "approve" | "undo"; n: number } | null>(null);
@@ -232,8 +237,24 @@ export function GthrzTry() {
       ? `{ "location_address": "${demoEvent.address}", "location_lat": ${demoEvent.lat}, "location_lng": ${demoEvent.lng} }`
       : "null";
 
-  const set = <K extends keyof DemoSettings>(key: K) => (value: DemoSettings[K]) =>
+  /** Phones: bring the result back into view (the compact check, or the phone). Scrolling only. */
+  function showResult() {
+    if (!window.matchMedia("(max-width: 699px)").matches) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() =>
+      (phoneEq.current ?? phone.current)?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }),
+    );
+  }
+
+  function change<K extends keyof DemoSettings>(key: K, value: DemoSettings[K]) {
     setSettings((s) => ({ ...s, [key]: value }));
+    // Phones: the settings sit under the guest's phone, so a tap scrolls back up to the result.
+    // Keyboard changes keep the page still so the focused choice stays visible.
+    if (settingsByPointer.current) {
+      settingsByPointer.current = false;
+      showResult();
+    }
+  }
 
   const tasks = [
     { done: statuses.sara === "going", text: "Approve Sara" },
@@ -457,7 +478,7 @@ export function GthrzTry() {
           {/* Phones: the check's answer right above the phone the page scrolls to.
               Visual only; the status line above already announces it. */}
           {view.kind === "event" ? (
-            <p className="gzp-phone-eq" aria-hidden="true" data-ok={view.address === "shown" || undefined}>
+            <p ref={phoneEq} className="gzp-phone-eq" aria-hidden="true" data-ok={view.address === "shown" || undefined}>
               <span>{allowedLabel}</span> + <span>{timeLabel}</span> ={" "}
               <strong>
                 {view.address === "shown" ? <PinIcon /> : <LockIcon />}
@@ -476,13 +497,22 @@ export function GthrzTry() {
                 "aria-label": `What ${guest?.name ?? "a stranger"} sees`,
               }}
             >
-              <GuestScreen view={view} settings={settings} />
+              <GuestScreen view={view} settings={settings} today={clockStops[clock].date} />
             </IPhone>
           </div>
 
         </div>
 
-        <div className="gzp-panel gzp-settings" data-ui="">
+        <div
+          className="gzp-panel gzp-settings"
+          data-ui=""
+          onPointerDown={() => {
+            settingsByPointer.current = true;
+          }}
+          onKeyDown={() => {
+            settingsByPointer.current = false;
+          }}
+        >
           <p className="gzp-panel-head">
             <span>Event privacy</span>
             <span className="gzp-panel-sub">Based on the app&rsquo;s choices</span>
@@ -495,7 +525,7 @@ export function GthrzTry() {
               { value: "public", label: "Public" },
               { value: "private", label: "Private" },
             ]}
-            onChange={set("visibility")}
+            onChange={(v) => change("visibility", v)}
             disabled={!hydrated}
           />
           <Choice
@@ -504,7 +534,7 @@ export function GthrzTry() {
             hint={reveal === "now" ? "Shown right away." : `Hidden until ${revealLabel(reveal)}.`}
             value={reveal}
             options={revealOptions}
-            onChange={set("reveal")}
+            onChange={(v) => change("reveal", v)}
             disabled={!hydrated}
           />
           <Choice
@@ -522,7 +552,7 @@ export function GthrzTry() {
               { value: "all", label: "All viewers", inactive: settings.visibility === "private" },
               { value: "going", label: "Going only" },
             ]}
-            onChange={set("exactAudience")}
+            onChange={(v) => change("exactAudience", v)}
             disabled={!hydrated}
           />
           <div className="gzp-choice-pair">
@@ -534,7 +564,7 @@ export function GthrzTry() {
                 { value: "show", label: "Show" },
                 { value: "hide", label: "Hide" },
               ]}
-              onChange={(v) => set("names")(v === "show")}
+              onChange={(v) => change("names", v === "show")}
               disabled={!hydrated}
             />
             <Choice
@@ -545,7 +575,7 @@ export function GthrzTry() {
                 { value: "show", label: "Show" },
                 { value: "hide", label: "Hide" },
               ]}
-              onChange={(v) => set("photos")(v === "show")}
+              onChange={(v) => change("photos", v === "show")}
               disabled={!hydrated}
             />
           </div>

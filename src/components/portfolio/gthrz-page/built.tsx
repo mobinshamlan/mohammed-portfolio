@@ -39,7 +39,7 @@ const ruleWidth = Math.max(...ruleRows.map((row) => row.who.length)) + 1;
 const gaps = [
   "Guest limit: app-side only",
   "Smart Planner: no rate limit",
-  "Place name: app-side only (address and pin: database)",
+  "Place name: readable with the event; only the street address and pin are locked",
   "Not in app stores",
 ];
 

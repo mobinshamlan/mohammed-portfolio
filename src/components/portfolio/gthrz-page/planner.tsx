@@ -58,20 +58,20 @@ const samples: Sample[] = [
   {
     id: "birthday",
     label: "Birthday movie night",
-    prompt: "Alex's Birthday, 45 people, pizza, drinks and movie night",
+    prompt: "Alex’s Birthday, 45 people, pizza, drinks and movie night",
     output: {
-      title: { value: "Alex's Birthday Movie Night", confidence: "high", explanation: "Names the person and the plan from the request." },
+      title: { value: "Alex’s Birthday Movie Night", confidence: "high", explanation: "Names the person and the plan from the request." },
       details: {
-        value: "Celebrate Alex's birthday with pizza, drinks and a movie night.",
+        value: "Celebrate Alex’s birthday with pizza, drinks and a movie night.",
         confidence: "medium",
         explanation: "A short guest-facing line built from the request.",
       },
-      eventType: { value: "birthday", confidence: "high", explanation: "The request says it's a birthday." },
+      eventType: { value: "birthday", confidence: "high", explanation: "The request says it’s a birthday." },
       visibility: { value: "private", confidence: "medium", explanation: "Birthdays are usually for invited friends." },
-      approvalRequired: { value: null, confidence: "low", explanation: "The request doesn't say whether to screen guests." },
+      approvalRequired: { value: null, confidence: "low", explanation: "The request doesn’t say whether to screen guests." },
       capacityValue: { value: 45, confidence: "high", explanation: "The request says 45 people." },
       dressCode: { value: "Casual", confidence: "medium", explanation: "A movie night usually means relaxed clothes." },
-      audience: { value: null, confidence: "low", explanation: "The request doesn't say who is coming." },
+      audience: { value: null, confidence: "low", explanation: "The request doesn’t say who is coming." },
       bringItems: { value: ["Snacks", "Blankets"], confidence: "medium", explanation: "Pizza and drinks are covered; these suit a movie night." },
     },
   },
@@ -87,27 +87,27 @@ const samples: Sample[] = [
         explanation: "Keeps the details the host gave.",
       },
       eventType: { value: "dinner", confidence: "high", explanation: "The request says dinner." },
-      visibility: { value: "private", confidence: "high", explanation: "It's for close friends at home." },
+      visibility: { value: "private", confidence: "high", explanation: "It’s for close friends at home." },
       approvalRequired: { value: false, confidence: "medium", explanation: "The host already knows everyone invited." },
       capacityValue: { value: 8, confidence: "high", explanation: "The request says 8 friends." },
       dressCode: { value: "Formal", confidence: "high", explanation: "The request says formal." },
-      audience: { value: null, confidence: "low", explanation: "The request doesn't say who is coming." },
+      audience: { value: null, confidence: "low", explanation: "The request doesn’t say who is coming." },
       bringItems: { value: ["A dish to share"], confidence: "high", explanation: "The request says everyone brings a dish." },
     },
   },
   {
     id: "graduation",
     label: "Graduation gathering",
-    prompt: "Graduation gathering for Noura's class, around 30 women, ask before joining",
+    prompt: "Graduation gathering for Noura’s class, around 30 women, ask before joining",
     output: {
-      title: { value: "Noura's Class Graduation", confidence: "high", explanation: "Names the class and the occasion." },
+      title: { value: "Noura’s Class Graduation", confidence: "high", explanation: "Names the class and the occasion." },
       details: {
-        value: "A gathering to celebrate Noura's class graduating.",
+        value: "A gathering to celebrate Noura’s class graduating.",
         confidence: "medium",
         explanation: "A short guest-facing line built from the request.",
       },
       eventType: { value: "graduation", confidence: "high", explanation: "The request says graduation." },
-      visibility: { value: null, confidence: "low", explanation: "The request doesn't say who should find it." },
+      visibility: { value: null, confidence: "low", explanation: "The request doesn’t say who should find it." },
       approvalRequired: { value: true, confidence: "high", explanation: "The request says to ask before joining." },
       capacityValue: { value: 30, confidence: "medium", explanation: "The request says around 30." },
       dressCode: { value: "Smart casual", confidence: "medium", explanation: "A common choice for a graduation gathering." },
@@ -372,7 +372,7 @@ export function GthrzPlanner() {
             {generated ? (
               <span className="gzp-pl-tally">
                 <span>
-                  {counts.accepted} kept · {counts.dismissed} dismissed · {counts.waiting} to decide
+                  {counts.dismissed} dismissed · {counts.waiting} to decide
                 </span>
                 {counts.waiting > 0 || canUndoAll ? (
                   <button
@@ -524,7 +524,7 @@ export function GthrzPlanner() {
                   alt={shot.alt}
                   width={shot.width}
                   height={shot.height}
-                  sizes="(max-width: 699px) 13rem, 15rem"
+                  sizes="(max-width: 699px) 13rem, (max-width: 1279px) 30vw, 24rem"
                 />
                 <span className="gzp-planner-shot-label">
                   {index + 1} · {step}

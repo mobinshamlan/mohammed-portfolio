@@ -383,27 +383,15 @@
   color: var(--gzp-ink);
 }
 
-/* Phones: the label and the actions share a line, the value sits under them. */
-@media (max-width: 599px) {
+/* Phones: the label, then the value, then its actions on the right. */
+@media (max-width: 699px) {
   .gzp .gzp-pl-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "label actions"
-      "value value";
-    gap: 0 0.5rem;
-    padding: 0.35rem 0 0.6rem;
-  }
-
-  .gzp .gzp-pl-label {
-    grid-area: label;
-  }
-
-  .gzp .gzp-pl-value {
-    grid-area: value;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    padding: 0.6rem 0;
   }
 
   .gzp .gzp-pl-actions {
-    grid-area: actions;
     gap: 0.25rem;
   }
 
@@ -413,14 +401,6 @@
 
   .gzp .gzp-pl-actions:empty {
     display: none;
-  }
-
-  .gzp .gzp-pl-row[data-state="none"] {
-    padding-top: 0.6rem;
-  }
-
-  .gzp .gzp-pl-row[data-state="none"] .gzp-pl-value {
-    padding-top: 0.2rem;
   }
 
   .gzp .gzp-pl-ghost li {
@@ -645,10 +625,11 @@
   font-weight: 500;
 }
 
-/* Desktop: a compact row of three whole screens, each opens larger. */
+/* Desktop: three equal frames across the panel, each opens larger. Every
+   screen shows whole, top-aligned on the app's own dark ground. */
 .gzp .gzp-planner-shots {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 15rem));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 1rem;
   margin: 0;
@@ -664,6 +645,10 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 446 / 355;
+  object-fit: contain;
+  object-position: top;
+  background: #0b0c10;
   border: 1px solid var(--gzp-line);
   border-radius: 0.6rem;
   transition: border-color var(--t-hover) ease;
@@ -743,16 +728,17 @@
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
-/* Phones: the tally drops under the step heading instead of squeezing it. */
-@media (max-width: 599px) {
+/* Phones: the tally and Keep all share one full-width row under the heading. */
+@media (max-width: 699px) {
   .gzp .gzp-pl-step {
     flex-wrap: wrap;
   }
 
   .gzp .gzp-pl-tally {
     flex-basis: 100%;
-    justify-content: flex-start;
-    margin-left: 2.35rem;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    margin-left: 0;
   }
 }
 

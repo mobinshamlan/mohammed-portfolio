@@ -61,12 +61,12 @@ export const defaultSettings: DemoSettings = {
 
 /** The demo clock: hours before the event starts at 10:00 PM on Sep 5. No weekdays, so no year is implied. */
 export const clockStops = [
-  { hours: 72, label: "Sep 2, 10:00 PM", time: "10:00", note: "3 days before" },
-  { hours: 24, label: "Sep 4, 10:00 PM", time: "10:00", note: "1 day before" },
-  { hours: 5, label: "Sep 5, 5:00 PM", time: "5:00", note: "5 hours before" },
-  { hours: 2, label: "Sep 5, 8:00 PM", time: "8:00", note: "2 hours before" },
-  { hours: 1, label: "Sep 5, 9:00 PM", time: "9:00", note: "1 hour before" },
-  { hours: 0, label: "Sep 5, 10:00 PM", time: "10:00", note: "Event starts" },
+  { hours: 72, date: "Sep 2", label: "Sep 2, 10:00 PM", time: "10:00", note: "3 days before" },
+  { hours: 24, date: "Sep 4", label: "Sep 4, 10:00 PM", time: "10:00", note: "1 day before" },
+  { hours: 5, date: "Sep 5", label: "Sep 5, 5:00 PM", time: "5:00", note: "5 hours before" },
+  { hours: 2, date: "Sep 5", label: "Sep 5, 8:00 PM", time: "8:00", note: "2 hours before" },
+  { hours: 1, date: "Sep 5", label: "Sep 5, 9:00 PM", time: "9:00", note: "1 hour before" },
+  { hours: 0, date: "Sep 5", label: "Sep 5, 10:00 PM", time: "10:00", note: "Event starts" },
 ] as const;
 
 export const revealOptions: { value: Reveal; label: string }[] = [

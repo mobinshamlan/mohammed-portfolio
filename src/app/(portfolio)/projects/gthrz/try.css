@@ -218,7 +218,9 @@
   display: none;
 }
 
-.gzp #gzp-reveal {
+.gzp #gzp-reveal,
+.gzp .gzp-phone-eq,
+.gzp .gzp-viewer-phone {
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
@@ -305,4 +307,49 @@
 .gzp .gzp-screen-code {
   border: 1px dashed var(--gzp-line-2);
   color: var(--gzp-muted);
+}
+
+/* The clock's label meets the 24px minimum target. */
+.gzp .gzp-clock-label {
+  min-height: 24px;
+}
+
+/* The date on the guest's screen, so the clock's moves read even when the
+   status bar shows the same hour (10:00 three days out and at the start). */
+.gzp .gzp-screen-today {
+  color: var(--gzp-faint);
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Desktop: a slightly smaller phone and tighter column, so the whole phone,
+   address line and action bar included, fits under the nav at 900px tall. */
+@media (min-width: 1100px) {
+  .gzp .gzp-viewer {
+    gap: 0.5rem;
+  }
+
+  .gzp .gzp-viewer-phone .pf-ip-wrap {
+    --ip-w: 15.25rem;
+    gap: 0.4rem;
+  }
+
+  .gzp .gzp-clock {
+    padding: 0.55rem 0.9rem 0.35rem;
+  }
+
+  .gzp .gzp-viewer .gzp-why {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .gzp .gzp-viewer .gzp-why .gzp-eq {
+    margin-bottom: 0.35rem;
+  }
+
+  .gzp .gzp-viewer .gzp-why-db {
+    margin-top: 0.3rem;
+  }
 }
