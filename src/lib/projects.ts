@@ -308,7 +308,7 @@ export const projects: Project[] = [
       moments: [
         { time: "Event found", label: "Title, time and category" },
         { time: "Request sent", label: "Waiting for the host" },
-        { time: "Approved", label: "Area and guest list" },
+        { time: "Approved", label: "Guest list, address time" },
         { time: "Address shared", label: "Exact address" },
       ],
       notes: [],
@@ -321,7 +321,7 @@ export const projects: Project[] = [
       shipped:
         "I built app settings for when to show the exact address and whether guest names and photos appear in the event view.",
       changed:
-        "An approved guest can plan around the area before the exact address is shared.",
+        "An approved guest knows when the address will appear, and sees it at that time.",
     },
     tagline: "Plan a gathering. Decide who joins and when they get the address.",
     status: "Code on GitHub",

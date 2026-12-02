@@ -94,14 +94,14 @@ export const gthrzShots = {
 
 /**
  * What a guest can read at each state, for an event whose host chose
- * "reveal the address later" and left guest names on. Title, time and
- * category are always visible in the app. These rows describe the app's current view.
+ * "reveal the address later" and shows guest names and photos. Title, time
+ * and category are always visible in the app; the app has no partial "area" step. These rows describe the app's current view.
  */
 export const gthrzVisibility = {
-  columns: ["Area", "Exact address", "Guest list"],
+  columns: ["Event details", "Exact address", "Guest list"],
   rows: [
-    { state: "Event found", values: [false, false, false] },
-    { state: "Request sent", values: [false, false, false] },
+    { state: "Event found", values: [true, false, false] },
+    { state: "Request sent", values: [true, false, false] },
     { state: "Approved", values: [true, false, true] },
     { state: "Address shared", values: [true, true, true] },
   ],
