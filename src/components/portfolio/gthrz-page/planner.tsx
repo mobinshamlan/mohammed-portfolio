@@ -432,7 +432,7 @@ export function GthrzPlanner() {
 
       <div className="gzp-planner-app">
         <p className="gzp-planner-app-title">The same steps in the app</p>
-        <ol className="gzp-planner-shots">
+        <ol className="gzp-planner-shots" tabIndex={0} aria-label="Smart Planner in the app, three screens">
           {shots.map(({ shot, step, note }, index) => (
             <li key={step}>
               <figure>

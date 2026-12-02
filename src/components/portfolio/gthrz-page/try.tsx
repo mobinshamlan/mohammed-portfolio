@@ -505,7 +505,8 @@ export function GthrzTry() {
                   ? "Going guests only."
                   : "Anyone, on a public event."
             }
-            value={settings.exactAudience}
+            // A private event can't use "All viewers", so it reads as "Going only" there.
+            value={settings.visibility === "private" ? "going" : settings.exactAudience}
             options={[
               { value: "all", label: "All viewers", inactive: settings.visibility === "private" },
               { value: "going", label: "Going only" },

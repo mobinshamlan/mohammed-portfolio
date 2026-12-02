@@ -25,13 +25,17 @@ export function GthrzNav() {
 
   // Marks the section in view, so the header shows where the reader is.
   useEffect(() => {
-    const nodes = sections
-      .map(({ id }) => document.getElementById(id))
+    // The hero and the screens are watched too, so the highlight clears there.
+    const ids: string[] = ["top", ...sections.map(({ id }) => id), "screens"];
+    const nodes = ids
+      .map((id) => document.getElementById(id))
       .filter((node): node is HTMLElement => node !== null);
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length > 0) setActive(visible[0].target.id);
+        if (visible.length === 0) return;
+        const id = visible[0].target.id;
+        setActive(sections.some((s) => s.id === id) ? id : "");
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );

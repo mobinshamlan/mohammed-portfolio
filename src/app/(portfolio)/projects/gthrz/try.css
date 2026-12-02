@@ -58,26 +58,12 @@
 
 /* The equation: the two conditions on one row, "= result" on its own row
    under them, placed explicitly so it never wraps mid-sum. */
+/* The equation reads as one line: allowed + on time = result. */
 .gzp .gzp-why .gzp-eq {
-  display: grid;
-  grid-template-columns: 1rem auto auto minmax(0, auto);
-  justify-content: start;
-  justify-items: start;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 0.35rem;
-}
-
-.gzp .gzp-why .gzp-eq .gzp-eq-allowed { grid-area: 1 / 2; }
-.gzp .gzp-why .gzp-eq > .gzp-eq-op:not(.gzp-eq-equals) { grid-area: 1 / 3; }
-.gzp .gzp-why .gzp-eq .gzp-eq-time { grid-area: 1 / 4; }
-
-.gzp .gzp-why .gzp-eq .gzp-eq-equals {
-  grid-area: 2 / 1;
-  justify-self: center;
-}
-
-.gzp .gzp-why .gzp-eq .gzp-eq-result {
-  grid-area: 2 / 2 / auto / -1;
+  gap: 0.4rem 0.3rem;
 }
 
 .gzp .gzp-why .gzp-eq li:not(.gzp-eq-op) {
@@ -224,4 +210,16 @@
 
 .gzp .gzp-choice-options label[data-inactive] input {
   cursor: not-allowed;
+}
+
+/* The chosen viewer snaps to its colours; a fade caught mid-way read as blank. */
+.gzp .gzp-view-as input:checked + span {
+  transition: none;
+}
+
+/* Phones show the check above the guest's phone, so the copy here goes. */
+@media (max-width: 699px) {
+  .gzp .gzp-why .gzp-eq {
+    display: none;
+  }
 }

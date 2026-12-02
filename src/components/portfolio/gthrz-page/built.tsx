@@ -24,7 +24,7 @@ const checks = [
   "Strangers can’t read private events",
   "Signed-out visitors can’t either",
   "Invite-code lookup leaves the address out",
-  "Hidden names hide other guests",
+  "Hidden names and photos hide other guests",
 ];
 
 /** Who gets the address back. Padded so the arrows form one column. */
