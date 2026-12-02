@@ -44,12 +44,17 @@
   align-content: start;
 }
 
+/* The product's icon sits on the name's line, sized to its capitals. */
+.vb-proj-title {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+}
+
 .vb-proj-logo {
-  display: block;
-  width: clamp(3rem, 2.4rem + 1.6vw, 4rem);
-  height: auto;
-  aspect-ratio: 1;
-  margin-bottom: 1rem;
+  flex: none;
+  width: 0.68em;
+  height: 0.68em;
   border-radius: 22%;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--field-ink, var(--sand)) 16%, transparent);
 }
@@ -566,6 +571,20 @@
   font-size: var(--step-small);
   font-weight: 600;
   line-height: 1;
+}
+
+.vb-reach-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.vb-reach-status[data-tone="now"] {
+  border-color: color-mix(in srgb, var(--ember) 55%, transparent);
+}
+
+.vb-reach-status[data-tone="now"]::before {
+  background: var(--ember);
 }
 
 .vb-reach-status::before {

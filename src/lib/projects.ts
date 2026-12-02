@@ -1017,9 +1017,9 @@ projects.push({
 });
 
 /** A project's field colours as CSS variables, for its section or case page. */
-/** The product's own app icon, taken from its live site or repo. */
+/** The product's own app icon, taken from its live site or repo. Tammeni's is Lulu, a drawing. */
 export function projectLogo(id: ProjectId) {
-  return publicUrl(`/images/projects/${id}/logo.svg`);
+  return publicUrl(`/images/projects/${id}/logo.${id === "tammeni" ? "webp" : "svg"}`);
 }
 
 export function fieldStyle(project: Project) {

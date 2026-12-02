@@ -107,7 +107,7 @@ export function Story() {
         </RoadStop>
 
         <RoadStop kind="end" side="down" when="Since Aug 2026" place="Independent">
-          <p className="vb-road-line">Building my own AI products toward launch, and open to a job in software or AI products.</p>
+          <p className="vb-road-line">Building my own AI products toward launch. Still open to a job.</p>
           <JumpLink className="vb-road-go" to="contact">
             Get in touch
           </JumpLink>

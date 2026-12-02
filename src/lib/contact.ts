@@ -9,6 +9,8 @@ export const contact = {
     href: "https://github.com/mobinshamlan",
   },
   status: "Open to work",
+  /** What I am doing meanwhile, shown beside the status. */
+  now: "Working on my own products",
   /**
    * The CV download. Leave `href` null until an approved PDF is in
    * public/cv/; the hero then shows the button as unavailable instead of a
