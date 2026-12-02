@@ -1,6 +1,6 @@
 # Mohammed Bin Shamlan — portfolio
 
-Software & AI product developer. This is the source of my portfolio site:
+Software engineer building AI products. This is the source of my portfolio site:
 
 **https://mobinshamlan.github.io/mohammed-portfolio/**
 

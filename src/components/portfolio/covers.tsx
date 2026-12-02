@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { fieldStyle, projectById, projectPage, type Project, type ProjectId } from "@/lib/projects";
+import { fieldStyle, projectById, projectLogo, projectPage, type Project, type ProjectId } from "@/lib/projects";
 import { FlowLine } from "./flow-line";
 import { Reveal } from "./reveal";
 import { NaqahProof } from "./proof/naqah-proof";
@@ -50,10 +50,12 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-/** The name in both scripts and what the product is, in one line. */
+/** The product's icon, the name in both scripts and what the product is, in one line. */
 function Head({ project }: { project: Project }) {
   return (
     <Reveal className="vb-proj-head">
+      {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+      <img className="vb-proj-logo" src={projectLogo(project.id)} alt="" width={64} height={64} />
       <h3 id={`proj-${project.id}`} className="vb-proj-name">
         {project.name}
         {project.arabic ? <span lang="ar">{project.arabic}</span> : null}

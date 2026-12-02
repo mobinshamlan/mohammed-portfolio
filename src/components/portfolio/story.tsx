@@ -1,7 +1,6 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { childhood, degree } from "@/lib/portrait";
-import { projectById, type ProjectId } from "@/lib/projects";
+import { projectById, projectLogo, type ProjectId } from "@/lib/projects";
 import { DocumentViewer } from "./document-viewer";
 import { JumpLink } from "./jump-link";
 import { MusicShelf } from "./music-shelf";
@@ -13,6 +12,7 @@ const homeWork: { id: ProjectId; use: string }[] = [
   { id: "tammeni", use: "School updates for parents" },
   { id: "kashta", use: "Finding a place to camp" },
   { id: "naqah", use: "Daily updates for ranch owners" },
+  { id: "amanah", use: "A private lost-and-found desk" },
 ];
 
 export function Story() {
@@ -89,11 +89,9 @@ export function Story() {
                     <JumpLink
                       className="vb-road-chip"
                       to={id}
-                      style={{ "--chip": project.field, "--chip-ink": project.fieldInk } as CSSProperties}
                     >
-                      <span className="vb-road-swatch" lang="ar" dir="rtl" aria-hidden="true">
-                        {project.arabic}
-                      </span>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+                      <img className="vb-road-logo" src={projectLogo(id)} alt="" width={48} height={48} />
                       <span className="vb-road-chip-text">
                         <strong>{project.name}</strong>
                         <span>{use}</span>
@@ -108,8 +106,8 @@ export function Story() {
           <p className="vb-road-line">AI Bootcamp using Meta tools. I built:</p>
         </RoadStop>
 
-        <RoadStop kind="end" side="down" when="Next" place="Open to work">
-          <p className="vb-road-line">Looking for a job in software or AI products.</p>
+        <RoadStop kind="end" side="down" when="Since Aug 2026" place="Independent">
+          <p className="vb-road-line">Building my own AI products toward launch, and open to a job in software or AI products.</p>
           <JumpLink className="vb-road-go" to="contact">
             Get in touch
           </JumpLink>
