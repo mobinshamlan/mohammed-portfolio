@@ -13,7 +13,7 @@ import "./planner.css";
 export const metadata: Metadata = {
   title: "Gthrz",
   description:
-    "Gthrz, a React Native app for hosting gatherings: guests ask to join, the host approves, and the address appears only for approved guests at the time the host picks. Try the host's side on sample data.",
+    "Gthrz, a React Native app for hosting gatherings: guests ask to join, and the host decides who sees the address and when. Try the host's side on sample data.",
 };
 
 export default function GthrzPage() {

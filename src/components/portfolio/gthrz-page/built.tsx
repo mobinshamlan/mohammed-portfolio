@@ -89,6 +89,8 @@ export function GthrzBuilt() {
               {"\n"}get_event_exact_location(event_id):
               {"\n"}  host                                  <span className="gzp-code-c">→ always</span>
               {"\n"}  going guest  <span className="gzp-code-k">AND</span> now() ≥ start − reveal <span className="gzp-code-c">→ address</span>
+              {"\n"}  &quot;All viewers&quot; on a public event
+              {"\n"}               <span className="gzp-code-k">AND</span> now() ≥ start − reveal <span className="gzp-code-c">→ address</span>
               {"\n"}  everyone else                         <span className="gzp-code-c">→ null</span>
             </code>
           </pre>
