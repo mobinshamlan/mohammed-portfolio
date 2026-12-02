@@ -1,6 +1,6 @@
 /* Smart Planner: three numbered steps. Pick a sentence, generate, then keep
-   or dismiss each suggestion. Before generating, the results side says where
-   to start. */
+   or dismiss each suggestion. Before generating, the results side shows a
+   faint preview of the nine rows. */
 
 .gzp .gzp-planner {
   background:
@@ -52,15 +52,6 @@
     align-self: stretch;
     padding-left: 2.5rem;
     border-left: 1px solid var(--gzp-line);
-  }
-
-  /* Before Generate, the empty box fills the column beside the input. */
-  .gzp .gzp-pl-output:has(> .gzp-pl-empty) {
-    grid-template-rows: auto 1fr;
-  }
-
-  .gzp .gzp-pl-output > .gzp-pl-empty {
-    align-content: center;
   }
 }
 
@@ -206,39 +197,58 @@
   font-size: 0.8125rem;
 }
 
-/* Step 3: before generating, a pointer back to the button. */
+/* Step 3: before generating, a faint preview of the nine rows and one
+   pointer back to the button. */
 .gzp .gzp-pl-empty {
   display: grid;
-  justify-items: center;
-  gap: 0.4rem;
-  padding: 2.5rem 1.25rem;
-  border: 1px dashed var(--gzp-line-2);
-  border-radius: 1rem;
-  color: var(--gzp-muted);
-  text-align: center;
-}
-
-.gzp .gzp-pl-empty .gzp-icon {
-  width: 1.8rem;
-  height: 1.8rem;
-  color: var(--gzp-violet-ink);
-}
-
-.gzp .gzp-pl-empty p {
-  margin: 0;
+  gap: 0.5rem;
+  align-content: start;
 }
 
 .gzp .gzp-pl-empty-hint {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: 0.5rem;
-  color: var(--gzp-faint);
+  margin: 0;
+  color: var(--gzp-muted);
   font-size: 0.875rem;
 }
 
-.gzp .gzp-pl-empty-hint strong {
-  color: var(--gzp-ink);
-  font-weight: 500;
+.gzp .gzp-pl-ghost {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0.55;
+}
+
+.gzp .gzp-pl-ghost li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  min-height: 2.6rem;
+  border-bottom: 1px dashed var(--gzp-line);
+}
+
+.gzp .gzp-pl-ghost .gzp-pl-label {
+  color: var(--gzp-faint);
+}
+
+.gzp .gzp-pl-ghost-bar {
+  width: 45%;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--gzp-line-2);
+}
+
+.gzp .gzp-pl-ghost li:nth-child(even) .gzp-pl-ghost-bar {
+  width: 30%;
+}
+
+.gzp .gzp-pl-ghost-bar[data-wide] {
+  width: 80%;
 }
 
 /* Points at the Generate button: left beside it, up on phones. */
@@ -302,10 +312,6 @@
   color: var(--gzp-faint);
   font-size: 0.8125rem;
   font-style: italic;
-}
-
-.gzp .gzp-pl-row[data-state="accepted"] .gzp-pl-value strong {
-  color: var(--gzp-violet-ink);
 }
 
 .gzp .gzp-pl-row[data-state="dismissed"] .gzp-pl-value {
@@ -377,19 +383,49 @@
   color: var(--gzp-ink);
 }
 
-/* Phones: label, then value, then the actions, each on its own line. */
+/* Phones: the label and the actions share a line, the value sits under them. */
 @media (max-width: 599px) {
   .gzp .gzp-pl-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.3rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "label actions"
+      "value value";
+    gap: 0 0.5rem;
+    padding: 0.35rem 0 0.6rem;
+  }
+
+  .gzp .gzp-pl-label {
+    grid-area: label;
+  }
+
+  .gzp .gzp-pl-value {
+    grid-area: value;
   }
 
   .gzp .gzp-pl-actions {
-    justify-content: flex-start;
+    grid-area: actions;
+    gap: 0.25rem;
+  }
+
+  .gzp .gzp-pl-actions .gzp-mini {
+    padding: 0 0.7rem;
   }
 
   .gzp .gzp-pl-actions:empty {
     display: none;
+  }
+
+  .gzp .gzp-pl-row[data-state="none"] {
+    padding-top: 0.6rem;
+  }
+
+  .gzp .gzp-pl-row[data-state="none"] .gzp-pl-value {
+    padding-top: 0.2rem;
+  }
+
+  .gzp .gzp-pl-ghost li {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    min-height: 2.3rem;
   }
 }
 
@@ -456,13 +492,17 @@
 }
 
 .gzp .gzp-pl-draft-list dd {
+  display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  color: var(--gzp-violet-ink);
+  color: var(--gzp-ink);
   font-size: 0.875rem;
   font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 /* What the planner never fills: the host adds these. */
@@ -605,40 +645,40 @@
   font-weight: 500;
 }
 
+/* Desktop: a compact row of three whole screens, each opens larger. */
 .gzp .gzp-planner-shots {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 11rem;
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 15rem));
+  align-items: start;
+  gap: 1rem;
   margin: 0;
-  padding: 0 0 0.25rem;
-  overflow-x: auto;
+  padding: 0;
   list-style: none;
-  scroll-snap-type: x proximity;
 }
 
-.gzp .gzp-planner-shots > li {
-  scroll-snap-align: start;
+.gzp .gzp-planner-shot {
+  gap: 0.4rem;
 }
 
-.gzp .gzp-planner-shots figure {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0;
-}
-
-.gzp .gzp-planner-shots img {
+.gzp .gzp-planner-shot img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 446 / 300;
-  object-fit: cover;
-  object-position: top;
   border: 1px solid var(--gzp-line);
   border-radius: 0.6rem;
+  transition: border-color var(--t-hover) ease;
 }
 
-.gzp .gzp-planner-shots figcaption {
+.gzp .gzp-planner-shot:hover img {
+  border-color: var(--gzp-muted);
+}
+
+.gzp .gzp-planner-shot:focus-visible {
+  outline: 2px solid var(--gzp-violet-ink);
+  outline-offset: 3px;
+}
+
+.gzp .gzp-planner-shot-label {
   color: var(--gzp-muted);
   font-size: 0.75rem;
 }
@@ -646,10 +686,18 @@
 /* Phones: the row bleeds to the edges and scrolls sideways. */
 @media (max-width: 699px) {
   .gzp .gzp-planner-shots {
-    grid-auto-columns: 9.5rem;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 13rem;
     margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
+    padding: 0.25rem var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
     scroll-padding-inline: var(--gutter);
+  }
+
+  .gzp .gzp-planner-shots > li {
+    scroll-snap-align: start;
   }
 }
 
@@ -730,10 +778,4 @@
   color: var(--gzp-violet-ink);
   font-size: 0.75rem;
   font-weight: 500;
-}
-
-.gzp .gzp-planner-shots:focus-visible {
-  outline: 2px solid var(--gzp-violet-ink);
-  outline-offset: 4px;
-  border-radius: 1rem;
 }

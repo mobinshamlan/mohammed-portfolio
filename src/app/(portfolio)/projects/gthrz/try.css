@@ -294,3 +294,15 @@
 .gzp .gzp-view-as input:checked + span {
   transition: none;
 }
+
+/* Declined is stated in words; colour stays neutral (no red outside the roles). */
+.gzp .gzp-request-status[data-status="declined"],
+.gzp .gzp-screen-action[data-state="declined"] {
+  color: var(--gzp-muted);
+}
+
+/* "Join with code" on the stranger's screen is a picture of the app's button, not a control here. */
+.gzp .gzp-screen-code {
+  border: 1px dashed var(--gzp-line-2);
+  color: var(--gzp-muted);
+}

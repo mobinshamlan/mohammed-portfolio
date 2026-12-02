@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gthrzShots } from "@/lib/gthrz";
 import { useHydrated } from "@/lib/use-hydrated";
+import { DocumentViewer } from "../document-viewer";
 import { CheckIcon, LockIcon, SparkIcon } from "./icons";
 
 type Confidence = "high" | "medium" | "low";
@@ -160,6 +161,8 @@ export function GthrzPlanner() {
   const actionButtons = useRef(new Map<string, HTMLButtonElement>());
   const [focusNext, setFocusNext] = useState<{ key: FieldKey; to: "keep" | "undo"; n: number } | null>(null);
   const allButton = useRef<HTMLButtonElement>(null);
+  // Fields that "Keep all" moved from waiting to kept: the only ones "Undo all" reverts.
+  const [keptByAll, setKeptByAll] = useState<FieldKey[]>([]);
 
   useEffect(() => {
     if (focusNext) actionButtons.current.get(`${focusNext.key}-${focusNext.to}`)?.focus();
@@ -186,12 +189,15 @@ export function GthrzPlanner() {
     : [];
 
   const offeredFor = (s: Sample) => fields.filter((f) => s.output[f.key].value !== null).length;
+  const offered = offeredFor(sample);
+  const canUndoAll = counts.waiting === 0 && keptByAll.length > 0;
 
   function pick(id: string) {
     if (id === sampleId) return;
     const next = samples.find((s) => s.id === id) ?? samples[0];
     setSampleId(id);
     setDecisions(waitingAll());
+    setKeptByAll([]);
     // After Generate, switching the sentence shows that sentence's output.
     setAnnouncement(generated ? `${offeredFor(next)} new suggestions for ${next.label.toLowerCase()}.` : "");
   }
@@ -199,7 +205,8 @@ export function GthrzPlanner() {
   function generate() {
     setGenerated(true);
     setDecisions(waitingAll());
-    setAnnouncement(`${offeredFor(sample)} suggestions ready. Nothing is used until you keep it.`);
+    setKeptByAll([]);
+    setAnnouncement(`${offered} suggestions ready. Nothing is used until you keep it.`);
     // Stacked layout: the draft and results sit below the button, so bring them into view.
     if (window.matchMedia("(max-width: 959px)").matches) {
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -212,6 +219,7 @@ export function GthrzPlanner() {
     const field = fields.find((f) => f.key === key);
     const value = shown(key, sample.output[key].value);
     setDecisions((d) => ({ ...d, [key]: next }));
+    setKeptByAll((k) => k.filter((x) => x !== key));
     setFocusNext((f) => ({ key, to: next === "waiting" ? "keep" : "undo", n: (f?.n ?? 0) + 1 }));
     if (!field) return;
     setAnnouncement(
@@ -223,20 +231,29 @@ export function GthrzPlanner() {
     );
   }
 
-  // One button: "Keep all" while anything waits, "Undo all" once nothing does.
-  // It stays the same element, so focus stays on it.
+  // One button: "Keep all" while anything waits, then "Undo all", which reverts
+  // only what "Keep all" kept. It stays the same element, so focus stays on it.
   function decideAll() {
     if (counts.waiting > 0) {
-      const n = counts.waiting;
+      const waiting = fields
+        .filter((f) => sample.output[f.key].value !== null && decisions[f.key] === "waiting")
+        .map((f) => f.key);
       setDecisions((d) => {
         const next = { ...d };
-        for (const f of fields) if (next[f.key] === "waiting") next[f.key] = "accepted";
+        for (const key of waiting) next[key] = "accepted";
         return next;
       });
-      setAnnouncement(`Kept all ${n} suggestions.`);
-    } else {
-      setDecisions(waitingAll());
-      setAnnouncement("All suggestions are back for review.");
+      setKeptByAll((k) => [...k, ...waiting.filter((key) => !k.includes(key))]);
+      setAnnouncement(`Kept all ${waiting.length} suggestions.`);
+    } else if (keptByAll.length > 0) {
+      const n = keptByAll.length;
+      setDecisions((d) => {
+        const next = { ...d };
+        for (const key of keptByAll) next[key] = "waiting";
+        return next;
+      });
+      setKeptByAll([]);
+      setAnnouncement(`${n} suggestions are back for review.`);
     }
     allButton.current?.focus();
   }
@@ -244,6 +261,7 @@ export function GthrzPlanner() {
   function reset() {
     setGenerated(false);
     setDecisions(waitingAll());
+    setKeptByAll([]);
     setAnnouncement("Draft cleared.");
     setResets((n) => n + 1);
   }
@@ -315,9 +333,12 @@ export function GthrzPlanner() {
         <div ref={draft} className="gzp-pl-draft">
           <p className="gzp-pl-draft-head">
             Your draft
-            <span className="gzp-pl-draft-count">
-              {kept.length} / {fields.length}
-            </span>
+            {generated ? (
+              <span className="gzp-pl-draft-count">
+                {kept.length} / {offered}
+                <span className="vb-sr"> suggestions kept</span>
+              </span>
+            ) : null}
           </p>
           {kept.length > 0 ? (
             <dl className="gzp-pl-draft-list">
@@ -353,16 +374,18 @@ export function GthrzPlanner() {
                 <span>
                   {counts.accepted} kept · {counts.dismissed} dismissed · {counts.waiting} to decide
                 </span>
-                <button
-                  ref={allButton}
-                  type="button"
-                  className="gzp-mini gzp-pl-all"
-                  data-tone={counts.waiting > 0 ? "violet" : undefined}
-                  disabled={!hydrated}
-                  onClick={decideAll}
-                >
-                  {counts.waiting > 0 ? "Keep all" : "Undo all"}
-                </button>
+                {counts.waiting > 0 || canUndoAll ? (
+                  <button
+                    ref={allButton}
+                    type="button"
+                    className="gzp-mini gzp-pl-all"
+                    data-tone={counts.waiting > 0 ? "violet" : undefined}
+                    disabled={!hydrated}
+                    onClick={decideAll}
+                  >
+                    {counts.waiting > 0 ? "Keep all" : "Undo all"}
+                  </button>
+                ) : null}
               </span>
             ) : null}
           </p>
@@ -438,12 +461,19 @@ export function GthrzPlanner() {
             </ul>
           ) : (
             <div className="gzp-pl-empty">
-              <SparkIcon />
-              <p>Suggestions for 9 form fields appear here.</p>
               <p className="gzp-pl-empty-hint">
                 <span className="gzp-pl-arrow" aria-hidden="true" />
-                Press <strong>Generate suggestions</strong> to start.
+                Press Generate to fill these
               </p>
+              {/* A faint preview of the result: one row per field, a bar where the value goes. */}
+              <ul className="gzp-pl-ghost" aria-label={`${fields.length} form fields, empty until you generate`}>
+                {fields.map((f) => (
+                  <li key={f.key}>
+                    <span className="gzp-pl-label">{f.label}</span>
+                    <span className="gzp-pl-ghost-bar" data-wide={f.wide ? "" : undefined} aria-hidden="true" />
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -476,15 +506,30 @@ export function GthrzPlanner() {
 
       <div className="gzp-planner-app">
         <p className="gzp-planner-app-title">The same steps in the app</p>
-        <ol className="gzp-planner-shots" tabIndex={0} aria-label="Smart Planner in the app, three screens">
+        {/* Each screen is a button, so the phone scroll row needs no tab stop of its own. */}
+        <ol className="gzp-planner-shots" aria-label="Smart Planner in the app, three screens">
           {shots.map(({ shot, step }, index) => (
             <li key={step}>
-              <figure>
-                <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="176px" />
-                <figcaption>
+              <DocumentViewer
+                triggerClassName="vb-gallery-shot gzp-planner-shot"
+                src={shot.src}
+                width={shot.width}
+                height={shot.height}
+                alt={shot.alt}
+                title={`${step}: ${shot.caption} screen`}
+                href={shot.src}
+              >
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  sizes="(max-width: 699px) 13rem, 15rem"
+                />
+                <span className="gzp-planner-shot-label">
                   {index + 1} · {step}
-                </figcaption>
-              </figure>
+                </span>
+              </DocumentViewer>
             </li>
           ))}
         </ol>

@@ -126,7 +126,7 @@ export function GthrzHow() {
         <figure className="gzp-lanes">
           <figcaption id="lanes-title" className="gzp-lanes-title">
             Who sees the address
-            <span className="gzp-lanes-setup">Approval on · Going only · Reveal 2h before</span>
+            <span className="gzp-lanes-setup">Approval on · Going only · Event at 10 PM, reveal 2h before</span>
           </figcaption>
           <table aria-labelledby="lanes-title">
             <thead>
@@ -134,8 +134,8 @@ export function GthrzHow() {
                 <th scope="col">
                   <span className="vb-sr">Who</span>
                 </th>
-                <th scope="col">Before 2h</th>
-                <th scope="col">Last 2h</th>
+                <th scope="col">Until 8 PM</th>
+                <th scope="col">From 8 PM</th>
               </tr>
             </thead>
             <tbody>
