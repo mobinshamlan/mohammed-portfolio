@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   clockStops,
   defaultSettings,
@@ -189,6 +189,7 @@ export function GthrzTry() {
   const [clock, setClock] = useState(0);
   const [viewer, setViewer] = useState("sara");
   const [visited, setVisited] = useState({ clock: false, browser: false });
+  const phone = useRef<HTMLDivElement>(null);
 
   const hours = clockStops[clock].hours;
   const going = demoEvent.alreadyGoing + Object.values(statuses).filter((s) => s === "going").length;
@@ -226,6 +227,12 @@ export function GthrzTry() {
   function decide(id: string, next: RsvpStatus) {
     setStatuses((s) => ({ ...s, [id]: next }));
     setViewer(id);
+    // Phones: the guest's phone sits far below the requests, so bring it into view.
+    // Scrolling only; focus stays on the request row.
+    if (window.matchMedia("(max-width: 699px)").matches) {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      requestAnimationFrame(() => phone.current?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }));
+    }
   }
 
   function reset() {
@@ -325,7 +332,13 @@ export function GthrzTry() {
           </p>
         </div>
 
-        <div className="gzp-why" role="status">
+        <div className="gzp-why">
+          {/* Only the short result is announced; the check and the database line stay quiet. */}
+          <p className="vb-sr" role="status">
+            {guest?.name ?? "Someone browsing"}:{" "}
+            {view.kind === "event" ? (view.address === "shown" ? "address shown." : "address hidden.") : "event hidden."}{" "}
+            {why}
+          </p>
           {view.kind === "event" ? (
             <ol className="gzp-eq" aria-label="Address check">
               <li data-ok={allowed || undefined}>
@@ -346,7 +359,7 @@ export function GthrzTry() {
               </li>
             </ol>
           ) : null}
-          <p>{why}</p>
+          <p aria-hidden="true">{why}</p>
           <p className="gzp-why-db">
             <span>Database</span>
             <code>get_event_exact_location()</code> → <code data-empty={dbAnswer === "null" || undefined}>{dbAnswer}</code>
@@ -410,7 +423,7 @@ export function GthrzTry() {
             ))}
           </div>
 
-          <div className="gzp-viewer-phone">
+          <div ref={phone} className="gzp-viewer-phone">
             <IPhone
               time={clockStops[clock].time}
               label={guest ? `${guest.name}’s phone` : "A stranger’s phone"}

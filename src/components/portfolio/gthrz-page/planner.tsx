@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gthrzShots } from "@/lib/gthrz";
 import { useHydrated } from "@/lib/use-hydrated";
 import { CheckIcon, LockIcon, SparkIcon } from "./icons";
@@ -150,6 +150,18 @@ export function GthrzPlanner() {
   const [decisions, setDecisions] = useState<Record<FieldKey, Decision>>(waitingAll);
   const [announcement, setAnnouncement] = useState("");
   const output = useRef<HTMLDivElement>(null);
+  // Keep and Dismiss swap places with Undo, so focus follows to the button that replaced them.
+  const actionButtons = useRef(new Map<string, HTMLButtonElement>());
+  const [focusNext, setFocusNext] = useState<{ key: FieldKey; to: "keep" | "undo"; n: number } | null>(null);
+
+  useEffect(() => {
+    if (focusNext) actionButtons.current.get(`${focusNext.key}-${focusNext.to}`)?.focus();
+  }, [focusNext]);
+
+  const actionRef = (key: FieldKey, to: "keep" | "undo") => (node: HTMLButtonElement | null) => {
+    if (node) actionButtons.current.set(`${key}-${to}`, node);
+    else actionButtons.current.delete(`${key}-${to}`);
+  };
 
   const sample = samples.find((s) => s.id === sampleId) ?? samples[0];
   const counts = { accepted: 0, dismissed: 0, waiting: 0, none: 0 };
@@ -182,6 +194,7 @@ export function GthrzPlanner() {
     const field = fields.find((f) => f.key === key);
     const value = shown(key, sample.output[key].value);
     setDecisions((d) => ({ ...d, [key]: next }));
+    setFocusNext((f) => ({ key, to: next === "waiting" ? "keep" : "undo", n: (f?.n ?? 0) + 1 }));
     if (!field) return;
     setAnnouncement(
       next === "accepted"
@@ -250,7 +263,10 @@ export function GthrzPlanner() {
             <SparkIcon />
             {generated ? "Generate again" : "Generate suggestions"}
           </button>
-          <p className="gzp-pl-note">Sample output in the function&rsquo;s real format. Nothing is sent to an AI.</p>
+          <p className="gzp-pl-sample">
+            <span className="gzp-pl-sample-tag">Sample</span>
+            Pre-written output in the function&rsquo;s real format. No AI request is made.
+          </p>
         </div>
 
         <div ref={output} className="gzp-pl-output">
@@ -289,6 +305,7 @@ export function GthrzPlanner() {
                       {decision === "waiting" ? (
                         <>
                           <button
+                            ref={actionRef(f.key, "keep")}
                             type="button"
                             className="gzp-mini"
                             data-tone="violet"
@@ -318,6 +335,7 @@ export function GthrzPlanner() {
                             )}
                           </span>
                           <button
+                            ref={actionRef(f.key, "undo")}
                             type="button"
                             className="gzp-pl-undo"
                             disabled={!hydrated}

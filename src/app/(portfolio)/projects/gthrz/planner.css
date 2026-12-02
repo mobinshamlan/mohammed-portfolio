@@ -504,3 +504,36 @@
     margin-left: 2.35rem;
   }
 }
+
+/* Desktop: the sentence and Generate travel with the long results list,
+   unless the column is taller than the window. */
+@media (min-width: 960px) and (min-height: 640px) {
+  .gzp .gzp-pl-input {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+  }
+}
+
+/* The sample label sits right under Generate, so the demo's nature is clear at a glance. */
+.gzp .gzp-pl-sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px dashed rgb(240 180 90 / 0.45);
+  border-radius: 0.7rem;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.gzp .gzp-pl-sample-tag {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--gzp-amber-deep);
+  color: #ffd9a0;
+  font-size: 0.75rem;
+  font-weight: 500;
+}

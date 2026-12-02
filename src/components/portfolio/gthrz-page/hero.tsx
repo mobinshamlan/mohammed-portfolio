@@ -1,6 +1,5 @@
 import { gthrzShots } from "@/lib/gthrz";
 import { projectById } from "@/lib/projects";
-import { publicUrl } from "@/lib/site";
 import { GthrzImg } from "../gthrz-img";
 import { GateMark } from "./icons";
 
@@ -16,11 +15,7 @@ export function GthrzHero() {
   return (
     <header id="top" className="gzp-hero">
       <div className="gzp-hero-copy">
-        <h1 className="gzp-hero-name">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={publicUrl("/images/projects/gthrz/logo.svg")} alt="" width={48} height={48} />
-          Gthrz
-        </h1>
+        <h1 className="gzp-hero-name">Gthrz</h1>
         <p className="gzp-hero-lead">
           A phone app for hosting gatherings without handing your address to strangers.
         </p>

@@ -43,7 +43,7 @@ export function GthrzEnding() {
                 width={shot.width}
                 height={shot.height}
                 alt={shot.alt}
-                title={shot.caption}
+                title={`${shot.caption} screen`}
                 href={shot.src}
               >
                 <span className="vb-capture" data-ui="">

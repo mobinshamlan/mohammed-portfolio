@@ -7,7 +7,6 @@ import { GateMark, LockIcon, PinIcon } from "./icons";
 type Step = {
   actor: "Host" | "Guest";
   title: string;
-  text: string;
   shot?: GthrzShot;
   art?: ReactNode;
   caption: string;
@@ -49,29 +48,25 @@ function RequestCard() {
 const steps: Step[] = [
   {
     actor: "Host",
-    title: "Creates the event",
-    text: "Picks who can join and when the address appears.",
+    title: "Sets the reveal time",
     shot: gthrzShots.privacy,
     caption: "New Event · privacy",
   },
   {
     actor: "Guest",
-    title: "Asks to join",
-    text: "Finds it in Discover or enters a 6-character code.",
+    title: "Finds it, asks to join",
     shot: gthrzShots.discover,
     caption: "Discover",
   },
   {
     actor: "Host",
     title: "Approves or declines",
-    text: "Says yes or no to each request. Approval is optional.",
     art: <RequestCard />,
     caption: "Requests",
   },
   {
     actor: "Guest",
     title: "Gets the address on time",
-    text: "Sees the address at the host’s chosen time.",
     shot: gthrzShots.details,
     caption: "“Location revealed 2h before”",
   },
@@ -122,7 +117,6 @@ export function GthrzHow() {
                 {step.actor}
               </p>
               <h3 className="gzp-step-title">{step.title}</h3>
-              <p className="gzp-step-text">{step.text}</p>
             </Reveal>
           </li>
         ))}

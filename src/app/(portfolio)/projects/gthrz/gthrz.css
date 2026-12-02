@@ -118,22 +118,24 @@
   background: rgb(243 238 230 / 0.05);
 }
 
+/* Drawn chips from the app's screens: pictures, not controls. */
 .gzp .gzp-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  min-height: 1.9rem;
-  padding: 0.1rem 0.8rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 999px;
-  font-size: 0.875rem;
-  line-height: 1.2;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.4rem;
+  background: rgb(243 238 230 / 0.06);
+  color: var(--gzp-muted);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
 }
 
 .gzp .gzp-pill[data-tone="violet"] {
-  border-color: transparent;
-  background: var(--gzp-violet-fill);
-  color: #fff;
+  background: rgb(139 108 240 / 0.2);
+  color: var(--gzp-violet-ink);
 }
 
 .gzp .gzp-avatar {
@@ -156,8 +158,12 @@
 /* ---------- Sections ---------- */
 
 .gzp .gzp-section {
-  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  --gzp-section-top: clamp(4rem, 9vw, 8rem);
+  padding: var(--gzp-section-top) var(--gutter);
   border-top: 1px solid var(--gzp-line);
+  /* A nav jump lands with the kicker 1.5rem under the sticky header
+     (the page already adds a 5rem scroll-padding-top). */
+  scroll-margin-top: calc(var(--nav-h) + 1.5rem - 5rem - var(--gzp-section-top));
 }
 
 .gzp .gzp-kicker {
@@ -225,22 +231,12 @@
 }
 
 .gzp .gzp-hero-name {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.75rem, 1.5vw, 1.1rem);
   margin: 1.25rem 0 0;
   font-family: var(--display);
   font-size: clamp(3rem, 2rem + 4.5vw, 5.5rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
-}
-
-.gzp .gzp-hero-name img {
-  width: 0.82em;
-  height: 0.82em;
-  border-radius: 22%;
-  box-shadow: 0 0 0 1px var(--gzp-line-2);
 }
 
 .gzp .gzp-hero-lead {
@@ -1159,14 +1155,6 @@
   line-height: 1.2;
 }
 
-.gzp .gzp-step-text {
-  max-width: 36ch;
-  margin: 0.45rem 0 0;
-  color: var(--gzp-muted);
-  font-size: var(--step-small);
-  text-wrap: pretty;
-}
-
 /* The request card drawn for step 3. */
 .gzp .gzp-how-card {
   display: grid;
@@ -1227,9 +1215,7 @@
 }
 
 .gzp .gzp-how-card-actions .gzp-pill {
-  min-height: 1.6rem;
-  padding: 0 0.6rem;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
 }
 
 /* Who can read the address: a table drawn as lanes over time. */
@@ -1403,24 +1389,84 @@
 
 .gzp .gzp-arch-backend ul {
   display: grid;
-  gap: 0.5rem;
-  margin: 0.8rem 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  gap: 0.4rem;
+  margin: 0.7rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .gzp .gzp-arch-backend li {
   display: grid;
-  gap: 0.1rem;
-  padding: 0.7rem 0.85rem;
-  border-radius: 0.75rem;
+  gap: 0.05rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.6rem;
   background: var(--gzp-raised-2);
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: 0.8125rem;
+  line-height: 1.35;
 }
 
+/* Row-level security is the heart of it: first, and full width. */
 .gzp .gzp-arch-backend li:nth-child(2) {
+  grid-column: 1 / -1;
+  order: -1;
   box-shadow: inset 3px 0 0 var(--gzp-violet);
+}
+
+/* Phones: one slim row per service, name and detail side by side. */
+@media (max-width: 599px) {
+  .gzp .gzp-arch-app,
+  .gzp .gzp-arch-backend {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .gzp .gzp-arch-link {
+    height: 1.25rem;
+  }
+
+  .gzp .gzp-arch-backend ul {
+    gap: 0;
+    border-radius: 0.6rem;
+    background: var(--gzp-raised-2);
+    overflow: hidden;
+  }
+
+  .gzp .gzp-arch-backend li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* Postgres is drawn first (order: -1), so every other row gets a rule. */
+  .gzp .gzp-arch-backend li:not(:nth-child(2)) {
+    border-top: 1px solid var(--gzp-line);
+  }
+
+  .gzp .gzp-arch-backend li span {
+    font-size: 0.75rem;
+  }
+
+  .gzp .gzp-built-grid {
+    gap: 1.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .gzp .gzp-rule {
+    gap: 0.7rem;
+  }
+
+  .gzp .gzp-rule-note {
+    margin-bottom: 0.25rem;
+  }
+
+  .gzp .gzp-gaps {
+    margin-top: 1.75rem;
+    padding: 1rem;
+  }
 }
 
 .gzp .gzp-arch-backend b {
@@ -1689,11 +1735,33 @@
   .gzp .gzp-hero-facts { grid-area: facts; align-self: start; }
 }
 
-/* Phones: the two buttons share a row, so the app's event screen starts on
-   the first screen, at the same size as on desktop. */
+/* Phones: the two buttons share a row, the key facts come next in two short
+   columns, then the app's event screen, capped so it fits one screen. */
 @media (max-width: 899px) {
   .gzp .gzp-hero {
-    gap: 2rem;
+    grid-template-areas: "copy" "facts" "art";
+    gap: 1.5rem;
+  }
+
+  .gzp .gzp-hero-copy { grid-area: copy; }
+  .gzp .gzp-hero-art { grid-area: art; }
+
+  .gzp .gzp-hero-facts {
+    grid-area: facts;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+    padding-top: 1rem;
+  }
+
+  .gzp .gzp-hero-facts dt {
+    font-size: 0.75rem;
+  }
+
+  .gzp .gzp-hero-facts dd {
+    margin-top: 0.1rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
   }
 
   .gzp .gzp-hero-lead {
@@ -1714,7 +1782,8 @@
   }
 
   .gzp .gzp-hero-phone {
-    width: min(19rem, 80vw);
+    /* 0.478 is the screenshot's width/height, so the phone stays under 60svh. */
+    width: min(19rem, 80vw, 28.7svh);
   }
 
   .gzp .gzp-hero-request {
@@ -2060,4 +2129,33 @@
   min-height: 2.75rem;
   padding-block: 0.6rem;
   line-height: 1.5;
+}
+
+/* Phones: the four steps as a two-by-two grid of pictures, each with its
+   number and title underneath. */
+@media (max-width: 699px) {
+  .gzp .gzp-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.75rem;
+  }
+
+  .gzp .gzp-step > .vb-reveal {
+    display: block;
+  }
+
+  .gzp .gzp-step-art {
+    aspect-ratio: 0.62;
+    margin-bottom: 0.6rem;
+    align-content: center;
+  }
+
+  .gzp .gzp-step-art img {
+    width: auto;
+    height: auto;
+    max-height: calc(100% - 1.6rem);
+  }
+
+  .gzp .gzp-step-title {
+    font-size: 1.05rem;
+  }
 }
