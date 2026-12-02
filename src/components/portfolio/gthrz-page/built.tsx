@@ -31,7 +31,7 @@ const parts: Part[] = [
   {
     icon: <LockIcon />,
     title: "Address rules",
-    body: "Only the host, and the guests they allow at the time they pick, can read it.",
+    body: "Only the host and approved guests can read it, at the time the host picks. Or anyone, if the host opens a public event to all viewers.",
     detail: (
       <>
         <CheckIcon />9 automated tests check this

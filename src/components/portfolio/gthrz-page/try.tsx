@@ -11,6 +11,7 @@ import {
   guestView,
   revealStop,
   revealSkip,
+  ruleLine,
   stepStates,
   stopLabel,
   storyBeat,
@@ -220,7 +221,7 @@ export function GthrzTry() {
     primaryAction = { label: "Undo decline", run: "undo" };
     if (open && beat === 2) secondaryAction = skip;
     if (open && beat === 3) quiet = [{ label: "Replay the story", run: "reset" }];
-  } else if (open && status === "pending" && beat === 3) {
+  } else if (open && status === "pending" && beat === 3 && clock > 0) {
     // "All viewers", past the reveal: the story is over; approving or declining Sara is a side note.
     primaryAction = { label: "Replay the story", run: "reset" };
     quiet = [
@@ -230,7 +231,7 @@ export function GthrzTry() {
   } else if (open && status === "pending") {
     // "All viewers": the address doesn't wait for approval, but Sara still can be approved or declined.
     primaryAction = { label: `Approve ${guestName}`, run: "approve" };
-    secondaryAction = skip;
+    secondaryAction = beat === 2 ? skip : null;
     quiet = [{ label: "Decline", run: "decline" }];
   } else if (beat === 1) {
     primaryAction = { label: `Approve ${guestName}`, run: "approve" };
@@ -241,8 +242,9 @@ export function GthrzTry() {
   } else {
     primaryAction = { label: "Replay the story", run: "reset" };
     secondaryAction = { label: "Undo approval", run: "undo" };
-    quiet = rulesToggle ? [rulesToggle] : [];
   }
+  // Narrow screens show the rules/phones link in every beat; wide screens hide it in CSS.
+  if (rulesToggle && !quiet.some((q) => q.run === rulesToggle.run)) quiet = [...quiet, rulesToggle];
 
   return (
     <section
@@ -309,6 +311,9 @@ export function GthrzTry() {
               {statusWords[status]}
             </span>
           </div>
+
+          {/* The rule in one fixed line, so the takeaway doesn't depend on the changing sentence. */}
+          <p className="gzt-rule">{ruleLine(settings)}</p>
 
           <p className="gzt-line" role="status">
             {line}
@@ -387,7 +392,7 @@ export function GthrzTry() {
             {(
               [
                 ["sara", "Sara", sara],
-                ["stranger", "A stranger", stranger],
+                ["stranger", "Stranger", stranger],
               ] as const
             ).map(([id, label, view]) => (
               <label key={id} data-cue={(id === "stranger" && beat === 3 && shown === "sara") || undefined}>

@@ -90,22 +90,29 @@ export function revealLabel(reveal: Reveal) {
 /** The reveal moment as a clock time, e.g. "8 PM" or "10 PM on Sep 4". */
 export function revealTime(reveal: Reveal) {
   if (reveal === "now") return "now";
-  if (reveal === 24) return "10 PM on Sep 4";
-  return `${10 - reveal} PM`;
+  if (reveal === 24) return "10 PM on Sep 4";
+  return `${10 - reveal} PM`;
 }
 
 /** The same moment after "unlocks": "at 8 PM" or "on Sep 4 at 10 PM". */
 export function revealAt(reveal: Reveal) {
   if (reveal === "now") return "";
-  if (reveal === 24) return "on Sep 4 at 10 PM";
-  return `at ${10 - reveal} PM`;
+  if (reveal === 24) return "on Sep 4 at 10 PM";
+  return `at ${10 - reveal} PM`;
 }
 
 /** The same moment on the Skip button: "8 PM" or "Sep 4, 10 PM". */
 export function revealSkip(reveal: Reveal) {
   if (reveal === "now") return "now";
-  if (reveal === 24) return "Sep 4, 10 PM";
-  return `${10 - reveal} PM`;
+  if (reveal === 24) return "Sep 4, 10 PM";
+  return `${10 - reveal} PM`;
+}
+
+/** The host's rule in one fixed line, following the settings. */
+export function ruleLine(settings: DemoSettings) {
+  const who = approvalNotNeeded(settings) ? "Anyone who opens the event gets" : "Approved guests get";
+  const when = settings.reveal === "now" ? "right away" : `${revealLabel(settings.reveal)} the start`;
+  return `${who} the exact address ${when}.`;
 }
 
 export type GuestView =

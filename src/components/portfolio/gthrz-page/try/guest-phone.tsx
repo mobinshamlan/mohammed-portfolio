@@ -75,7 +75,7 @@ function Screen({
             ? `Unlocks${at} once approved`
             : status === "declined"
               ? "Hidden · declined"
-              : "Hidden · going guests only"}
+              : "Going guests only"}
         </span>
       </>
     ),

@@ -220,6 +220,22 @@
   color: var(--gzp-ok);
 }
 
+/* The host's rule, fixed: the one line to take away. */
+.gzp .gzt-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid var(--gzp-violet);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: rgb(139 108 240 / 0.1);
+  color: var(--gzp-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
 /* The plain-words result: one sentence, kept to a steady height so the
    buttons under it don't jump. */
 .gzp .gzt-line {
@@ -868,9 +884,9 @@
 }
 
 .gzp .gzt-choice-options label[data-inactive] span {
-  border-style: dashed;
+  border-color: var(--gzp-line);
   color: var(--gzp-faint);
-  text-decoration: line-through;
+  opacity: 0.6;
 }
 
 .gzp .gzt-choice-options label[data-inactive] input {
@@ -923,6 +939,14 @@
    put while the rules are open under the card, so each change shows.
    Sara's phone is the hero; the stranger's stands a step back. */
 @media (min-width: 1000px) {
+  .gzp .gzt-stage {
+    max-width: 72rem;
+  }
+
+  .gzp .gzt-phones {
+    gap: 0.35rem;
+  }
+
   .gzp .gzt-phone[data-who="stranger"] {
     --gzt-ip: 13.5rem;
     align-self: end;
@@ -1037,15 +1061,15 @@
    the middle of the space beside the card, and the lead runs out to them. */
 @media (min-width: 1280px) {
   .gzp .gzt-phone[data-who="sara"] {
-    --gzt-ip: 17rem;
+    --gzt-ip: 16rem;
   }
 
   .gzp .gzt-phone[data-who="stranger"] {
-    --gzt-ip: 14.25rem;
+    --gzt-ip: 13.5rem;
   }
 
   .gzp .gzt-stage {
-    margin-top: 0.85rem;
+    margin-top: 0.75rem;
   }
 
   .gzp .gzt-head .gzp-kicker {
@@ -1087,8 +1111,8 @@
     box-shadow: 0 -1rem 2.5rem -0.5rem rgb(0 0 0 / 0.55);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    gap: 0.5rem;
-    padding-top: 0.7rem;
+    gap: 0.45rem;
+    padding-top: 0.6rem;
   }
 
   /* The bar stays short: the steps say who's asking; the row is for wide screens. */
@@ -1146,7 +1170,7 @@
 
   .gzp .gzt-bar-sum .gzt-badge {
     padding: 0.05rem 0.5rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   /* Room under the phones so the pinned card never covers the in-app status row,
@@ -1193,9 +1217,21 @@
     margin: 0;
   }
 
-  .gzp .gzt-line {
+  /* The rule line carries the message; the changing sentence stays for screen readers. */
+  .gzp .gzt-rule {
     grid-column: 1 / -1;
     grid-row: 2;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .gzp .gzt-line {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .gzp .gzt-actions {
@@ -1317,6 +1353,10 @@
     padding: 0.1rem 0.5rem;
     font-size: 0.75rem;
     text-align: center;
+  }
+
+  .gzp .gzt-tabs label > span strong {
+    white-space: nowrap;
   }
 
   @media (max-width: 374px) {
