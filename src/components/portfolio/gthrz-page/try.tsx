@@ -29,8 +29,8 @@ const steps = [
   { text: "The exact address unlocks", short: "Unlocks", skipped: "" },
 ];
 
-/** Wide enough for the rules to sit open beside the phones without shrinking them. */
-const WIDE = "(min-width: 1600px)";
+/** From here the rules sit open in the host's column (beside the phones from 1600px). */
+const WIDE = "(min-width: 1000px)";
 
 const statusWords: Record<RsvpStatus, string> = {
   none: "No request",
@@ -88,11 +88,16 @@ export function GthrzTry() {
     setSettings((s) => ({ ...s, [key]: value }));
   }
 
-  function reset() {
-    setSettings(defaultSettings);
+  /** Back to the start of the story; the visitor's rule changes stay. */
+  function replay() {
     setStatus("pending");
     setClock(0);
     setShown("sara");
+  }
+
+  function resetRules() {
+    setSettings(defaultSettings);
+    setClock(0);
   }
 
   /** The secondary button goes away after Decline, so focus moves to the one that stays. */
@@ -109,12 +114,14 @@ export function GthrzTry() {
     requestAnimationFrame(() => {
       const phone = document.getElementById("gzt-sara");
       if (!phone) return;
-      const rect = phone.getBoundingClientRect();
+      // The address row is what changes; if it's already on screen, stay put.
+      const row = phone.querySelector(".gzt-seal") ?? phone;
+      const rect = row.getBoundingClientRect();
       const pinned = window.matchMedia("(max-width: 999px)").matches ? (host.current?.offsetHeight ?? 0) : 0;
       const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) * 16 || 68;
-      const inView = rect.top >= navH && rect.bottom <= window.innerHeight - pinned;
+      const inView = rect.top >= navH + 8 && rect.bottom <= window.innerHeight - pinned - 8;
       if (inView && !force) return;
-      phone.scrollIntoView({ block: pinned ? "end" : "nearest", behavior: still ? "auto" : "smooth" });
+      phone.scrollIntoView({ block: pinned ? "end" : "start", behavior: still ? "auto" : "smooth" });
     });
   }
 
@@ -134,7 +141,7 @@ export function GthrzTry() {
     decline,
     undo: () => setStatus("pending"),
     skip: () => setClock(skipTo),
-    reset,
+    reset: replay,
     rules: openSettings,
     phones: () => showPhone(true, true),
   };
@@ -146,12 +153,12 @@ export function GthrzTry() {
         ? { label: `Approve ${guestName}`, run: "approve" }
         : beat === 2
           ? { label: `Skip to ${revealTime(settings.reveal)}`, run: "skip" }
-          : { label: "Start over", run: "reset" };
+          : { label: "Replay the story", run: "reset" };
 
   const open = approvalNotNeeded(settings);
   const secondaryAction: { label: string; run: Action } | null =
     open && status === "pending"
-      ? { label: "Decline", run: "decline" }
+      ? { label: "Approve Sara", run: "approve" }
       : open && status === "declined"
         ? { label: "Undo", run: "undo" }
         : status === "declined"
@@ -267,6 +274,11 @@ export function GthrzTry() {
                 {secondaryAction.label}
               </button>
             ) : null}
+            {open && status === "pending" ? (
+              <button type="button" className="gzt-tertiary" disabled={!hydrated} onClick={decline}>
+                Decline
+              </button>
+            ) : null}
           </div>
         </div>
 
@@ -304,8 +316,16 @@ export function GthrzTry() {
           </div>
 
           <div className="gzt-pair" data-show={shown}>
-            <GuestPhone id="gzt-sara" name="Sara" possessive="Sara’s" view={sara} settings={settings} stop={stop} />
-            <GuestPhone id="gzt-stranger" name="A stranger" possessive="A stranger’s" view={stranger} settings={settings} stop={stop} />
+            <GuestPhone id="gzt-sara" name="Sara" possessive="Sara’s" view={sara} settings={settings} status={status} stop={stop} />
+            <GuestPhone
+              id="gzt-stranger"
+              name="A stranger"
+              possessive="A stranger’s"
+              view={stranger}
+              settings={settings}
+              status="none"
+              stop={stop}
+            />
           </div>
         </div>
 
@@ -319,6 +339,7 @@ export function GthrzTry() {
             onSettings={change}
             onClock={setClock}
             onToggle={setRulesOpen}
+            onResetRules={resetRules}
           />
         </div>
       </div>

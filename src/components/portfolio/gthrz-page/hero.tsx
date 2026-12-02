@@ -6,19 +6,25 @@ import { GateMark } from "./icons";
 const project = projectById.gthrz;
 const repo = project.links[0].href;
 
+/** The build in one slim line, each fact with a label for screen readers. */
+const facts = [
+  { label: "My part", value: "Solo build by Mohammed Bin Shamlan" },
+  { label: "When", value: project.dates },
+  { label: "Built with", value: "React Native, Expo, Supabase" },
+  { label: "Status", value: "Not in the app stores" },
+];
+
 /**
  * The first screen: what Gthrz is in one sentence, the two ways in (try it
- * here, or read the code), and the app's own event page with the host's
- * request card beside it. The violet gate from the logo runs between them.
+ * here, or read the code), and the guest's event page with the host's request
+ * card resting on its edge: both sides of the same moment, side by side.
  */
 export function GthrzHero() {
   return (
     <header id="top" className="gzp-hero">
       <div className="gzp-hero-copy">
         <h1 className="gzp-hero-name">Gthrz</h1>
-        <p className="gzp-hero-lead">
-          A phone app for hosting gatherings without handing your address to strangers.
-        </p>
+        <p className="gzp-hero-lead">A privacy-first app for hosting gatherings.</p>
         <p className="gzp-hero-text">
           Guests ask to join. The host decides who gets the address, and when.
         </p>
@@ -36,48 +42,40 @@ export function GthrzHero() {
       </div>
 
       <figure className="gzp-hero-art">
-        <div className="gzp-hero-phone">
-          <GthrzImg shot={gthrzShots.details} sizes="(min-width: 900px) 300px, 80vw" priority />
-        </div>
-        <div className="gzp-hero-request" aria-hidden="true">
-          <p className="gzp-hero-request-head">
-            <GateMark />
-            Host · Pizza Night
-          </p>
-          <p className="gzp-hero-request-who">
-            <span className="gzp-avatar" data-tone="2">S</span>
-            <span>
-              <strong>Sara</strong>
-              asked to join
-            </span>
-          </p>
-          <p className="gzp-hero-request-actions">
-            <span className="gzp-pill" data-tone="violet">Approve</span>
-            <span className="gzp-pill">Decline</span>
-          </p>
+        <div className="gzp-hero-stage">
+          <div className="gzp-hero-phone">
+            <GthrzImg shot={gthrzShots.details} sizes="(min-width: 900px) 340px, 70vw" priority />
+          </div>
+          <div className="gzp-hero-request" aria-hidden="true">
+            <p className="gzp-hero-request-head">
+              <GateMark />
+              Host · Pizza Night
+            </p>
+            <p className="gzp-hero-request-who">
+              <span className="gzp-avatar" data-tone="2">S</span>
+              <span>
+                <strong>Sara</strong>
+                asked to join
+              </span>
+            </p>
+            <p className="gzp-hero-request-actions">
+              <span className="gzp-pill" data-tone="violet">Approve</span>
+              <span className="gzp-pill">Decline</span>
+            </p>
+          </div>
         </div>
         <figcaption>
-          The guest&rsquo;s view in the app: &ldquo;Location revealed 2h before&rdquo;.
+          The guest sees &ldquo;Location revealed 2h before&rdquo;. The host sees the request.
         </figcaption>
       </figure>
 
       <dl className="gzp-hero-facts">
-        <div>
-          <dt>My part</dt>
-          <dd>Solo build by Mohammed Bin Shamlan: app, database, AI planner</dd>
-        </div>
-        <div>
-          <dt>When</dt>
-          <dd>{project.dates} · privacy rules Dec 2026</dd>
-        </div>
-        <div>
-          <dt>Built with</dt>
-          <dd>React Native, Expo, TypeScript, Supabase</dd>
-        </div>
-        <div>
-          <dt>Status</dt>
-          <dd>Not in the app stores. Try the demo below.</dd>
-        </div>
+        {facts.map(({ label, value }) => (
+          <div key={label}>
+            <dt className="vb-sr">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
       </dl>
     </header>
   );

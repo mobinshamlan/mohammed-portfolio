@@ -1,136 +1,207 @@
-import { gthrzShots, type GthrzShot } from "@/lib/gthrz";
+import type { ReactNode } from "react";
+import { gthrzShots } from "@/lib/gthrz";
 import { GthrzImg } from "../gthrz-img";
 import { Reveal } from "../reveal";
-import { LockIcon, PinIcon } from "./icons";
+import { PinIcon } from "./icons";
 
-type Step = {
-  actor: "Host" | "Guest";
-  title: string;
-  body: string;
-  shot: GthrzShot;
-};
-
-const steps: Step[] = [
-  {
-    actor: "Host",
-    title: "Creates the event",
-    body: "Title, time, place, cover and a bring list. The AI planner can suggest the rest.",
-    shot: gthrzShots.create,
-  },
-  {
-    actor: "Host",
-    title: "Picks the privacy",
-    body: "Public or invite code only. When the address appears. Guest names and photos on or off.",
-    shot: gthrzShots.privacy,
-  },
-  {
-    actor: "Guest",
-    title: "Asks to join",
-    body: "Found in Discover or with an invite code. The host approves each guest.",
-    shot: gthrzShots.discover,
-  },
-  {
-    actor: "Guest",
-    title: "Gets the address on time",
-    body: "At the time the host chose, with the lineup and the shared bring list.",
-    shot: gthrzShots.details,
-  },
-];
-
-/** Who can read the exact address, before and after the reveal time. */
-const rows = [
-  { who: "Host", on: [true, true] },
-  { who: "Approved guest", on: [false, true] },
-  { who: "Waiting guest", on: [false, false] },
-  { who: "A stranger", on: [false, false], star: true },
-];
-
-function Cell({ on, star }: { on: boolean; star?: boolean }) {
+/* Line icons for the four settings. Decorative: each sits beside its label. */
+function Svg({ children }: { children: ReactNode }) {
   return (
-    <td data-on={on || undefined}>
-      {on ? <PinIcon /> : <LockIcon />}
-      {on ? "Sees it" : "Hidden"}
-      {star ? "*" : null}
-    </td>
+    <svg className="gzp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      {children}
+    </svg>
   );
 }
 
+function FindIcon() {
+  return (
+    <Svg>
+      <circle cx="10.5" cy="10.5" r="6" />
+      <path d="m15 15 4.5 4.5" />
+    </Svg>
+  );
+}
+
+function DoorIcon() {
+  return (
+    <Svg>
+      <path d="M6 20.5V5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 5v15.5M4 20.5h16" />
+      <circle cx="14.5" cy="12.5" r="0.9" fill="currentColor" stroke="none" />
+    </Svg>
+  );
+}
+
+function PeopleIcon() {
+  return (
+    <Svg>
+      <circle cx="9" cy="8.5" r="3.25" />
+      <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" />
+      <path d="M15.5 5.6a3.25 3.25 0 0 1 0 5.8M17.5 14.4a5.5 5.5 0 0 1 3 5.1" />
+    </Svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <Svg>
+      <path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6.2Z" />
+      <path d="m9 12 2.2 2.2L15.3 10" />
+    </Svg>
+  );
+}
+
+type Setting = {
+  key: string;
+  icon: ReactNode;
+  label: string;
+  /** One or two decisions, each with its options. */
+  choices: { name?: string; options: string[] }[];
+  note: string;
+};
+
+const settings: Setting[] = [
+  {
+    key: "find",
+    icon: <FindIcon />,
+    label: "Who can find it",
+    choices: [{ options: ["Public", "Invite code"] }],
+    note: "Public events are listed in Discover. Private ones open only with the code.",
+  },
+  {
+    key: "join",
+    icon: <DoorIcon />,
+    label: "Who gets in",
+    choices: [{ options: ["Auto approve", "Manual approval"] }],
+    note: "With manual approval, the host accepts or declines each request.",
+  },
+  {
+    key: "address",
+    icon: <PinIcon />,
+    label: "When the address appears",
+    choices: [
+      { name: "When", options: ["Visible now", "Reveal later"] },
+      { name: "To whom", options: ["Going only", "All viewers"] },
+    ],
+    note: "Later hides it until a set time, like 2 hours before. All viewers works on public events only.",
+  },
+  {
+    key: "guests",
+    icon: <PeopleIcon />,
+    label: "Who sees the guest list",
+    choices: [
+      { name: "Names", options: ["Shown", "Hidden"] },
+      { name: "Photos", options: ["Shown", "Hidden"] },
+    ],
+    note: "Only going guests see the list, and only when names and photos are both shown.",
+  },
+];
+
+const flow = [
+  { who: "host", text: "Host sets the rules" },
+  { who: "guest", text: "Guests ask to join" },
+  { who: "host", text: "Host approves" },
+  { who: "guest", text: "Each guest sees only what they’re allowed, when they’re allowed" },
+] as const;
+
 export function GthrzHow() {
   return (
-    <section
-      id="how"
-      className="gzp-section gzp-how"
-      aria-labelledby="how-title"
-    >
-      <Reveal>
-        <p className="gzp-kicker">How it works</p>
-        <h2 id="how-title" className="gzp-h2">
-          The address comes last.
-        </h2>
-      </Reveal>
-
-      <ol className="gzp-steps">
-        {steps.map((step, index) => (
-          <li
-            key={step.title}
-            className="gzp-step"
-            data-actor={step.actor.toLowerCase()}
-          >
-            <Reveal delay={index * 0.05} className="gzp-step-in">
-              <div className="gzp-step-art">
-                <GthrzImg
-                  shot={step.shot}
-                  sizes="(min-width: 1100px) 200px, (min-width: 700px) 30vw, 30vw"
-                />
-              </div>
-              <div className="gzp-step-text">
-                <p className="gzp-step-actor">
-                  <span className="gzp-step-num">{index + 1}</span>
-                  {step.actor}
-                </p>
-                <h3 className="gzp-step-title">{step.title}</h3>
-                <p className="gzp-step-body">{step.body}</p>
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-
-      <Reveal className="gzp-lanes-wrap">
-        <figure className="gzp-lanes">
-          <figcaption id="lanes-title" className="gzp-lanes-title">
-            Who sees the address
-            <span className="gzp-lanes-sub">
-              Before and after the reveal time the host set.
-            </span>
-          </figcaption>
-          <div className="gzp-lanes-body">
-            <table aria-labelledby="lanes-title">
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <span className="vb-sr">Who</span>
-                  </th>
-                  <th scope="col">Before</th>
-                  <th scope="col">After</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.who}>
-                    <th scope="row">{row.who}</th>
-                    <Cell on={row.on[0]} />
-                    <Cell on={row.on[1]} star={row.star} />
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="gzp-lanes-note">
-              *Unless the host picks &ldquo;All viewers&rdquo; on a public
-              event.
+    <section id="how" className="gzp-section gzh" aria-labelledby="how-title">
+      <div className="gzh-grid">
+        <div className="gzh-text">
+          <Reveal>
+            <p className="gzp-kicker">How it works</p>
+            <h2 id="how-title" className="gzp-h2">
+              The host decides who sees what.
+            </h2>
+            <p className="gzp-intro">
+              Every event carries four privacy settings, chosen by the host.
+              The address is just one of them.
             </p>
-          </div>
-        </figure>
+          </Reveal>
+
+          <ul className="gzh-settings">
+            {settings.map((s, i) => (
+              <li key={s.key} className="gzh-setting" data-kind={s.key}>
+                <Reveal delay={i * 0.05} className="gzh-setting-in">
+                  <span className="gzh-setting-icon">{s.icon}</span>
+                  <div className="gzh-setting-body">
+                    <h3 className="gzh-setting-label">{s.label}</h3>
+                    {s.choices.map((set) => (
+                      <div key={set.name ?? "only"} className="gzh-choice">
+                        {set.name ? (
+                          <span className="gzh-choice-name">{set.name}</span>
+                        ) : null}
+                        <ul
+                          className="gzh-chips"
+                          aria-label={set.name ? `${set.name}: choices` : "Choices"}
+                        >
+                          {set.options.map((c) => (
+                            <li key={c} className="gzh-chip">
+                              {c}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    <p className="gzh-setting-note">{s.note}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+
+          <Reveal>
+            <p className="gzh-proof">
+              <ShieldIcon />
+              <span>
+                The database holds every guest to these rules, so a phone never
+                downloads what it isn&rsquo;t allowed to show.
+              </span>
+            </p>
+          </Reveal>
+        </div>
+
+        <Reveal className="gzh-stage">
+          <figure className="gzh-phone gzh-phone-host">
+            <GthrzImg
+              shot={gthrzShots.privacy}
+              sizes="(min-width: 900px) 300px, 45vw"
+            />
+            <figcaption>
+              <span className="gzh-dot" aria-hidden="true" />
+              The host sets it
+            </figcaption>
+          </figure>
+          <figure className="gzh-phone gzh-phone-guest">
+            <GthrzImg
+              shot={{
+                ...gthrzShots.details,
+                alt: "A guest’s view of the event: Location revealed 2h before, with guest approval on.",
+              }}
+              sizes="(min-width: 900px) 260px, 45vw"
+            />
+            <figcaption>
+              <span className="gzh-dot" aria-hidden="true" />
+              A guest sees this
+            </figcaption>
+          </figure>
+        </Reveal>
+      </div>
+
+      <Reveal className="gzh-flow-wrap">
+        <h3 id="how-flow" className="gzh-flow-title">
+          From invite to doorstep
+        </h3>
+        <ol className="gzh-flow" aria-labelledby="how-flow">
+          {flow.map((step, i) => (
+            <li key={step.text} className="gzh-flow-step" data-who={step.who}>
+              <span className="gzh-flow-num" aria-hidden="true">
+                {i + 1}
+              </span>
+              {step.text}
+            </li>
+          ))}
+        </ol>
       </Reveal>
     </section>
   );

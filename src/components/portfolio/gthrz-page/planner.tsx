@@ -1,11 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { gthrzShots } from "@/lib/gthrz";
 import { useHydrated } from "@/lib/use-hydrated";
 import { DocumentViewer } from "../document-viewer";
-import { CheckIcon, LockIcon, SparkIcon } from "./icons";
+import { SparkIcon } from "./icons";
+
+/* ---------- Small icons for the drawn form ---------- */
+
+function XIcon() {
+  return (
+    <svg
+      className="gzp-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="m7 7 10 10M17 7 7 17" />
+    </svg>
+  );
+}
 
 function PlusIcon() {
   return (
@@ -20,85 +35,185 @@ function PlusIcon() {
   );
 }
 
-type FieldKey =
-  | "title"
-  | "details"
-  | "eventType"
-  | "visibility"
-  | "approvalRequired"
-  | "capacityValue"
-  | "dressCode"
-  | "audience"
-  | "bringItems";
-/** One field's suggestion, or null when the planner isn't sure and leaves it blank. */
-type Sample = {
-  id: string;
-  label: string;
-  prompt: string;
-  draft: Record<FieldKey, string | null>;
+function BackIcon() {
+  return (
+    <svg
+      className="gzp-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="m14.5 5.5-6.5 6.5 6.5 6.5" />
+    </svg>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <svg
+      className="gzp-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="4" y="5.5" width="16" height="14" rx="2.5" />
+      <path d="M8 3.5v4M16 3.5v4M4 10h16" />
+    </svg>
+  );
+}
+
+function PlaceIcon() {
+  return (
+    <svg
+      className="gzp-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M12 20.5s-6-5.4-6-10.2a6 6 0 0 1 12 0c0 4.8-6 10.2-6 10.2Z" />
+      <circle cx="12" cy="10.3" r="2.2" />
+    </svg>
+  );
+}
+
+/* ---------- The app's form, its options and the sample plans ---------- */
+
+const eventTypes = [
+  ["party", "Party"],
+  ["rave", "Rave"],
+  ["gathering", "Gathering"],
+  ["birthday", "Birthday"],
+  ["dinner", "Dinner"],
+  ["wedding", "Wedding"],
+  ["graduation", "Graduation"],
+] as const;
+type EventType = (typeof eventTypes)[number][0];
+
+const guestTypes = ["Men only", "Mixed", "Women only"] as const;
+
+type Form = {
+  eventType: EventType | null;
+  title: string;
+  details: string;
+  visibility: "private" | "public";
+  approvalRequired: boolean;
+  capacityValue: number | null;
+  dressCode: string;
+  audience: string;
+  bringItems: string[];
 };
 
-/** The New Event form's fields, in the app's order. Short ones pair up. */
-const fields: { key: FieldKey; label: string; wide?: boolean }[] = [
-  { key: "title", label: "Title", wide: true },
-  { key: "details", label: "Description", wide: true },
-  { key: "eventType", label: "Event type" },
-  { key: "visibility", label: "Who can find it" },
-  { key: "approvalRequired", label: "Guest approval" },
-  { key: "capacityValue", label: "Guest limit" },
-  { key: "dressCode", label: "Dress code" },
-  { key: "audience", label: "Who it’s for" },
-  { key: "bringItems", label: "Guests bring", wide: true },
+/** The app's starting values for a new event. */
+const blankForm: Form = {
+  eventType: null,
+  title: "",
+  details: "",
+  visibility: "private",
+  approvalRequired: false,
+  capacityValue: null,
+  dressCode: "",
+  audience: "",
+  bringItems: [],
+};
+
+type Key = keyof Form;
+/** A field the planner left out (low confidence) is null. */
+type Plan = { [K in Key]: Form[K] | null };
+
+/** The order suggestions appear down the form. */
+const keys: Key[] = [
+  "eventType",
+  "title",
+  "details",
+  "visibility",
+  "approvalRequired",
+  "capacityValue",
+  "dressCode",
+  "audience",
+  "bringItems",
 ];
+
+/** How each field is named in announcements and button names. */
+const names: Record<Key, string> = {
+  eventType: "event type",
+  title: "title",
+  details: "about text",
+  visibility: "who can join",
+  approvalRequired: "guest approval",
+  capacityValue: "capacity",
+  dressCode: "dress code",
+  audience: "guest type",
+  bringItems: "bring items",
+};
+
+/** A value as the app's suggestion chip writes it. */
+function shown<K extends Key>(key: K, value: Form[K]): string {
+  switch (key) {
+    case "eventType":
+      return eventTypes.find(([v]) => v === value)?.[1] ?? "";
+    case "visibility":
+      return value === "public" ? "Public" : "Private";
+    case "approvalRequired":
+      return value ? "Manual approval" : "Auto approve";
+    case "capacityValue":
+      return `${value as number} guests`;
+    case "bringItems":
+      return (value as string[]).join(", ");
+    default:
+      return String(value);
+  }
+}
+
+type Sample = { id: string; label: string; prompt: string; plan: Plan };
 
 /** Written in advance for this page, shaped like the planner's answers. Not real model output. */
 const samples: Sample[] = [
   {
     id: "birthday",
-    label: "birthday movie night",
+    label: "Birthday",
     prompt: "Alex’s Birthday, 45 people, pizza, drinks and movie night",
-    draft: {
+    plan: {
+      eventType: "birthday",
       title: "Alex’s Birthday Movie Night",
       details: "Celebrate Alex’s birthday with pizza, drinks and a movie.",
-      eventType: "Birthday",
-      visibility: "Private",
+      visibility: "private",
       approvalRequired: null,
-      capacityValue: "45 guests",
+      capacityValue: 45,
       dressCode: "Casual",
       audience: null,
-      bringItems: "Snacks, blankets",
+      bringItems: ["Snacks", "Blankets"],
     },
   },
   {
     id: "dinner",
-    label: "dinner with friends",
+    label: "Dinner",
     prompt:
       "Dinner at my place for 8 close friends, formal, everyone brings a dish",
-    draft: {
+    plan: {
+      eventType: "dinner",
       title: "Dinner with Close Friends",
       details:
         "A formal dinner for close friends. Everyone brings a dish to share.",
-      eventType: "Dinner",
-      visibility: "Private",
-      approvalRequired: "Not needed",
-      capacityValue: "8 guests",
+      visibility: "private",
+      approvalRequired: false,
+      capacityValue: 8,
       dressCode: "Formal",
       audience: null,
-      bringItems: "A dish to share",
+      bringItems: ["A dish to share"],
     },
   },
   {
     id: "graduation",
-    label: "graduation gathering",
+    label: "Graduation",
     prompt:
       "Graduation gathering for Noura’s class, about 30 women, ask before joining",
-    draft: {
+    plan: {
+      eventType: "graduation",
       title: "Noura’s Class Graduation",
       details: "A gathering to celebrate Noura’s class graduating.",
-      eventType: "Graduation",
       visibility: null,
-      approvalRequired: "Host approves each guest",
-      capacityValue: "30 guests",
+      approvalRequired: true,
+      capacityValue: 30,
       dressCode: "Smart casual",
       audience: "Women only",
       bringItems: null,
@@ -112,71 +227,439 @@ const shots = [
   { shot: gthrzShots.plannerSuggestions, step: "Tap to use" },
 ];
 
-const noneUsed = () => new Set<FieldKey>();
+/** open: chip showing. leaving: chip fading out. used / dismissed: chip gone. */
+type Status = "none" | "open" | "leaving" | "used" | "dismissed";
+type Statuses = Record<Key, Status>;
+type Phase = "idle" | "generating" | "ready";
+
+const noStatuses = () =>
+  Object.fromEntries(keys.map((k) => [k, "none"])) as Statuses;
+
+const EXIT_MS = 220;
+const GENERATE_MS = 750;
+
+function stillMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/* ---------- Pieces of the form ---------- */
+
+function FieldHead({
+  id,
+  label,
+  htmlFor,
+  aside,
+}: {
+  id: string;
+  label: string;
+  htmlFor?: string;
+  aside?: ReactNode;
+}) {
+  return (
+    <div className="gzp-pf-head">
+      {htmlFor ? (
+        <label id={id} htmlFor={htmlFor} className="gzp-pf-label">
+          {label}
+        </label>
+      ) : (
+        <span id={id} className="gzp-pf-label">
+          {label}
+        </span>
+      )}
+      {aside}
+    </div>
+  );
+}
+
+function Suggestion({
+  name,
+  value,
+  order,
+  leaving,
+  disabled,
+  buttonRef,
+  onUse,
+  onDismiss,
+}: {
+  name: string;
+  value: string;
+  /** Place down the form, so the chips arrive top to bottom. */
+  order: number;
+  leaving: boolean;
+  disabled: boolean;
+  buttonRef: (el: HTMLButtonElement | null) => void;
+  onUse: () => void;
+  onDismiss: () => void;
+}) {
+  return (
+    <div
+      className="gzp-pf-sug"
+      style={{ "--i": order } as CSSProperties}
+      data-leaving={leaving ? "" : undefined}
+      inert={leaving}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        className="gzp-pf-sug-use"
+        aria-label={`Use suggested ${name}: ${value}`}
+        disabled={disabled}
+        onClick={onUse}
+      >
+        <span className="gzp-pf-sug-tag" aria-hidden="true">
+          <SparkIcon />
+          Suggested:
+        </span>
+        <span className="gzp-pf-sug-value" aria-hidden="true">
+          {value}
+        </span>
+        <span className="gzp-pf-sug-hint" aria-hidden="true">
+          Tap to use
+        </span>
+      </button>
+      <button
+        type="button"
+        className="gzp-pf-sug-x"
+        aria-label={`Dismiss suggested ${name}`}
+        disabled={disabled}
+        onClick={onDismiss}
+      >
+        <XIcon />
+      </button>
+    </div>
+  );
+}
+
+/* ---------- The section ---------- */
 
 export function GthrzPlanner() {
   const hydrated = useHydrated();
   const [sampleId, setSampleId] = useState(samples[0].id);
-  // Counts drafts, so "Draft again" replays the reveal. 0 means no draft yet.
-  const [run, setRun] = useState(0);
-  const [used, setUsed] = useState(noneUsed);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [form, setForm] = useState<Form>(blankForm);
+  const [status, setStatus] = useState<Statuses>(noStatuses);
+  const [bringLeft, setBringLeft] = useState<string[]>([]);
+  const [undo, setUndo] = useState<Partial<Form>>({});
+  const [flash, setFlash] = useState<{ key: Key; n: number } | null>(null);
+  const [bringDraft, setBringDraft] = useState("");
   const [announcement, setAnnouncement] = useState("");
-  const card = useRef<HTMLDivElement>(null);
+
+  const controls = useRef<Partial<Record<Key, HTMLElement | null>>>({});
+  const chips = useRef<Partial<Record<Key, HTMLButtonElement | null>>>({});
+  const bringChips = useRef<(HTMLButtonElement | null)[]>([]);
+  const generateBtn = useRef<HTMLButtonElement>(null);
+  const pendingFocus = useRef<(() => HTMLElement | null | undefined) | null>(
+    null,
+  );
+  const timers = useRef<number[]>([]);
 
   const sample = samples.find((s) => s.id === sampleId) ?? samples[0];
-  const drafted = run > 0;
-  const offered = fields.filter((f) => sample.draft[f.key] !== null);
-  const allUsed = offered.length > 0 && offered.every((f) => used.has(f.key));
+  const plan = sample.plan;
+  const openKeys = keys.filter((k) => status[k] === "open");
+  const offeredCount = keys.filter((k) => status[k] !== "none").length;
+
+  // Focus moves after the render that puts its target on the page.
+  useEffect(() => {
+    const target = pendingFocus.current?.();
+    if (target) {
+      pendingFocus.current = null;
+      target.focus({ preventScroll: false });
+    }
+  });
+
+  useEffect(() => {
+    const list = timers.current;
+    return () => list.forEach((t) => window.clearTimeout(t));
+  }, []);
+
+  function later(fn: () => void, ms: number) {
+    if (ms <= 0) {
+      fn();
+      return;
+    }
+    timers.current.push(window.setTimeout(fn, ms));
+  }
+
+  function focusSoon(get: () => HTMLElement | null | undefined) {
+    pendingFocus.current = get;
+  }
+
+  /** Fade a chip out, then mark it done. */
+  function retire(key: Key, end: "used" | "dismissed") {
+    setStatus((s) => ({ ...s, [key]: "leaving" }));
+    later(
+      () => setStatus((s) => (s[key] === "leaving" ? { ...s, [key]: end } : s)),
+      stillMotion() ? 0 : EXIT_MS,
+    );
+  }
+
+  function pulse(key: Key) {
+    setFlash((f) => ({ key, n: (f?.n ?? 0) + 1 }));
+  }
+
+  /** The next chip still showing after this field, or before it. */
+  function nextChip(after: Key) {
+    const i = keys.indexOf(after);
+    const order = [...keys.slice(i + 1), ...keys.slice(0, i)];
+    const k = order.find((x) => status[x] === "open");
+    if (!k) return null;
+    return k === "bringItems"
+      ? bringChips.current.find(Boolean)
+      : chips.current[k];
+  }
 
   function pick(id: string) {
     if (id === sampleId) return;
     setSampleId(id);
-    setUsed(noneUsed());
-    if (drafted) {
-      setRun(0);
-      setAnnouncement("New sentence picked. Press Draft it.");
-    }
-  }
-
-  function draft() {
-    setRun((n) => n + 1);
-    setUsed(noneUsed());
-    setAnnouncement(
-      `${offered.length} suggestions ready. Choose the ones to use.`,
-    );
-    // Stacked layout: the form sits below the button, so bring it into view.
-    if (window.matchMedia("(max-width: 959px)").matches) {
-      const still = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      requestAnimationFrame(() =>
-        card.current?.scrollIntoView({
-          block: "start",
-          behavior: still ? "auto" : "smooth",
-        }),
+    if (phase !== "idle") {
+      setPhase("idle");
+      setForm(blankForm);
+      setStatus(noStatuses());
+      setBringLeft([]);
+      setUndo({});
+      setAnnouncement(
+        "New sentence. The form is cleared. Press Generate Event Plan.",
       );
     }
   }
 
-  function toggle(key: FieldKey, label: string) {
-    const next = new Set(used);
-    if (next.has(key)) next.delete(key);
-    else next.add(key);
-    setUsed(next);
-    setAnnouncement(
-      next.has(key) ? `Using ${label.toLowerCase()}.` : `${label} cleared.`,
+  function generate() {
+    if (phase === "generating") return;
+    setPhase("generating");
+    setAnnouncement("Planning your event…");
+    later(
+      () => {
+        const next = noStatuses();
+        let count = 0;
+        for (const k of keys) {
+          if (plan[k] !== null) {
+            next[k] = "open";
+            count++;
+          }
+        }
+        setStatus(next);
+        setBringLeft(
+          (plan.bringItems ?? []).filter(
+            (item) => !form.bringItems.includes(item),
+          ),
+        );
+        setUndo({});
+        setPhase("ready");
+        setAnnouncement(
+          `${count} suggestions ready. Each one sits under its field.`,
+        );
+        focusSoon(() => generateBtn.current);
+      },
+      stillMotion() ? 0 : GENERATE_MS,
     );
   }
 
-  function toggleAll() {
-    if (allUsed) {
-      setUsed(noneUsed());
-      setAnnouncement("All suggestions cleared.");
-    } else {
-      setUsed(new Set(offered.map((f) => f.key)));
-      setAnnouncement(`Using all ${offered.length} suggestions.`);
-    }
+  function accept(key: Exclude<Key, "bringItems">) {
+    const value = plan[key];
+    if (value === null || status[key] !== "open") return;
+    setUndo((u) => ({ ...u, [key]: form[key] }));
+    setForm((f) => ({ ...f, [key]: value }));
+    retire(key, "used");
+    pulse(key);
+    setAnnouncement(
+      `${names[key][0].toUpperCase()}${names[key].slice(1)} set to ${shown(key, value)}.`,
+    );
+    focusSoon(() => controls.current[key]);
   }
+
+  function acceptBringItem(item: string) {
+    const left = bringLeft.filter((x) => x !== item);
+    setBringLeft(left);
+    setForm((f) =>
+      f.bringItems.includes(item)
+        ? f
+        : { ...f, bringItems: [...f.bringItems, item] },
+    );
+    pulse("bringItems");
+    if (left.length === 0) {
+      retire("bringItems", "used");
+      focusSoon(() => nextChip("bringItems") ?? controls.current.bringItems);
+    } else {
+      focusSoon(() => bringChips.current.find(Boolean));
+    }
+    setAnnouncement(`${item} added to the bring list.`);
+  }
+
+  function dismiss(key: Key) {
+    retire(key, "dismissed");
+    setAnnouncement(`Suggested ${names[key]} dismissed.`);
+    focusSoon(() => nextChip(key) ?? controls.current[key]);
+  }
+
+  function undoUse(key: Exclude<Key, "bringItems">) {
+    const before = undo[key];
+    setForm((f) => ({
+      ...f,
+      [key]: before === undefined ? blankForm[key] : before,
+    }));
+    setStatus((s) => ({ ...s, [key]: "open" }));
+    setUndo((u) => {
+      const rest = { ...u };
+      delete rest[key];
+      return rest;
+    });
+    setAnnouncement(`Suggested ${names[key]} undone. The suggestion is back.`);
+    focusSoon(() => chips.current[key]);
+  }
+
+  function acceptAll() {
+    const count = openKeys.length;
+    const nextForm = { ...form };
+    const nextUndo = { ...undo };
+    for (const k of openKeys) {
+      if (k === "bringItems") {
+        nextForm.bringItems = [
+          ...nextForm.bringItems,
+          ...bringLeft.filter((x) => !nextForm.bringItems.includes(x)),
+        ];
+        continue;
+      }
+      const v = plan[k];
+      if (v === null) continue;
+      (nextUndo as Record<Key, unknown>)[k] = form[k];
+      (nextForm as Record<Key, unknown>)[k] = v;
+    }
+    setForm(nextForm);
+    setUndo(nextUndo);
+    setBringLeft([]);
+    const leave = stillMotion() ? 0 : EXIT_MS;
+    setStatus((s) => {
+      const n = { ...s };
+      for (const k of openKeys) n[k] = "leaving";
+      return n;
+    });
+    later(
+      () =>
+        setStatus((s) => {
+          const n = { ...s };
+          for (const k of openKeys) if (n[k] === "leaving") n[k] = "used";
+          return n;
+        }),
+      leave,
+    );
+    setAnnouncement(`Used all ${count} suggestions.`);
+    focusSoon(() => generateBtn.current);
+  }
+
+  function setField<K extends Key>(key: K, value: Form[K]) {
+    setForm((f) => ({ ...f, [key]: value }));
+  }
+
+  function addBring(raw: string) {
+    const item = raw.trim();
+    if (!item) return;
+    setForm((f) =>
+      f.bringItems.some((b) => b.toLowerCase() === item.toLowerCase())
+        ? f
+        : { ...f, bringItems: [...f.bringItems, item] },
+    );
+    setBringDraft("");
+  }
+
+  function removeBring(item: string) {
+    setForm((f) => ({
+      ...f,
+      bringItems: f.bringItems.filter((b) => b !== item),
+    }));
+    setAnnouncement(`${item} removed from the bring list.`);
+    focusSoon(() => controls.current.bringItems);
+  }
+
+  /* ---- Render helpers ---- */
+
+  const flashOf = (key: Key) =>
+    flash?.key === key ? (
+      <span key={flash.n} className="gzp-pf-flash" aria-hidden="true" />
+    ) : null;
+
+  function chipFor(key: Exclude<Key, "bringItems">) {
+    const s = status[key];
+    const value = plan[key];
+    if ((s !== "open" && s !== "leaving") || value === null) return null;
+    return (
+      <Suggestion
+        name={names[key]}
+        value={shown(key, value)}
+        order={keys.indexOf(key)}
+        leaving={s === "leaving"}
+        disabled={!hydrated}
+        buttonRef={(el) => {
+          chips.current[key] = el;
+        }}
+        onUse={() => accept(key)}
+        onDismiss={() => dismiss(key)}
+      />
+    );
+  }
+
+  function undoFor(key: Exclude<Key, "bringItems">) {
+    if (status[key] !== "used") return null;
+    return (
+      <span className="gzp-pf-used">
+        <span aria-hidden="true">Suggested</span>
+        <button
+          type="button"
+          className="gzp-pf-undo"
+          aria-label={`Undo suggested ${names[key]}`}
+          onClick={() => undoUse(key)}
+        >
+          Undo
+        </button>
+      </span>
+    );
+  }
+
+  /** A two- or three-way control from the app, like Private / Public. */
+  function segmented<K extends Key>(
+    k: K,
+    options: { label: string; on: boolean; pick: Form[K] }[],
+  ) {
+    return (
+      <div
+        className="gzp-pf-seg"
+        role="group"
+        aria-labelledby={`pf-${k}`}
+        data-count={options.length}
+      >
+        {options.map((o) => (
+          <button
+            key={o.label}
+            ref={
+              o.on
+                ? (el) => {
+                    controls.current[k] = el;
+                  }
+                : undefined
+            }
+            type="button"
+            aria-pressed={o.on}
+            disabled={!hydrated}
+            onClick={() => setField(k, o.pick)}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  const cardText =
+    phase === "idle"
+      ? "Describe your event and Smart Planner prepares the first draft."
+      : phase === "generating"
+        ? "Planning your event…"
+        : openKeys.length === 0
+          ? "All suggestions reviewed."
+          : openKeys.length === offeredCount
+            ? `${openKeys.length} suggestions ready.`
+            : `${openKeys.length} suggestion${openKeys.length === 1 ? "" : "s"} remaining.`;
+
+  const bringStatus = status.bringItems;
 
   return (
     <section
@@ -185,161 +668,549 @@ export function GthrzPlanner() {
       aria-labelledby="planner-title"
     >
       <div className="gzp-pl">
-        <div className="gzp-pl-ask">
-          <p className="gzp-kicker">Smart Planner</p>
-          <h2 id="planner-title" className="gzp-h2">
-            <span>Describe your event.</span> <span>Get a first draft.</span>
-          </h2>
-          <p className="gzp-intro">
-            One sentence in. The AI suggests the details; you pick what to keep.
-          </p>
-          <p className="gzp-pl-ask-title" id="pl-pick">
-            Pick a sentence
-          </p>
-          <div
-            className="gzp-pl-options"
-            role="radiogroup"
-            aria-labelledby="pl-pick"
-          >
-            {samples.map((s) => (
-              <label key={s.id} className="gzp-pl-option">
-                <input
-                  type="radio"
-                  name="gzp-planner-sample"
-                  checked={s.id === sampleId}
-                  disabled={!hydrated}
-                  onChange={() => pick(s.id)}
-                />
-                <span>&ldquo;{s.prompt}&rdquo;</span>
-              </label>
-            ))}
+        <div className="gzp-pl-side">
+          <div className="gzp-pl-head">
+            <p className="gzp-kicker">Smart Planner</p>
+            <h2 id="planner-title" className="gzp-h2">
+              <span>One sentence in.</span> <span>Every field, your call.</span>
+            </h2>
+            <p className="gzp-intro">
+              Smart Planner reads one sentence and suggests a value under each
+              field of the New Event form. Nothing fills in until the host taps
+              it.
+            </p>
+            <dl className="gzp-pl-facts">
+              <div>
+                <dt>It can suggest</dt>
+                <dd>
+                  Title, about, event type, who can join, guest approval,
+                  capacity, dress code, guest type and what to bring.
+                </dd>
+              </div>
+              <div>
+                <dt>Never</dt>
+                <dd>
+                  Dates, times, locations, invite codes or cover photos. When it
+                  isn&rsquo;t sure, it leaves the field alone.
+                </dd>
+              </div>
+            </dl>
           </div>
-          <button
-            type="button"
-            className={
-              drafted ? "gzp-btn gzp-btn-quiet gzp-pl-go" : "gzp-btn gzp-pl-go"
-            }
-            disabled={!hydrated}
-            onClick={draft}
-          >
-            <SparkIcon />
-            {drafted ? "Draft again" : "Draft it"}
-          </button>
-          <p className="gzp-pl-note">
-            Sample answers, written in advance. This page doesn&rsquo;t call the
-            AI.
-          </p>
+
+          <div className="gzp-pl-proof">
+            <p className="gzp-pl-proof-title">The same form in the app</p>
+            {/* Each screen is a button, so the phone scroll row needs no tab stop of its own. */}
+            <ol
+              className="gzp-planner-shots"
+              aria-label="Smart Planner in the app, three screens"
+            >
+              {shots.map(({ shot, step }) => (
+                <li key={step}>
+                  <DocumentViewer
+                    triggerClassName="vb-gallery-shot gzp-planner-shot"
+                    src={shot.src}
+                    width={shot.width}
+                    height={shot.height}
+                    alt={shot.alt}
+                    title={`${step}: ${shot.caption} screen`}
+                    href={shot.src}
+                  >
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      sizes="(max-width: 699px) 10rem, 9rem"
+                    />
+                    <span className="gzp-planner-shot-label">{step}</span>
+                  </DocumentViewer>
+                </li>
+              ))}
+            </ol>
+            <p className="gzp-pl-tech">
+              Built with OpenAI (gpt-5-mini), called through a Supabase
+              function.
+            </p>
+          </div>
         </div>
 
+        {/* ---- The New Event form ---- */}
         <div
-          ref={card}
-          className="gzp-pl-card"
-          data-drafted={drafted ? "" : undefined}
+          className="gzp-pf"
+          role="group"
+          aria-label="New event form, sample"
+          data-phase={phase}
         >
-          <p className="gzp-pl-card-head">
-            New event
-            <span>
-              {drafted ? `${used.size} of ${offered.length} used` : "Empty"}
+          <div className="gzp-pf-bar" aria-hidden="true">
+            <span className="gzp-pf-back">
+              <BackIcon />
             </span>
-          </p>
+            <span>New Event</span>
+          </div>
 
-          <ul key={run} className="gzp-pl-fields" aria-label="Event form">
-            {fields.map((f, i) => {
-              const value = drafted ? sample.draft[f.key] : null;
-              const on = used.has(f.key);
-              return (
-                <li
-                  key={f.key}
-                  data-wide={f.wide ? "" : undefined}
-                  style={{ "--i": i } as CSSProperties}
+          <div className="gzp-pf-body">
+            {/* Smart Planner card */}
+            <div className="gzp-pf-planner">
+              <p className="gzp-pf-planner-title">
+                <SparkIcon />
+                Smart Planner
+              </p>
+              <p className="gzp-pf-planner-text">{cardText}</p>
+
+              <p className="gzp-pf-mini-label" id="pf-pick">
+                Try a sample sentence
+              </p>
+              <div
+                className="gzp-pf-samples"
+                role="radiogroup"
+                aria-labelledby="pf-pick"
+              >
+                {samples.map((s) => (
+                  <label key={s.id} className="gzp-pf-sample">
+                    <input
+                      type="radio"
+                      name="gzp-planner-sample"
+                      checked={s.id === sampleId}
+                      disabled={!hydrated || phase === "generating"}
+                      onChange={() => pick(s.id)}
+                    />
+                    <span>{s.label}</span>
+                  </label>
+                ))}
+              </div>
+              <label htmlFor="pf-prompt" className="vb-sr">
+                Event description
+              </label>
+              <textarea
+                id="pf-prompt"
+                className="gzp-pf-prompt"
+                value={sample.prompt}
+                readOnly
+                rows={2}
+                aria-describedby="pf-prompt-note"
+              />
+              <p className="gzp-pf-prompt-note" id="pf-prompt-note">
+                <span>
+                  Sample answers, written for this page. No AI request is made.
+                </span>
+                <span className="gzp-pf-count" aria-hidden="true">
+                  {sample.prompt.length} / 300
+                </span>
+              </p>
+
+              <div className="gzp-pf-planner-actions">
+                {phase === "ready" && openKeys.length > 1 ? (
+                  <button
+                    type="button"
+                    className="gzp-pf-btn"
+                    data-tone="quiet"
+                    disabled={!hydrated}
+                    onClick={acceptAll}
+                  >
+                    Use all {openKeys.length}
+                  </button>
+                ) : null}
+                <button
+                  ref={generateBtn}
+                  type="button"
+                  className="gzp-pf-btn"
+                  data-tone={phase === "generating" ? "busy" : undefined}
+                  disabled={!hydrated}
+                  aria-disabled={phase === "generating" || undefined}
+                  onClick={generate}
                 >
-                  <span className="gzp-pl-label" id={`pl-${f.key}`}>
-                    {f.label}
-                  </span>
-                  {value === null ? (
-                    <span className="gzp-pl-box" data-empty="">
-                      {drafted ? "No suggestion" : null}
-                    </span>
-                  ) : (
+                  {phase === "generating" ? (
+                    <span className="gzp-pf-spin" aria-hidden="true" />
+                  ) : null}
+                  {phase === "generating"
+                    ? "Generating…"
+                    : phase === "ready"
+                      ? "Generate Again"
+                      : "Generate Event Plan"}
+                </button>
+              </div>
+            </div>
+
+            {/* Event type */}
+            <div className="gzp-pf-field">
+              <FieldHead
+                id="pf-eventType"
+                label="Event type"
+                aside={undoFor("eventType")}
+              />
+              <div
+                className="gzp-pf-types"
+                role="group"
+                aria-labelledby="pf-eventType"
+              >
+                {flashOf("eventType")}
+                {eventTypes.map(([value, label]) => {
+                  const on = form.eventType === value;
+                  return (
+                    <button
+                      key={value}
+                      ref={
+                        on
+                          ? (el) => {
+                              controls.current.eventType = el;
+                            }
+                          : undefined
+                      }
+                      type="button"
+                      aria-pressed={on}
+                      disabled={!hydrated}
+                      onClick={() => setField("eventType", on ? null : value)}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+              {chipFor("eventType")}
+            </div>
+
+            {/* Essentials */}
+            <p className="gzp-pf-section">Essentials</p>
+
+            <div className="gzp-pf-field">
+              <FieldHead
+                id="pf-title"
+                label="Title *"
+                htmlFor="pf-title-input"
+                aside={undoFor("title")}
+              />
+              <div className="gzp-pf-control">
+                {flashOf("title")}
+                <input
+                  id="pf-title-input"
+                  ref={(el) => {
+                    controls.current.title = el;
+                  }}
+                  className="gzp-pf-input"
+                  type="text"
+                  autoComplete="off"
+                  value={form.title}
+                  placeholder="e.g., Eid gathering, Istiraha night…"
+                  disabled={!hydrated}
+                  onChange={(e) => setField("title", e.target.value)}
+                />
+              </div>
+              {chipFor("title")}
+            </div>
+
+            <div className="gzp-pf-field">
+              <FieldHead
+                id="pf-date"
+                label="Date & Time *"
+                htmlFor="pf-date-input"
+                aside={<span className="gzp-pf-host">Host fills this</span>}
+              />
+              <div className="gzp-pf-control gzp-pf-iconed">
+                <CalendarIcon />
+                <input
+                  id="pf-date-input"
+                  className="gzp-pf-input"
+                  type="text"
+                  readOnly
+                  placeholder="Tap to choose date and time"
+                  aria-describedby="pf-host-note"
+                />
+              </div>
+            </div>
+
+            <div className="gzp-pf-field">
+              <FieldHead
+                id="pf-location"
+                label="Location"
+                htmlFor="pf-location-input"
+                aside={<span className="gzp-pf-host">Host fills this</span>}
+              />
+              <div className="gzp-pf-control gzp-pf-iconed">
+                <PlaceIcon />
+                <input
+                  id="pf-location-input"
+                  className="gzp-pf-input"
+                  type="text"
+                  readOnly
+                  placeholder="Pick a location (optional)"
+                  aria-describedby="pf-host-note"
+                />
+              </div>
+              <p id="pf-host-note" className="vb-sr">
+                Smart Planner never suggests dates, times or locations.
+              </p>
+            </div>
+
+            <div className="gzp-pf-field">
+              <FieldHead
+                id="pf-details"
+                label="About"
+                htmlFor="pf-details-input"
+                aside={undoFor("details")}
+              />
+              <div className="gzp-pf-control">
+                {flashOf("details")}
+                <textarea
+                  id="pf-details-input"
+                  ref={(el) => {
+                    controls.current.details = el;
+                  }}
+                  className="gzp-pf-input gzp-pf-area"
+                  rows={3}
+                  value={form.details}
+                  placeholder="What’s this event about?"
+                  disabled={!hydrated}
+                  onChange={(e) => setField("details", e.target.value)}
+                />
+              </div>
+              {chipFor("details")}
+            </div>
+
+            {/* Access */}
+            <div className="gzp-pf-card">
+              <p className="gzp-pf-section">Access</p>
+
+              <div className="gzp-pf-field">
+                <FieldHead
+                  id="pf-visibility"
+                  label="Who can join"
+                  aside={undoFor("visibility")}
+                />
+                <div className="gzp-pf-control">
+                  {flashOf("visibility")}
+                  {segmented("visibility", [
+                    {
+                      label: "Private",
+                      on: form.visibility === "private",
+                      pick: "private",
+                    },
+                    {
+                      label: "Public",
+                      on: form.visibility === "public",
+                      pick: "public",
+                    },
+                  ])}
+                </div>
+                <p className="gzp-pf-help">
+                  {form.visibility === "private"
+                    ? "Only people with the code can find this event."
+                    : "Visible in Discover. Share the code for quick access."}
+                </p>
+                {chipFor("visibility")}
+              </div>
+
+              <div className="gzp-pf-field">
+                <FieldHead
+                  id="pf-approvalRequired"
+                  label="Guest approval"
+                  aside={undoFor("approvalRequired")}
+                />
+                <div className="gzp-pf-control">
+                  {flashOf("approvalRequired")}
+                  {segmented("approvalRequired", [
+                    {
+                      label: "Auto approve",
+                      on: !form.approvalRequired,
+                      pick: false,
+                    },
+                    {
+                      label: "Manual approval",
+                      on: form.approvalRequired,
+                      pick: true,
+                    },
+                  ])}
+                </div>
+                <p className="gzp-pf-help">
+                  {form.approvalRequired
+                    ? "You approve each request"
+                    : "Anyone can join instantly"}
+                </p>
+                {chipFor("approvalRequired")}
+              </div>
+
+              <div className="gzp-pf-field">
+                <FieldHead
+                  id="pf-capacityValue"
+                  label="Capacity"
+                  aside={undoFor("capacityValue")}
+                />
+                <div className="gzp-pf-control">
+                  {flashOf("capacityValue")}
+                  {/* "Set limit" opens a number sheet in the app; here it starts at the sheet's 50. */}
+                  {segmented("capacityValue", [
+                    {
+                      label: "Unlimited",
+                      on: form.capacityValue === null,
+                      pick: null,
+                    },
+                    {
+                      label:
+                        form.capacityValue === null
+                          ? "Set limit"
+                          : `${form.capacityValue} guests`,
+                      on: form.capacityValue !== null,
+                      pick: form.capacityValue ?? 50,
+                    },
+                  ])}
+                </div>
+                {chipFor("capacityValue")}
+              </div>
+
+              <div className="gzp-pf-field">
+                <FieldHead
+                  id="pf-dressCode"
+                  label="Dress code"
+                  aside={undoFor("dressCode")}
+                />
+                <div className="gzp-pf-control">
+                  {flashOf("dressCode")}
+                  {/* "Set dress code" opens a list in the app; here it picks the list's first, Casual. */}
+                  {segmented("dressCode", [
+                    { label: "None", on: form.dressCode === "", pick: "" },
+                    {
+                      label: form.dressCode || "Set dress code",
+                      on: form.dressCode !== "",
+                      pick: form.dressCode || "Casual",
+                    },
+                  ])}
+                </div>
+                {chipFor("dressCode")}
+              </div>
+
+              <div className="gzp-pf-field">
+                <FieldHead
+                  id="pf-audience"
+                  label="Guest type"
+                  aside={undoFor("audience")}
+                />
+                <div className="gzp-pf-control">
+                  {flashOf("audience")}
+                  {segmented(
+                    "audience",
+                    guestTypes.map((g) => ({
+                      label: g,
+                      on: form.audience === g,
+                      pick: form.audience === g ? "" : g,
+                    })),
+                  )}
+                </div>
+                {chipFor("audience")}
+              </div>
+            </div>
+
+            {/* Bring */}
+            <div className="gzp-pf-card">
+              <p className="gzp-pf-section" id="pf-bringItems">
+                Bring
+              </p>
+              <div className="gzp-pf-field">
+                <p className="gzp-pf-help gzp-pf-help-top">
+                  Add items guests can bring
+                </p>
+                <div className="gzp-pf-control gzp-pf-bring-add">
+                  {flashOf("bringItems")}
+                  <label htmlFor="pf-bring-input" className="vb-sr">
+                    Add custom item
+                  </label>
+                  <input
+                    id="pf-bring-input"
+                    ref={(el) => {
+                      controls.current.bringItems = el;
+                    }}
+                    className="gzp-pf-input"
+                    type="text"
+                    autoComplete="off"
+                    value={bringDraft}
+                    placeholder="Add custom item"
+                    disabled={!hydrated}
+                    onChange={(e) => setBringDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        addBring(bringDraft);
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="gzp-pf-add"
+                    disabled={!hydrated}
+                    onClick={() => addBring(bringDraft)}
+                  >
+                    Add
+                  </button>
+                </div>
+
+                {form.bringItems.length > 0 ? (
+                  <ul className="gzp-pf-items" aria-label="Bring list">
+                    {form.bringItems.map((item) => (
+                      <li key={item}>
+                        <span>{item}</span>
+                        <button
+                          type="button"
+                          aria-label={`Remove ${item}`}
+                          onClick={() => removeBring(item)}
+                        >
+                          <XIcon />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {(bringStatus === "open" || bringStatus === "leaving") &&
+                bringLeft.length > 0 ? (
+                  <div
+                    className="gzp-pf-sug gzp-pf-sug-list"
+                    style={{ "--i": keys.length - 1 } as CSSProperties}
+                    data-leaving={bringStatus === "leaving" ? "" : undefined}
+                    inert={bringStatus === "leaving"}
+                  >
+                    <div className="gzp-pf-sug-body">
+                      <span className="gzp-pf-sug-tag">
+                        <SparkIcon />
+                        Suggested:
+                      </span>
+                      <div className="gzp-pf-sug-items">
+                        {bringLeft.map((item, i) => (
+                          <button
+                            key={item}
+                            ref={(el) => {
+                              bringChips.current[i] = el;
+                            }}
+                            type="button"
+                            aria-label={`Add suggested item: ${item}`}
+                            disabled={!hydrated}
+                            onClick={() => acceptBringItem(item)}
+                          >
+                            {item}
+                            <PlusIcon />
+                          </button>
+                        ))}
+                      </div>
+                      <span className="gzp-pf-sug-hint">
+                        Tap an item to add it
+                      </span>
+                    </div>
                     <button
                       type="button"
-                      className="gzp-pl-box"
-                      aria-pressed={on}
-                      aria-describedby={`pl-${f.key}`}
+                      className="gzp-pf-sug-x"
+                      aria-label="Dismiss suggested bring items"
                       disabled={!hydrated}
-                      onClick={() => toggle(f.key, f.label)}
+                      onClick={() => dismiss("bringItems")}
                     >
-                      <span className="gzp-pl-value">{value}</span>
-                      <span className="gzp-pl-use" aria-hidden="true">
-                        {on ? <CheckIcon /> : <PlusIcon />}
-                        {on ? "Used" : "Use"}
-                      </span>
+                      <XIcon />
                     </button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="gzp-pl-card-foot">
-            <p>
-              <LockIcon />
-              You add the date, time and place yourself.
-            </p>
-            {drafted ? (
-              <button
-                type="button"
-                className="gzp-mini gzp-pl-all"
-                data-tone={allUsed ? undefined : "violet"}
-                disabled={!hydrated}
-                onClick={toggleAll}
-              >
-                {allUsed ? "Clear all" : "Use all"}
-              </button>
-            ) : null}
+                  </div>
+                ) : null}
+              </div>
+            </div>
           </div>
 
           <p className="vb-sr" role="status" aria-live="polite">
             {announcement}
           </p>
         </div>
-      </div>
-
-      <div className="gzp-planner-app">
-        <div className="gzp-planner-app-text">
-          <p className="gzp-planner-app-title">The same steps in the app</p>
-          <p className="gzp-pl-tech">
-            Built with OpenAI (gpt-5-mini), called through a Supabase function.
-          </p>
-        </div>
-        {/* Each screen is a button, so the phone scroll row needs no tab stop of its own. */}
-        <ol
-          className="gzp-planner-shots"
-          aria-label="Smart Planner in the app, three screens"
-        >
-          {shots.map(({ shot, step }) => (
-            <li key={step}>
-              <DocumentViewer
-                triggerClassName="vb-gallery-shot gzp-planner-shot"
-                src={shot.src}
-                width={shot.width}
-                height={shot.height}
-                alt={shot.alt}
-                title={`${step}: ${shot.caption} screen`}
-                href={shot.src}
-              >
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  sizes="(max-width: 699px) 11rem, (max-width: 959px) 30vw, 16rem"
-                />
-                <span className="gzp-planner-shot-label">{step}</span>
-              </DocumentViewer>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

@@ -30,8 +30,8 @@ const parts: Part[] = [
   },
   {
     icon: <LockIcon />,
-    title: "Address locked in the database",
-    body: "Only the host, and allowed guests at the right time, can read it.",
+    title: "Address rules",
+    body: "Only the host, and the guests they allow at the time they pick, can read it.",
     detail: (
       <>
         <CheckIcon />9 automated tests check this
@@ -42,7 +42,7 @@ const parts: Part[] = [
     icon: <SparkIcon />,
     title: "AI Smart Planner",
     body: "One sentence in, suggestions out. The host accepts each one.",
-    detail: "OpenAI gpt-5-mini via a Supabase function",
+    detail: "OpenAI gpt-5-mini, called from a Supabase function",
   },
   {
     icon: <BellIcon />,
@@ -58,16 +58,22 @@ export function GthrzBuilt() {
       <Reveal>
         <p className="gzp-kicker">How it&rsquo;s built</p>
         <h2 id="built-title" className="gzp-h2">
-          What&rsquo;s inside.
+          The address is locked in the database.
         </h2>
+        <p className="gzp-intro">
+          A React Native app on Supabase, built alone. The database decides who can read the
+          address, so a phone never gets what it isn&rsquo;t allowed to show.
+        </p>
       </Reveal>
 
       <ul className="gzp-built-parts">
         {parts.map((part, index) => (
           <li key={part.title}>
             <Reveal delay={index * 0.04} className="gzp-built-part">
-              <span className="gzp-built-icon">{part.icon}</span>
-              <h3 className="gzp-built-title">{part.title}</h3>
+              <h3 className="gzp-built-title">
+                <span className="gzp-built-icon">{part.icon}</span>
+                {part.title}
+              </h3>
               <p className="gzp-built-body">{part.body}</p>
               <p className="gzp-built-detail">{part.detail}</p>
             </Reveal>
@@ -76,15 +82,12 @@ export function GthrzBuilt() {
       </ul>
 
       <Reveal className="gzp-built-foot">
-        <p>React Native · Expo · TypeScript · Supabase</p>
+        <p>Not done yet: not in the app stores, and the guest limit is checked in the app only.</p>
         <a href="https://github.com/mobinshamlan/Gthrz" className="gzp-ext" target="_blank" rel="noreferrer">
-          Code on GitHub
+          Read the code on GitHub
           <span aria-hidden="true"> ↗</span>
           <span className="vb-sr"> (opens in a new tab)</span>
         </a>
-        <p className="gzp-built-gaps">
-          Not done yet: not in the app stores, and the guest limit is checked in the app only.
-        </p>
       </Reveal>
     </section>
   );

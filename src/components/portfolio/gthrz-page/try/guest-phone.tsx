@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { demoEvent, revealTime, type ClockStop, type DemoSettings, type GuestView } from "@/lib/gthrz-demo";
+import { demoEvent, revealTime, type ClockStop, type DemoSettings, type GuestView, type RsvpStatus } from "@/lib/gthrz-demo";
 import { publicUrl } from "@/lib/site";
 import { IPhone } from "../../proof/iphone";
 import { CheckIcon, ClockIcon, LockIcon, PinIcon } from "../icons";
@@ -38,7 +38,7 @@ export function AddressBadge({ view, short }: { view: GuestView; short?: boolean
  * The app's event screen as a guest sees it. The address row is a card that
  * stays sealed (grey, lock or clock) and flips open in amber when the rules allow.
  */
-function Screen({ view, settings, who }: { view: GuestView; settings: DemoSettings; who: string }) {
+function Screen({ view, settings, status, who }: { view: GuestView; settings: DemoSettings; status: RsvpStatus; who: string }) {
   if (view.kind === "hidden-event") {
     return (
       <div className="gzt-screen-empty">
@@ -50,17 +50,25 @@ function Screen({ view, settings, who }: { view: GuestView; settings: DemoSettin
     );
   }
 
+  // Why it's hidden, in this viewer's terms: the app's rule, read for them.
+  const at = settings.reveal === "now" ? "" : ` at ${revealTime(settings.reveal)}`;
   const sealed: Record<"going-only" | "later", ReactNode> = {
     "going-only": (
       <>
-        <LockIcon />
-        <span>Hidden · going guests only</span>
+        {status === "pending" ? <ClockIcon /> : <LockIcon />}
+        <span>
+          {status === "pending"
+            ? `Unlocks${at} once approved`
+            : status === "declined"
+              ? "Hidden · declined"
+              : "Hidden · not approved"}
+        </span>
       </>
     ),
     later: (
       <>
         <ClockIcon />
-        <span>Unlocks at {revealTime(settings.reveal)}</span>
+        <span>Unlocks{at}</span>
       </>
     ),
   };
@@ -152,6 +160,7 @@ export function GuestPhone({
   possessive,
   view,
   settings,
+  status,
   stop,
 }: {
   id: string;
@@ -161,6 +170,7 @@ export function GuestPhone({
   possessive: string;
   view: GuestView;
   settings: DemoSettings;
+  status: RsvpStatus;
   stop: ClockStop;
 }) {
   const state = addressState(view);
@@ -175,7 +185,7 @@ export function GuestPhone({
           "aria-label": `What ${name.toLowerCase() === "sara" ? name : name.toLowerCase()} sees`,
         }}
       >
-        <Screen view={view} settings={settings} who={name === "Sara" ? "she" : "they"} />
+        <Screen view={view} settings={settings} status={status} who={name === "Sara" ? "she" : "they"} />
       </IPhone>
       <p className="gzt-phone-sum">
         <AddressBadge view={view} />

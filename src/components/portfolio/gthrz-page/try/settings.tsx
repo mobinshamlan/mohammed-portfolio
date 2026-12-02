@@ -65,6 +65,7 @@ export function TrySettings({
   onSettings,
   onClock,
   onToggle,
+  onResetRules,
 }: {
   ref: Ref<HTMLDetailsElement>;
   settings: DemoSettings;
@@ -74,6 +75,7 @@ export function TrySettings({
   onSettings: <K extends keyof DemoSettings>(key: K, value: DemoSettings[K]) => void;
   onClock: (index: number) => void;
   onToggle: (open: boolean) => void;
+  onResetRules: () => void;
 }) {
   const dbAnswer =
     sara.kind === "event" && sara.address === "shown"
@@ -166,6 +168,9 @@ export function TrySettings({
           <span>For engineers: the database answers Sara&rsquo;s phone with one function.</span>
           <code>get_event_exact_location()</code> → <code data-empty={dbAnswer === "null" || undefined}>{dbAnswer}</code>
         </p>
+        <button type="button" className="gzt-reset" onClick={onResetRules} disabled={!hydrated}>
+          Reset rules
+        </button>
       </div>
     </details>
   );

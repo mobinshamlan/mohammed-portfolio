@@ -30,21 +30,16 @@
   margin-top: 0.75rem;
 }
 
-/* Desktop: the heading on the left, the one-paragraph brief beside it. */
+/* Desktop: the heading on one line where it fits, the brief right under it. */
 @media (min-width: 1000px) {
-  .gzp .gzt-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    column-gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: end;
-  }
-
-  .gzp .gzt-head .gzp-kicker {
-    grid-column: 1 / -1;
+  .gzp .gzt-head .gzp-h2 {
+    max-width: none;
+    font-size: clamp(1.9rem, 1rem + 1.6vw, 2.5rem);
   }
 
   .gzp .gzt-intro {
-    margin: 0 0 0.35rem;
+    max-width: 64ch;
+    margin-top: 0.5rem;
     font-size: var(--step-small);
   }
 }
@@ -255,6 +250,31 @@
   opacity: 0.75;
 }
 
+.gzp .gzt-tertiary,
+.gzp .gzt-reset {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--gzp-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.gzp .gzt-tertiary:hover:not(:disabled),
+.gzp .gzt-reset:hover:not(:disabled) {
+  color: var(--gzp-ink);
+}
+
+.gzp .gzt-reset {
+  justify-self: start;
+  margin-top: 0.5rem;
+  padding-inline: 0;
+}
+
 /* ---------- The phones ---------- */
 
 .gzp .gzt-phones {
@@ -317,6 +337,8 @@
   --gzt-ip: 15.25rem;
   position: relative;
   display: grid;
+  /* A scroll to the phone lands it under the site nav, not behind it. */
+  scroll-margin-top: calc(var(--nav-h, 4.25rem) + 1rem);
   justify-items: center;
   gap: 0.6rem;
   width: var(--gzt-ip);
@@ -403,7 +425,6 @@
   align-items: center;
   gap: 0.3em;
   padding: 0.15em 0.8em 0.35em;
-  font-size: 0.9em;
 }
 
 .gzp .gzt-screen-back {
@@ -427,6 +448,9 @@
   min-height: 0;
   padding: 0 0.85em;
   overflow: hidden;
+  /* Long text fades out above the action row instead of touching it. */
+  mask-image: linear-gradient(#000 calc(100% - 1.5em), transparent);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5em), transparent);
 }
 
 .gzp .gzt-screen-cover {
@@ -454,7 +478,7 @@
   border: 1px solid var(--gzp-line-2);
   border-radius: 999px;
   color: var(--gzp-muted);
-  font-size: 0.8em;
+  font-size: 0.95em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -477,7 +501,7 @@
 .gzp .gzt-seal-key {
   flex-basis: 100%;
   color: var(--gzp-faint);
-  font-size: 0.95em;
+  font-size: 1em;
   font-weight: 400;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -510,6 +534,12 @@
   margin-top: 0.1em;
 }
 
+/* The words wrap beside the icon, never under it. */
+.gzp .gzt-seal-face > span:last-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .gzp .gzt-seal-closed {
   background: rgb(243 238 230 / 0.06);
   color: var(--gzp-muted);
@@ -540,21 +570,24 @@
   background: var(--gzp-amber-deep);
   color: #ffd9a0;
   font-weight: 600;
+  opacity: 0;
   transform: rotateX(90deg);
 }
 
 .gzp .gzt-seal[data-open] .gzt-seal-closed {
+  opacity: 0;
   transform: rotateX(-90deg);
 }
 
 .gzp .gzt-seal[data-open] .gzt-seal-open {
+  opacity: 1;
   transform: none;
   box-shadow: 0 0 0 1px rgb(240 180 90 / 0.35), 0 0.4em 1.2em -0.4em rgb(240 180 90 / 0.45);
 }
 
 .gzp .gzt-screen-label {
   color: var(--gzp-faint);
-  font-size: 0.9em;
+  font-size: 1em;
 }
 
 .gzp .gzt-screen-guests {
@@ -602,7 +635,8 @@
 
 .gzp .gzt-screen-empty {
   display: grid;
-  align-content: center;
+  align-content: start;
+  padding-top: 2.5em;
   justify-items: center;
   gap: 0.6em;
   height: 100%;
@@ -821,8 +855,24 @@
 /* ---------- Layouts ---------- */
 
 /* Desktop: card left, phones right, rules under the card. The phones stay
-   put while the rules are open under the card, so each change shows. */
+   put while the rules are open under the card, so each change shows.
+   Sara's phone is the hero; the stranger's stands a step back. */
 @media (min-width: 1000px) {
+  .gzp .gzt-phone[data-who="stranger"] {
+    --gzt-ip: 13.5rem;
+    align-self: end;
+    opacity: 0.88;
+  }
+
+  .gzp .gzt-pair {
+    align-items: end;
+  }
+
+  .gzt[data-rules="open"] .gzt-host::after,
+  .gzt[data-rules="open"] .gzt-phone[data-who="sara"]::after {
+    display: none;
+  }
+
   .gzp .gzt-stage {
     grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
@@ -835,7 +885,7 @@
 
   .gzp .gzt-phones {
     position: sticky;
-    top: calc(var(--nav-h) + 1rem);
+    top: calc(var(--nav-h, 4.25rem) + 1rem);
   }
 
   /* The rules sit right under the card; a button pointing at them is noise. */
@@ -879,11 +929,13 @@
     width: auto;
   }
 
-  .gzp .gzt-phone {
-    --gzt-ip: 15rem;
+  .gzp .gzt-phone[data-who="sara"] {
+    --gzt-ip: 15.5rem;
   }
 
   .gzp .gzt-more {
+    position: relative;
+    z-index: 1;
     grid-area: more;
   }
 }
@@ -891,16 +943,24 @@
 /* Room for bigger phones: the address row is the payoff. The phones sit in
    the middle of the space beside the card, and the lead runs out to them. */
 @media (min-width: 1280px) {
-  .gzp .gzt-phone {
+  .gzp .gzt-phone[data-who="sara"] {
     --gzt-ip: 16rem;
   }
 
+  .gzp .gzt-phone[data-who="stranger"] {
+    --gzt-ip: 13.75rem;
+  }
+
   .gzp .gzt-stage {
-    margin-top: 1rem;
+    margin-top: 0.85rem;
   }
 
   .gzp .gzt-head .gzp-kicker {
     margin-bottom: 0.25rem;
+  }
+
+  .gzp .gzt-intro {
+    margin-top: 0.35rem;
   }
 
   .gzp .gzt-phones {
@@ -959,7 +1019,7 @@
     gap: clamp(1.25rem, 2.5vw, 2.25rem);
   }
 
-  .gzp .gzt-phone {
+  .gzp .gzt-phone[data-who="sara"] {
     --gzt-ip: 16rem;
   }
 
@@ -1196,10 +1256,15 @@
     display: none;
   }
 
-  /* The chips above say it; no badge under the phone, none in the pinned card. */
+  /* The chips above say it; no badge under the phone, none in the pinned card
+     until the rules are open and the phones have scrolled away. */
   .gzp .gzt-phone-sum,
   .gzp .gzt-bar-sum {
     display: none;
+  }
+
+  .gzt[data-rules="open"] .gzt-bar-sum {
+    display: flex;
   }
 
   .gzp .gzt-phone {
@@ -1232,7 +1297,7 @@
    gives a small shake when Sara's address opens. Transform and opacity only. ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .gzp .gzt-seal-face {
-    transition: transform var(--gzt-seal-ms) var(--ease-expo), box-shadow var(--gzt-seal-ms) ease;
+    transition: transform var(--gzt-seal-ms) var(--ease-expo), opacity 120ms linear, box-shadow var(--gzt-seal-ms) ease;
   }
 
   .gzp .gzt-phone::before {
@@ -1324,5 +1389,12 @@
     50% {
       box-shadow: 0 0 0 6px rgb(139 108 240 / 0.1);
     }
+  }
+}
+
+/* Reduced motion: no flip, no drop; the amber face still fades in briefly so the change registers. */
+@media (prefers-reduced-motion: reduce) {
+  .gzp .gzt-seal-face {
+    transition: opacity 150ms ease;
   }
 }

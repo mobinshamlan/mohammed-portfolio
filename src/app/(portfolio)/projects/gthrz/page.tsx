@@ -8,6 +8,7 @@ import { GthrzTry } from "@/components/portfolio/gthrz-page/try";
 import { GthrzFooter, GthrzNav } from "@/components/portfolio/gthrz-page/nav";
 import { MotionRoot } from "@/components/portfolio/reveal";
 import "./gthrz.css";
+import "./how.css";
 import "./planner.css";
 import "./try.css";
 

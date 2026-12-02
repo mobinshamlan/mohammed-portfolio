@@ -12,17 +12,17 @@ const gallery = [
   gthrzShots.profile,
 ];
 
-/** The app's other screens, then one line on who built it and the way out. */
+/** The app's other screens: the last stop before the footer. */
 export function GthrzEnding() {
   return (
     <>
       <section id="screens" className="gzp-section gzp-screens" aria-labelledby="screens-title">
         <Reveal>
-          <p className="gzp-kicker">More of the app</p>
+          <p className="gzp-kicker">Screens</p>
           <h2 id="screens-title" className="gzp-h2">
-            Screens from the app
+            The rest of the app.
           </h2>
-          <p className="gzp-intro">Tap one to enlarge it.</p>
+          <p className="gzp-intro">Six more screens from the app. Tap one to enlarge it.</p>
         </Reveal>
         <div className="vb-screens vb-screens-phones gzp-gallery">
           {gallery.map((shot, index) => (

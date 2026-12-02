@@ -155,105 +155,120 @@
 .gzp .gzp-avatar[data-tone="3"] { background: #2f5a5a; }
 .gzp .gzp-avatar[data-tone="4"] { background: #5a4a2a; }
 
-/* ---------- Sections ---------- */
+/* ---------- Sections ----------
+   One frame and one header for every section, so the page reads as one
+   story: a numbered kicker, the h2, an optional one-line intro, then the
+   content after the same gap. Sections alternate between the two grounds
+   (set per section) and are split by a hairline. */
+
+.gzp {
+  counter-reset: gzp-section;
+  /* About 96px on desktop, 56px on phones. */
+  --gzp-pad: clamp(3.5rem, 7vw, 6rem);
+  /* From the header to the section's content. */
+  --gzp-head-gap: clamp(2rem, 4vw, 3rem);
+}
 
 .gzp .gzp-section {
-  /* About 88px on desktop, 44px on phones. */
-  --gzp-section-top: clamp(2.75rem, 6.5vw, 5.5rem);
-  padding: var(--gzp-section-top) var(--gutter);
+  --gzp-section-top: var(--gzp-pad);
+  counter-increment: gzp-section;
+  padding: var(--gzp-pad) var(--gutter);
   border-top: 1px solid var(--gzp-line);
   /* A nav jump lands with the kicker 1.5rem under the sticky header
      (the page already adds a 5rem scroll-padding-top), whatever the padding. */
   scroll-margin-top: calc(var(--nav-h) + 1.5rem - 5rem - var(--gzp-section-top));
 }
 
+/* The step in the story, then its name. Neutral: violet is kept for actions. */
 .gzp .gzp-kicker {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.75rem;
   margin: 0 0 1rem;
-  color: var(--gzp-violet-ink);
+  color: var(--gzp-muted);
   font-size: var(--step-small);
   font-weight: 500;
+  line-height: 1.2;
   letter-spacing: 0.02em;
 }
 
-/* The gate: the logo's violet bar with the guest's dot, as a section marker. */
 .gzp .gzp-kicker::before {
-  content: "";
-  width: 1.6rem;
-  height: 0.3rem;
-  border-radius: 999px;
-  background: var(--gzp-violet);
-  box-shadow: 2.1rem 0 0 -0.02rem var(--gzp-ground), 2.1rem 0 0 0 transparent;
+  content: counter(gzp-section, decimal-leading-zero);
+  padding-right: 0.75rem;
+  border-right: 1px solid var(--gzp-line-2);
+  color: var(--gzp-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .gzp .gzp-h2 {
-  max-width: 22ch;
+  max-width: 20ch;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.4rem);
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 .gzp .gzp-intro {
-  max-width: 58ch;
-  margin: 1.1rem 0 0;
+  max-width: 56ch;
+  margin: 1rem 0 0;
   color: var(--gzp-muted);
   font-size: var(--step-body);
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero ----------
+   Copy on the left, the guest's phone on the right with the host's request
+   card resting on its edge, so the two read as one picture. On phones the
+   copy comes first, then the app straight after. */
 
 .gzp .gzp-hero {
+  /* The phone's width; the card and its overhang are sized from it. */
+  --gzp-phone-w: min(17rem, 70vw);
+  --gzp-card-w: min(10.25rem, 41vw);
+  --gzp-card-over: min(5.5rem, 22vw);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.5rem, 5vw, 4rem);
-  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+  grid-template-areas: "copy" "art" "facts";
+  gap: 2rem;
+  padding: 1.75rem var(--gutter) var(--gzp-pad);
   background:
-    radial-gradient(60rem 36rem at 85% 30%, rgb(139 108 240 / 0.16), transparent 60%),
+    radial-gradient(40rem 32rem at 50% 78%, rgb(139 108 240 / 0.14), transparent 65%),
     var(--gzp-ground);
 }
 
-@media (min-width: 900px) {
-  .gzp .gzp-hero {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    align-items: center;
-    min-height: min(calc(100svh - var(--nav-h)), 56rem);
-  }
-}
-
-.gzp .gzp-hero .vb-crumbs a {
-  color: var(--gzp-muted);
-}
+.gzp .gzp-hero-copy { grid-area: copy; }
+.gzp .gzp-hero-art { grid-area: art; }
+.gzp .gzp-hero-facts { grid-area: facts; }
 
 .gzp .gzp-hero-name {
-  margin: 1.25rem 0 0;
+  margin: 0;
   font-family: var(--display);
-  font-size: clamp(3rem, 2rem + 4.5vw, 5.5rem);
+  font-size: clamp(3.25rem, 2rem + 5vw, 6.5rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
 }
 
 .gzp .gzp-hero-lead {
-  max-width: 22ch;
-  margin: 1.4rem 0 0;
+  max-width: 18ch;
+  margin: 0.9rem 0 0;
   font-family: var(--display);
-  font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.25rem);
+  font-size: clamp(1.4rem, 1.05rem + 1.4vw, 2.35rem);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
 .gzp .gzp-hero-text {
-  max-width: 46ch;
-  margin: 1rem 0 0;
+  max-width: 40ch;
+  margin: 0.85rem 0 0;
   color: var(--gzp-muted);
+  font-size: var(--step-body);
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
@@ -261,42 +276,42 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
 }
 
+/* The build at a glance: small quiet chips, not a table. */
 .gzp .gzp-hero-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
-  gap: 1rem 2rem;
-  max-width: 40rem;
-  margin: 2.25rem 0 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--gzp-line);
-}
-
-.gzp .gzp-hero-facts dt {
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-  letter-spacing: 0.03em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-width: 36rem;
+  margin: 0;
 }
 
 .gzp .gzp-hero-facts dd {
-  margin: 0.2rem 0 0;
-  font-size: var(--step-small);
-  line-height: 1.45;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--gzp-line);
+  border-radius: 999px;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+  line-height: 1.35;
 }
 
 .gzp .gzp-hero-art {
-  /* The phone's width; the request card is placed from it. */
-  --gzp-phone-w: min(19rem, 66vw);
-  position: relative;
   display: grid;
   justify-items: center;
   margin: 0;
 }
 
-.gzp .gzp-hero-phone {
+/* The phone, pushed right by the card's overhang so the pair stays centred. */
+.gzp .gzp-hero-stage {
+  position: relative;
   width: var(--gzp-phone-w);
+  margin-left: calc(var(--gzp-card-w) - var(--gzp-card-over));
+}
+
+.gzp .gzp-hero-phone {
   filter: drop-shadow(0 2rem 3rem rgb(0 0 0 / 0.5));
 }
 
@@ -306,22 +321,21 @@
   height: auto;
 }
 
-/* The host's side of the same moment, beside the guest's phone. It never
-   covers the screen: below the phone it overlaps only the bottom bezel
-   (about 3% of the phone's width); on wide screens it hangs off the left
-   edge, over the side bezel only. */
+/* The host's side of the same moment. It rests on the phone's left edge
+   over the cover photo, clear of the title and the "Location revealed" line. */
 .gzp .gzp-hero-request {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  width: min(13rem, 58vw);
-  margin-top: calc(var(--gzp-phone-w) * -0.03);
-  padding: 0.9rem;
+  top: 31%;
+  left: calc(var(--gzp-card-over) - var(--gzp-card-w));
+  width: var(--gzp-card-w);
+  padding: 0.75rem;
   border: 1px solid var(--gzp-line-2);
-  border-radius: 1.1rem;
-  background: rgb(34 30 41 / 0.94);
-  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.45);
+  border-radius: 1rem;
+  background: rgb(34 30 41 / 0.96);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
   backdrop-filter: blur(10px);
-  font-size: 0.9rem;
+  font-size: 0.8125rem;
 }
 
 .gzp .gzp-hero-request :where(p) {
@@ -333,67 +347,113 @@
   align-items: center;
   gap: 0.45rem;
   color: var(--gzp-muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
 .gzp .gzp-hero-request-who {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-top: 0.75rem ;
+  gap: 0.6rem;
+  margin-top: 0.65rem;
 }
 
-.gzp .gzp-hero-request-who strong {
-  display: block;
-  font-weight: 500;
+.gzp .gzp-hero-request-who .gzp-avatar {
+  width: 1.9rem;
+  height: 1.9rem;
 }
 
-.gzp .gzp-hero-request-who span span,
 .gzp .gzp-hero-request-who > span:last-child {
   color: var(--gzp-muted);
   line-height: 1.3;
 }
 
 .gzp .gzp-hero-request-who strong {
+  display: block;
   color: var(--gzp-ink);
+  font-weight: 500;
 }
 
 .gzp .gzp-hero-request-actions {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 0.8rem ;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
 }
 
 .gzp .gzp-hero-art figcaption {
-  max-width: 30ch;
-  margin-top: 1.25rem;
-  color: var(--gzp-faint);
-  font-size: 0.875rem;
+  max-width: 34ch;
+  margin-top: 1rem;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
   text-align: center;
   text-wrap: balance;
 }
 
-@media (min-width: 1200px) {
-  .gzp .gzp-hero-art {
-    --gzp-phone-w: min(19rem, 23vw);
-    grid-template-columns: auto auto;
-    justify-content: center;
-    align-items: center;
+/* Phones: the two buttons share a row. */
+@media (max-width: 899px) {
+  .gzp .gzp-hero-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
   }
 
-  .gzp .gzp-hero-phone {
-    grid-column: 2;
-    grid-row: 1;
+  .gzp .gzp-hero-actions .gzp-btn {
+    min-height: 2.9rem;
+    padding: 0 0.9rem;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
   }
+}
+
+@media (max-width: 379px) {
+  .gzp .gzp-hero-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Wide screens: copy and facts on the left, the app right beside them,
+   sized to the screen's height so the first screen holds all of it. */
+@media (min-width: 900px) {
+  .gzp .gzp-hero {
+    --gzp-phone-w: clamp(16rem, calc(0.478 * (100svh - var(--nav-h) - 9.5rem)), 22rem);
+    --gzp-card-w: 15rem;
+    --gzp-card-over: 4.5rem;
+    grid-template-columns: minmax(0, 35rem) auto;
+    justify-content: start;
+    /* The empty rows above and below centre the copy against the phone. */
+    grid-template-areas:
+      ". art"
+      "copy art"
+      "facts art"
+      ". art";
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(2.5rem, 5vw, 5.5rem);
+    row-gap: 0;
+    min-height: min(calc(100svh - var(--nav-h)), 54rem);
+    padding-block: clamp(1.75rem, 3.5vw, 3rem);
+    background:
+      radial-gradient(44rem 34rem at 72% 50%, rgb(139 108 240 / 0.16), transparent 62%),
+      var(--gzp-ground);
+  }
+
+  .gzp .gzp-hero-art { align-self: center; justify-items: start; }
+  .gzp .gzp-hero-art figcaption { justify-self: center; margin-left: calc(var(--gzp-card-w) - var(--gzp-card-over)); }
+
+  .gzp .gzp-hero-lead { max-width: 19ch; margin-top: 1.25rem; }
+  .gzp .gzp-hero-text { margin-top: 1rem; }
+  .gzp .gzp-hero-actions { margin-top: 2rem; }
+  .gzp .gzp-hero-facts { margin-top: 2rem; }
 
   .gzp .gzp-hero-request {
-    grid-column: 1;
-    grid-row: 1;
-    margin: 0 calc(var(--gzp-phone-w) * -0.025) 0 0;
+    padding: 0.95rem;
+    font-size: 0.9rem;
   }
 
-  .gzp .gzp-hero-art figcaption {
-    grid-column: 2;
+  .gzp .gzp-hero-request-head { font-size: 0.8rem; }
+
+  .gzp .gzp-hero-request-who .gzp-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }
 
@@ -1314,12 +1374,13 @@
   background: var(--gzp-ground-2);
 }
 
-/* Four plain tiles: an icon, a title, one line, and the tool in small type. */
+/* Four parts in a row, split by hairlines: an icon with the title, one line,
+   and the tool in small type. Lighter than cards, like a spec sheet. */
 .gzp .gzp-built-parts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1rem;
-  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+  margin: var(--gzp-head-gap) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1330,28 +1391,16 @@
 
 .gzp .gzp-built-part {
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  align-content: start;
-  gap: 0.5rem;
-  padding: 1.25rem;
-  border: 1px solid var(--gzp-line);
-  border-radius: 1.1rem;
-  background: var(--gzp-raised);
-}
-
-.gzp .gzp-built-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: 0.35rem;
-  border-radius: 0.75rem;
-  background: var(--gzp-raised-2);
-  color: var(--gzp-ink);
-  font-size: 1.25rem;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.55rem;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 1px solid var(--gzp-line-2);
 }
 
 .gzp .gzp-built-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin: 0;
   font-family: var(--display);
   font-size: 1.1rem;
@@ -1359,21 +1408,32 @@
   line-height: 1.25;
 }
 
+.gzp .gzp-built-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 0.6rem;
+  background: var(--gzp-raised-2);
+  color: var(--gzp-ink);
+  font-size: 1.05rem;
+}
+
 .gzp .gzp-built-body {
+  max-width: 34ch;
   margin: 0;
   color: var(--gzp-muted);
   font-size: var(--step-small);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .gzp .gzp-built-detail {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  margin: 0.35rem 0 0;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--gzp-line);
-  color: var(--gzp-muted);
+  margin: 0.25rem 0 0;
+  color: var(--gzp-faint);
   font-size: 0.8125rem;
   line-height: 1.4;
 }
@@ -1386,8 +1446,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 1.25rem;
-  margin-top: 1.25rem;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--gzp-line);
   color: var(--gzp-muted);
   font-size: var(--step-small);
 }
@@ -1396,38 +1459,16 @@
   margin: 0;
 }
 
-.gzp .gzp-built-foot .gzp-built-gaps {
-  flex-basis: 100%;
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-}
-
 @media (max-width: 599px) {
-  .gzp .gzp-built-parts {
-    gap: 0.75rem;
-  }
-
   .gzp .gzp-built-part {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: none;
-    gap: 0.3rem 0.9rem;
-    padding: 1rem;
-  }
-
-  .gzp .gzp-built-icon {
-    grid-row: 1 / span 3;
-    margin: 0;
-  }
-
-  .gzp .gzp-built-detail {
-    padding-top: 0.5rem;
+    padding: 1rem 0 1.15rem;
   }
 }
 
 /* ---------- Screens and my part ---------- */
 
 .gzp .gzp-gallery {
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-top: var(--gzp-head-gap);
 }
 
 @media (min-width: 900px) {
@@ -1463,82 +1504,6 @@
 
   .gzp .gzp-request-actions .gzp-mini {
     padding: 0 0.75rem;
-  }
-}
-
-/* Hero order: copy and facts on the left, the app on the right. */
-@media (min-width: 900px) {
-  .gzp .gzp-hero {
-    grid-template-areas:
-      "copy art"
-      "facts art";
-    row-gap: 0;
-  }
-
-  .gzp .gzp-hero-copy { grid-area: copy; align-self: end; }
-  .gzp .gzp-hero-art { grid-area: art; }
-  .gzp .gzp-hero-facts { grid-area: facts; align-self: start; }
-}
-
-/* Phones: the two buttons share a row, the key facts come next in two short
-   columns, then the app's event screen, capped so it fits one screen. */
-@media (max-width: 899px) {
-  .gzp .gzp-hero {
-    grid-template-areas: "copy" "facts" "art";
-    gap: 1.5rem;
-  }
-
-  .gzp .gzp-hero-copy { grid-area: copy; }
-  .gzp .gzp-hero-art { grid-area: art; }
-
-  .gzp .gzp-hero-facts {
-    grid-area: facts;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem 1.25rem;
-    margin: 0;
-    padding-top: 1rem;
-  }
-
-  .gzp .gzp-hero-facts dt {
-    font-size: 0.75rem;
-  }
-
-  .gzp .gzp-hero-facts dd {
-    margin-top: 0.1rem;
-    font-size: 0.8125rem;
-    line-height: 1.35;
-  }
-
-  .gzp .gzp-hero-lead {
-    font-size: 1.4rem;
-  }
-
-  .gzp .gzp-hero-actions {
-    flex-wrap: nowrap;
-    gap: 0.5rem;
-  }
-
-  .gzp .gzp-hero-actions .gzp-btn {
-    min-height: 2.9rem;
-    padding: 0 0.85rem;
-    gap: 0.4rem;
-    font-size: 0.9375rem;
-    white-space: nowrap;
-  }
-
-  .gzp .gzp-hero-art {
-    /* 0.478 is the screenshot's width/height, so the phone stays under 60svh. */
-    --gzp-phone-w: min(19rem, 80vw, 28.7svh);
-  }
-
-  .gzp .gzp-hero-request {
-    padding: 0.7rem;
-    font-size: 0.8125rem;
-  }
-
-  .gzp .gzp-hero-request .gzp-avatar {
-    width: 1.9rem;
-    height: 1.9rem;
   }
 }
 
@@ -1843,24 +1808,5 @@
   .vb .gzp-footer-links {
     margin-left: 0;
     flex-basis: 100%;
-  }
-}
-
-/* Very narrow phones: the two hero buttons stack again. */
-@media (max-width: 379px) {
-  .gzp .gzp-hero-actions {
-    flex-wrap: wrap;
-  }
-}
-
-/* Phones: two facts are enough on the first screen ("Built with" and the
-   app-store status are repeated in "What's inside"), so the app shows sooner. */
-@media (max-width: 699px) {
-  .gzp .gzp-hero-facts > div:nth-child(n + 3) {
-    display: none;
-  }
-
-  .gzp .gzp-hero {
-    gap: 1.1rem;
   }
 }
