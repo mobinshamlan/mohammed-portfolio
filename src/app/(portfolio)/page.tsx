@@ -12,7 +12,7 @@ import { Toolkit } from "@/components/portfolio/toolkit";
 export const metadata: Metadata = {
   title: { absolute: "Mohammed Bin Shamlan — Software engineer building AI products" },
   description:
-    "Software engineer in Riyadh building AI products: voice agents, WhatsApp agents and LLM tools. Open to work in software or AI products. Explore Naqah, Gthrz, Amanah, Kashta, Seet and Tammeni.",
+    "Software engineer in Riyadh building AI products: voice agents, WhatsApp agents and LLM tools. Open to work in software or AI products.",
 };
 
 export default function HomePage() {
