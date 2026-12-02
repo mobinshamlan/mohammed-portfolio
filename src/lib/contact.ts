@@ -10,7 +10,7 @@ export const contact = {
   },
   status: "Open to work",
   /** What I am doing meanwhile, shown beside the status. */
-  now: "Building my own AI products",
+  now: "Working on my own products",
   /**
    * The CV download. Leave `href` null until an approved PDF is in
    * public/cv/; the hero then shows the button as unavailable instead of a

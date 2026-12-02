@@ -84,6 +84,14 @@
   background: var(--ribbon);
 }
 
+/* Both statuses share one line below the role. */
+.vb-open-statuses {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* What I'm doing meanwhile: the same chip in the quieter accent. */
 .vb-open-status[data-tone="now"] {
   border-color: color-mix(in srgb, var(--ember) 55%, transparent);

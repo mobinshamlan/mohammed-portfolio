@@ -20,8 +20,10 @@ export function Hero() {
 
       <p className="vb-open-role" data-rise="2">
         Software engineer building AI products
-        <span className="vb-open-status">{contact.status}</span>
-        <span className="vb-open-status" data-tone="now">{contact.now}</span>
+        <span className="vb-open-statuses">
+          <span className="vb-open-status">{contact.status}</span>
+          <span className="vb-open-status" data-tone="now">{contact.now}</span>
+        </span>
       </p>
 
       <div className="vb-open-actions" data-rise="3">
