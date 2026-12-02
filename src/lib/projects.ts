@@ -1017,6 +1017,11 @@ projects.push({
 });
 
 /** A project's field colours as CSS variables, for its section or case page. */
+/** The product's own app icon, taken from its live site or repo. */
+export function projectLogo(id: ProjectId) {
+  return publicUrl(`/images/projects/${id}/logo.svg`);
+}
+
 export function fieldStyle(project: Project) {
   return {
     "--field": project.field,
