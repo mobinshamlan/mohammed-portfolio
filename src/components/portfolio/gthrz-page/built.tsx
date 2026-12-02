@@ -15,7 +15,7 @@ const services = [
 ];
 
 const checks = [
-  "No address before the reveal time",
+  "Guests can’t see the address before the reveal time",
   "Host always sees it",
   "Address column can’t be selected",
   "Strangers can’t read private events",

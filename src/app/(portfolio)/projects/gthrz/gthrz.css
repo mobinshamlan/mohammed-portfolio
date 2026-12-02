@@ -2016,3 +2016,11 @@
     flex-wrap: wrap;
   }
 }
+
+/* Source links: a full-height tap area without changing the line's look. */
+.gzp .gzp-ext {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding-block: 0.6rem;
+  line-height: 1.5;
+}
