@@ -182,9 +182,30 @@
 }
 
 .pf-tm-call {
-  grid-template-rows: auto auto auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   gap: 0.5rem;
+  height: 100%;
   padding-top: 0.5rem;
+}
+
+/* The call button sits at the foot of the screen, where iOS keeps it. */
+.pf-tm-dock {
+  align-self: end;
+  padding-bottom: 0.6rem;
+}
+
+.pf-tm-timer {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Once the call ends, what was said fades back. */
+.pf-tm-call[data-ended="true"] .pf-tm-saying,
+.pf-tm-call[data-ended="true"] .pf-tm-answer {
+  opacity: 0.55;
+}
+
+.pf-tm-call[data-ended="true"] .pf-tm-wave {
+  visibility: hidden;
 }
 
 /* The time on the lock screen. */
@@ -194,6 +215,12 @@
   gap: 0.15rem;
   padding-top: 0.5rem;
   line-height: 1;
+}
+
+.pf-tm-date {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tm-muted);
 }
 
 .pf-tm-time {
@@ -326,17 +353,12 @@
   opacity: 0.45;
 }
 
+/* Lulu, Tammeni's caller, in the round photo spot of the call screen. */
 .pf-tm-avatar {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--field);
-  font-family: var(--display);
-  font-size: 1.6rem;
-  font-weight: 700;
 }
 
 .pf-tm-saying {
@@ -451,27 +473,10 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
-/* Once the parent asks, Lulwa's name and ring step to one line at the top
-   so the whole exchange fits on the screen. */
-.pf-tm-call[data-asked="true"] .pf-tm-caller {
-  grid-template-columns: auto auto;
-  justify-content: center;
-  align-items: center;
-  column-gap: 0.6rem;
-  text-align: start;
-}
-
+/* Once the parent asks, the call screen settles as iOS does mid-call: just
+   the name and running time at the top, so the whole exchange fits. */
 .pf-tm-call[data-asked="true"] .pf-tm-ring {
-  grid-row: span 2;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin: 0;
-}
-
-.pf-tm-call[data-asked="true"] .pf-tm-avatar {
-  width: 2rem;
-  height: 2rem;
-  font-size: 1.2rem;
+  display: none;
 }
 
 .pf-tm-call[data-asked="true"] .pf-tm-caller strong {
@@ -505,6 +510,10 @@
   }
   .pf-tm-phone {
     grid-row: 3;
+  }
+  /* Stacked, the line down the middle joins card and phone, not the side cord. */
+  .pf-tm-methods input:checked + span::before {
+    display: none;
   }
 }
 
