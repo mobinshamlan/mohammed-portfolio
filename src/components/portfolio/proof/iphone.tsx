@@ -32,6 +32,7 @@ function StatusIcons() {
 
 export function IPhone({
   time,
+  carrier,
   label,
   className,
   screenProps,
@@ -39,6 +40,8 @@ export function IPhone({
 }: {
   /** The time in the status bar, as iOS shows it. */
   time: string;
+  /** On the lock screen iOS shows the carrier there instead, as the clock is big below. */
+  carrier?: string;
   /** Whose phone this is, set in small type above the device. */
   label?: string;
   className?: string;
@@ -56,7 +59,7 @@ export function IPhone({
         <div {...screenProps} className={["pf-ip-screen", screenProps?.className].filter(Boolean).join(" ")}>
           <span className="pf-ip-island" aria-hidden="true" />
           <p className="pf-ip-status" aria-hidden="true">
-            <span className="pf-ip-time">{time}</span>
+            <span className="pf-ip-time">{carrier ?? time}</span>
             <StatusIcons />
           </p>
           <div className="pf-ip-body">{children}</div>

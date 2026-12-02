@@ -46,6 +46,7 @@
 
 .pf-seet-wa {
   container-type: inline-size;
+  position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
@@ -262,12 +263,6 @@ button.pf-seet-linkcard:hover {
   background: rgb(0 0 0 / 0.37);
 }
 
-.pf-seet-checkout {
-  color: var(--wa-ink);
-  font-size: 0.875rem;
-  text-align: center;
-}
-
 .pf-seet-linkcard b {
   font-size: 0.875rem;
   font-weight: 700;
@@ -300,15 +295,154 @@ button.pf-seet-linkcard:hover {
   font-weight: 700;
 }
 
-/* The simulated checkout and the replay action sit below the chat. */
-.pf-seet-wa-foot {
-  display: grid;
-  gap: 0.45rem;
-  padding: 0.65rem 0.75rem 0.75rem;
+/* Replaying the sample sits in the thread, like WhatsApp's own system notes. */
+.pf-seet-replay {
+  justify-self: center;
+  margin-top: 0.25rem;
+}
+
+.pf-seet-replay button {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #182229;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wa-ink) 25%, transparent);
+  color: var(--wa-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pf-seet-replay button:hover {
   background: var(--wa-bar);
 }
 
+/* WhatsApp's composer: emoji, the message field, attach and camera, then the mic.
+   A picture of it only; the sample is driven by the deposit link. */
+.pf-seet-wa-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.55rem 0.6rem;
+}
 
+.pf-seet-wa-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  min-height: 2.6rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  background: var(--wa-bar);
+  color: var(--wa-muted);
+}
+
+.pf-seet-wa-field > span {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9375rem;
+}
+
+.pf-seet-wa-field svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke-width: 1.7;
+}
+
+.pf-seet-wa-mic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--wa-green);
+  color: #06201b;
+}
+
+.pf-seet-wa-mic svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Seet's checkout: a bottom sheet over the chat, the chat dimmed behind it. */
+.pf-seet-sheet-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: end;
+}
+
+.pf-seet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.55);
+}
+
+.pf-seet-sheet {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.5rem 0.9rem 0.95rem;
+  border-radius: 18px 18px 0 0;
+  background: var(--wa-bar);
+  box-shadow: 0 -0.75rem 2rem rgb(0 0 0 / 0.4);
+}
+
+.pf-seet-grabber {
+  justify-self: center;
+  width: 2.25rem;
+  height: 0.3rem;
+  margin-bottom: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wa-ink) 30%, transparent);
+}
+
+.pf-seet-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--wa-muted);
+}
+
+.pf-seet-sheet-head strong {
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--seet-gold);
+}
+
+.pf-seet .pf-seet-amount {
+  display: grid;
+  gap: 0.1rem;
+  margin-bottom: 0.3rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: var(--wa-bg);
+  line-height: 1.3;
+}
+
+.pf-seet-amount span {
+  font-size: 0.75rem;
+  color: var(--wa-muted);
+}
+
+.pf-seet-amount strong {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--wa-ink);
+}
+
+.pf-seet-amount small {
+  font-size: 0.8125rem;
+  color: color-mix(in srgb, var(--wa-ink) 80%, transparent);
+}
 
 .pf-seet .pf-seet-pay {
   min-height: 2.9rem;
@@ -334,19 +468,18 @@ button.pf-seet-linkcard:hover {
   transform: scale(0.98);
 }
 
-.pf-seet-stage[data-paid="true"] .pf-seet-pay,
 .pf-seet .pf-seet-pay[data-secondary] {
   background: transparent;
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--wa-ink) 35%, transparent);
   color: var(--wa-ink);
 }
 
-.pf-seet-stage[data-paid="true"] .pf-seet-pay:hover,
 .pf-seet .pf-seet-pay[data-secondary]:hover {
   background: color-mix(in srgb, var(--wa-ink) 10%, transparent);
 }
 
-.pf-seet-pay:focus-visible {
+.pf-seet-pay:focus-visible,
+.pf-seet-replay button:focus-visible {
   outline: 2px solid var(--wa-ink);
   outline-offset: 3px;
 }
@@ -420,6 +553,16 @@ button.pf-seet-linkcard:hover {
   font-size: clamp(0.5625rem, 4.2cqw, 0.6875rem);
   font-weight: 700;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Free days say so to screen readers; the tall week below shows it too. */
+.pf-seet-free {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
@@ -511,6 +654,47 @@ button.pf-seet-linkcard:hover {
   color: var(--seet-ok);
 }
 
+/* Side by side, the calendar matches the chat's height: the week reads as
+   rows, one day each, with Tuesday's card at the foot. */
+@media (min-width: 600px) and (max-width: 899px), (min-width: 1200px) {
+  .pf-seet-stage {
+    align-items: stretch;
+  }
+  .pf-seet-cal {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .pf-seet-week {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(2.6rem, 1fr);
+    gap: 0.35rem;
+  }
+  .pf-seet-week li {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: stretch;
+    align-content: center;
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8125rem;
+  }
+  .pf-seet-week b {
+    font-size: 0.9375rem;
+  }
+  .pf-seet-week i,
+  .pf-seet-free {
+    justify-self: end;
+    font-size: 0.75rem;
+  }
+  .pf-seet-free {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
 /* Small laptops: the try-it column is too narrow for the chat and the
    calendar side by side. Tuesday's state leads as a slim bar, the week beside
    it, and the chat below shows the whole exchange. */
@@ -519,8 +703,7 @@ button.pf-seet-linkcard:hover {
     grid-template-columns: minmax(0, 1fr);
   }
   .pf-seet-chat {
-    block-size: auto;
-    max-block-size: 26rem;
+    block-size: 24rem;
   }
   .pf-seet-stamp {
     display: none;
@@ -562,8 +745,7 @@ button.pf-seet-linkcard:hover {
     grid-template-columns: minmax(0, 1fr);
   }
   .pf-seet-chat {
-    block-size: auto;
-    max-block-size: 30rem;
+    block-size: 27rem;
   }
   .pf-seet-stamp {
     display: none;
@@ -617,10 +799,28 @@ button.pf-seet-linkcard:hover {
   .pf-seet-pill {
     animation: pf-seet-in 420ms var(--ease-expo);
   }
+  .pf-seet-scrim {
+    animation: pf-seet-fade 220ms var(--ease-out);
+  }
+  .pf-seet-sheet {
+    animation: pf-seet-rise 360ms var(--ease-expo);
+  }
   .pf-seet-week li[data-slot] {
     transition:
       background-color 320ms var(--ease-out) 300ms,
       color 320ms var(--ease-out) 300ms;
+  }
+
+  @keyframes pf-seet-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pf-seet-rise {
+    from {
+      transform: translateY(100%);
+    }
   }
 
   @keyframes pf-seet-in {
