@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { gthrzShots } from "@/lib/gthrz";
 import { useHydrated } from "@/lib/use-hydrated";
 import { CheckIcon, LockIcon, SparkIcon } from "./icons";
@@ -149,6 +149,7 @@ export function GthrzPlanner() {
   const [generated, setGenerated] = useState(false);
   const [decisions, setDecisions] = useState<Record<FieldKey, Decision>>(waitingAll);
   const [announcement, setAnnouncement] = useState("");
+  const output = useRef<HTMLDivElement>(null);
 
   const sample = samples.find((s) => s.id === sampleId) ?? samples[0];
   const counts = { accepted: 0, dismissed: 0, waiting: 0, none: 0 };
@@ -169,7 +170,12 @@ export function GthrzPlanner() {
     setGenerated(true);
     setDecisions(waitingAll());
     const offered = fields.filter((f) => sample.output[f.key].value !== null).length;
-    setAnnouncement(`${offered} suggestions ready. Nothing is filled in until you accept one.`);
+    setAnnouncement(`${offered} suggestions ready. Nothing is used until you keep it.`);
+    // Stacked layout: the results sit below the button, so bring them into view.
+    if (window.matchMedia("(max-width: 959px)").matches) {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      requestAnimationFrame(() => output.current?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }));
+    }
   }
 
   function decide(key: FieldKey, next: Decision) {
@@ -179,7 +185,7 @@ export function GthrzPlanner() {
     if (!field) return;
     setAnnouncement(
       next === "accepted"
-        ? `Accepted suggested ${field.name}: ${value}.`
+        ? `Kept suggested ${field.name}: ${value}.`
         : next === "dismissed"
           ? `Dismissed suggested ${field.name}. The field stays empty.`
           : `Suggested ${field.name} is back for review.`,
@@ -197,10 +203,10 @@ export function GthrzPlanner() {
       <div className="gzp-planner-head">
         <p className="gzp-kicker">Smart Planner</p>
         <h2 id="planner-title" className="gzp-h2">
-          One sentence in. Suggestions out.
+          Describe the event. AI drafts the form.
         </h2>
         <p className="gzp-intro">
-          The host keeps or dismisses each suggestion. Nothing fills in on its own.
+          Try it: pick a sentence, press Generate, then keep the suggestions you like.
           <span className="gzp-planner-flow">
             Sentence <span aria-hidden="true">→</span> Edge Function <span aria-hidden="true">→</span> OpenAI gpt-5-mini{" "}
             <span aria-hidden="true">→</span> 9 fields
@@ -208,48 +214,137 @@ export function GthrzPlanner() {
         </p>
       </div>
 
-      <div className="gzp-planner-grid">
-        <div className="gzp-panel gzp-planner-ask">
-          <p className="gzp-panel-head">
-            <SparkIcon />
-            <span>Describe your event</span>
+      <div className="gzp-panel gzp-pl" data-ui="">
+        <div className="gzp-pl-input">
+          <p className="gzp-pl-step" id="pl-step-1">
+            <span className="gzp-pl-num">1</span>
+            Pick a sentence
             <span className="gzp-sample">Sample</span>
           </p>
-
-          <div className="gzp-planner-prompts" role="group" aria-label="Sample sentences">
+          <div className="gzp-pl-options" role="radiogroup" aria-labelledby="pl-step-1">
             {samples.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                className="gzp-planner-prompt-btn"
-                aria-pressed={s.id === sampleId}
-                disabled={!hydrated}
-                onClick={() => pick(s.id)}
-              >
-                {s.label}
-              </button>
+              <label key={s.id} className="gzp-pl-option">
+                <input
+                  type="radio"
+                  name="gzp-planner-sample"
+                  checked={s.id === sampleId}
+                  disabled={!hydrated}
+                  onChange={() => pick(s.id)}
+                />
+                <span>
+                  <span className="gzp-pl-quote">&ldquo;{s.prompt}&rdquo;</span>
+                  <span className="gzp-pl-count">
+                    {s.prompt.length} / {PROMPT_LIMIT}
+                    <span className="vb-sr"> characters</span>
+                  </span>
+                </span>
+              </label>
             ))}
           </div>
 
-          <div className="gzp-planner-box">
-            <p className="gzp-planner-box-text">{sample.prompt}</p>
-            <p className="gzp-planner-box-count">
-              {sample.prompt.length} / {PROMPT_LIMIT}
-              <span className="vb-sr"> characters</span>
-            </p>
-          </div>
-
-          <button type="button" className="gzp-btn gzp-planner-go" disabled={!hydrated} onClick={generate}>
+          <p className="gzp-pl-step">
+            <span className="gzp-pl-num">2</span>
+            Generate
+          </p>
+          <button type="button" className="gzp-btn gzp-pl-go" disabled={!hydrated} onClick={generate}>
             <SparkIcon />
             {generated ? "Generate again" : "Generate suggestions"}
           </button>
+          <p className="gzp-pl-note">Sample output in the function&rsquo;s real format. Nothing is sent to an AI.</p>
+        </div>
 
-          <p className="gzp-planner-note">
-            Sample output in the function&rsquo;s real format. Nothing is sent to an AI.
+        <div ref={output} className="gzp-pl-output">
+          <p className="gzp-pl-step">
+            <span className="gzp-pl-num">3</span>
+            Keep what you like
+            {generated ? (
+              <span className="gzp-pl-tally">
+                {counts.accepted} kept · {counts.waiting} to decide
+              </span>
+            ) : null}
           </p>
 
-          <div className="gzp-planner-never">
-            <p className="gzp-planner-never-title">
+          {generated ? (
+            <ul className="gzp-pl-list">
+              {fields.map((f) => {
+                const s = sample.output[f.key];
+                const none = s.value === null;
+                const decision = none ? "none" : decisions[f.key];
+                return (
+                  <li key={`${sampleId}-${f.key}`} className="gzp-pl-row" data-state={decision}>
+                    <span className="gzp-pl-label">{f.label}</span>
+                    <span className="gzp-pl-value">
+                      {none ? (
+                        "No suggestion: not sure, so left blank"
+                      ) : (
+                        <>
+                          <strong>{shown(f.key, s.value)}</strong>
+                          <span className="gzp-pl-conf" data-conf={s.confidence}>
+                            {confidenceWords[s.confidence]}
+                          </span>
+                        </>
+                      )}
+                    </span>
+                    <span className="gzp-pl-actions">
+                      {decision === "waiting" ? (
+                        <>
+                          <button
+                            type="button"
+                            className="gzp-mini"
+                            data-tone="violet"
+                            disabled={!hydrated}
+                            onClick={() => decide(f.key, "accepted")}
+                          >
+                            Keep<span className="vb-sr"> suggested {f.name}</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="gzp-mini"
+                            disabled={!hydrated}
+                            onClick={() => decide(f.key, "dismissed")}
+                          >
+                            Dismiss<span className="vb-sr"> suggested {f.name}</span>
+                          </button>
+                        </>
+                      ) : decision === "none" ? null : (
+                        <>
+                          <span className="gzp-pl-done">
+                            {decision === "accepted" ? (
+                              <>
+                                <CheckIcon /> Kept
+                              </>
+                            ) : (
+                              "Dismissed"
+                            )}
+                          </span>
+                          <button
+                            type="button"
+                            className="gzp-pl-undo"
+                            disabled={!hydrated}
+                            onClick={() => decide(f.key, "waiting")}
+                          >
+                            Undo<span className="vb-sr"> for {f.name}</span>
+                          </button>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <div className="gzp-pl-empty">
+              <SparkIcon />
+              <p>Suggestions for 9 form fields appear here.</p>
+              <p className="gzp-pl-empty-hint">
+                <span className="gzp-pl-arrow" aria-hidden="true" />
+                Press <strong>Generate suggestions</strong> to start.
+              </p>
+            </div>
+          )}
+
+          <div className="gzp-pl-never">
+            <p>
               <LockIcon />
               Never suggested
             </p>
@@ -259,118 +354,19 @@ export function GthrzPlanner() {
               ))}
             </ul>
           </div>
-        </div>
-
-        <div className="gzp-panel gzp-planner-form">
-          <p className="gzp-panel-head">
-            <span>New event · draft</span>
-            <span className="gzp-panel-sub">
-              {generated
-                ? `${counts.accepted} kept · ${counts.dismissed} dismissed · ${counts.waiting} waiting · ${counts.none} left blank`
-                : "Empty until you generate. Suggestions never overwrite what the host typed."}
-            </span>
-          </p>
-
-          <ul className="gzp-planner-fields">
-            {fields.map((f) => {
-              const s = sample.output[f.key];
-              const decision = generated ? decisions[f.key] : "waiting";
-              const filled = generated && decision === "accepted";
-              const none = s.value === null;
-              return (
-                <li key={f.key} className="gzp-planner-field" data-wide={f.wide || undefined} data-state={generated ? decision : "empty"}>
-                  <p className="gzp-planner-label">{f.label}</p>
-                  <p className="gzp-planner-value" data-empty={!filled || undefined}>
-                    {filled ? (
-                      shown(f.key, s.value)
-                    ) : (
-                      <span>
-                        Empty<span className="vb-sr"> {f.label}</span>
-                      </span>
-                    )}
-                  </p>
-
-                  {generated && none ? (
-                    <p className="gzp-planner-why gzp-planner-none">
-                      <span className="gzp-planner-conf" data-conf="low">
-                        No suggestion
-                      </span>{" "}
-                      Not sure, so it stays blank.
-                    </p>
-                  ) : null}
-
-                  {generated && !none && decision === "waiting" ? (
-                    <div className="gzp-planner-suggest" key={`${sampleId}-${f.key}`}>
-                      <p className="gzp-planner-suggest-line">
-                        <SparkIcon />
-                        <span>
-                          Suggested: <strong>{shown(f.key, s.value)}</strong>
-                        </span>
-                      </p>
-                      <p className="gzp-planner-why">
-                        <span className="gzp-planner-conf" data-conf={s.confidence}>
-                          {confidenceWords[s.confidence]}
-                        </span>
-                      </p>
-                      <div className="gzp-planner-actions">
-                        <button
-                          type="button"
-                          className="gzp-mini gzp-planner-act"
-                          data-tone="violet"
-                          disabled={!hydrated}
-                          onClick={() => decide(f.key, "accepted")}
-                        >
-                          Accept<span className="vb-sr"> suggested {f.name}</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="gzp-mini gzp-planner-act"
-                          disabled={!hydrated}
-                          onClick={() => decide(f.key, "dismissed")}
-                        >
-                          Dismiss<span className="vb-sr"> suggested {f.name}</span>
-                        </button>
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {generated && !none && decision !== "waiting" ? (
-                    <p className="gzp-planner-done">
-                      {decision === "accepted" ? (
-                        <>
-                          <CheckIcon /> Suggestion used
-                        </>
-                      ) : (
-                        "Suggestion dismissed"
-                      )}
-                      <button
-                        type="button"
-                        className="gzp-planner-undo"
-                        disabled={!hydrated}
-                        onClick={() => decide(f.key, "waiting")}
-                      >
-                        Undo<span className="vb-sr"> for {f.name}</span>
-                      </button>
-                    </p>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
 
           {generated ? (
-            <button type="button" className="gzp-reset" onClick={reset} disabled={!hydrated}>
-              Start over
-            </button>
-          ) : null}
-
-          {generated ? (
-            <details className="gzp-planner-json">
-              <summary>The JSON behind these suggestions</summary>
-              <pre tabIndex={0}>
-                <code>{JSON.stringify(sample.output, null, 2)}</code>
-              </pre>
-            </details>
+            <div className="gzp-pl-foot">
+              <button type="button" className="gzp-reset" onClick={reset} disabled={!hydrated}>
+                Start over
+              </button>
+              <details className="gzp-planner-json">
+                <summary>See the JSON</summary>
+                <pre tabIndex={0}>
+                  <code>{JSON.stringify(sample.output, null, 2)}</code>
+                </pre>
+              </details>
+            </div>
           ) : null}
 
           <p className="vb-sr" role="status" aria-live="polite">
@@ -380,7 +376,7 @@ export function GthrzPlanner() {
       </div>
 
       <div className="gzp-planner-app">
-        <p className="gzp-planner-app-title">In the app</p>
+        <p className="gzp-planner-app-title">The same steps in the app</p>
         <ol className="gzp-planner-shots">
           {shots.map(({ shot, step, note }, index) => (
             <li key={step}>

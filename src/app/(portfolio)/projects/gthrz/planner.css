@@ -1,4 +1,6 @@
-/* Smart Planner: one sentence in, a suggestion under each field, the host decides. */
+/* Smart Planner: three numbered steps. Pick a sentence, generate, then keep
+   or dismiss each suggestion. Before generating, the results side says where
+   to start. */
 
 .gzp .gzp-planner {
   background:
@@ -10,286 +12,380 @@
   max-width: 64rem;
 }
 
-.gzp .gzp-planner-grid {
+.gzp .gzp-pl {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.75rem;
   margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
 }
 
 @media (min-width: 960px) {
-  .gzp .gzp-planner-grid {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  .gzp .gzp-pl {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 2.5rem;
     align-items: start;
   }
 
-  .gzp .gzp-planner-ask {
-    position: sticky;
-    top: calc(var(--nav-h, 4rem) + 1rem);
+  .gzp .gzp-pl-output {
+    padding-left: 2.5rem;
+    border-left: 1px solid var(--gzp-line);
   }
 }
 
-.gzp .gzp-planner-ask .gzp-icon,
-.gzp .gzp-planner-suggest-line .gzp-icon {
-  color: var(--gzp-violet-ink);
+.gzp .gzp-pl-input,
+.gzp .gzp-pl-output {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+  min-width: 0;
 }
 
-/* Sample sentences */
-.gzp .gzp-planner-prompts {
+.gzp .gzp-pl-step {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
-.gzp .gzp-planner-prompt-btn {
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--gzp-ink);
-  font: inherit;
+.gzp .gzp-pl-input .gzp-pl-step + .gzp-btn,
+.gzp .gzp-pl-input .gzp-pl-options + .gzp-pl-step {
+  margin-top: 0.4rem;
+}
+
+.gzp .gzp-pl-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gzp-violet-fill);
+  color: #fff;
+  font-family: var(--text);
   font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.gzp .gzp-pl-step .gzp-sample,
+.gzp .gzp-pl-tally {
+  margin-left: auto;
+}
+
+.gzp .gzp-pl-tally {
+  color: var(--gzp-muted);
+  font-family: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* Step 1: three sample sentences, one chosen. */
+.gzp .gzp-pl-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.gzp .gzp-pl-option {
+  position: relative;
+  display: block;
   cursor: pointer;
-  transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease;
 }
 
-.gzp .gzp-planner-prompt-btn:hover:not(:disabled) {
-  background: rgb(243 238 230 / 0.06);
+.gzp .gzp-pl-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.gzp .gzp-planner-prompt-btn[aria-pressed="true"] {
+.gzp .gzp-pl-option > span {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 0.9rem;
+  background: var(--gzp-ground-2);
+  transition: border-color var(--t-hover) ease, background-color var(--t-hover) ease;
+}
+
+.gzp .gzp-pl-option input:checked + span {
   border-color: var(--gzp-violet);
   background: var(--gzp-violet-deep);
 }
 
-/* The text box, shown read-only */
-.gzp .gzp-planner-box {
-  margin-top: 0.9rem;
-  padding: 0.9rem 1rem 0.6rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 0.9rem;
-  background: var(--gzp-raised-2);
+.gzp .gzp-pl-option input:hover:not(:checked) + span {
+  border-color: var(--gzp-muted);
 }
 
-.gzp .gzp-planner-box-text {
-  margin: 0;
-  min-height: 3.2em;
-  font-size: 1rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+.gzp .gzp-pl-option input:focus-visible + span {
+  outline: 2px solid var(--gzp-violet-ink);
+  outline-offset: 2px;
 }
 
-.gzp .gzp-planner-box-count {
-  margin: 0.4rem 0 0;
+.gzp .gzp-pl-quote {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.gzp .gzp-pl-count {
   color: var(--gzp-faint);
   font-size: 0.75rem;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
-.gzp .gzp-planner-go {
-  width: 100%;
-  margin-top: 0.9rem;
+/* Step 2 */
+.gzp .gzp-pl-go {
+  justify-self: stretch;
 }
 
-.gzp .gzp-planner-go:disabled {
-  opacity: 0.6;
+.gzp .gzp-pl-go .gzp-icon {
+  color: #fff;
 }
 
-.gzp .gzp-planner-note {
-  margin: 0.7rem 0 0;
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-  line-height: 1.45;
-}
-
-/* What it never touches */
-.gzp .gzp-planner-never {
-  margin-top: 1.1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--gzp-line);
-}
-
-.gzp .gzp-planner-never-title {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 0 0.6rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.gzp .gzp-planner-never-title .gzp-icon {
-  color: var(--gzp-amber);
-}
-
-.gzp .gzp-planner-never ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+.gzp .gzp-pl-note {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gzp .gzp-planner-never li {
-  padding: 0.25rem 0.7rem;
-  border: 1px dashed var(--gzp-line-2);
-  border-radius: 999px;
-  color: var(--gzp-muted);
-  font-size: 0.8125rem;
-}
-
-.gzp .gzp-planner-never-hint {
-  margin: 0.55rem 0 0;
   color: var(--gzp-faint);
   font-size: 0.8125rem;
 }
 
-/* The draft form */
-.gzp .gzp-planner-fields {
+/* Step 3: before generating, a pointer back to the button. */
+.gzp .gzp-pl-empty {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gzp .gzp-planner-field {
-  display: grid;
-  align-content: start;
-  gap: 0.35rem;
-  min-width: 0;
-  padding: 0.75rem;
-  border: 1px solid transparent;
-  border-radius: 0.9rem;
-  background: var(--gzp-raised-2);
-  transition: border-color var(--t-ui, 200ms) ease;
-}
-
-.gzp .gzp-planner-field[data-wide] {
-  grid-column: 1 / -1;
-}
-
-.gzp .gzp-planner-field[data-state="waiting"] {
-  border-color: rgb(139 108 240 / 0.45);
-}
-
-.gzp .gzp-planner-label {
-  margin: 0;
-  color: var(--gzp-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-
-.gzp .gzp-planner-value {
-  margin: 0;
-  min-height: 2.5rem;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--gzp-line);
-  border-radius: 0.6rem;
-  background: var(--gzp-ground-2);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.gzp .gzp-planner-value[data-empty] {
-  color: var(--gzp-faint);
-}
-
-.gzp .gzp-planner-field[data-state="accepted"] .gzp-planner-value {
-  border-color: rgb(143 211 165 / 0.4);
-}
-
-.gzp .gzp-planner-suggest {
-  display: grid;
-  gap: 0.3rem;
-  animation: gzp-planner-in 260ms var(--ease-out, ease-out) both;
-}
-
-@keyframes gzp-planner-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-
-.gzp .gzp-planner-suggest-line {
-  display: flex;
-  align-items: flex-start;
+  justify-items: center;
   gap: 0.4rem;
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+  padding: 2.5rem 1.25rem;
+  border: 1px dashed var(--gzp-line-2);
+  border-radius: 1rem;
+  color: var(--gzp-muted);
+  text-align: center;
 }
 
-.gzp .gzp-planner-suggest-line .gzp-icon {
-  margin-top: 0.15em;
-}
-
-.gzp .gzp-planner-suggest-line strong {
-  font-weight: 500;
+.gzp .gzp-pl-empty .gzp-icon {
+  width: 1.8rem;
+  height: 1.8rem;
   color: var(--gzp-violet-ink);
 }
 
-.gzp .gzp-planner-why {
+.gzp .gzp-pl-empty p {
   margin: 0;
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-  line-height: 1.45;
 }
 
-.gzp .gzp-planner-conf {
+.gzp .gzp-pl-empty-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gzp-faint);
+  font-size: 0.875rem;
+}
+
+.gzp .gzp-pl-empty-hint strong {
+  color: var(--gzp-ink);
   font-weight: 500;
 }
 
-.gzp .gzp-planner-conf[data-conf="high"] { color: var(--gzp-ok); }
-.gzp .gzp-planner-conf[data-conf="medium"] { color: var(--gzp-amber); }
-.gzp .gzp-planner-conf[data-conf="low"] { color: var(--gzp-muted); }
-
-.gzp .gzp-planner-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.15rem;
+/* Points at the Generate button: left beside it, up on phones. */
+.gzp .gzp-pl-arrow::before {
+  content: "←";
+  color: var(--gzp-violet-ink);
+  font-size: 1.1rem;
 }
 
-.gzp .gzp-planner-act {
-  min-height: 2.75rem;
+@media (max-width: 959px) {
+  .gzp .gzp-pl-arrow::before {
+    content: "↑";
+  }
 }
 
-.gzp .gzp-planner-done {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.6rem;
+/* Step 3: one row per form field. */
+.gzp .gzp-pl-list {
+  display: grid;
   margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: gzp-pl-in 320ms var(--ease-out) both;
+}
+
+@keyframes gzp-pl-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+.gzp .gzp-pl-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: 0.35rem 0.9rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--gzp-line);
+}
+
+.gzp .gzp-pl-label {
   color: var(--gzp-muted);
   font-size: 0.8125rem;
 }
 
-.gzp .gzp-planner-field[data-state="accepted"] .gzp-planner-done {
+.gzp .gzp-pl-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.55rem;
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.gzp .gzp-pl-value strong {
+  font-weight: 500;
+}
+
+.gzp .gzp-pl-row[data-state="none"] .gzp-pl-value {
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+.gzp .gzp-pl-row[data-state="accepted"] .gzp-pl-value strong {
+  color: var(--gzp-violet-ink);
+}
+
+.gzp .gzp-pl-row[data-state="dismissed"] .gzp-pl-value {
+  color: var(--gzp-faint);
+  text-decoration: line-through;
+}
+
+.gzp .gzp-pl-conf {
+  color: var(--gzp-faint);
+  font-size: 0.75rem;
+}
+
+.gzp .gzp-pl-conf[data-conf="high"] {
   color: var(--gzp-ok);
 }
 
-.gzp .gzp-planner-undo {
-  min-height: 2.75rem;
-  margin-left: auto;
+.gzp .gzp-pl-conf[data-conf="medium"] {
+  color: var(--gzp-amber);
+}
+
+.gzp .gzp-pl-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.gzp .gzp-pl-actions .gzp-mini {
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+}
+
+.gzp .gzp-pl-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+}
+
+.gzp .gzp-pl-row[data-state="accepted"] .gzp-pl-done {
+  color: var(--gzp-ok);
+}
+
+.gzp .gzp-pl-undo {
+  min-height: 2.5rem;
   padding: 0 0.5rem;
   border: 0;
   background: none;
   color: var(--gzp-muted);
   font: inherit;
+  font-size: 0.8125rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
-.gzp .gzp-planner-undo:hover:not(:disabled) {
+.gzp .gzp-pl-undo:hover {
   color: var(--gzp-ink);
+}
+
+@media (max-width: 599px) {
+  .gzp .gzp-pl-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .gzp .gzp-pl-label {
+    grid-column: 1 / -1;
+  }
+}
+
+/* What the planner never fills. */
+.gzp .gzp-pl-never {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+.gzp .gzp-pl-never p {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--gzp-muted);
+}
+
+.gzp .gzp-pl-never .gzp-icon {
+  color: var(--gzp-amber);
+}
+
+.gzp .gzp-pl-never ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gzp .gzp-pl-never li {
+  padding: 0.15rem 0.6rem;
+  border: 1px dashed var(--gzp-line-2);
+  border-radius: 999px;
+  color: var(--gzp-faint);
+}
+
+.gzp .gzp-pl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 1.5rem;
+}
+
+.gzp .gzp-pl-foot .gzp-planner-json {
+  flex: 1;
+  min-width: 12rem;
+  margin-top: 0.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.gzp .gzp-planner-flow {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--gzp-faint);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gzp .gzp-pl-list {
+    animation: none;
+  }
 }
 
 /* In the app: the three real screens */
@@ -342,12 +438,6 @@
   color: var(--gzp-muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gzp .gzp-planner-suggest {
-    animation: none;
-  }
-}
-
 /* Phones: the three app captures sit in one row that scrolls sideways. */
 @media (max-width: 699px) {
   .gzp .gzp-planner-shots {
@@ -364,10 +454,6 @@
   .gzp .gzp-planner-shots > li {
     scroll-snap-align: start;
   }
-}
-
-.gzp .gzp-planner-none {
-  margin-top: 0.5rem;
 }
 
 .gzp .gzp-planner-json {
@@ -397,10 +483,18 @@
   overflow: auto;
 }
 
-.gzp .gzp-planner-flow {
-  display: block;
-  margin-top: 0.6rem;
-  color: var(--gzp-faint);
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.8125rem;
+.gzp .gzp-pl-output {
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+/* Phones: the tally drops under the step heading instead of squeezing it. */
+@media (max-width: 599px) {
+  .gzp .gzp-pl-step {
+    flex-wrap: wrap;
+  }
+
+  .gzp .gzp-pl-tally {
+    flex-basis: 100%;
+    margin-left: 2.35rem;
+  }
 }
