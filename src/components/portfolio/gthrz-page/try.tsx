@@ -27,7 +27,7 @@ const startStatuses: Statuses = { sara: "pending", omar: "pending", lina: "pendi
 
 const statusWords: Record<RsvpStatus, string> = {
   none: "No request",
-  pending: "Waiting for you",
+  pending: "Waiting",
   going: "Approved · going",
   declined: "Declined",
 };

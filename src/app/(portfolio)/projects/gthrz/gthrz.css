@@ -1572,3 +1572,84 @@
     max-width: none;
   }
 }
+
+/* Phones: each step puts its picture beside its words, and the try-it's
+   requests stay compact so the guest's phone is close below them. */
+@media (max-width: 699px) {
+  .gzp .gzp-step > .vb-reveal {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 0 1rem;
+  }
+
+  .gzp .gzp-step-art {
+    grid-row: 1 / span 3;
+    height: auto;
+    margin: 0;
+    padding: 0.6rem 0.5rem;
+    align-content: start;
+  }
+
+  .gzp .gzp-step-art img {
+    width: 100%;
+    height: auto;
+  }
+
+  .gzp .gzp-step-art figcaption {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  .gzp .gzp-how-card {
+    padding: 0.45rem;
+    font-size: 0.7rem;
+  }
+
+  .gzp .gzp-how-card-head,
+  .gzp .gzp-how-card-actions {
+    display: none;
+  }
+
+  .gzp .gzp-how-card-row {
+    padding: 0.35rem;
+    gap: 0.4rem;
+  }
+
+  .gzp .gzp-how-card-row .gzp-avatar {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.65rem;
+  }
+
+  .gzp .gzp-how-card-name small {
+    font-size: 0.625rem;
+  }
+
+  .gzp .gzp-step-title {
+    margin-top: 0.35rem;
+  }
+
+  .gzp .gzp-steps {
+    gap: 2rem;
+  }
+
+  .gzp .gzp-request-list li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.6rem;
+  }
+
+  .gzp .gzp-request-who > span:not(.gzp-request-status) {
+    display: none;
+  }
+
+  .gzp .gzp-request-actions {
+    grid-column: 3;
+    margin: 0;
+  }
+
+  .gzp .gzp-request-actions .gzp-mini {
+    padding: 0 0.75rem;
+  }
+}
