@@ -381,7 +381,7 @@ export function GthrzTry() {
 
           <div className="gzp-viewer-phone">
             <IPhone
-              time={clockStops[clock].label.split(" ").slice(1).join(" ").replace(" PM", "")}
+              time={clockStops[clock].time}
               label={guest ? `${guest.name}’s phone` : "A stranger’s phone"}
               screenProps={{ className: "gzp-phone-screen", "aria-label": `What ${guest?.name ?? "someone browsing"} sees` }}
             >

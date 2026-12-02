@@ -32,7 +32,7 @@ export type DemoGuest = {
 
 export const demoEvent = {
   title: "Pizza Night",
-  when: "Gathering · Sun · SEP 5 · 10:00 PM",
+  when: "Gathering · SEP 5 · 10:00 PM",
   host: "MO",
   capacity: 7,
   /** Already going before the demo starts, so the count reads like a real event. */
@@ -56,14 +56,14 @@ export const defaultSettings: DemoSettings = {
   photos: true,
 };
 
-/** The demo clock: hours before the event starts at 10:00 PM on Sunday. */
+/** The demo clock: hours before the event starts at 10:00 PM on Sep 5. No weekdays, so no year is implied. */
 export const clockStops = [
-  { hours: 72, label: "Thu 10:00 PM", note: "3 days before" },
-  { hours: 24, label: "Sat 10:00 PM", note: "1 day before" },
-  { hours: 5, label: "Sun 5:00 PM", note: "5 hours before" },
-  { hours: 2, label: "Sun 8:00 PM", note: "2 hours before" },
-  { hours: 1, label: "Sun 9:00 PM", note: "1 hour before" },
-  { hours: 0, label: "Sun 10:00 PM", note: "Event starts" },
+  { hours: 72, label: "Sep 2, 10:00 PM", time: "10:00", note: "3 days before" },
+  { hours: 24, label: "Sep 4, 10:00 PM", time: "10:00", note: "1 day before" },
+  { hours: 5, label: "Sep 5, 5:00 PM", time: "5:00", note: "5 hours before" },
+  { hours: 2, label: "Sep 5, 8:00 PM", time: "8:00", note: "2 hours before" },
+  { hours: 1, label: "Sep 5, 9:00 PM", time: "9:00", note: "1 hour before" },
+  { hours: 0, label: "Sep 5, 10:00 PM", time: "10:00", note: "Event starts" },
 ] as const;
 
 export const revealOptions: { value: Reveal; label: string }[] = [
@@ -80,18 +80,18 @@ export function revealLabel(reveal: Reveal) {
   return reveal === 24 ? "1 day before" : `${reveal}h before`;
 }
 
-/** When the address opens up, as a clock time on the demo's Sunday. */
+/** When the address opens up, as a clock time before the demo event. */
 export function revealClock(reveal: Reveal) {
   if (reveal === "now") return "as soon as they can see it";
-  if (reveal === 24) return "at 10:00 PM on Saturday";
-  return `at ${10 - reveal}:00 PM on Sunday`;
+  if (reveal === 24) return "at 10:00 PM on Sep 4";
+  return `at ${10 - reveal}:00 PM on Sep 5`;
 }
 
-/** The reveal moment as a short clock label, e.g. "8:00 PM Sun". */
+/** The reveal moment as a short clock label, e.g. "8:00 PM Sep 5". */
 export function revealShort(reveal: Reveal) {
   if (reveal === "now") return "now";
-  if (reveal === 24) return "10:00 PM Sat";
-  return `${10 - reveal}:00 PM Sun`;
+  if (reveal === 24) return "10:00 PM Sep 4";
+  return `${10 - reveal}:00 PM Sep 5`;
 }
 
 export type GuestView =
