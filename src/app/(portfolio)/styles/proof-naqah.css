@@ -483,6 +483,12 @@
   align-content: start;
 }
 
+/* Earlier lines scroll up under a soft fade, not a hard edge. */
+.pf-nq-fig:not([data-state="ringing"]) .pf-nq-lines {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1.5rem);
+  padding-top: 0.75rem;
+}
+
 .pf-nq-lines:focus-visible {
   outline-color: var(--ip-ink);
   outline-offset: -2px;

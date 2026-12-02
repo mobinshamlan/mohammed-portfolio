@@ -364,30 +364,20 @@
   }
 }
 
-/* ---------- Phones: the whole week at once, in two rows. Four nights on
-   top and three below share one 12-column grid, so both rows run edge to
-   edge and every tile stays a full-size target ---------- */
+/* ---------- Phones: the week stays one row of seven, as a forecast does;
+   the tiles narrow but each stays a full-height target ---------- */
 
 @media (max-width: 599px) {
   .vb-kp-week {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 0.45rem;
-    padding: 0.85rem 1rem;
+    gap: 0.25rem;
+    padding: 0.75rem;
   }
   .vb .vb-kp-week button {
-    grid-column: span 3;
     min-height: 4.5rem;
     padding-inline: 0;
   }
-  .vb .vb-kp-week button:nth-child(n + 5) {
-    grid-column: span 4;
-  }
-  .vb-kp-week > button > span:not(.vb-sr),
-  .vb-kp-best {
-    font-size: 0.8125rem;
-  }
   .vb-kp-week b {
-    font-size: 1.375rem;
+    font-size: 1.1875rem;
   }
 }
 
