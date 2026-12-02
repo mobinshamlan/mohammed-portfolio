@@ -39,6 +39,9 @@ export const demoEvent = {
   alreadyGoing: 4,
   code: "K7MPQ4",
   address: "18 Sample St, Al-Yasmin, Riyadh",
+  /** Sample coordinates in north Riyadh, as get_event_exact_location() returns them. */
+  lat: 24.82,
+  lng: 46.64,
   about: "A simple pizza night at home with friends. We’ll order a few pizzas and put a film on.",
 } as const;
 

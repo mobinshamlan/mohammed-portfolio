@@ -343,6 +343,12 @@ export function GthrzPlanner() {
             </div>
           )}
 
+          {generated ? (
+            <p className="gzp-pl-note gzp-pl-conf-note">
+              Confidence comes from the function&rsquo;s output; the app shows the suggestion only.
+            </p>
+          ) : null}
+
           <div className="gzp-pl-never">
             <p>
               <LockIcon />

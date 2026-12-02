@@ -21,6 +21,7 @@ export function GthrzNav() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
 
   // Marks the section in view, so the header shows where the reader is.
   useEffect(() => {
@@ -46,12 +47,20 @@ export function GthrzNav() {
         toggle.current?.focus();
       }
     }
+    // A tap or click outside the header closes the menu.
+    function onPointer(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    }
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
   }, [open]);
 
   return (
-    <header className="gzp-nav" data-open={open || undefined}>
+    <header ref={header} className="gzp-nav" data-open={open || undefined}>
       <a href="#top" className="gzp-nav-brand" onClick={() => setOpen(false)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={publicUrl("/images/projects/gthrz/logo.svg")} alt="" width={32} height={32} />
@@ -88,9 +97,9 @@ export function GthrzNav() {
             <span aria-hidden="true">←&nbsp;</span>All work
           </Link>
           <a href={repoUrl} className="gzp-btn gzp-nav-code" target="_blank" rel="noreferrer">
-            Read the code
+            Code on GitHub
             <span aria-hidden="true">↗</span>
-            <span className="vb-sr"> on GitHub (opens in a new tab)</span>
+            <span className="vb-sr"> (opens in a new tab)</span>
           </a>
         </div>
       </nav>

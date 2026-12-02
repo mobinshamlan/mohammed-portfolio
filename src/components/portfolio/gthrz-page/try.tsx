@@ -209,7 +209,10 @@ export function GthrzTry() {
         ? "Declined"
         : "Not going";
   const timeLabel = settings.reveal === "now" ? "Shared now" : `${onTime ? "After" : "Before"} ${revealShort(settings.reveal)}`;
-  const dbAnswer = view.kind === "event" && view.address === "shown" ? `{ "location_address": "${demoEvent.address}" }` : "null";
+  const dbAnswer =
+    view.kind === "event" && view.address === "shown"
+      ? `{ "location_address": "${demoEvent.address}", "location_lat": ${demoEvent.lat}, "location_lng": ${demoEvent.lng} }`
+      : "null";
 
   const set = <K extends keyof DemoSettings>(key: K) => (value: DemoSettings[K]) =>
     setSettings((s) => ({ ...s, [key]: value }));
@@ -322,6 +325,34 @@ export function GthrzTry() {
           </p>
         </div>
 
+        <div className="gzp-why" role="status">
+          {view.kind === "event" ? (
+            <ol className="gzp-eq" aria-label="Address check">
+              <li data-ok={allowed || undefined}>
+                {allowed ? <CheckIcon /> : <LockIcon />}
+                {allowedLabel}
+                <span className="vb-sr">{allowed ? ": allowed" : ": not allowed"}</span>
+              </li>
+              <li className="gzp-eq-op" aria-hidden="true">+</li>
+              <li data-ok={onTime || undefined}>
+                {onTime ? <CheckIcon /> : <ClockIcon />}
+                {timeLabel}
+                <span className="vb-sr">{onTime ? ": reveal time passed" : ": too early"}</span>
+              </li>
+              <li className="gzp-eq-op gzp-eq-equals" aria-hidden="true">=</li>
+              <li className="gzp-eq-result" data-ok={view.address === "shown" || undefined}>
+                {view.address === "shown" ? <PinIcon /> : <LockIcon />}
+                {view.address === "shown" ? "Address shown" : "Address hidden"}
+              </li>
+            </ol>
+          ) : null}
+          <p>{why}</p>
+          <p className="gzp-why-db">
+            <span>Database</span>
+            <code>get_event_exact_location()</code> → <code data-empty={dbAnswer === "null" || undefined}>{dbAnswer}</code>
+          </p>
+        </div>
+
         <div className="gzp-viewer">
           <div className="gzp-clock">
             <label htmlFor="gzp-clock" className="gzp-clock-label">
@@ -389,39 +420,12 @@ export function GthrzTry() {
             </IPhone>
           </div>
 
-          <div className="gzp-why" role="status">
-            {view.kind === "event" ? (
-              <ol className="gzp-eq" aria-label="Address check">
-                <li data-ok={allowed || undefined}>
-                  {allowed ? <CheckIcon /> : <LockIcon />}
-                  {allowedLabel}
-                  <span className="vb-sr">{allowed ? ": allowed" : ": not allowed"}</span>
-                </li>
-                <li className="gzp-eq-op" aria-hidden="true">+</li>
-                <li data-ok={onTime || undefined}>
-                  {onTime ? <CheckIcon /> : <ClockIcon />}
-                  {timeLabel}
-                  <span className="vb-sr">{onTime ? ": reveal time passed" : ": too early"}</span>
-                </li>
-                <li className="gzp-eq-op" aria-hidden="true">=</li>
-                <li className="gzp-eq-result" data-ok={view.address === "shown" || undefined}>
-                  {view.address === "shown" ? <PinIcon /> : <LockIcon />}
-                  {view.address === "shown" ? "Address shown" : "Address hidden"}
-                </li>
-              </ol>
-            ) : null}
-            <p>{why}</p>
-            <p className="gzp-why-db">
-              <span>Database</span>
-              <code>get_event_exact_location()</code> → <code data-empty={dbAnswer === "null" || undefined}>{dbAnswer}</code>
-            </p>
-          </div>
         </div>
 
         <div className="gzp-panel gzp-settings" data-ui="">
           <p className="gzp-panel-head">
             <span>Event privacy</span>
-            <span className="gzp-panel-sub">Same choices as the app</span>
+            <span className="gzp-panel-sub">Based on the app&rsquo;s choices</span>
           </p>
           <Choice
             legend="Who can join"

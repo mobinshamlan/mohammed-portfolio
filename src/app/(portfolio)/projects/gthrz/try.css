@@ -1,1 +1,145 @@
 /* The host try-it: layout fixes layered over gthrz.css. */
+
+/* The address check sits right under the requests, so the answer is beside
+   the action: left column on desktop, under the requests on phones. */
+.gzp .gzp-try-grid > .gzp-why {
+  grid-area: why;
+  align-self: start;
+}
+
+@media (min-width: 1000px) {
+  .gzp .gzp-try-grid {
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "req view set"
+      "why view set"
+      ".   view set";
+  }
+}
+
+@media (min-width: 700px) and (max-width: 999px) {
+  .gzp .gzp-try-grid {
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "req view"
+      "why view"
+      "set view"
+      ".   view";
+  }
+}
+
+@media (max-width: 699px) {
+  .gzp .gzp-try-grid > .gzp-why {
+    grid-area: auto;
+  }
+}
+
+/* Centre the guest's phone under its label. */
+.gzp .gzp-viewer-phone {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.gzp .gzp-viewer-phone .pf-ip-wrap {
+  margin-inline: auto;
+}
+
+/* "See it as" is a label, not a choice. */
+.gzp .gzp-view-as .gzp-view-as-label {
+  min-height: 0;
+  margin-right: 0.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
+/* The equation: the two conditions on one row, "= result" on the next. */
+.gzp .gzp-why .gzp-eq {
+  display: grid;
+  grid-template-columns: 1rem auto auto minmax(0, auto);
+  justify-content: start;
+  justify-items: start;
+  align-items: center;
+  gap: 0.4rem 0.35rem;
+}
+
+.gzp .gzp-why .gzp-eq > li:first-child {
+  grid-column: 2;
+}
+
+.gzp .gzp-why .gzp-eq .gzp-eq-equals {
+  grid-column: 1;
+  justify-self: center;
+}
+
+.gzp .gzp-why .gzp-eq .gzp-eq-result {
+  grid-column: 2 / -1;
+}
+
+.gzp .gzp-why .gzp-eq li:not(.gzp-eq-op) {
+  min-width: 0;
+  padding-block: 0.25rem;
+  line-height: 1.25;
+}
+
+/* 44px targets for approve, decline and undo. */
+.gzp .gzp-request-actions .gzp-mini {
+  min-height: 2.75rem;
+}
+
+/* The database answer on its own line, so the call and its result read apart. */
+.gzp .gzp-why-db code:last-child {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* Phones: name and status beside the buttons, then how each guest found the
+   event as a small full-width line under them. */
+@media (max-width: 699px) {
+  .gzp .gzp-request-list li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+
+  .gzp .gzp-request-list .gzp-avatar {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .gzp .gzp-request-list .gzp-request-who {
+    display: contents;
+  }
+
+  .gzp .gzp-request-list .gzp-request-who strong {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .gzp .gzp-request-list .gzp-request-who .gzp-request-status {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin-top: 0;
+    font-size: 0.8125rem;
+  }
+
+  .gzp .gzp-request-list .gzp-request-who > span:not(.gzp-request-status) {
+    display: block;
+    grid-column: 2 / -1;
+    grid-row: 3;
+    margin-top: 0.35rem;
+    color: var(--gzp-faint);
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .gzp .gzp-request-list .gzp-request-actions {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}

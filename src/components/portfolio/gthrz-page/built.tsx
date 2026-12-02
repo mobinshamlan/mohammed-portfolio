@@ -14,14 +14,27 @@ const services = [
   { name: "send-event-notification", detail: "Push alerts" },
 ];
 
+/** All nine checks in supabase/tests/event_privacy_rls.test.sql. */
 const checks = [
   "Guests can’t see the address before the reveal time",
-  "Host always sees it",
+  "Going guests see it after the reveal time",
+  "Host sees it before the reveal time",
   "Address column can’t be selected",
+  "Guests with an RSVP can read their private event",
   "Strangers can’t read private events",
+  "Signed-out visitors can’t either",
   "Invite-code lookup leaves the address out",
   "Hidden names hide other guests",
 ];
+
+/** Who gets the address back. Padded so the arrows form one column. */
+const ruleRows = [
+  { who: "host", result: "→ always" },
+  { who: "going guest AND on_time", result: "→ address" },
+  { who: "\"All viewers\" public event AND on_time", result: "→ address" },
+  { who: "everyone else", result: "→ null" },
+];
+const ruleWidth = Math.max(...ruleRows.map((row) => row.who.length)) + 1;
 
 const gaps = [
   "Guest limit: checked in the app, not the database",
@@ -87,10 +100,23 @@ export function GthrzBuilt() {
               {"\n\n"}
               <span className="gzp-code-c">-- Only this function returns it.</span>
               {"\n"}get_event_exact_location(event_id):
-              {"\n"}  host                                   <span className="gzp-code-c">→ always</span>
-              {"\n"}  going guest <span className="gzp-code-k">AND</span> on_time               <span className="gzp-code-c">→ address</span>
-              {"\n"}  &quot;All viewers&quot; public event <span className="gzp-code-k">AND</span> on_time <span className="gzp-code-c">→ address</span>
-              {"\n"}  everyone else                          <span className="gzp-code-c">→ null</span>
+              {ruleRows.map(({ who, result }) => {
+                const [before, after] = who.split(" AND ");
+                return (
+                  <span key={who}>
+                    {"\n  "}
+                    {after === undefined ? (
+                      before
+                    ) : (
+                      <>
+                        {before} <span className="gzp-code-k">AND</span> {after}
+                      </>
+                    )}
+                    {" ".repeat(ruleWidth - who.length)}
+                    <span className="gzp-code-c">{result}</span>
+                  </span>
+                );
+              })}
               {"\n\n"}
               <span className="gzp-code-c">-- on_time: &quot;Visible now&quot;, or now() ≥ start − reveal hours</span>
             </code>

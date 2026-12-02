@@ -16,8 +16,8 @@ const gallery = [
 ];
 
 const work = [
-  { title: "The app", text: "Every screen, in React Native + Expo" },
-  { title: "Privacy rules", text: "Row-level security + one address function, added Dec 2026" },
+  { title: "The app", text: "Every screen, React Native + Expo" },
+  { title: "Privacy rules", text: "Row-level security + address function" },
   { title: "Smart Planner", text: "Edge function + inline suggestions" },
   { title: "Backend", text: "Phone sign-in, live updates, push, tests" },
 ];
@@ -65,34 +65,30 @@ export function GthrzEnding() {
       </section>
 
       <section className="gzp-section gzp-part" aria-labelledby="part-title">
-        <Reveal>
-          <p className="gzp-kicker">My part</p>
-          <h2 id="part-title" className="gzp-h2">
-            Built solo, {project.dates.replace("–", " to ")}.
+        <Reveal className="gzp-part-band">
+          <h2 id="part-title" className="gzp-part-title">
+            My part
           </h2>
-        </Reveal>
-        <ul className="gzp-part-list">
-          {work.map((item, index) => (
-            <li key={item.title}>
-              <Reveal delay={index * 0.05}>
-                <h3 className="gzp-h3">{item.title}</h3>
-                <p>{item.text}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-        <Reveal className="gzp-part-actions">
-          <a href={project.links[0].href} className="gzp-btn" target="_blank" rel="noreferrer">
-            Read the code on GitHub
-            <span aria-hidden="true">↗</span>
-            <span className="vb-sr"> (opens in a new tab)</span>
-          </a>
-          <a href="#try" className="gzp-btn gzp-btn-quiet">
-            Back to the try-it <span aria-hidden="true">↑</span>
-          </a>
+          <ul className="gzp-part-list">
+            {work.map((item) => (
+              <li key={item.title}>
+                <strong>{item.title}</strong>
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="gzp-part-actions">
+            <a href={project.links[0].href} className="gzp-btn" target="_blank" rel="noreferrer">
+              Code on GitHub
+              <span aria-hidden="true">↗</span>
+              <span className="vb-sr"> (opens in a new tab)</span>
+            </a>
+            <a href="#try" className="gzp-btn gzp-btn-quiet">
+              Back to the try-it <span aria-hidden="true">↑</span>
+            </a>
+          </div>
         </Reveal>
       </section>
-
     </>
   );
 }

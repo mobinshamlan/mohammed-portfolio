@@ -14,6 +14,7 @@
 
 .gzp .gzp-pl {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
   margin-top: clamp(2rem, 4vw, 3rem);
   padding: clamp(1.1rem, 2.5vw, 1.75rem);
@@ -35,6 +36,7 @@
 .gzp .gzp-pl-input,
 .gzp .gzp-pl-output {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.85rem;
   align-content: start;
   min-width: 0;
@@ -366,10 +368,12 @@
   gap: 0 1.5rem;
 }
 
+/* The JSON gets its own full-width row under "Start over", so the code
+   block lines up with the list and scrolls inside itself on phones. */
 .gzp .gzp-pl-foot .gzp-planner-json {
-  flex: 1;
-  min-width: 12rem;
-  margin-top: 0.5rem;
+  flex: 1 1 100%;
+  min-width: 0;
+  margin-top: 0;
   padding-top: 0;
   border-top: 0;
 }
@@ -481,6 +485,8 @@
   font-size: 0.75rem;
   line-height: 1.55;
   overflow: auto;
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 .gzp .gzp-pl-output {
