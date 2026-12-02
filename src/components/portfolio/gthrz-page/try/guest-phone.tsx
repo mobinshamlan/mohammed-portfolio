@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { demoEvent, revealLabel, type ClockStop, type DemoSettings, type GuestView } from "@/lib/gthrz-demo";
+import { demoEvent, revealTime, type ClockStop, type DemoSettings, type GuestView } from "@/lib/gthrz-demo";
 import { publicUrl } from "@/lib/site";
 import { IPhone } from "../../proof/iphone";
 import { CheckIcon, ClockIcon, LockIcon, PinIcon } from "../icons";
@@ -12,14 +12,14 @@ export function addressState(view: GuestView): "shown" | "hidden" | "no-event" {
 }
 
 export const addressWords: Record<ReturnType<typeof addressState>, string> = {
-  shown: "Exact address shown",
+  shown: "Exact address unlocked",
   hidden: "Exact address hidden",
   "no-event": "Can’t see the event",
 };
 
 const shortWords: Record<ReturnType<typeof addressState>, string> = {
-  shown: "Address shown",
-  hidden: "Address hidden",
+  shown: "Unlocked",
+  hidden: "Hidden",
   "no-event": "No event",
 };
 
@@ -54,13 +54,13 @@ function Screen({ view, settings, who }: { view: GuestView; settings: DemoSettin
     "going-only": (
       <>
         <LockIcon />
-        <span>Visible to going guests only</span>
+        <span>Hidden · going guests only</span>
       </>
     ),
     later: (
       <>
         <ClockIcon />
-        <span>Location revealed {revealLabel(settings.reveal)}</span>
+        <span>Unlocks at {revealTime(settings.reveal)}</span>
       </>
     ),
   };
@@ -114,7 +114,10 @@ function Screen({ view, settings, who }: { view: GuestView; settings: DemoSettin
           </p>
           <p className="gzt-seal-face gzt-seal-open" aria-hidden={view.address !== "shown" || undefined}>
             <span className="gzt-seal-key">Exact address</span>
-            <PinIcon />
+            <span className="gzt-pin">
+              <span className="gzt-pin-ripple" />
+              <PinIcon />
+            </span>
             <span>{demoEvent.street}</span>
           </p>
         </div>

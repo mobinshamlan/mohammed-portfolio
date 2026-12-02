@@ -120,8 +120,14 @@
   font-weight: 500;
 }
 
-.gzp .gzt-steps li[data-done] {
+.gzp .gzt-steps li[data-state="done"],
+.gzp .gzt-steps li[data-state="skipped"] {
   color: var(--gzp-muted);
+}
+
+.gzp .gzt-step-note {
+  color: var(--gzp-faint);
+  font-weight: 400;
 }
 
 .gzp .gzt-step-mark {
@@ -142,13 +148,18 @@
   box-shadow: 0 0 0 3px rgb(139 108 240 / 0.22);
 }
 
-.gzp .gzt-steps li[data-done] .gzt-step-mark {
+.gzp .gzt-steps li[data-state="done"] .gzt-step-mark {
   border-color: transparent;
   background: var(--gzp-violet-fill);
   color: #fff;
 }
 
-.gzp .gzt-steps li[data-done] .gzt-step-mark .gzp-icon {
+.gzp .gzt-steps li[data-state="skipped"] .gzt-step-mark {
+  border-style: dashed;
+  color: var(--gzp-faint);
+}
+
+.gzp .gzt-steps li[data-state="done"] .gzt-step-mark .gzp-icon {
   width: 0.9rem;
   height: 0.9rem;
   stroke-width: 2.4;
@@ -485,6 +496,27 @@
   color: var(--gzp-muted);
 }
 
+.gzp .gzt-pin {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  margin-top: 0.1em;
+}
+
+.gzp .gzt-pin .gzp-icon {
+  margin: 0;
+}
+
+.gzp .gzt-pin-ripple {
+  position: absolute;
+  inset: -0.15em;
+  border: 1px solid var(--gzp-amber);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .gzp .gzt-seal-open {
   background: var(--gzp-amber-deep);
   color: #ffd9a0;
@@ -787,6 +819,12 @@
     top: calc(var(--nav-h) + 1rem);
   }
 
+  /* The rules sit right under the card; a button pointing at them is noise. */
+  .gzp .gzt-secondary[data-for="rules"],
+  .gzp .gzt-secondary[data-for="phones"] {
+    display: none;
+  }
+
   .gzp .gzt-host {
     position: relative;
     grid-area: host;
@@ -823,7 +861,7 @@
   }
 
   .gzp .gzt-phone {
-    --gzt-ip: 14rem;
+    --gzt-ip: 15rem;
   }
 
   .gzp .gzt-more {
@@ -831,11 +869,26 @@
   }
 }
 
+/* Room for bigger phones: the address row is the payoff. */
+@media (min-width: 1280px) {
+  .gzp .gzt-phone {
+    --gzt-ip: 15.5rem;
+  }
+
+  .gzp .gzt-stage {
+    margin-top: 1.25rem;
+  }
+
+  .gzp .gzt-phones {
+    gap: 0.5rem;
+  }
+}
+
 /* Wide desktop: one scene in three columns. The rules open in their own
    column beside the phones, so the whole try-it is in view at once. */
-@media (min-width: 1280px) {
+@media (min-width: 1600px) {
   .gzp .gzt-stage {
-    grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr) minmax(18rem, 22rem);
+    grid-template-columns: minmax(19rem, 24rem) minmax(0, 1fr) minmax(18rem, 22rem);
     grid-template-rows: auto;
     grid-template-areas: "host phones more";
     column-gap: clamp(1.5rem, 3vw, 3rem);
@@ -851,13 +904,12 @@
     gap: clamp(1.25rem, 2.5vw, 2.25rem);
   }
 
-  /* The lead reaches Sara's phone across the centred column. */
-  .gzp .gzt-host::after {
-    display: none;
+  .gzp .gzt-phone {
+    --gzt-ip: 16rem;
   }
 
-  /* The rules are already beside the phones. */
-  .gzt[data-rules="open"] .gzt-secondary[data-for="phones"] {
+  /* The lead reaches Sara's phone across the centred column. */
+  .gzp .gzt-host::after {
     display: none;
   }
 
@@ -879,7 +931,7 @@
 }
 
 /* A mouse needs smaller chips than a thumb; touch keeps 44px. */
-@media (min-width: 1280px) and (pointer: fine) {
+@media (min-width: 1600px) and (pointer: fine) {
   .gzp .gzt-choice-options span {
     min-height: 2.25rem;
     padding: 0 0.75rem;
@@ -1079,8 +1131,9 @@
     display: none;
   }
 
-  /* The chip above says it; no badge under the phone too. */
-  .gzp .gzt-phone-sum {
+  /* The chips above say it; no badge under the phone, none in the pinned card. */
+  .gzp .gzt-phone-sum,
+  .gzp .gzt-bar-sum {
     display: none;
   }
 
@@ -1112,8 +1165,42 @@
     transition-delay: 120ms;
   }
 
-  .gzp .gzt-steps li[data-done] .gzt-step-mark {
+  .gzp .gzt-steps li[data-state="done"] .gzt-step-mark {
     animation: gzt-pop 420ms var(--ease-expo) both;
+  }
+
+  /* The pin drops onto Sara's unlocked address and sends out one ripple. */
+  .gzp .gzt-seal[data-open] .gzt-pin .gzp-icon {
+    animation: gzt-drop 520ms var(--ease-expo) 380ms both;
+  }
+
+  .gzp .gzt-seal[data-open] .gzt-pin-ripple {
+    animation: gzt-ripple 900ms ease-out 700ms both;
+  }
+
+  @keyframes gzt-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-1.4em);
+    }
+    70% {
+      transform: translateY(0.1em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes gzt-ripple {
+    from {
+      opacity: 0.7;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.4);
+    }
   }
 
   .gzt[data-beat="3"] .gzt-phone[data-state="hidden"] .gzt-seal-closed .gzp-icon {

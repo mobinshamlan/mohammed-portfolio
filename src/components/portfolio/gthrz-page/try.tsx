@@ -10,6 +10,7 @@ import {
   guestView,
   revealStop,
   revealTime,
+  stepStates,
   stopLabel,
   storyBeat,
   type DemoSettings,
@@ -22,13 +23,13 @@ import { TrySettings } from "./try/settings";
 
 /** Each beat, with a shorter label for the pinned bar on phones. */
 const steps = [
-  { text: "Approve Sara", short: "Approve Sara" },
-  { text: "Let time pass", short: "Time passes" },
-  { text: "The exact address unlocks", short: "Unlocks" },
+  { text: "Approve Sara", short: "Approve Sara", skipped: "Not needed: anyone can open it" },
+  { text: "Let time pass", short: "Time passes", skipped: "Not needed: no wait" },
+  { text: "The exact address unlocks", short: "Unlocks", skipped: "" },
 ];
 
-/** Wide enough for the rules to sit open beside the phones. */
-const WIDE = "(min-width: 1280px)";
+/** Wide enough for the rules to sit open beside the phones without shrinking them. */
+const WIDE = "(min-width: 1600px)";
 
 const statusWords: Record<RsvpStatus, string> = {
   none: "No request",
@@ -78,6 +79,7 @@ export function GthrzTry() {
   const sara = guestView(settings, status, true, stop.hours, going);
   const stranger = guestView(settings, "none", false, stop.hours, going);
   const beat = storyBeat(status, settings, stop.hours);
+  const states = stepStates(status, settings, stop.hours);
   const line = explain(status, settings, stop.hours, sara, stranger);
   const skipTo = revealStop(settings.reveal);
 
@@ -130,7 +132,7 @@ export function GthrzTry() {
   };
 
   const primaryAction: { label: string; run: Action } =
-    status === "declined"
+    status === "declined" && beat === 1
       ? { label: "Undo", run: "undo" }
       : beat === 1
         ? { label: `Approve ${guestName}`, run: "approve" }
@@ -139,7 +141,7 @@ export function GthrzTry() {
           : { label: "Start over", run: "reset" };
 
   const secondaryAction: { label: string; run: Action } | null =
-    status === "declined"
+    status === "declined" || (beat === 2 && status !== "going")
       ? null
       : beat === 1
         ? { label: "Decline", run: "decline" }
@@ -179,18 +181,20 @@ export function GthrzTry() {
 
           <ol className="gzt-steps" aria-label="The story">
             {steps.map((step, index) => {
-              const n = (index + 1) as 1 | 2 | 3;
-              const done = beat > n || (beat === 3 && n === 3);
+              const state = states[index];
               return (
-                <li key={step.text} data-done={done || undefined} aria-current={beat === n && !done ? "step" : undefined}>
+                <li key={step.text} data-state={state} aria-current={state === "current" ? "step" : undefined}>
                   <span className="gzt-step-mark" aria-hidden="true">
-                    {done ? <CheckIcon /> : n}
+                    {state === "done" ? <CheckIcon /> : state === "skipped" ? "–" : index + 1}
                   </span>
-                  <span className="gzt-step-text">{step.text}</span>
+                  <span className="gzt-step-text">
+                    {step.text}
+                    {state === "skipped" ? <span className="gzt-step-note"> · {step.skipped}</span> : null}
+                  </span>
                   <span className="gzt-step-short" aria-hidden="true">
                     {step.short}
                   </span>
-                  {done ? <span className="vb-sr"> (done)</span> : null}
+                  {state === "done" ? <span className="vb-sr"> (done)</span> : null}
                 </li>
               );
             })}

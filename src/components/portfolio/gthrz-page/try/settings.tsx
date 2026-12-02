@@ -101,8 +101,8 @@ export function TrySettings({
           hint={`${stopLabel(clockStops[clock])} · ${clockStops[clock].note}`}
         />
         <Choice
-          legend="When guests see the address"
-          hint={settings.reveal === "now" ? "Shown right away." : `Hidden until ${revealLabel(settings.reveal)} the start.`}
+          legend="When the exact address unlocks"
+          hint={settings.reveal === "now" ? "Unlocked right away." : `Hidden until ${revealLabel(settings.reveal)} the start.`}
           value={settings.reveal}
           options={revealOptions}
           onChange={(v) => onSettings("reveal", v)}

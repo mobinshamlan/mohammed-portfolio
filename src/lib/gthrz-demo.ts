@@ -90,7 +90,7 @@ export function revealLabel(reveal: Reveal) {
 /** The reveal moment as a clock time, e.g. "8 PM" or "10 PM on Sep 4". */
 export function revealTime(reveal: Reveal) {
   if (reveal === "now") return "now";
-  if (reveal === 24) return "10 PM on Sep 4";
+  if (reveal === 24) return "Sep 4, 10 PM";
   return `${10 - reveal} PM`;
 }
 
@@ -119,8 +119,7 @@ export function guestView(
   const allowed =
     status === "going" || (settings.exactAudience === "all" && settings.visibility === "public");
   const address = !allowed ? "going-only" : revealed ? "shown" : "later";
-  const guestList =
-    status !== "going" ? "going-only" : settings.names && settings.photos ? "shown" : "hidden-by-host";
+  const guestList = !(settings.names && settings.photos) ? "hidden-by-host" : status !== "going" ? "going-only" : "shown";
   const action =
     status === "going"
       ? "going"
@@ -135,10 +134,27 @@ export function guestView(
 /** The story's three beats: approve, let time pass, the address unlocks. */
 export type Beat = 1 | 2 | 3;
 
+/** "All viewers" on a public event: approval no longer gates the exact address. */
+export function approvalNotNeeded(settings: DemoSettings) {
+  return settings.exactAudience === "all" && settings.visibility === "public";
+}
+
 export function storyBeat(status: RsvpStatus, settings: DemoSettings, hoursBefore: number): Beat {
-  if (status !== "going") return 1;
+  if (status !== "going" && !approvalNotNeeded(settings)) return 1;
   const onTime = settings.reveal === "now" || hoursBefore <= settings.reveal;
   return onTime ? 3 : 2;
+}
+
+export type StepState = "todo" | "current" | "done" | "skipped";
+
+/** Each beat's state, with a beat skipped when a setting makes it moot. */
+export function stepStates(status: RsvpStatus, settings: DemoSettings, hoursBefore: number): [StepState, StepState, StepState] {
+  const beat = storyBeat(status, settings, hoursBefore);
+  const first: StepState = approvalNotNeeded(settings) ? "skipped" : status === "going" ? "done" : "current";
+  const second: StepState =
+    settings.reveal === "now" ? "skipped" : beat === 3 ? "done" : beat === 2 ? "current" : "todo";
+  const third: StepState = beat === 3 ? "done" : "todo";
+  return [first, second, third];
 }
 
 /** One plain sentence on what Sara and a stranger see right now. */
@@ -151,7 +167,7 @@ export function explain(
 ): string {
   const onTime = settings.reveal === "now" || hoursBefore <= settings.reveal;
   const time = revealTime(settings.reveal);
-  const allViewers = settings.exactAudience === "all" && settings.visibility === "public";
+  const allViewers = approvalNotNeeded(settings);
 
   // "All viewers": approval no longer gates the exact address, only the clock does.
   if (allViewers) {
@@ -170,14 +186,18 @@ export function explain(
     return "You declined Sara. Her phone says she can request again, and shows only the area.";
   }
   if (status === "pending") {
-    return "Sara asked to join. Until you approve her, her phone shows only the area.";
+    return settings.reveal === "now"
+      ? "Sara asked to join. Approve her and her phone shows the exact address right away."
+      : "Sara asked to join. Until you approve her, her phone shows only the area.";
   }
   if (status === "none") {
     return `Sara hasn’t asked to join yet. ${strangerSees}`;
   }
   if (sara.kind === "event" && sara.address === "later") {
-    return `Sara is going. The exact address stays sealed until ${time}, ${revealLabel(settings.reveal)} the start.`;
+    return `Sara is going. The exact address stays hidden until ${time}, ${revealLabel(settings.reveal)} the start.`;
   }
-  const lead = settings.reveal === "now" ? "You share the exact address right away" : `It’s ${time}`;
-  return `${lead}: Sara’s phone shows the exact address. ${strangerSees}`;
+  if (settings.reveal === "now") {
+    return `No wait: Sara sees the exact address as soon as you approve her. ${strangerSees}`;
+  }
+  return `It’s ${time}: Sara’s phone shows the exact address. ${strangerSees}`;
 }
