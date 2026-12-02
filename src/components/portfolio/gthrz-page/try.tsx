@@ -130,7 +130,10 @@ function GuestScreen({ view, settings, today }: { view: GuestView; settings: Dem
       />
       <div className="gzp-screen-body">
         <ul className="gzp-screen-chips" aria-label="Event details">
-          <li>Host: {demoEvent.host}</li>
+          <li>
+            <span className="vb-sr">Host: </span>
+            {demoEvent.host}
+          </li>
           <li>{settings.visibility === "public" ? "Public" : "Private"}</li>
           <li>Approval</li>
           <li>
@@ -196,12 +199,20 @@ export function GthrzTry() {
   const [viewer, setViewer] = useState("sara");
   const [visited, setVisited] = useState({ clock: false, browser: false });
   const phone = useRef<HTMLDivElement>(null);
-  const phoneEq = useRef<HTMLParagraphElement>(null);
-  // Radio changes don't say what caused them, so the settings panel notes a pointer press first.
-  const settingsByPointer = useRef(false);
+  // Phones: while the privacy settings are on screen, a small bar at the bottom repeats the result.
+  const settingsPanel = useRef<HTMLDivElement>(null);
+  const [settingsInView, setSettingsInView] = useState(false);
   // Approve and Decline swap places with Undo, so focus follows to the button that replaced them.
   const requestButtons = useRef(new Map<string, HTMLButtonElement>());
   const [focusNext, setFocusNext] = useState<{ id: string; to: "approve" | "undo"; n: number } | null>(null);
+
+  useEffect(() => {
+    const node = settingsPanel.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setSettingsInView(entry.isIntersecting));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     // preventScroll: on phones the page is scrolling to the guest's phone.
@@ -237,23 +248,9 @@ export function GthrzTry() {
       ? `{ "location_address": "${demoEvent.address}", "location_lat": ${demoEvent.lat}, "location_lng": ${demoEvent.lng} }`
       : "null";
 
-  /** Phones: bring the result back into view (the compact check, or the phone). Scrolling only. */
-  function showResult() {
-    if (!window.matchMedia("(max-width: 699px)").matches) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    requestAnimationFrame(() =>
-      (phoneEq.current ?? phone.current)?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }),
-    );
-  }
-
   function change<K extends keyof DemoSettings>(key: K, value: DemoSettings[K]) {
+    // The page stays still: on phones the bottom result bar shows the answer.
     setSettings((s) => ({ ...s, [key]: value }));
-    // Phones: the settings sit under the guest's phone, so a tap scrolls back up to the result.
-    // Keyboard changes keep the page still so the focused choice stays visible.
-    if (settingsByPointer.current) {
-      settingsByPointer.current = false;
-      showResult();
-    }
   }
 
   const tasks = [
@@ -478,7 +475,7 @@ export function GthrzTry() {
           {/* Phones: the check's answer right above the phone the page scrolls to.
               Visual only; the status line above already announces it. */}
           {view.kind === "event" ? (
-            <p ref={phoneEq} className="gzp-phone-eq" aria-hidden="true" data-ok={view.address === "shown" || undefined}>
+            <p className="gzp-phone-eq" aria-hidden="true" data-ok={view.address === "shown" || undefined}>
               <span>{allowedLabel}</span> + <span>{timeLabel}</span> ={" "}
               <strong>
                 {view.address === "shown" ? <PinIcon /> : <LockIcon />}
@@ -503,16 +500,7 @@ export function GthrzTry() {
 
         </div>
 
-        <div
-          className="gzp-panel gzp-settings"
-          data-ui=""
-          onPointerDown={() => {
-            settingsByPointer.current = true;
-          }}
-          onKeyDown={() => {
-            settingsByPointer.current = false;
-          }}
-        >
+        <div ref={settingsPanel} className="gzp-panel gzp-settings" data-ui="">
           <p className="gzp-panel-head">
             <span>Event privacy</span>
             <span className="gzp-panel-sub">Based on the app&rsquo;s choices</span>
@@ -583,6 +571,27 @@ export function GthrzTry() {
             Start over
           </button>
         </div>
+      </div>
+
+      {/* Phones: the result pinned to the bottom while the settings are on screen.
+          Visual only; the status line already announces each change. */}
+      <div className="gzp-result-bar" aria-hidden="true" data-show={settingsInView || undefined}>
+        {view.kind === "event" ? (
+          <p className="gzp-result-bar-eq" data-ok={view.address === "shown" || undefined}>
+            <span>{allowedLabel}</span> + <span>{timeLabel}</span> ={" "}
+            <strong>
+              {view.address === "shown" ? <PinIcon /> : <LockIcon />}
+              {view.address === "shown" ? "Address shown" : "Address hidden"}
+            </strong>
+          </p>
+        ) : (
+          <p className="gzp-result-bar-eq">
+            <strong>
+              <LockIcon />
+              Event hidden
+            </strong>
+          </p>
+        )}
       </div>
     </section>
   );

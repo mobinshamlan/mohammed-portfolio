@@ -24,8 +24,6 @@ type Suggestion = { value: PlanValue; confidence: Confidence; explanation: strin
 type Decision = "waiting" | "accepted" | "dismissed";
 type Sample = { id: string; label: string; prompt: string; output: Record<FieldKey, Suggestion> };
 
-const PROMPT_LIMIT = 300;
-
 /** The draft form, in the order the app's New Event form shows these fields. */
 const fields: { key: FieldKey; label: string; name: string; wide?: boolean }[] = [
   { key: "title", label: "Title", name: "title" },
@@ -300,10 +298,6 @@ export function GthrzPlanner() {
                 />
                 <span>
                   <span className="gzp-pl-quote">&ldquo;{s.prompt}&rdquo;</span>
-                  <span className="gzp-pl-count">
-                    {s.prompt.length} / {PROMPT_LIMIT}
-                    <span className="vb-sr"> characters</span>
-                  </span>
                 </span>
               </label>
             ))}
@@ -371,8 +365,17 @@ export function GthrzPlanner() {
             Keep what you like
             {generated ? (
               <span className="gzp-pl-tally">
+                {/* Kept shows only in the stacked layout, where the draft card scrolls away. */}
                 <span>
-                  {counts.dismissed} dismissed · {counts.waiting} to decide
+                  <span className="gzp-pl-tally-kept">
+                    Kept {kept.length} / {offered}
+                    <span aria-hidden="true">{" · "}</span>
+                  </span>
+                  <span className="gzp-pl-tally-dismissed">
+                    {counts.dismissed} dismissed
+                    <span aria-hidden="true">{" · "}</span>
+                  </span>
+                  {counts.waiting} to decide
                 </span>
                 {counts.waiting > 0 || canUndoAll ? (
                   <button
