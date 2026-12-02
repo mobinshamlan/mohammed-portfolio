@@ -1,10 +1,7 @@
 import { gthrzShots } from "@/lib/gthrz";
-import { projectById } from "@/lib/projects";
 import { DocumentViewer } from "../document-viewer";
 import { GthrzImg } from "../gthrz-img";
 import { Reveal } from "../reveal";
-
-const project = projectById.gthrz;
 
 const gallery = [
   gthrzShots.welcome,
@@ -55,24 +52,6 @@ export function GthrzEnding() {
             </Reveal>
           ))}
         </div>
-      </section>
-
-      <section className="gzp-section gzp-part" aria-labelledby="part-title">
-        <Reveal className="gzp-part-band">
-          <h2 id="part-title" className="gzp-part-title">
-            Built solo by Mohammed Bin Shamlan · app, privacy rules, AI planner.
-          </h2>
-          <div className="gzp-part-actions">
-            <a href={project.links[0].href} className="gzp-btn" target="_blank" rel="noreferrer">
-              Code on GitHub
-              <span aria-hidden="true">↗</span>
-              <span className="vb-sr"> (opens in a new tab)</span>
-            </a>
-            <a href="#try" className="gzp-btn gzp-btn-quiet">
-              Back to the try-it <span aria-hidden="true">↑</span>
-            </a>
-          </div>
-        </Reveal>
       </section>
     </>
   );

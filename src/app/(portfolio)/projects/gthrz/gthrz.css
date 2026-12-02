@@ -1647,34 +1647,6 @@
   margin-top: clamp(2rem, 4vw, 3rem);
 }
 
-/* My part: a short closing band, not a second summary. */
-.gzp .gzp-part {
-  padding-block: clamp(2.5rem, 5vw, 3.5rem);
-}
-
-.gzp .gzp-part-band {
-  display: grid;
-  gap: 1.25rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  border: 1px solid var(--gzp-line);
-  border-radius: 1.1rem;
-}
-
-.gzp .gzp-part-title {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.gzp .gzp-part-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
 @media (min-width: 900px) {
   .gzp .gzp-gallery {
     grid-template-columns: repeat(6, minmax(0, 1fr));
