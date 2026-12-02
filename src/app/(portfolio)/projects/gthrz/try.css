@@ -11,6 +11,8 @@
 .gzp .gzt {
   --gzt-seal-ms: 520ms;
   --gzt-gap: clamp(2rem, 5vw, 5rem);
+  /* The streets behind the phones run past the edges; clip (not hidden) keeps the pinned card working. */
+  overflow-x: clip;
 }
 
 .gzp .gzt-head {
@@ -97,8 +99,8 @@
 /* The three beats as a row: a numbered ring per beat, filled when done. */
 .gzp .gzt-steps {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.9rem;
+  flex-direction: column;
+  gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -150,6 +152,11 @@
   width: 0.9rem;
   height: 0.9rem;
   stroke-width: 2.4;
+}
+
+.gzp .gzt-step-short,
+.gzp .gzt-bar-sum {
+  display: none;
 }
 
 /* Sara's request, as the app's own row. */
@@ -240,9 +247,31 @@
 /* ---------- The phones ---------- */
 
 .gzp .gzt-phones {
+  position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   gap: 0.75rem;
+}
+
+/* The streets behind the phones: the address is a place on a map. A texture, kept faint. */
+.gzp .gzt-phones::before {
+  content: "";
+  position: absolute;
+  inset: -12% -18%;
+  z-index: -1;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(139 108 240 / 0.14) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgb(139 108 240 / 0.14) 0 1px, transparent 1px 88px),
+    repeating-linear-gradient(90deg, rgb(139 108 240 / 0.22) 0 2px, transparent 2px 256px);
+  transform: rotate(-14deg) scale(1.15);
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, #000 20%, transparent 100%);
+  pointer-events: none;
+}
+
+.gzp .gzt-phones > * {
+  position: relative;
 }
 
 .gzp .gzt-clock {
@@ -418,7 +447,7 @@
 .gzp .gzt-seal-key {
   flex-basis: 100%;
   color: var(--gzp-faint);
-  font-size: 0.8em;
+  font-size: 0.95em;
   font-weight: 400;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -512,9 +541,8 @@
 }
 
 .gzp .gzt-screen-action[data-state="request"] {
-  border-color: transparent;
-  background: var(--gzp-violet-fill);
-  color: #fff;
+  border-color: rgb(139 108 240 / 0.55);
+  color: var(--gzp-violet-ink);
 }
 
 .gzp .gzt-screen-action[data-state="going"] {
@@ -739,35 +767,24 @@
   color: var(--gzp-muted);
 }
 
-.gzp .gzt-reset {
-  justify-self: start;
-  min-height: 2.75rem;
-  margin-top: 0.75rem;
-  padding: 0 1rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--gzp-ink);
-  font: inherit;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
-.gzp .gzt-reset:hover:not(:disabled) {
-  background: rgb(243 238 230 / 0.08);
-}
-
 /* ---------- Layouts ---------- */
 
-/* Desktop: card left, phones right, rules under the card. */
+/* Desktop: card left, phones right, rules under the card. The phones stay
+   put while the rules are open under the card, so each change shows. */
 @media (min-width: 1000px) {
   .gzp .gzt-stage {
     grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     grid-template-areas:
       "host phones"
       "more phones";
     align-items: start;
     column-gap: var(--gzt-gap);
+  }
+
+  .gzp .gzt-phones {
+    position: sticky;
+    top: calc(var(--nav-h) + 1rem);
   }
 
   .gzp .gzt-host {
@@ -814,6 +831,62 @@
   }
 }
 
+/* Wide desktop: one scene in three columns. The rules open in their own
+   column beside the phones, so the whole try-it is in view at once. */
+@media (min-width: 1280px) {
+  .gzp .gzt-stage {
+    grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr) minmax(18rem, 22rem);
+    grid-template-rows: auto;
+    grid-template-areas: "host phones more";
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .gzp .gzt-phones {
+    position: relative;
+    top: auto;
+    justify-self: center;
+  }
+
+  .gzp .gzt-pair {
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+
+  /* The lead reaches Sara's phone across the centred column. */
+  .gzp .gzt-host::after {
+    display: none;
+  }
+
+  /* The rules are already beside the phones. */
+  .gzt[data-rules="open"] .gzt-secondary[data-for="phones"] {
+    display: none;
+  }
+
+  .gzp .gzt-settings-body {
+    padding: 0 1rem 1rem;
+  }
+
+  .gzp .gzt-settings summary {
+    padding: 0.75rem 1rem;
+  }
+
+  .gzp .gzt-choice {
+    padding: 0.65rem 0;
+  }
+
+  .gzp .gzt-choice legend {
+    font-size: 0.875rem;
+  }
+}
+
+/* A mouse needs smaller chips than a thumb; touch keeps 44px. */
+@media (min-width: 1280px) and (pointer: fine) {
+  .gzp .gzt-choice-options span {
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
 /* Narrow screens and tablets: the phones lead, the rules follow, and the
    host's card is pinned to the bottom of the screen while the section is in
    view, so Approve and Sara's phone are on screen together. */
@@ -835,7 +908,8 @@
     box-shadow: 0 -1rem 2.5rem -0.5rem rgb(0 0 0 / 0.55);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    gap: 0.6rem;
+    gap: 0.5rem;
+    padding-top: 0.7rem;
   }
 
   /* The bar stays short: the steps say who's asking; the row is for wide screens. */
@@ -846,7 +920,65 @@
 
   .gzp .gzt-line {
     min-height: 0;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .gzp .gzt-steps {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .gzp .gzt-steps .gzt-step-mark {
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 0.6875rem;
+  }
+
+  .gzp .gzt-step-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .gzp .gzt-step-short {
+    display: inline;
+  }
+
+  .gzp .gzt-bar-sum {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin: 0;
+    color: var(--gzp-faint);
+    font-size: 0.75rem;
+  }
+
+  .gzp .gzt-bar-sum > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .gzp .gzt-bar-sum .gzt-badge {
+    padding: 0.05rem 0.5rem;
+    font-size: 0.6875rem;
+  }
+
+  /* Room under the phones so the pinned card never covers the in-app status row,
+     and a tap lands the whole phone just above it. */
+  .gzp .gzt-pair {
+    padding-bottom: var(--gzt-bar, 11rem);
+  }
+
+  .gzp .gzt-phone {
+    scroll-margin-bottom: calc(var(--gzt-bar, 11rem) + 0.75rem);
+    scroll-margin-top: calc(var(--nav-h) + 0.5rem);
   }
 
   .gzp .gzt-actions .gzp-btn {
@@ -962,17 +1094,6 @@
 
   .gzp .gzt-intro {
     font-size: 0.95rem;
-  }
-
-  .gzp .gzt-steps {
-    gap: 0.25rem 0.6rem;
-    font-size: 0.75rem;
-  }
-
-  .gzp .gzt-steps .gzt-step-mark {
-    width: 1.3rem;
-    height: 1.3rem;
-    font-size: 0.6875rem;
   }
 
   .gzp .gzt-choice-pair {

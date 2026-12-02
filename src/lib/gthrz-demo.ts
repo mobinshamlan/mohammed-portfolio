@@ -149,30 +149,35 @@ export function explain(
   sara: GuestView,
   stranger: GuestView,
 ): string {
-  const when = settings.reveal === "now" ? "" : ` until ${revealTime(settings.reveal)}, ${revealLabel(settings.reveal)} the start`;
-  const strangerSees =
-    stranger.kind === "hidden-event"
-      ? "A stranger can’t even find the event."
-      : stranger.address === "shown"
-        ? "A stranger sees it too: “All viewers” is on."
-        : "A stranger still sees only the area.";
+  const onTime = settings.reveal === "now" || hoursBefore <= settings.reveal;
+  const time = revealTime(settings.reveal);
+  const allViewers = settings.exactAudience === "all" && settings.visibility === "public";
 
+  // "All viewers": approval no longer gates the exact address, only the clock does.
+  if (allViewers) {
+    const saraToo =
+      status === "declined" ? "even Sara, whom you declined" : status === "going" ? "Sara included" : "Sara included, approved or not";
+    if (onTime) {
+      const now = settings.reveal === "now" ? "“All viewers” is on" : `“All viewers” is on and it’s ${time}`;
+      return `${now}: anyone who opens the event sees the exact address, ${saraToo}.`;
+    }
+    return `“All viewers” is on, so anyone who opens the event gets the exact address at ${time}, ${saraToo}.`;
+  }
+
+  const strangerSees =
+    stranger.kind === "hidden-event" ? "A stranger can’t even find the event." : "A stranger still sees only the area.";
   if (status === "declined") {
-    return `You declined Sara. Her phone says she can request again, and shows only the area.`;
+    return "You declined Sara. Her phone says she can request again, and shows only the area.";
   }
   if (status === "pending") {
-    if (sara.kind === "event" && sara.address === "shown") {
-      return `Sara is still waiting, but “All viewers” is on, so anyone sees the exact address now.`;
-    }
-    return `Sara asked to join. Until you approve her, her phone shows only the area.`;
+    return "Sara asked to join. Until you approve her, her phone shows only the area.";
   }
   if (status === "none") {
     return `Sara hasn’t asked to join yet. ${strangerSees}`;
   }
-  // Going.
   if (sara.kind === "event" && sara.address === "later") {
-    return `Sara is going. The exact address stays sealed${when}.`;
+    return `Sara is going. The exact address stays sealed until ${time}, ${revealLabel(settings.reveal)} the start.`;
   }
-  const nowLabel = settings.reveal === "now" ? "You share the exact address right away" : `It’s ${revealTime(settings.reveal)}`;
-  return `${nowLabel}: Sara’s phone shows the exact address. ${strangerSees}`;
+  const lead = settings.reveal === "now" ? "You share the exact address right away" : `It’s ${time}`;
+  return `${lead}: Sara’s phone shows the exact address. ${strangerSees}`;
 }

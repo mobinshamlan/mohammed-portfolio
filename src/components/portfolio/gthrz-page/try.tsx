@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   clockStops,
   defaultSettings,
@@ -20,7 +20,15 @@ import { CheckIcon, ClockIcon, GateMark } from "./icons";
 import { AddressBadge, GuestPhone } from "./try/guest-phone";
 import { TrySettings } from "./try/settings";
 
-const steps = ["Approve Sara", "Let time pass", "The exact address unlocks"];
+/** Each beat, with a shorter label for the pinned bar on phones. */
+const steps = [
+  { text: "Approve Sara", short: "Approve Sara" },
+  { text: "Let time pass", short: "Time passes" },
+  { text: "The exact address unlocks", short: "Unlocks" },
+];
+
+/** Wide enough for the rules to sit open beside the phones. */
+const WIDE = "(min-width: 1280px)";
 
 const statusWords: Record<RsvpStatus, string> = {
   none: "No request",
@@ -40,8 +48,29 @@ export function GthrzTry() {
   const [status, setStatus] = useState<RsvpStatus>("pending");
   const [clock, setClock] = useState(0);
   const [shown, setShown] = useState<"sara" | "stranger">("sara");
+  const [rulesOpen, setRulesOpen] = useState(false);
   const primary = useRef<HTMLButtonElement>(null);
   const settingsPanel = useRef<HTMLDetailsElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+
+  // Wide screens: the rules start open in their own column. Setting `open` fires
+  // the toggle event, which keeps rulesOpen in step.
+  useEffect(() => {
+    if (settingsPanel.current && window.matchMedia(WIDE).matches) settingsPanel.current.open = true;
+  }, []);
+
+  // Narrow screens: the host's card is pinned to the bottom; the phones keep clear of it.
+  useEffect(() => {
+    const node = host.current;
+    const root = section.current;
+    if (!node || !root || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      root.style.setProperty("--gzt-bar", `${Math.round(entry.contentRect.height)}px`);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const stop = clockStops[clock];
   const going = demoEvent.alreadyGoing + (status === "going" ? 1 : 0);
@@ -71,11 +100,11 @@ export function GthrzTry() {
 
   /** Narrow screens: the host's card is pinned at the bottom, so a tap brings Sara's phone above it. */
   function showPhone(byPointer: boolean) {
-    if (!byPointer || !window.matchMedia("(max-width: 999px)").matches) return;
+    if (!byPointer || window.matchMedia(WIDE).matches) return;
     setShown("sara");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() =>
-      document.getElementById("gzt-sara")?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }),
+      document.getElementById("gzt-sara")?.scrollIntoView({ block: "end", behavior: still ? "auto" : "smooth" }),
     );
   }
 
@@ -89,7 +118,7 @@ export function GthrzTry() {
     summary?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
   }
 
-  type Action = "approve" | "decline" | "undo" | "skip" | "reset" | "rules";
+  type Action = "approve" | "decline" | "undo" | "skip" | "reset" | "rules" | "phones";
   const actions: Record<Action, () => void> = {
     approve: () => setStatus("going"),
     decline,
@@ -97,6 +126,7 @@ export function GthrzTry() {
     skip: () => setClock(skipTo),
     reset,
     rules: openSettings,
+    phones: () => showPhone(true),
   };
 
   const primaryAction: { label: string; run: Action } =
@@ -115,10 +145,19 @@ export function GthrzTry() {
         ? { label: "Decline", run: "decline" }
         : beat === 2
           ? { label: "Undo", run: "undo" }
-          : { label: "Change the rules", run: "rules" };
+          : rulesOpen
+            ? { label: "See the phones", run: "phones" }
+            : { label: "Change the rules", run: "rules" };
 
   return (
-    <section id="try" className="gzp-section gzp-try gzt" aria-labelledby="try-title" data-beat={beat}>
+    <section
+      ref={section}
+      id="try"
+      className="gzp-section gzp-try gzt"
+      aria-labelledby="try-title"
+      data-beat={beat}
+      data-rules={rulesOpen ? "open" : undefined}
+    >
       <div className="gzt-head">
         <p className="gzp-kicker">Try it</p>
         <h2 id="try-title" className="gzp-h2">
@@ -131,7 +170,7 @@ export function GthrzTry() {
       </div>
 
       <div className="gzt-stage">
-        <div className="gzt-host" data-ui="">
+        <div ref={host} className="gzt-host" data-ui="">
           <p className="gzt-host-head">
             <GateMark />
             <span>Your side, as host</span>
@@ -139,15 +178,18 @@ export function GthrzTry() {
           </p>
 
           <ol className="gzt-steps" aria-label="The story">
-            {steps.map((text, index) => {
+            {steps.map((step, index) => {
               const n = (index + 1) as 1 | 2 | 3;
               const done = beat > n || (beat === 3 && n === 3);
               return (
-                <li key={text} data-done={done || undefined} aria-current={beat === n && !done ? "step" : undefined}>
+                <li key={step.text} data-done={done || undefined} aria-current={beat === n && !done ? "step" : undefined}>
                   <span className="gzt-step-mark" aria-hidden="true">
                     {done ? <CheckIcon /> : n}
                   </span>
-                  <span>{text}</span>
+                  <span className="gzt-step-text">{step.text}</span>
+                  <span className="gzt-step-short" aria-hidden="true">
+                    {step.short}
+                  </span>
                   {done ? <span className="vb-sr"> (done)</span> : null}
                 </li>
               );
@@ -172,6 +214,17 @@ export function GthrzTry() {
             {line}
           </p>
 
+          {/* Phones: the two screens summed up in the pinned bar, for when they're scrolled away.
+              Visual only; the sentence above says it. */}
+          <p className="gzt-bar-sum" aria-hidden="true">
+            <span>
+              Sara <AddressBadge view={sara} short />
+            </span>
+            <span>
+              Stranger <AddressBadge view={stranger} short />
+            </span>
+          </p>
+
           <div className="gzt-actions">
             <button
               ref={primary}
@@ -187,7 +240,13 @@ export function GthrzTry() {
               {beat === 2 && status !== "declined" ? <span aria-hidden="true">→</span> : null}
             </button>
             {secondaryAction ? (
-              <button type="button" className="gzp-btn gzp-btn-quiet gzt-secondary" disabled={!hydrated} onClick={actions[secondaryAction.run]}>
+              <button
+                type="button"
+                className="gzp-btn gzp-btn-quiet gzt-secondary"
+                data-for={secondaryAction.run}
+                disabled={!hydrated}
+                onClick={actions[secondaryAction.run]}
+              >
                 {secondaryAction.label}
               </button>
             ) : null}
@@ -242,7 +301,7 @@ export function GthrzTry() {
             hydrated={hydrated}
             onSettings={change}
             onClock={setClock}
-            onReset={reset}
+            onToggle={setRulesOpen}
           />
         </div>
       </div>

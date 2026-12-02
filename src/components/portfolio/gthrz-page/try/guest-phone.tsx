@@ -17,13 +17,19 @@ export const addressWords: Record<ReturnType<typeof addressState>, string> = {
   "no-event": "Can’t see the event",
 };
 
-/** The small badge that sums a phone up: pin in amber, or a lock. */
-export function AddressBadge({ view }: { view: GuestView }) {
+const shortWords: Record<ReturnType<typeof addressState>, string> = {
+  shown: "Address shown",
+  hidden: "Address hidden",
+  "no-event": "No event",
+};
+
+/** The small badge that sums a phone up: pin in amber, or a lock. `short` for tight rows. */
+export function AddressBadge({ view, short }: { view: GuestView; short?: boolean }) {
   const state = addressState(view);
   return (
     <span className="gzt-badge" data-state={state}>
       {state === "shown" ? <PinIcon /> : <LockIcon />}
-      {addressWords[state]}
+      {short ? shortWords[state] : addressWords[state]}
     </span>
   );
 }
