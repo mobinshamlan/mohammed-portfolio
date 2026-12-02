@@ -7,7 +7,7 @@ import "./globals.css";
 // the experiment in src/app/experiment/page.tsx, Version A in src/app/version-a/layout.tsx.
 
 const description =
-  "Software engineer in Riyadh building AI products. Six so far: Naqah, Gthrz, Amanah, Kashta, Seet and Tammeni.";
+  "Software engineer in Riyadh building AI products, each with a try-it you can play with in the browser.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/app/share-card.png",
         width: 1200,
         height: 630,
-        alt: "Mohammed Bin Shamlan in his graduation gown, beside his name and six products",
+        alt: "Mohammed Bin Shamlan in his graduation gown, beside his name and products",
       },
     ],
   },

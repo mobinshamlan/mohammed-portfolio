@@ -4,7 +4,7 @@ Software engineer building AI products. This is the source of my portfolio site:
 
 **https://mobinshamlan.github.io/mohammed-portfolio/**
 
-The home page walks through six products I built or helped build — Naqah, Gthrz, Amanah, Kashta, Seet and Tammeni — each with a small try-it you can play with in the browser, then where I come from, my courses and certificates, the tools I use, and how to reach me.
+The home page walks through the products I built or helped build, each with a small try-it you can play with in the browser, then where I come from, my courses and certificates, the tools I use, and how to reach me.
 
 ## Open it as an app
 

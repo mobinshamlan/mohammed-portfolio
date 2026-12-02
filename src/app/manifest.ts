@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Mohammed Bin Shamlan — Portfolio",
     short_name: "Mohammed",
     description:
-      "Six products by Mohammed Bin Shamlan, each with a try-it that runs in the browser.",
+      "Products by Mohammed Bin Shamlan, each with a try-it that runs in the browser.",
     start_url: publicUrl("/"),
     scope: publicUrl("/"),
     display: "standalone",
