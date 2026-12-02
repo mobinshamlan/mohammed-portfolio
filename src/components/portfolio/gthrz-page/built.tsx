@@ -87,11 +87,12 @@ export function GthrzBuilt() {
               {"\n\n"}
               <span className="gzp-code-c">-- Only this function returns it.</span>
               {"\n"}get_event_exact_location(event_id):
-              {"\n"}  host                                  <span className="gzp-code-c">→ always</span>
-              {"\n"}  going guest  <span className="gzp-code-k">AND</span> now() ≥ start − reveal <span className="gzp-code-c">→ address</span>
-              {"\n"}  &quot;All viewers&quot; on a public event
-              {"\n"}               <span className="gzp-code-k">AND</span> now() ≥ start − reveal <span className="gzp-code-c">→ address</span>
-              {"\n"}  everyone else                         <span className="gzp-code-c">→ null</span>
+              {"\n"}  host                                   <span className="gzp-code-c">→ always</span>
+              {"\n"}  going guest <span className="gzp-code-k">AND</span> on_time               <span className="gzp-code-c">→ address</span>
+              {"\n"}  &quot;All viewers&quot; public event <span className="gzp-code-k">AND</span> on_time <span className="gzp-code-c">→ address</span>
+              {"\n"}  everyone else                          <span className="gzp-code-c">→ null</span>
+              {"\n\n"}
+              <span className="gzp-code-c">-- on_time: &quot;Visible now&quot;, or now() ≥ start − reveal hours</span>
             </code>
           </pre>
           <p className="gzp-rule-note">

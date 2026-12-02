@@ -10,10 +10,34 @@ import { MotionRoot } from "@/components/portfolio/reveal";
 import "./gthrz.css";
 import "./planner.css";
 
+const description =
+  "Gthrz, a React Native app for hosting gatherings: guests ask to join, and the host decides who sees the address and when. Try the host's side on sample data.";
+
 export const metadata: Metadata = {
   title: "Gthrz",
-  description:
-    "Gthrz, a React Native app for hosting gatherings: guests ask to join, and the host decides who sees the address and when. Try the host's side on sample data.",
+  description,
+  // Shared links (LinkedIn, messages) show Gthrz, not the portfolio's card.
+  openGraph: {
+    type: "website",
+    siteName: "Gthrz",
+    title: "Gthrz: host a gathering, decide who gets the address",
+    description,
+    url: "/projects/gthrz/",
+    images: [
+      {
+        url: "/images/projects/gthrz/share-card.png",
+        width: 1200,
+        height: 630,
+        alt: "The Gthrz logo and the app's event screen, with guest approval, timed address reveal and AI planner.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gthrz: host a gathering, decide who gets the address",
+    description,
+    images: ["/images/projects/gthrz/share-card.png"],
+  },
 };
 
 export default function GthrzPage() {
