@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Reveal } from "../reveal";
 import { Tag } from "../scenes/amanah-scene";
@@ -35,8 +35,16 @@ export function AmanahProof() {
   const hydrated = useHydrated();
   const [answer, setAnswer] = useState<AnswerId | null>(null);
   const firstAnswer = useRef<HTMLButtonElement>(null);
+  const found = useRef<HTMLDivElement>(null);
   const verdict = answer === null ? "open" : answer === truth ? "match" : "miss";
   const chosen = answers.find((a) => a.id === answer);
+
+  // On phones the tag sits below the claim, so bring the stamp into view once answered.
+  useEffect(() => {
+    if (answer === null || !window.matchMedia("(max-width: 599px)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    found.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "instant" : "smooth" });
+  }, [answer]);
 
   function resetClaim() {
     setAnswer(null);
@@ -47,7 +55,7 @@ export function AmanahProof() {
     <Reveal className="vb-ap">
       <figure className="vb-ap-desk" data-verdict={verdict}>
         {/* The found item, hanging on its tag, and the finder's note pinned under it. */}
-        <div className="vb-ap-found">
+        <div ref={found} className="vb-ap-found">
           <span className="vb-ap-string" aria-hidden="true" />
           <div className="vb-ap-tagart" aria-hidden="true">
             <Tag item="umbrella" label="مظلة زرقاء" code="A-0142" />
