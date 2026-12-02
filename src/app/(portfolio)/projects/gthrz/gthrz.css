@@ -27,6 +27,37 @@
   color: var(--gzp-ink);
 }
 
+/* The shared nav, menu, jump dialog and footer take Gthrz's colours on this
+   page only: the portfolio's tokens are re-pointed for the page's root. The
+   ribbon becomes the host's violet; the footer's knot becomes the address amber. */
+.vb:has(> main.gzp) {
+  --dusk: #1b1820;
+  --dusk-2: #1f1b25;
+  --dusk-3: #2b2634;
+  --nightfall: #141216;
+  --night: #141216;
+  --night-2: #1b1820;
+  --night-3: #221e29;
+  --predawn: #1b1820;
+  --dawn: #1f1b25;
+  --dawn-ink: #f3eee6;
+  --dawn-muted: #b5aeb8;
+  --sand: #f3eee6;
+  --sand-2: #b5aeb8;
+  --ember: #b9a6ff;
+  --ember-ink: #140f26;
+  --ribbon: #8b6cf0;
+  --focus: #b9a6ff;
+}
+
+.vb:has(> main.gzp) .vb-footer-knot::after {
+  background: #f0b45a;
+}
+
+.vb:has(> main.gzp) .vb-footer .vb-footer-knot {
+  background: repeating-linear-gradient(90deg, #8b6cf0 0 7px, transparent 7px 14px);
+}
+
 .gzp :focus-visible {
   outline: 2px solid var(--gzp-violet-ink);
   outline-offset: 3px;
@@ -1003,5 +1034,541 @@
   .gzp *::before,
   .gzp *::after {
     transition-duration: 0.01ms ;
+  }
+}
+
+/* ---------- Shared bits for the later sections ---------- */
+
+.gzp .gzp-h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.gzp .gzp-ext {
+  color: var(--gzp-violet-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.gzp .gzp-ext:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- How it works ---------- */
+
+.gzp .gzp-steps {
+  position: relative;
+  display: grid;
+  gap: 2.5rem 1.5rem;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .gzp .gzp-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .gzp .gzp-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* The gate line: one violet thread through the four steps, at the step numbers. */
+  .gzp .gzp-steps::before {
+    content: "";
+    position: absolute;
+    top: var(--gzp-thread-top, 0);
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gzp-line-2) 8%, var(--gzp-line-2) 92%, transparent);
+  }
+}
+
+.gzp .gzp-step-art {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0.6rem;
+  height: clamp(20rem, 30vw, 27rem);
+  margin: 0 0 1.25rem;
+  padding: 1rem 1rem 0.9rem;
+  border: 1px solid var(--gzp-line);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(18rem 12rem at 50% 30%, rgb(139 108 240 / 0.12), transparent 70%),
+    var(--gzp-ground-2);
+  overflow: hidden;
+}
+
+.gzp .gzp-step[data-actor="guest"] .gzp-step-art {
+  background:
+    radial-gradient(18rem 12rem at 50% 30%, rgb(240 180 90 / 0.08), transparent 70%),
+    var(--gzp-ground-2);
+}
+
+.gzp .gzp-step-art img {
+  width: auto;
+  max-width: 100%;
+  height: calc(100% - 2.2rem);
+  object-fit: contain;
+  min-height: 0;
+}
+
+.gzp .gzp-step-art figcaption {
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.gzp .gzp-step-actor {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--gzp-muted);
+  font-size: var(--step-small);
+}
+
+.gzp .gzp-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--gzp-raised-2);
+  color: var(--gzp-ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.gzp .gzp-step[data-actor="host"] .gzp-step-num {
+  background: var(--gzp-violet);
+  color: #fff;
+}
+
+.gzp .gzp-step[data-actor="host"] .gzp-step-actor {
+  color: var(--gzp-violet-ink);
+}
+
+.gzp .gzp-step-title {
+  margin: 0.6rem 0 0;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gzp .gzp-step-text {
+  max-width: 36ch;
+  margin: 0.45rem 0 0;
+  color: var(--gzp-muted);
+  font-size: var(--step-small);
+  text-wrap: pretty;
+}
+
+/* The request card drawn for step 3. */
+.gzp .gzp-how-card {
+  display: grid;
+  gap: 0.5rem;
+  align-self: center;
+  width: min(100%, 16rem);
+  margin-block: auto;
+  padding: 0.85rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 1rem;
+  background: var(--gzp-raised);
+  font-size: 0.85rem;
+}
+
+.gzp .gzp-how-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.2rem;
+  color: var(--gzp-muted);
+  font-size: 0.8rem;
+}
+
+.gzp .gzp-how-card-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.6rem;
+  align-items: center;
+  padding: 0.55rem;
+  border-radius: 0.7rem;
+  background: var(--gzp-raised-2);
+}
+
+.gzp .gzp-how-card-row .gzp-avatar {
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 0.8rem;
+}
+
+.gzp .gzp-how-card-name {
+  display: grid;
+  line-height: 1.25;
+}
+
+.gzp .gzp-how-card-name small {
+  color: var(--gzp-amber);
+  font-size: 0.75rem;
+}
+
+.gzp .gzp-how-card-name small[data-state="going"] {
+  color: var(--gzp-ok);
+}
+
+.gzp .gzp-how-card-actions {
+  grid-column: 2;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.gzp .gzp-how-card-actions .gzp-pill {
+  min-height: 1.6rem;
+  padding: 0 0.6rem;
+  font-size: 0.75rem;
+}
+
+/* Who can read the address: a table drawn as lanes over time. */
+.gzp .gzp-lanes-wrap {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.gzp .gzp-lanes {
+  margin: 0;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--gzp-line);
+  border-radius: 1.25rem;
+  background: var(--gzp-ground-2);
+}
+
+.gzp .gzp-lanes-title {
+  margin-bottom: 1.1rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gzp .gzp-lanes table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0.35rem 0.45rem;
+  margin: 0 -0.35rem;
+  font-size: var(--step-small);
+  table-layout: fixed;
+}
+
+.gzp .gzp-lanes thead th {
+  padding: 0 0.2rem 0.3rem;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-align: left;
+}
+
+.gzp .gzp-lanes thead th:first-child {
+  width: 30%;
+}
+
+.gzp .gzp-lanes tbody th {
+  padding-right: 0.5rem;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.gzp .gzp-lanes td {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.6rem;
+  background: rgb(243 238 230 / 0.05);
+  color: var(--gzp-faint);
+  line-height: 1.3;
+}
+
+.gzp .gzp-lanes td[data-on] {
+  background: var(--gzp-amber-deep);
+  box-shadow: inset 3px 0 0 var(--gzp-amber);
+  color: #ffd9a0;
+  font-weight: 500;
+}
+
+.gzp .gzp-lanes-note {
+  max-width: 70ch;
+  margin: 0.9rem 0 0;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 599px) {
+  .gzp .gzp-lanes table,
+  .gzp .gzp-lanes tbody,
+  .gzp .gzp-lanes tr {
+    display: block;
+    margin: 0;
+  }
+
+  .gzp .gzp-lanes thead {
+    display: none;
+  }
+
+  .gzp .gzp-lanes tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--gzp-line);
+  }
+
+  .gzp .gzp-lanes tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .gzp .gzp-lanes td {
+    display: block;
+  }
+
+  .gzp .gzp-lanes td::before {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--gzp-faint);
+    font-size: 0.7rem;
+    font-weight: 400;
+  }
+
+  .gzp .gzp-lanes td:nth-of-type(1)::before { content: "Until 2h before"; }
+  .gzp .gzp-lanes td:nth-of-type(2)::before { content: "Last 2 hours"; }
+}
+
+/* ---------- How it's built ---------- */
+
+.gzp .gzp-built {
+  background: var(--gzp-ground-2);
+}
+
+.gzp .gzp-built-grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 1000px) {
+  .gzp .gzp-built-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+.gzp .gzp-arch {
+  display: grid;
+  justify-items: stretch;
+  margin: 0;
+}
+
+.gzp .gzp-arch-app,
+.gzp .gzp-arch-backend {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 1.1rem;
+  background: var(--gzp-raised);
+}
+
+.gzp .gzp-arch-app {
+  display: grid;
+  gap: 0.15rem;
+  justify-self: center;
+  width: min(100%, 20rem);
+  text-align: center;
+}
+
+.gzp .gzp-arch strong {
+  font-family: var(--display);
+  font-size: 1.1rem;
+}
+
+.gzp .gzp-arch-app span {
+  color: var(--gzp-muted);
+  font-size: 0.875rem;
+}
+
+.gzp .gzp-arch-link {
+  justify-self: center;
+  width: 2px;
+  height: 2.25rem;
+  background: linear-gradient(var(--gzp-violet), var(--gzp-line-2));
+}
+
+.gzp .gzp-arch-backend ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gzp .gzp-arch-backend li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--gzp-raised-2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.gzp .gzp-arch-backend li:nth-child(2) {
+  box-shadow: inset 3px 0 0 var(--gzp-violet);
+}
+
+.gzp .gzp-arch-backend b {
+  font-weight: 500;
+}
+
+.gzp .gzp-arch-backend li span {
+  color: var(--gzp-muted);
+}
+
+.gzp .gzp-rule {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.gzp .gzp-code {
+  margin: 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--gzp-line);
+  border-radius: 1rem;
+  background: #0d0c10;
+  color: var(--gzp-ink);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.gzp .gzp-code-c {
+  color: var(--gzp-faint);
+}
+
+.gzp .gzp-code-k {
+  color: var(--gzp-violet-ink);
+}
+
+.gzp .gzp-rule-note {
+  margin: 0 0 0.75rem;
+  color: var(--gzp-muted);
+  font-size: var(--step-small);
+}
+
+.gzp .gzp-checks,
+.gzp .gzp-gaps ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-small);
+}
+
+.gzp .gzp-checks li,
+.gzp .gzp-gaps li {
+  position: relative;
+  padding-left: 1.6rem;
+  line-height: 1.45;
+}
+
+.gzp .gzp-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.3em;
+  width: 0.55rem;
+  height: 0.9rem;
+  border: solid var(--gzp-ok);
+  border-width: 0 2px 2px 0;
+  rotate: 40deg;
+}
+
+.gzp .gzp-gaps {
+  max-width: 52rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: 1.2rem 1.3rem;
+  border: 1px dashed var(--gzp-line-2);
+  border-radius: 1.1rem;
+}
+
+.gzp .gzp-gaps ul {
+  margin-top: 0.75rem;
+  color: var(--gzp-muted);
+}
+
+.gzp .gzp-gaps li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.65em;
+  width: 0.7rem;
+  height: 2px;
+  background: var(--gzp-amber);
+}
+
+/* ---------- Screens and my part ---------- */
+
+.gzp .gzp-gallery {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.gzp .gzp-part-list {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .gzp .gzp-part-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gzp .gzp-part-list li {
+  padding-top: 1rem;
+  border-top: 2px solid var(--gzp-violet);
+}
+
+.gzp .gzp-part-list p {
+  max-width: 48ch;
+  margin: 0.4rem 0 0;
+  color: var(--gzp-muted);
+}
+
+.gzp .gzp-part-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (min-width: 900px) {
+  .gzp .gzp-gallery {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .gzp .gzp-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
   }
 }

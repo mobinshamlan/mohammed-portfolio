@@ -1,0 +1,349 @@
+/* Smart Planner: one sentence in, a suggestion under each field, the host decides. */
+
+.gzp .gzp-planner {
+  background:
+    radial-gradient(44rem 28rem at 20% 40%, rgb(139 108 240 / 0.09), transparent 65%),
+    var(--gzp-ground);
+}
+
+.gzp .gzp-planner-head {
+  max-width: 64rem;
+}
+
+.gzp .gzp-planner-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (min-width: 960px) {
+  .gzp .gzp-planner-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  .gzp .gzp-planner-ask {
+    position: sticky;
+    top: calc(var(--nav-h, 4rem) + 1rem);
+  }
+}
+
+.gzp .gzp-planner-ask .gzp-icon,
+.gzp .gzp-planner-suggest-line .gzp-icon {
+  color: var(--gzp-violet-ink);
+}
+
+/* Sample sentences */
+.gzp .gzp-planner-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gzp .gzp-planner-prompt-btn {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gzp-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease;
+}
+
+.gzp .gzp-planner-prompt-btn:hover:not(:disabled) {
+  background: rgb(243 238 230 / 0.06);
+}
+
+.gzp .gzp-planner-prompt-btn[aria-pressed="true"] {
+  border-color: var(--gzp-violet);
+  background: var(--gzp-violet-deep);
+}
+
+/* The text box, shown read-only */
+.gzp .gzp-planner-box {
+  margin-top: 0.9rem;
+  padding: 0.9rem 1rem 0.6rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 0.9rem;
+  background: var(--gzp-raised-2);
+}
+
+.gzp .gzp-planner-box-text {
+  margin: 0;
+  min-height: 3.2em;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gzp .gzp-planner-box-count {
+  margin: 0.4rem 0 0;
+  color: var(--gzp-faint);
+  font-size: 0.75rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gzp .gzp-planner-go {
+  width: 100%;
+  margin-top: 0.9rem;
+}
+
+.gzp .gzp-planner-go:disabled {
+  opacity: 0.6;
+}
+
+.gzp .gzp-planner-note {
+  margin: 0.7rem 0 0;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* What it never touches */
+.gzp .gzp-planner-never {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--gzp-line);
+}
+
+.gzp .gzp-planner-never-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.gzp .gzp-planner-never-title .gzp-icon {
+  color: var(--gzp-amber);
+}
+
+.gzp .gzp-planner-never ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gzp .gzp-planner-never li {
+  padding: 0.25rem 0.7rem;
+  border: 1px dashed var(--gzp-line-2);
+  border-radius: 999px;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+}
+
+.gzp .gzp-planner-never-hint {
+  margin: 0.55rem 0 0;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
+/* The draft form */
+.gzp .gzp-planner-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gzp .gzp-planner-field {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  background: var(--gzp-raised-2);
+  transition: border-color var(--t-ui, 200ms) ease;
+}
+
+.gzp .gzp-planner-field[data-wide] {
+  grid-column: 1 / -1;
+}
+
+.gzp .gzp-planner-field[data-state="waiting"] {
+  border-color: rgb(139 108 240 / 0.45);
+}
+
+.gzp .gzp-planner-label {
+  margin: 0;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.gzp .gzp-planner-value {
+  margin: 0;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--gzp-line);
+  border-radius: 0.6rem;
+  background: var(--gzp-ground-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.gzp .gzp-planner-value[data-empty] {
+  color: var(--gzp-faint);
+}
+
+.gzp .gzp-planner-field[data-state="accepted"] .gzp-planner-value {
+  border-color: rgb(143 211 165 / 0.4);
+}
+
+.gzp .gzp-planner-suggest {
+  display: grid;
+  gap: 0.3rem;
+  animation: gzp-planner-in 260ms var(--ease-out, ease-out) both;
+}
+
+@keyframes gzp-planner-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.gzp .gzp-planner-suggest-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.gzp .gzp-planner-suggest-line .gzp-icon {
+  margin-top: 0.15em;
+}
+
+.gzp .gzp-planner-suggest-line strong {
+  font-weight: 500;
+  color: var(--gzp-violet-ink);
+}
+
+.gzp .gzp-planner-why {
+  margin: 0;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.gzp .gzp-planner-conf {
+  font-weight: 500;
+}
+
+.gzp .gzp-planner-conf[data-conf="high"] { color: var(--gzp-ok); }
+.gzp .gzp-planner-conf[data-conf="medium"] { color: var(--gzp-amber); }
+.gzp .gzp-planner-conf[data-conf="low"] { color: var(--gzp-muted); }
+
+.gzp .gzp-planner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.gzp .gzp-planner-act {
+  min-height: 2.75rem;
+}
+
+.gzp .gzp-planner-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin: 0;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+}
+
+.gzp .gzp-planner-field[data-state="accepted"] .gzp-planner-done {
+  color: var(--gzp-ok);
+}
+
+.gzp .gzp-planner-undo {
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--gzp-muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.gzp .gzp-planner-undo:hover:not(:disabled) {
+  color: var(--gzp-ink);
+}
+
+/* In the app: the three real screens */
+.gzp .gzp-planner-app {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.gzp .gzp-planner-app-title {
+  margin: 0 0 1rem;
+  color: var(--gzp-muted);
+  font-size: var(--step-small);
+  font-weight: 500;
+}
+
+.gzp .gzp-planner-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gzp .gzp-planner-shots figure {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.gzp .gzp-planner-shots img {
+  display: block;
+  width: 100%;
+  max-width: 446px;
+  height: auto;
+  border: 1px solid var(--gzp-line);
+  border-radius: 1rem;
+}
+
+.gzp .gzp-planner-shots figcaption {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.875rem;
+}
+
+.gzp .gzp-planner-shots figcaption strong {
+  font-weight: 500;
+}
+
+.gzp .gzp-planner-shots figcaption span {
+  color: var(--gzp-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gzp .gzp-planner-suggest {
+    animation: none;
+  }
+}
