@@ -185,8 +185,7 @@ export function explain(
 
   // "All viewers": approval no longer gates the exact address, only the clock does.
   if (allViewers) {
-    const saraToo =
-      status === "declined" ? "even Sara, whom you declined" : status === "going" ? "Sara included" : "Sara included, approved or not";
+    const saraToo = status === "declined" ? "even Sara, whom you declined" : status === "going" ? "Sara included" : "approved or not";
     if (onTime) {
       const since = settings.reveal === "now" ? "“All viewers” is on, so" : `It’s past ${time} and “All viewers” is on, so`;
       return `${since} anyone who opens the event sees the exact address, ${saraToo}.`;

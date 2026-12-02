@@ -1402,7 +1402,7 @@ export function GthrzPlanner() {
             <div>
               <dt>Never</dt>
               <dd>
-                Dates, times, locations, privacy settings, invite codes or cover
+                Dates, times, locations, the address reveal, guest names and photos, invite codes or cover
                 photos. When it isn&rsquo;t sure, it leaves the field alone.
               </dd>
             </div>

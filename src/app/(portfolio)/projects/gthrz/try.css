@@ -250,6 +250,17 @@
   opacity: 0.75;
 }
 
+.gzp .gzt-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  margin-top: -0.35rem;
+}
+
+.gzp .gzt-brief {
+  display: none;
+}
+
 .gzp .gzt-tertiary,
 .gzp .gzt-reset {
   min-height: 2.75rem;
@@ -794,10 +805,11 @@
   gap: 0.25rem;
 }
 
-.gzp .gzt-choice[data-tone="amber"] .gzt-choice-options span {
+.gzp .gzt-choice[data-tone="amber"] .gzt-choice-options label > span {
   width: 100%;
-  padding: 0 0.2rem;
+  padding: 0 0.3rem;
   font-size: 0.8125rem;
+  letter-spacing: -0.01em;
 }
 
 /* The clock's chosen stop reads in the address's amber: it's the address's moment. */
@@ -917,7 +929,11 @@
     position: absolute;
     border: 0 dotted rgb(139 108 240 / 0.6);
     pointer-events: none;
-    transition: border-color var(--t-ui) ease;
+    transition: border-color var(--t-ui) ease, opacity var(--t-ui) ease;
+  }
+
+  .gzt[data-lead="off"] :is(.gzt-actions, .gzt-phone[data-who="sara"])::after {
+    opacity: 0;
   }
 
   .gzp .gzt-actions::after {
@@ -1009,56 +1025,6 @@
 
   .gzp .gzt-phones {
     justify-self: start;
-  }
-}
-
-/* Wide desktop: one scene in three columns. The rules open in their own
-   column beside the phones, so the whole try-it is in view at once. */
-@media (min-width: 1600px) {
-  .gzp .gzt-stage {
-    grid-template-columns: minmax(19rem, 24rem) minmax(0, 1fr) minmax(18rem, 22rem);
-    grid-template-rows: auto;
-    grid-template-areas: "host phones more";
-    column-gap: clamp(1.5rem, 3vw, 3rem);
-  }
-
-  .gzp .gzt-phones {
-    position: relative;
-    top: auto;
-    justify-self: center;
-  }
-
-  .gzp .gzt-pair {
-    gap: clamp(1.25rem, 2.5vw, 2.25rem);
-  }
-
-  .gzp .gzt-phone[data-who="sara"] {
-    --gzt-ip: 16rem;
-  }
-
-  .gzp .gzt-settings-body {
-    padding: 0 1rem 1rem;
-  }
-
-  .gzp .gzt-settings summary {
-    padding: 0.75rem 1rem;
-  }
-
-  .gzp .gzt-choice {
-    padding: 0.65rem 0;
-  }
-
-  .gzp .gzt-choice legend {
-    font-size: 0.875rem;
-  }
-}
-
-/* A mouse needs smaller chips than a thumb; touch keeps 44px. */
-@media (min-width: 1600px) and (pointer: fine) {
-  .gzp .gzt-choice-options span {
-    min-height: 2.25rem;
-    padding: 0 0.75rem;
-    font-size: 0.8125rem;
   }
 }
 
@@ -1171,10 +1137,55 @@
     min-width: 0;
   }
 
+  .gzp .gzt-host {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .gzp .gzt-steps,
+  .gzp .gzt-bar-sum {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .gzp .gzt-quiet {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0;
+  }
+
+  .gzp .gzt-line {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .gzp .gzt-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .gzp .gzt-quiet {
+    gap: 0 0.4rem;
+  }
+
   .gzp .gzt-tertiary {
-    flex: 0 1 auto;
-    min-height: 2.25rem;
-    font-size: 0.8125rem;
+    min-height: 1.5rem;
+    padding: 0 0.2rem;
+    font-size: 0.75rem;
+  }
+
+  .gzp .gzt-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .gzp .gzt-brief {
+    display: inline;
   }
 
   .gzp .gzt-phones {
@@ -1282,6 +1293,10 @@
     display: flex;
   }
 
+  .gzt[data-rules="open"] .gzt-steps {
+    display: none;
+  }
+
   .gzp .gzt-phone {
     --gzt-ip: 13.5rem;
   }
@@ -1292,7 +1307,8 @@
   }
 
   .gzp .gzt-screen-cover {
-    aspect-ratio: 16 / 6;
+    aspect-ratio: 16 / 7;
+    object-position: 50% 88%;
   }
 
   .gzp .gzt-head .gzp-h2 {
@@ -1370,7 +1386,7 @@
   }
 
   .gzp .gzt-tabs label[data-cue] input:not(:checked) + span {
-    animation: gzt-ring 2.2s ease-in-out infinite;
+    animation: gzt-ring 2.2s ease-in-out 3;
   }
 
   @keyframes gzt-pop {

@@ -22,15 +22,20 @@ import { CheckIcon, ClockIcon, GateMark } from "./icons";
 import { AddressBadge, GuestPhone } from "./try/guest-phone";
 import { TrySettings } from "./try/settings";
 
+/** The quiet links' short labels for the pinned bar on phones. */
+const briefLabels: Record<string, string> = {
+  rules: "Rules ↓",
+  phones: "Phones ↑",
+  decline: "Decline",
+  reset: "Replay",
+};
+
 /** Each beat, with a shorter label for the pinned bar on phones. */
 const steps = [
-  { text: "Approve Sara", short: "Approve Sara", skipped: "Not needed: anyone can open it" },
+  { text: "Approve Sara", short: "Approve", skipped: "Not needed: all viewers get the address" },
   { text: "Let time pass", short: "Time passes", skipped: "Not needed: no wait" },
   { text: "The exact address unlocks", short: "Unlocks", skipped: "" },
 ];
-
-/** From here the rules sit open in the host's column (beside the phones from 1600px). */
-const WIDE = "(min-width: 1000px)";
 
 const statusWords: Record<RsvpStatus, string> = {
   none: "No request",
@@ -56,10 +61,22 @@ export function GthrzTry() {
   const section = useRef<HTMLElement>(null);
   const host = useRef<HTMLDivElement>(null);
 
-  // Wide screens: the rules start open in their own column. Setting `open` fires
-  // the toggle event, which keeps rulesOpen in step.
+  // Whether Sara's phone and the Approve row are on screen: the "See the phones"
+  // link and the lead line only make sense while they aren't / are.
+  const [saraInView, setSaraInView] = useState(true);
+  const [leadOn, setLeadOn] = useState(true);
   useEffect(() => {
-    if (settingsPanel.current && window.matchMedia(WIDE).matches) settingsPanel.current.open = true;
+    const phone = document.getElementById("gzt-sara");
+    const actions = host.current?.querySelector(".gzt-actions");
+    if (!phone || !actions || typeof IntersectionObserver === "undefined") return;
+    const phoneWatch = new IntersectionObserver(([entry]) => setSaraInView(entry.isIntersecting), { threshold: 0.45 });
+    const leadWatch = new IntersectionObserver(([entry]) => setLeadOn(entry.isIntersecting), { rootMargin: "-72px 0px 0px 0px" });
+    phoneWatch.observe(phone);
+    leadWatch.observe(actions);
+    return () => {
+      phoneWatch.disconnect();
+      leadWatch.disconnect();
+    };
   }, []);
 
   // Narrow screens: the host's card is pinned to the bottom; the phones keep clear of it.
@@ -182,7 +199,11 @@ export function GthrzTry() {
 
   type Act = { label: string; run: Action };
   const open = approvalNotNeeded(settings);
-  const rulesToggle: Act = rulesOpen ? { label: "See the phones", run: "phones" } : { label: "Change the rules", run: "rules" };
+  const rulesToggle: Act | null = rulesOpen
+    ? saraInView
+      ? null
+      : { label: "See the phones", run: "phones" }
+    : { label: "Change the rules", run: "rules" };
   const skip: Act = { label: `Skip to ${revealSkip(settings.reveal)}`, run: "skip" };
 
   // One primary, at most one secondary, and small quiet links for the rest.
@@ -190,7 +211,7 @@ export function GthrzTry() {
   let secondaryAction: Act | null = null;
   let quiet: Act[] = [];
   if (status === "declined") {
-    primaryAction = { label: "Undo", run: "undo" };
+    primaryAction = { label: "Undo decline", run: "undo" };
     if (open && beat === 2) secondaryAction = skip;
     if (open && beat === 3) quiet = [{ label: "Replay the story", run: "reset" }];
   } else if (open && status === "pending") {
@@ -207,7 +228,7 @@ export function GthrzTry() {
   } else {
     primaryAction = { label: "Replay the story", run: "reset" };
     secondaryAction = { label: "Undo approval", run: "undo" };
-    quiet = [rulesToggle];
+    quiet = rulesToggle ? [rulesToggle] : [];
   }
 
   return (
@@ -218,6 +239,7 @@ export function GthrzTry() {
       aria-labelledby="try-title"
       data-beat={beat}
       data-rules={rulesOpen ? "open" : undefined}
+      data-lead={leadOn ? undefined : "off"}
     >
       <div className="gzt-head">
         <p className="gzp-kicker">Try it</p>
@@ -313,19 +335,28 @@ export function GthrzTry() {
                 {secondaryAction.label}
               </button>
             ) : null}
-            {quiet.map((act) => (
-              <button
-                key={act.run}
-                type="button"
-                className="gzt-tertiary"
-                data-for={act.run}
-                disabled={!hydrated}
-                onClick={actions[act.run]}
-              >
-                {act.label}
-              </button>
-            ))}
           </div>
+
+          {/* Quiet links: a row of their own under the buttons; on phones, a short label beside the steps. */}
+          {quiet.length ? (
+            <div className="gzt-quiet">
+              {quiet.map((act) => (
+                <button
+                  key={act.run}
+                  type="button"
+                  className="gzt-tertiary"
+                  data-for={act.run}
+                  disabled={!hydrated}
+                  onClick={actions[act.run]}
+                >
+                  <span className="gzt-full">{act.label}</span>
+                  <span className="gzt-brief" aria-hidden="true">
+                    {briefLabels[act.run]}
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         <div className="gzt-phones">

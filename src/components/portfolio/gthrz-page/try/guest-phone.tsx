@@ -38,7 +38,19 @@ export function AddressBadge({ view, short }: { view: GuestView; short?: boolean
  * The app's event screen as a guest sees it. The address row is a card that
  * stays sealed (grey, lock or clock) and flips open in amber when the rules allow.
  */
-function Screen({ view, settings, status, who }: { view: GuestView; settings: DemoSettings; status: RsvpStatus; who: string }) {
+function Screen({
+  view,
+  settings,
+  status,
+  stop,
+  who,
+}: {
+  view: GuestView;
+  settings: DemoSettings;
+  status: RsvpStatus;
+  stop: ClockStop;
+  who: string;
+}) {
   if (view.kind === "hidden-event") {
     return (
       <div className="gzt-screen-empty">
@@ -51,7 +63,9 @@ function Screen({ view, settings, status, who }: { view: GuestView; settings: De
   }
 
   // Why it's hidden, in this viewer's terms: the app's rule, read for them.
-  const at = settings.reveal === "now" ? "" : ` ${revealAt(settings.reveal)}`;
+  // Once the reveal time has passed, only approval is missing.
+  const timePassed = settings.reveal === "now" || stop.hours <= settings.reveal;
+  const at = timePassed ? "" : ` ${revealAt(settings.reveal)}`;
   const sealed: Record<"going-only" | "later", ReactNode> = {
     "going-only": (
       <>
@@ -185,7 +199,7 @@ export function GuestPhone({
           "aria-label": `What ${name.toLowerCase() === "sara" ? name : name.toLowerCase()} sees`,
         }}
       >
-        <Screen view={view} settings={settings} status={status} who={name === "Sara" ? "she" : "they"} />
+        <Screen view={view} settings={settings} status={status} stop={stop} who={name === "Sara" ? "she" : "they"} />
       </IPhone>
       <p className="gzt-phone-sum">
         <AddressBadge view={view} />

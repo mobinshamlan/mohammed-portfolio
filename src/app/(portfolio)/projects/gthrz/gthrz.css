@@ -1810,3 +1810,13 @@
     flex-basis: 100%;
   }
 }
+
+/* Marks the drawn host card as a sample, not an app capture. */
+.gzp .gzp-hero-request-tag {
+  margin-left: auto;
+  padding: 0.05rem 0.45rem;
+  border: 1px dashed var(--gzp-line-2);
+  border-radius: 999px;
+  color: var(--gzp-muted);
+  font-size: 0.6875rem;
+}

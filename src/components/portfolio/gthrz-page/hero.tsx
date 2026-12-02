@@ -50,6 +50,7 @@ export function GthrzHero() {
             <p className="gzp-hero-request-head">
               <GateMark />
               Host · Pizza Night
+              <span className="gzp-hero-request-tag">Sample</span>
             </p>
             <p className="gzp-hero-request-who">
               <span className="gzp-avatar" data-tone="2">S</span>
@@ -65,7 +66,7 @@ export function GthrzHero() {
           </div>
         </div>
         <figcaption>
-          The guest sees &ldquo;Location revealed 2h before&rdquo;. The host sees the request.
+          The app&rsquo;s guest view: &ldquo;Location revealed 2h before&rdquo;. The card beside it is a drawn sample of the host&rsquo;s request.
         </figcaption>
       </figure>
 
