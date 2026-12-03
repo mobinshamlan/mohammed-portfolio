@@ -141,7 +141,7 @@ export function GthrzHow() {
                 ...gthrzShots.details,
                 alt: "A guest’s view of the event: Location revealed 2h before, with guest approval on.",
               }}
-              sizes="(min-width: 900px) 260px, 8rem"
+              sizes="(min-width: 900px) 260px, 13rem"
             />
             <figcaption>
               <span className="gzh-dot" aria-hidden="true" />

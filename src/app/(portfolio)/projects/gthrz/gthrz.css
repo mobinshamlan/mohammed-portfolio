@@ -404,6 +404,14 @@
   }
 }
 
+/* Tablets: the buttons keep their own width instead of stretching. */
+@media (min-width: 560px) and (max-width: 899px) {
+  .gzp-root .gzp-hero-actions .gzp-btn {
+    flex: 0 0 auto;
+    padding-inline: 1.5rem;
+  }
+}
+
 /* Wide screens: copy and facts on the start side, the app right beside them,
    sized to the screen's height so the first screen holds all of it. The
    request card overlaps the phone's start edge over the cover photo, so the

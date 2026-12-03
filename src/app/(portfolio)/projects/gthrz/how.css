@@ -196,8 +196,8 @@
 }
 
 /* Phones: a close crop of the host's Privacy card at full width, so its
-   text reads at the app's own size; the guest's whole screen sits small
-   beside its caption underneath. The crop box matches the card's place in
+   text reads at the app's own size; the guest's whole screen sits under it,
+   smaller, with its caption below. The crop box matches the card's place in
    the 455 x 952 capture (x 30-428, y 356-838). */
 @media (max-width: 899px) {
   .gzp .gzh-stage {
@@ -225,15 +225,15 @@
 
   .gzp .gzh-phone-guest {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
+    gap: 0.75rem;
     padding-block-start: 1.25rem;
     border-block-start: 1px solid var(--color-border);
   }
 
   .gzp .gzh-phone-guest img {
-    width: 7.5rem;
+    width: min(13rem, 62vw);
     filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.45));
   }
 

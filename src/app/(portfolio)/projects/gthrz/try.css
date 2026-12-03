@@ -1573,7 +1573,10 @@
     display: flex;
   }
 
-  .gzt[data-rules="open"] .gzt-steps {
+  /* With the rules open, the panel itself says the rule, so the pinned bar
+     drops to the guests' status and the actions. */
+  .gzt[data-rules="open"] .gzt-steps,
+  .gzt[data-rules="open"] .gzt-rule {
     display: none;
   }
 
