@@ -8,7 +8,6 @@ import { GthrzPlanner } from "@/components/portfolio/gthrz-page/planner";
 import { GthrzTry } from "@/components/portfolio/gthrz-page/try";
 import { GthrzFooter, GthrzNav } from "@/components/portfolio/gthrz-page/nav";
 import { MotionRoot } from "@/components/portfolio/reveal";
-import { themeScript } from "@/components/portfolio/gthrz-page/theme-script";
 import "./tokens.css";
 import "./gthrz.css";
 import "./how.css";
@@ -64,10 +63,7 @@ export const viewport: Viewport = {
 
 export default function GthrzPage() {
   return (
-    // The saved theme lands on this element before React hydrates it.
-    <div className={`gzp-root ${display.variable} ${text.variable}`} suppressHydrationWarning>
-      {/* Sets the saved theme before the page paints, so it never flashes. */}
-      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+    <div className={`gzp-root ${display.variable} ${text.variable}`}>
       <a href="#case" className="vb-skip">
         Skip to content
       </a>
