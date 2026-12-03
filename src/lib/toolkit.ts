@@ -46,8 +46,11 @@ function stackTool<Mark extends string>(name: string, mark: Mark) {
   return tool(name, mark, toolkitProjects.filter((id) => projectById[id].stack.includes(name)));
 }
 
-const vercelProjects = toolkitProjects.filter((id) =>
-  projectById[id].links.some(({ href }) => /^https:\/\/[^/]+\.vercel\.app(?:\/|$)/.test(href)),
+// Deployed on Vercel: a *.vercel.app link, or Vercel in the stack for a site on its own domain.
+const vercelProjects = toolkitProjects.filter(
+  (id) =>
+    projectById[id].links.some(({ href }) => /^https:\/\/[^/]+\.vercel\.app(?:\/|$)/.test(href)) ||
+    projectById[id].stack.some((item) => item.startsWith("Vercel")),
 );
 
 export const toolkitGroups = [

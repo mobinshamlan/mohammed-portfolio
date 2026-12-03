@@ -1,4 +1,4 @@
-import { Alexandria, Readex_Pro } from "next/font/google";
+import { Alexandria, Readex_Pro, Vazirmatn } from "next/font/google";
 import "./styles/base.css";
 import "./styles/home.css";
 import "./styles/case.css";
@@ -38,6 +38,15 @@ const text = Readex_Pro({
   display: "swap",
 });
 
+// Nasser's chapter is set in his own site's face, light and thin. Loaded only when the chapter needs it.
+const nasser = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  weight: ["200", "300", "400"],
+  variable: "--font-ns",
+  display: "swap",
+  preload: false,
+});
+
 export default function PortfolioLayout({ children }: LayoutProps<"/">) {
-  return <div className={`vb ${display.variable} ${text.variable}`}>{children}</div>;
+  return <div className={`vb ${display.variable} ${text.variable} ${nasser.variable}`}>{children}</div>;
 }

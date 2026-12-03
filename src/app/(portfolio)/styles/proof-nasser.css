@@ -8,14 +8,14 @@
   --np-grey: #8c8a85;
   --np-line: #2a2a2a;
   width: 100%;
-  max-width: 40rem;
+  max-width: 42rem;
   margin-inline: auto;
   text-align: start;
 }
 
 .vb-np-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 15.5rem;
   align-items: center;
   gap: clamp(2rem, 5vw, 4rem);
   margin: 0;
@@ -138,7 +138,6 @@
 /* ---------- His site, on his phone ---------- */
 
 .vb-np-phone {
-  --ip-w: 13.5rem;
   justify-self: center;
 }
 
@@ -205,7 +204,62 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
-  .vb-np-phone {
-    --ip-w: 14rem;
-  }
+}
+
+/* ---------- The chapter itself, in his site's type ----------
+   His site sets everything in Vazirmatn, light, soft white on black, with
+   grey for labels. The chapter's name, line and answers follow it. */
+
+.vb-proj[data-id="nasser"] {
+  --focus: var(--field-ink);
+  font-family: var(--font-ns), var(--text);
+}
+
+.vb-proj[data-id="nasser"] :is(.vb-proj-name, .vb-proj-name span[lang="ar"], .vb-proj-answers dt, .vb-proj-answers dd, .vb-np-title, .vb-np-songs strong, .vb-np-songs span, .vb-np-go, .vb-np-toggle) {
+  font-family: var(--font-ns), var(--text);
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-name {
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-name span[lang="ar"] {
+  font-weight: 300;
+  color: var(--field-muted);
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-tagline {
+  font-weight: 300;
+  color: var(--field-muted);
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-answers {
+  --answer-thread: #2a2a2a;
+  border-inline-start-style: solid;
+  border-inline-start-width: 1px;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-answers > div::before {
+  display: none;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-answers dt {
+  color: var(--field-muted);
+  font-weight: 400;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-answers > div:last-child dd {
+  font-weight: 300;
+}
+
+/* A jump from the menu moves focus to the name. The name isn't a control,
+   and on his black page the ring read as a stray box, so it shows none here. */
+.vb .vb-proj[data-id="nasser"] h3[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.vb-np-songs strong,
+.vb-np-title {
+  font-weight: 300;
 }
