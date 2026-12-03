@@ -101,21 +101,7 @@
   font-size: var(--text-small);
 }
 
-/* An option the host can pick: a neutral badge, so the page's one violet
-   action stays the only lit thing. */
-.gzp .gzh-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.75rem;
-  padding-inline: 0.75rem;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-3);
-  color: var(--color-text-muted);
-  font-size: var(--text-caption);
-  font-weight: 500;
-  line-height: 1.5;
-  white-space: nowrap;
-}
+
 
 .gzp .gzh-setting-note {
   max-width: 48ch;
@@ -123,6 +109,21 @@
   color: var(--color-text-muted);
   font-size: var(--text-small);
   line-height: var(--lh-body);
+}
+
+/* A host's choice: a quiet violet pill, the same role as the app's buttons. */
+.gzp .gzh-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid rgb(139 108 240 / 0.38);
+  border-radius: var(--radius-full);
+  background: rgb(42 33 72 / 0.55);
+  color: var(--color-accent-text);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 /* What makes it hold: enforced on the server, not just hidden on screen. */

@@ -234,13 +234,18 @@
   letter-spacing: var(--track-display);
 }
 
+
+
 .gzp .gzp-hero-lead {
-  max-width: 34ch;
+  max-width: 18ch;
   margin: 1rem 0 0;
   color: var(--color-text);
-  font-size: var(--text-lead);
-  font-weight: 500;
-  line-height: var(--lh-body);
+  font-family: var(--font-display);
+  font-feature-settings: "calt" 0;
+  font-size: clamp(1.4rem, 1.05rem + 1.4vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 .gzp .gzp-hero-text {
@@ -450,7 +455,7 @@
 
   .gzp .gzp-hero-art figcaption { justify-self: end; width: var(--gzp-phone-w); }
 
-  .gzp .gzp-hero-lead { margin-block-start: 1.25rem; }
+  .gzp .gzp-hero-lead { max-width: 19ch; margin-block-start: 1.25rem; }
   .gzp .gzp-hero-actions { margin-block-start: 2.5rem; }
   .gzp .gzp-hero-facts { margin-block-start: 2rem; }
 }
