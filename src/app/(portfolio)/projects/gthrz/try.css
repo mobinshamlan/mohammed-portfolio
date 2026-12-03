@@ -1393,6 +1393,13 @@
     grid-row: 1;
   }
 
+  /* The steps and the guests' status share the bar's first row, one at a
+     time: the steps while the story runs, the status while the rules are open. */
+  .gzt:not([data-rules="open"]) .gzt-bar-sum,
+  .gzt[data-rules="open"] .gzt-steps {
+    display: none;
+  }
+
   .gzp .gzt-quiet {
     grid-column: 2;
     grid-row: 1;
