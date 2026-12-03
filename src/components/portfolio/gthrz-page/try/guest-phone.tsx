@@ -102,14 +102,12 @@ function Screen({
           height={344}
         />
         <ul className="gzt-screen-chips" aria-label="Event details">
-          <li>
-            <span className="vb-sr">Host: </span>
-            {demoEvent.host}
-          </li>
+          <li>Host: {demoEvent.host}</li>
           <li>{settings.visibility === "public" ? "Public" : "Private"}</li>
           <li>Approval</li>
           <li>
             {view.going}/{demoEvent.capacity}
+            <span className="vb-sr"> going</span>
           </li>
         </ul>
         <p className="gzt-screen-title">{demoEvent.title}</p>

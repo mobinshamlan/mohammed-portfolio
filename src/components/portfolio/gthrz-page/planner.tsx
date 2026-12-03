@@ -1430,7 +1430,7 @@ export function GthrzPlanner() {
                       alt={shot.alt}
                       width={shot.width}
                       height={shot.height}
-                      sizes="(max-width: 699px) 10rem, 9rem"
+                      sizes="(max-width: 699px) 10rem, 13rem"
                     />
                     <span className="gzp-planner-shot-label">{step}</span>
                   </DocumentViewer>

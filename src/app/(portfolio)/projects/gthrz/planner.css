@@ -64,6 +64,19 @@
 
   .gzp .gzp-pl-ask {
     align-self: start;
+    max-width: 34rem;
+  }
+
+  /* The phone starts at its column's edge, in line with the app's screens below it. */
+  .gzp .gzp-pl-phone {
+    justify-self: start;
+  }
+}
+
+/* Room for a bigger phone beside the sentence. */
+@media (min-width: 1280px) {
+  .gzp .gzp-pl {
+    --pl-ip: 18rem;
   }
 }
 
@@ -259,7 +272,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  max-width: 28rem;
+  max-width: 40rem;
   margin: 0;
   padding: 0;
   list-style: none;
