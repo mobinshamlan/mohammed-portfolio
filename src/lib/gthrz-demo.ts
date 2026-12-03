@@ -231,11 +231,11 @@ export function explain(
     return `Sara is going. The exact address stays hidden until ${time}, ${revealWords(settings.reveal)} the start.`;
   }
   if (settings.reveal === "now") {
-    return `No wait: Sara sees the exact address as soon as you approve her. ${strangerSees}`;
+    return `No wait: Sara is going, so she sees the exact address now. ${strangerSees}`;
   }
-  // Approved after the reveal time: no "since", the address showed the moment she was approved.
+  // Past the reveal time: true however and whenever she was approved.
   if (hoursBefore < settings.reveal) {
-    return "The reveal time has passed, so Sara sees the exact address as soon as you approve her.";
+    return `The reveal time has passed and Sara is going, so she sees the exact address. ${strangerSees}`;
   }
   return `Since ${time}, Sara’s phone shows the exact address. ${strangerSees}`;
 }
