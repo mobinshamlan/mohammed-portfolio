@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Martian_Mono, Mona_Sans } from "next/font/google";
 import { GthrzBuilt } from "@/components/portfolio/gthrz-page/built";
 import { GthrzEnding } from "@/components/portfolio/gthrz-page/ending";
 import { GthrzHero } from "@/components/portfolio/gthrz-page/hero";
@@ -7,10 +8,26 @@ import { GthrzPlanner } from "@/components/portfolio/gthrz-page/planner";
 import { GthrzTry } from "@/components/portfolio/gthrz-page/try";
 import { GthrzFooter, GthrzNav } from "@/components/portfolio/gthrz-page/nav";
 import { MotionRoot } from "@/components/portfolio/reveal";
+import "./tokens.css";
 import "./gthrz.css";
 import "./how.css";
 import "./planner.css";
 import "./try.css";
+
+// Mona Sans for headings and text (headings run wider), Martian Mono for
+// times and counts. Both are variable in weight and width.
+const text = Mona_Sans({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-mona",
+  display: "swap",
+});
+
+const mono = Martian_Mono({
+  subsets: ["latin"],
+  variable: "--font-martian",
+  display: "swap",
+});
 
 const description =
   "Gthrz, a React Native app for hosting gatherings: guests ask to join, and the host decides who sees the address and when. Try the host's side on sample data.";
@@ -42,9 +59,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#141216",
+};
+
 export default function GthrzPage() {
   return (
-    <>
+    <div className={`gzp-root ${text.variable} ${mono.variable}`}>
       <a href="#case" className="vb-skip">
         Skip to content
       </a>
@@ -59,6 +80,6 @@ export default function GthrzPage() {
         <GthrzEnding />
       </main>
       <GthrzFooter />
-    </>
+    </div>
   );
 }

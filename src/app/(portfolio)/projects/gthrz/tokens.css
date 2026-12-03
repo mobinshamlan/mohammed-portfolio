@@ -1,0 +1,172 @@
+/* Gthrz page tokens: the page's own colours (the app's plum night, cream type,
+   the host's violet from the logo's gate, amber for the guarded address) in
+   named roles, plus the type, shape and motion scale the page is built on.
+
+   `accent` is the one lit thing per screen. `address` marks what the host
+   guards. Statuses always come with a word. */
+
+.gzp-root {
+  color-scheme: dark;
+
+  --color-bg: #141216;
+  --color-surface: #1b1820;
+  --color-surface-2: #221e29;
+  --color-surface-3: #2b2634;
+  /* Quiet dividers and outlines; decorative. */
+  --color-border: rgb(243 238 230 / 0.09);
+  /* Edges of things you act on: 3:1 or more on bg and every surface. */
+  --color-border-strong: rgb(243 238 230 / 0.4);
+
+  --color-text: #f3eee6;
+  --color-text-muted: #b5aeb8;
+  --color-text-faint: #9a93a0;
+
+  /* The violet fill under white labels, and the lighter violet for text on the ground. */
+  --color-accent: #7454e6;
+  --color-accent-strong: #6a4bd8;
+  --color-accent-ink: #ffffff;
+  --color-accent-text: #b9a6ff;
+  --color-accent-soft: #2a2148;
+
+  --color-address: #f0b45a;
+  --color-address-soft: #3a2a14;
+
+  --color-success: #8fd3a5;
+  --color-success-soft: color-mix(in srgb, #8fd3a5 14%, #141216);
+  --color-warning: #f0b45a;
+  --color-warning-soft: #3a2a14;
+  --color-danger: #ff9a8a;
+  --color-danger-soft: color-mix(in srgb, #ff9a8a 14%, #141216);
+  --color-info: #b9a6ff;
+  --color-info-soft: #2a2148;
+
+  --color-shadow: #050407;
+  --color-scrim: #08070a;
+  --shadow-strength-far: 65%;
+  --shadow-strength-near: 50%;
+  --scrim-strength: 72%;
+  --spotlight-color: #8b6cf0;
+  --spotlight-strength: 8%;
+
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+  /* Headings use Mona Sans set wider than the text. */
+  --stretch-display: 115%;
+  --stretch-heading: 108%;
+
+  --lh-display: 1.06;
+  --lh-title: 1.12;
+  --lh-heading: 1.25;
+  --lh-body: 1.6;
+  --track-display: -0.035em;
+  --track-title: -0.02em;
+
+  --text-display: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  --text-title: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+  --text-heading: 1.25rem;
+  --text-figure: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.8125rem;
+
+  --radius-field: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-sheet: 1.75rem;
+  --radius-full: 9999px;
+
+  --shadow-float:
+    0 24px 48px -12px color-mix(in srgb, var(--color-shadow) var(--shadow-strength-far), transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--color-shadow) var(--shadow-strength-near), transparent);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+}
+
+/* The portfolio's own tokens, re-pointed so anything shared (the skip link,
+   the image viewer) matches. */
+.vb:has(.gzp-root) {
+  background: var(--color-bg);
+}
+
+.gzp-root {
+  --dusk: var(--color-surface);
+  --dusk-2: var(--color-surface-2);
+  --dusk-3: var(--color-surface-3);
+  --nightfall: var(--color-bg);
+  --night: var(--color-bg);
+  --night-2: var(--color-surface);
+  --night-3: var(--color-surface-2);
+  --predawn: var(--color-surface);
+  --dawn: var(--color-surface-2);
+  --dawn-ink: var(--color-text);
+  --dawn-muted: var(--color-text-muted);
+  --sand: var(--color-text);
+  --sand-2: var(--color-text-muted);
+  --ember: var(--color-accent-text);
+  --ember-ink: #140f26;
+  --ribbon: #8b6cf0;
+  --focus: var(--color-accent-text);
+  --display: var(--font-display);
+  --text: var(--font-sans);
+}
+
+.gzp-root ::selection {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.gzp-root :is(h1, h2, h3, h4, .gzp-display) {
+  font-stretch: var(--stretch-heading);
+  text-wrap: balance;
+}
+
+.gzp-root h1 {
+  font-stretch: var(--stretch-display);
+}
+
+.gzp-root p {
+  text-wrap: pretty;
+}
+
+.gzp-root :is(time, [data-numeric]) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The page's older names, kept as aliases of the roles above. */
+.gzp {
+  --gzp-ground: var(--color-bg);
+  --gzp-ground-2: var(--color-surface);
+  --gzp-raised: var(--color-surface-2);
+  --gzp-raised-2: var(--color-surface-3);
+  --gzp-line: var(--color-border);
+  --gzp-line-2: rgb(243 238 230 / 0.16);
+  --gzp-ink: var(--color-text);
+  --gzp-muted: var(--color-text-muted);
+  --gzp-faint: var(--color-text-faint);
+  --gzp-violet: #8b6cf0;
+  --gzp-violet-fill: var(--color-accent);
+  --gzp-violet-fill-hover: var(--color-accent-strong);
+  --gzp-violet-ink: var(--color-accent-text);
+  --gzp-violet-deep: var(--color-accent-soft);
+  --gzp-amber: var(--color-address);
+  --gzp-amber-deep: var(--color-address-soft);
+  --gzp-ok: var(--color-success);
+  --gzp-no: var(--color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gzp-root *,
+  .gzp-root *::before,
+  .gzp-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -110,6 +110,19 @@
   transition: color var(--t-ui) ease;
 }
 
+.gzp .gzt-steps {
+  font-size: var(--text-caption);
+}
+
+.gzp .gzt-step-mark {
+  font-size: var(--text-caption);
+}
+
+.gzp .gzt-bar-sum,
+.gzp .gzt-bar-sum .gzt-badge {
+  font-size: var(--text-caption);
+}
+
 .gzp .gzt-steps li[aria-current] {
   color: var(--gzp-ink);
   font-weight: 500;
@@ -563,7 +576,7 @@
 .gzp .gzt-screen-chips {
   display: flex;
   flex-wrap: nowrap;
-  gap: 0.25em;
+  gap: 0.2em;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -571,11 +584,11 @@
 
 .gzp .gzt-screen-chips li {
   flex: none;
-  padding: 0.1em 0.45em;
+  padding: 0.1em 0.4em;
   border: 1px solid var(--gzp-line-2);
   border-radius: 999px;
   color: var(--gzp-muted);
-  font-size: 1em;
+  font-size: 0.92em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1226,7 +1239,7 @@
    the middle of the space beside the card, and the lead runs out to them. */
 @media (min-width: 1280px) {
   .gzp .gzt-phone[data-who="sara"] {
-    --gzt-ip: 16rem;
+    --gzt-ip: 17rem;
   }
 
   .gzp .gzt-phone[data-who="stranger"] {
@@ -1234,7 +1247,8 @@
   }
 
   .gzp .gzt-stage {
-    margin-top: 0.75rem;
+    max-width: none;
+    margin-top: 1.75rem;
   }
 
   .gzp .gzt-head .gzp-kicker {
@@ -1249,16 +1263,18 @@
     justify-self: center;
     gap: 0.5rem;
   }
-
-  .gzp .gzt-phones {
-    justify-self: start;
-  }
 }
 
 /* Narrow screens and tablets: the phones lead, the rules follow, and the
    host's card is pinned to the bottom of the screen while the section is in
    view, so Approve and Sara's phone are on screen together. */
 @media (max-width: 999px) {
+  /* The pinned card is the section's last thing: it docks at the section's
+     end rather than floating above a strip of padding. */
+  .gzp .gzt {
+    padding-bottom: 0;
+  }
+
   .gzp .gzt-stage {
     gap: 1rem;
   }
@@ -1375,6 +1391,13 @@
   .gzp .gzt-bar-sum {
     grid-column: 1;
     grid-row: 1;
+  }
+
+  /* The steps and the guests' status share the bar's first row, one at a
+     time: the steps while the story runs, the status while the rules are open. */
+  .gzt:not([data-rules="open"]) .gzt-bar-sum,
+  .gzt[data-rules="open"] .gzt-steps {
+    display: none;
   }
 
   .gzp .gzt-quiet {
@@ -1563,7 +1586,10 @@
     display: flex;
   }
 
-  .gzt[data-rules="open"] .gzt-steps {
+  /* With the rules open, the panel itself says the rule, so the pinned bar
+     drops to the guests' status and the actions. */
+  .gzt[data-rules="open"] .gzt-steps,
+  .gzt[data-rules="open"] .gzt-rule {
     display: none;
   }
 
@@ -1847,5 +1873,338 @@
 
   .gzp .gzt-phone[data-who="stranger"] {
     --gzt-ip: 14.25rem;
+  }
+}
+
+/* ---------- Seet visual pass: host controls and section chrome ----------
+   Keep the existing plum/violet palette; use the page's semantic roles for
+   tone, edges and state. The phone mockups above remain app facsimiles. */
+.gzp .gzt-head .gzp-h2,
+.gzp .gzt-host-head,
+.gzp .gzt-settings-title {
+  font-family: var(--font-display);
+  font-feature-settings: "calt" 0;
+}
+
+.gzp .gzt-stage {
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.gzp .gzt-host {
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.gzp .gzt-host-head {
+  font-size: var(--text-heading);
+}
+
+.gzp .gzt-sample {
+  margin-inline-start: auto;
+  padding: 0.25rem 0.625rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+}
+
+.gzp .gzt-req {
+  padding: 0.75rem;
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.gzp .gzt-req-status[data-status="going"] {
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.gzp .gzt-req-status[data-status="pending"] {
+  min-height: 2rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.gzp .gzt-req-status[data-status="declined"] {
+  min-height: 2rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.gzp .gzt-req-status[data-status="none"] {
+  min-height: 2rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  color: var(--color-text-muted);
+}
+
+.gzp .gzt-you strong {
+  color: var(--color-address);
+}
+
+.gzp .gzt-rule {
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-field);
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  font-size: var(--text-body);
+}
+
+.gzp .gzt-actions .gzp-btn {
+  min-height: 3rem;
+  border-radius: var(--radius-full);
+  transition: color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.gzp .gzt-actions .gzt-secondary {
+  border: 0;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.gzp .gzt-actions .gzt-secondary:hover:not(:disabled) {
+  background: var(--color-surface-3);
+}
+
+.gzp .gzt-primary:disabled,
+.gzp .gzt-primary[aria-disabled="true"] {
+  border-color: transparent;
+  background: var(--color-surface-3);
+  color: var(--color-text-faint);
+  opacity: 1;
+}
+
+.gzp .gzt-tertiary,
+.gzp .gzt-reset {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  transition: color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.gzp .gzt-tertiary:hover:not(:disabled),
+.gzp .gzt-reset:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.gzp .gzt-clock {
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+}
+
+.gzp .gzt-clock strong {
+  color: var(--color-text);
+}
+
+.gzp .gzt-badge {
+  min-height: 2rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  color: var(--color-text-muted);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  font-size: var(--text-caption);
+  transition: color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.gzp .gzt-badge[data-state="shown"] {
+  background: var(--color-address-soft);
+  color: var(--color-address);
+  box-shadow: inset 0 0 0 1px var(--color-address);
+}
+
+.gzp .gzt-tabs input:checked + span {
+  border-color: transparent;
+  background: var(--color-surface-3);
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.gzp .gzt-more {
+  min-width: 0;
+}
+
+.gzp .gzt-settings {
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.gzp .gzt-settings summary {
+  min-height: 3rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--radius-card);
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+.gzp .gzt-settings summary:hover {
+  background: var(--color-surface-2);
+}
+
+.gzp .gzt-settings summary::before {
+  margin-inline-end: 0.3rem;
+  border-color: var(--color-text-muted);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.gzp .gzt-settings-title {
+  font-size: var(--text-heading);
+}
+
+.gzp .gzt-settings-sub,
+.gzp .gzt-choice-hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+}
+
+.gzp .gzt-settings-body {
+  gap: 0.5rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.gzp .gzt-choice {
+  padding: 0.75rem;
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--color-surface-2);
+}
+
+.gzp .gzt-choice + .gzt-choice {
+  margin-block-start: 0.5rem;
+}
+
+.gzp .gzt-choice legend {
+  margin-block-end: 0.5rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.gzp .gzt-choice-options input:focus-visible + span {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.gzp .gzt-choice-options label[data-inactive] span {
+  background: var(--color-surface-2);
+  color: var(--color-text-faint);
+  opacity: 0.72;
+}
+
+.gzp .gzt-choice-hint {
+  margin-block-start: 0.5rem;
+}
+
+.gzp .gzt-reset {
+  min-height: 2.75rem;
+  margin-block-start: 0.5rem;
+  padding-inline: 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 999px) {
+  .gzp .gzt-host {
+    padding: 0.75rem var(--gutter) calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-float), inset 0 1px 0 var(--color-border-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .gzp .gzt-choice[data-tone="amber"] .gzt-choice-options label > span {
+    min-height: 3rem;
+    padding-inline: 0.25rem;
+    font-size: var(--text-caption);
+  }
+}
+
+@media (min-width: 1000px) {
+  .gzp .gzt-actions::after,
+  .gzp .gzt-phone[data-who="sara"]::after {
+    border-color: var(--color-border-strong);
+    filter: none;
+  }
+
+  .gzt[data-beat="2"] :is(.gzt-actions, .gzt-phone[data-who="sara"])::after,
+  .gzt[data-beat="3"] :is(.gzt-actions, .gzt-phone[data-who="sara"])::after {
+    border-color: var(--color-text-muted);
+  }
+
+  .gzp .gzt-phone[data-who="sara"][data-state="shown"]::after,
+  .gzp .gzt:has(.gzt-phone[data-who="sara"][data-state="shown"]) .gzt-actions::after {
+    border-color: var(--color-address);
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gzp .gzt-steps li,
+  .gzp .gzt-actions .gzp-btn,
+  .gzp .gzt-tertiary,
+  .gzp .gzt-reset,
+  .gzp .gzt-settings summary,
+  .gzp .gzt-settings summary::before,
+  .gzp .gzt-badge,
+  .gzp .gzt-choice-options span {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Phones: the whole of Sara's phone, down to the address row, clears the
+   pinned card on arrival. The time reads as a plain line, the cover runs
+   slimmer, and the rule in the card is text rather than a boxed field. */
+@media (max-width: 559px) {
+  .gzp .gzt-clock {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .gzp .gzt-screen-cover {
+    aspect-ratio: 4 / 1;
+  }
+
+  .gzp .gzt-rule {
+    min-height: 0;
+    padding: 0 0.125rem;
+    background: none;
+    box-shadow: none;
+    font-size: var(--text-small);
+    line-height: 1.4;
+  }
+
+  .gzp .gzt-why {
+    padding: 0 0.125rem;
+    background: none;
   }
 }

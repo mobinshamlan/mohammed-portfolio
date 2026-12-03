@@ -31,7 +31,7 @@ const parts: Part[] = [
   {
     icon: <LockIcon />,
     title: "Address kept safe",
-    body: "The server, not just the screen, keeps it hidden until it's allowed.",
+    body: "The server, not just the screen, keeps the address hidden until the host's rules allow it.",
     detail: (
       <>
         <CheckIcon />
@@ -48,14 +48,14 @@ const parts: Part[] = [
   },
   {
     icon: <SparkIcon />,
-    title: "AI Smart Planner",
+    title: "Smart Planner",
     body: "Describe the event, and AI suggests the details.",
     detail: "",
   },
   {
     icon: <BellIcon />,
     title: "Live updates",
-    body: "Requests and changes show up instantly, with phone alerts.",
+    body: "Requests and changes show up live, with phone alerts.",
     detail: "",
   },
 ];

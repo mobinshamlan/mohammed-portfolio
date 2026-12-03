@@ -11,6 +11,7 @@ const sections = [
   { id: "try", label: "Try it" },
   { id: "planner", label: "Planner" },
   { id: "built", label: "How it’s built" },
+  { id: "screens", label: "Screens" },
 ] as const;
 
 /**
@@ -25,8 +26,8 @@ export function GthrzNav() {
 
   // Marks the section in view, so the header shows where the reader is.
   useEffect(() => {
-    // The hero and the screens are watched too, so the highlight clears there.
-    const ids: string[] = ["top", ...sections.map(({ id }) => id), "screens"];
+    // The hero is watched too, so the highlight clears there.
+    const ids: string[] = ["top", ...sections.map(({ id }) => id)];
     const nodes = ids
       .map((id) => document.getElementById(id))
       .filter((node): node is HTMLElement => node !== null);

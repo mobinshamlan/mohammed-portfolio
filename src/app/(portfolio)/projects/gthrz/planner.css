@@ -64,6 +64,19 @@
 
   .gzp .gzp-pl-ask {
     align-self: start;
+    max-width: 34rem;
+  }
+
+  /* The phone starts at its column's edge, in line with the app's screens below it. */
+  .gzp .gzp-pl-phone {
+    justify-self: start;
+  }
+}
+
+/* Room for a bigger phone beside the sentence. */
+@media (min-width: 1280px) {
+  .gzp .gzp-pl {
+    --pl-ip: 18rem;
   }
 }
 
@@ -259,7 +272,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  max-width: 28rem;
+  max-width: 40rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1030,5 +1043,174 @@
     animation: none;
     border-right-color: var(--gzp-violet);
     opacity: 0.6;
+  }
+}
+
+/* ---------- Seet visual pass: planner controls and page chrome ----------
+   The existing plum/violet colours stay in place. The phone screen above is
+   a faithful app mockup and remains outside this restyle. */
+.gzp .gzp-planner {
+  background: var(--color-bg);
+}
+
+.gzp .gzp-pl-head .gzp-h2 {
+  font-family: var(--font-display);
+  font-feature-settings: "calt" 0;
+  font-size: var(--text-title);
+  line-height: var(--lh-title);
+}
+
+.gzp .gzp-pl-ask {
+  gap: 1rem;
+  max-width: 34rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.gzp .gzp-pl-ask-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.gzp .gzp-pl-samples {
+  gap: 0.5rem;
+}
+
+.gzp .gzp-pl-sample > span {
+  min-height: 3rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  font-size: var(--text-small);
+  transition: color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.gzp .gzp-pl-sample input:hover:not(:checked):not(:disabled) + span {
+  background: var(--color-surface-3);
+  color: var(--color-text);
+}
+
+.gzp .gzp-pl-sample input:checked + span {
+  background: var(--color-surface-3);
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.gzp .gzp-pl-sample input:focus-visible + span {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.gzp .gzp-pl-quote {
+  min-height: 3rem;
+  margin-block-start: 0;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+}
+
+.gzp .gzp-pl-actions {
+  gap: 0.75rem;
+  margin-block-start: 0;
+}
+
+.gzp .gzp-pl-actions .gzp-btn {
+  min-height: 3rem;
+  border-radius: var(--radius-full);
+  transition: color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.gzp .gzp-pl-go .gzp-icon {
+  color: var(--color-accent-ink);
+}
+
+.gzp .gzp-pl-go:disabled,
+.gzp .gzp-pl-go[data-busy] {
+  border-color: transparent;
+  background: var(--color-surface-3);
+  color: var(--color-text-faint);
+  cursor: progress;
+}
+
+.gzp .gzp-pl-go:disabled .gzp-icon,
+.gzp .gzp-pl-go[data-busy] .gzp-icon {
+  color: var(--color-text-faint);
+}
+
+.gzp .gzp-pl-actions .gzp-btn-quiet {
+  border: 0;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.gzp .gzp-pl-actions .gzp-btn-quiet:hover:not(:disabled) {
+  background: var(--color-surface-3);
+}
+
+.gzp .gzp-pl-note {
+  color: var(--color-text-faint);
+  font-size: var(--text-caption);
+}
+
+.gzp .gzp-pl-more {
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.gzp .gzp-pl-facts > div + div {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.gzp .gzp-pl-facts dt,
+.gzp .gzp-pl-proof-title {
+  color: var(--color-text);
+  font-size: var(--text-small);
+}
+
+.gzp .gzp-pl-facts dd {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--lh-body);
+}
+
+.gzp .gzp-planner-shot img {
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.gzp .gzp-planner-shot-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+}
+
+@media (max-width: 479px) {
+  .gzp .gzp-pl-ask {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gzp .gzp-pl-sample > span,
+  .gzp .gzp-pl-actions .gzp-btn {
+    transition-duration: 0.01ms;
   }
 }
