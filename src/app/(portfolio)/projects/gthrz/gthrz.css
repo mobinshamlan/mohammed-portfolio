@@ -1,5 +1,17 @@
-/* The Gthrz page. Colours, type and shape come from tokens.css, in two
-   themes: the app's night and a day version of it. */
+/* The Gthrz page. Colours, type, shape and motion come from tokens.css; this
+   file only places them. Surfaces separate by tone, edges are inset rings,
+   and the violet fill is kept for the one action that matters on a screen. */
+
+/* Gutters: 16px on phones, 32px from 640px, centred on very wide screens. */
+.gzp-root {
+  --gutter: max(1rem, calc((100vw - 100rem) / 2));
+}
+
+@media (min-width: 640px) {
+  .gzp-root {
+    --gutter: max(2rem, calc((100vw - 100rem) / 2));
+  }
+}
 
 .gzp {
   background: var(--color-bg);
@@ -13,13 +25,18 @@
 }
 
 .gzp :focus-visible {
-  outline: 2px solid var(--gzp-violet-ink);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.gzp button:disabled,
+.gzp input:disabled {
+  cursor: default;
 }
 
 .gzp .gzp-icon {
-  width: 1.05em;
-  height: 1.05em;
+  width: 1em;
+  height: 1em;
   flex: none;
   fill: none;
   stroke: currentColor;
@@ -32,83 +49,91 @@
   width: 1.25em;
   height: 1.25em;
   flex: none;
-  color: var(--gzp-ink);
+  color: var(--color-text);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons ----------
+   Primary: the violet fill. Secondary (.gzp-btn-quiet): a tone step with a
+   quiet ring. Both rounded, 44px tall, with a 1px press. */
 
-.gzp .gzp-btn {
+.gzp-root .gzp-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  min-height: 3rem;
-  padding: 0 1.35rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: var(--gzp-violet-fill);
-  color: #fff;
-  font-family: var(--text);
-  font-size: var(--step-body);
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
   font-weight: 500;
+  line-height: 1.25;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition:
-    transform var(--t-hover) var(--ease-out),
-    background-color var(--t-hover) ease,
-    border-color var(--t-hover) ease;
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.gzp .gzp-btn:hover {
-  background: var(--gzp-violet-fill-hover);
+.gzp-root .gzp-btn:hover {
+  background: var(--color-accent-strong);
 }
 
-.gzp .gzp-btn:active {
-  transform: scale(0.97);
+.gzp-root .gzp-btn:active {
+  transform: translateY(1px);
 }
 
-.gzp .gzp-btn-quiet {
-  border-color: var(--gzp-line-2);
-  background: transparent;
-  color: var(--gzp-ink);
+.gzp-root .gzp-btn-quiet {
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-text);
 }
 
-.gzp .gzp-btn-quiet:hover {
-  border-color: var(--gzp-muted);
-  background: rgb(243 238 230 / 0.05);
+.gzp-root .gzp-btn-quiet:hover {
+  background: var(--color-surface-3);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 
 /* Drawn chips from the app's screens: pictures, not controls. */
 .gzp .gzp-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.1rem 0.5rem;
-  border-radius: 0.4rem;
-  background: rgb(243 238 230 / 0.06);
-  color: var(--gzp-muted);
-  font-size: 0.75rem;
-  line-height: 1.3;
+  min-height: 1.75rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.5;
   cursor: default;
   pointer-events: none;
   user-select: none;
 }
 
 .gzp .gzp-pill[data-tone="violet"] {
-  background: rgb(139 108 240 / 0.2);
-  color: var(--gzp-violet-ink);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
 }
 
+/* Avatar tints: quiet, stable colours for initials. */
 .gzp .gzp-avatar {
   display: inline-grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   flex: none;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: #4a3d78;
-  color: var(--gzp-ink);
-  font-weight: 500;
-  font-size: 0.95rem;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  font-weight: 600;
 }
 
 .gzp .gzp-avatar[data-tone="2"] { background: #6b3f5c; }
@@ -117,74 +142,67 @@
 
 /* ---------- Sections ----------
    One frame and one header for every section, so the page reads as one
-   story: a numbered kicker, the h2, an optional one-line intro, then the
-   content after the same gap. Sections alternate between the two grounds
-   (set per section) and are split by a hairline. */
+   story: the h2, an optional one-line intro, then the content after the
+   same gap. Sections alternate between the ground and the surface and are
+   split by a quiet divider. */
 
 .gzp {
-  counter-reset: gzp-section;
-  /* About 96px on desktop, 56px on phones. */
-  --gzp-pad: clamp(3.5rem, 7vw, 6rem);
+  /* 80px on phones up to 112px on wide screens. */
+  --gzp-pad: clamp(5rem, 4rem + 3vw, 7rem);
   /* From the header to the section's content. */
-  --gzp-head-gap: clamp(2rem, 4vw, 3rem);
+  --gzp-head-gap: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
 }
 
 .gzp .gzp-section {
   --gzp-section-top: var(--gzp-pad);
-  counter-increment: gzp-section;
   padding: var(--gzp-pad) var(--gutter);
-  border-top: 1px solid var(--gzp-line);
-  /* A nav jump lands with the kicker 1.5rem under the sticky header
+  border-block-start: 1px solid var(--color-border);
+  /* A nav jump lands with the heading 1.5rem under the sticky header
      (the page already adds a 5rem scroll-padding-top), whatever the padding. */
   scroll-margin-top: calc(var(--nav-h) + 1.5rem - 5rem - var(--gzp-section-top));
 }
 
-/* The step in the story, then its name. Neutral: violet is kept for actions. */
+/* The section's name above its heading stays for screen readers only: no
+   eyebrows or step numbers on screen. */
 .gzp .gzp-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0 0 1rem;
-  color: var(--gzp-muted);
-  font-size: var(--step-small);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-}
-
-.gzp .gzp-kicker::before {
-  content: counter(gzp-section, decimal-leading-zero);
-  padding-right: 0.75rem;
-  border-right: 1px solid var(--gzp-line-2);
-  color: var(--gzp-ink);
-  font-variant-numeric: tabular-nums;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .gzp .gzp-h2 {
   max-width: 20ch;
   margin: 0;
-  font-family: var(--display);
-  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 650;
+  line-height: var(--lh-title);
+  letter-spacing: var(--track-title);
 }
 
 .gzp .gzp-intro {
   max-width: 56ch;
-  margin: 1rem 0 0;
-  color: var(--gzp-muted);
-  font-size: var(--step-body);
-  line-height: 1.55;
-  text-wrap: pretty;
+  margin: 0.75rem 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-lead);
+  line-height: var(--lh-body);
+}
+
+.gzp .gzp-try {
+  background: var(--color-surface);
 }
 
 /* ---------- Hero ----------
-   Copy on the left, the guest's phone on the right with the host's request
-   card in the clear space beside it, so the two read as one moment without
-   the card covering the real screen. On phones the copy comes first, then
-   the phone, with the card tucked under its foot. */
+   Copy on the start side, the guest's phone on the end side with the host's
+   request card in the clear space beside it, so the two read as one moment
+   without the card covering the real screen. On phones the copy comes
+   first, then the phone, with the card tucked under its foot. One soft
+   light falls behind the title. */
 
 .gzp .gzp-hero {
   /* The phone's width; the card and its overhang are sized from it. */
@@ -192,11 +210,15 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "copy" "art" "facts";
-  gap: 2rem;
-  padding: 1.75rem var(--gutter) var(--gzp-pad);
+  gap: 2.5rem;
+  padding: 2rem var(--gutter) var(--gzp-pad);
   background:
-    radial-gradient(40rem 32rem at 50% 78%, rgb(139 108 240 / 0.14), transparent 65%),
-    var(--gzp-ground);
+    radial-gradient(
+      32rem 24rem at 30% 6rem,
+      color-mix(in srgb, var(--spotlight-color) var(--spotlight-strength), transparent),
+      transparent 70%
+    ),
+    var(--color-bg);
 }
 
 .gzp .gzp-hero-copy { grid-area: copy; }
@@ -205,56 +227,64 @@
 
 .gzp .gzp-hero-name {
   margin: 0;
-  font-family: var(--display);
-  font-size: clamp(3.25rem, 2rem + 5vw, 6.5rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
 }
 
 .gzp .gzp-hero-lead {
-  max-width: 18ch;
-  margin: 0.9rem 0 0;
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 1.05rem + 1.4vw, 2.35rem);
-  font-weight: 700;
-  line-height: 1.15;
-  text-wrap: balance;
+  max-width: 34ch;
+  margin: 1rem 0 0;
+  color: var(--color-text);
+  font-size: var(--text-lead);
+  font-weight: 500;
+  line-height: var(--lh-body);
 }
 
 .gzp .gzp-hero-text {
   max-width: 40ch;
-  margin: 0.85rem 0 0;
-  color: var(--gzp-muted);
-  font-size: var(--step-body);
-  line-height: 1.55;
-  text-wrap: pretty;
+  margin: 0.5rem 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
 }
 
 .gzp .gzp-hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-block-start: 2rem;
 }
 
-/* The build at a glance: small quiet chips, not a table. */
+/* The screen's one violet action and its partner, both large. */
+.gzp-root .gzp-hero-actions .gzp-btn {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+}
+
+/* The build at a glance: neutral badges, not a table. */
 .gzp .gzp-hero-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
   max-width: 36rem;
   margin: 0;
 }
 
 .gzp .gzp-hero-facts dd {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
   margin: 0;
-  padding: 0.3rem 0.65rem;
-  border: 1px solid var(--gzp-line);
-  border-radius: 999px;
-  color: var(--gzp-muted);
-  font-size: 0.8125rem;
-  line-height: 1.35;
+  padding: 0.125rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .gzp .gzp-hero-art {
@@ -271,9 +301,6 @@
 
 .gzp .gzp-hero-phone {
   width: var(--gzp-phone-w);
-}
-
-.gzp .gzp-hero-phone {
   filter: drop-shadow(0 2rem 3rem rgb(0 0 0 / 0.5));
 }
 
@@ -283,18 +310,18 @@
   height: auto;
 }
 
-/* The host's side of the same moment, kept off the real screen. */
+/* The host's side of the same moment, kept off the real screen. On phones
+   it floats over the phone's foot, so it takes the one float shadow. */
 .gzp .gzp-hero-request {
   position: relative;
   z-index: 1;
   width: min(17rem, 100%);
-  margin-top: -1.25rem;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 1rem;
-  background: var(--gzp-raised);
-  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
-  font-size: 0.8125rem;
+  margin-block-start: -1.25rem;
+  padding: 1rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border), var(--shadow-float);
+  font-size: var(--text-small);
 }
 
 .gzp .gzp-hero-request :where(p) {
@@ -304,32 +331,27 @@
 .gzp .gzp-hero-request-head {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--gzp-muted);
-  font-size: 0.75rem;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
   white-space: nowrap;
 }
 
 .gzp .gzp-hero-request-who {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-top: 0.65rem;
-}
-
-.gzp .gzp-hero-request-who .gzp-avatar {
-  width: 1.9rem;
-  height: 1.9rem;
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
 }
 
 .gzp .gzp-hero-request-who > span:last-child {
-  color: var(--gzp-muted);
-  line-height: 1.3;
+  color: var(--color-text-muted);
+  line-height: 1.4;
 }
 
 .gzp .gzp-hero-request-who strong {
   display: block;
-  color: var(--gzp-ink);
+  color: var(--color-text);
   font-weight: 500;
 }
 
@@ -337,43 +359,47 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.7rem;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+
+/* Marks the drawn host card as a sample, not an app capture. */
+.gzp .gzp-hero-request-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  margin-inline-start: auto;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-text-faint);
+  font-size: var(--text-caption);
+  line-height: 1.5;
 }
 
 .gzp .gzp-hero-art figcaption {
   max-width: 34ch;
-  margin-top: 1rem;
-  color: var(--gzp-muted);
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  margin-block-start: 1rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  line-height: 1.5;
   text-align: center;
   text-wrap: balance;
 }
 
-/* Phones: the two buttons share a row. */
+/* Phones: the two buttons share a row when they fit. */
 @media (max-width: 899px) {
   .gzp .gzp-hero-actions {
-    flex-wrap: nowrap;
     gap: 0.5rem;
   }
 
-  .gzp .gzp-hero-actions .gzp-btn {
-    min-height: 2.9rem;
-    padding: 0 0.9rem;
-    gap: 0.4rem;
-    font-size: 0.9375rem;
-    white-space: nowrap;
+  .gzp-root .gzp-hero-actions .gzp-btn {
+    flex: 1 1 auto;
+    padding-inline: 1rem;
   }
 }
 
-@media (max-width: 379px) {
-  .gzp .gzp-hero-actions {
-    flex-wrap: wrap;
-  }
-}
-
-/* Wide screens: copy and facts on the left, the app right beside them,
+/* Wide screens: copy and facts on the start side, the app right beside them,
    sized to the screen's height so the first screen holds all of it. */
 @media (min-width: 900px) {
   .gzp .gzp-hero {
@@ -390,15 +416,19 @@
     column-gap: clamp(2.5rem, 5vw, 5.5rem);
     row-gap: 0;
     min-height: min(calc(100svh - var(--nav-h)), 54rem);
-    padding-block: clamp(1.75rem, 3.5vw, 3rem);
+    padding-block: 2.5rem;
     background:
-      radial-gradient(44rem 34rem at 72% 50%, rgb(139 108 240 / 0.16), transparent 62%),
-      var(--gzp-ground);
+      radial-gradient(
+        36rem 28rem at 22% 42%,
+        color-mix(in srgb, var(--spotlight-color) var(--spotlight-strength), transparent),
+        transparent 70%
+      ),
+      var(--color-bg);
   }
 
   .gzp .gzp-hero-art { align-self: center; justify-items: center; }
 
-  /* The card stands in the open space left of the phone, level with the cover. */
+  /* The card stands in the open space beside the phone, level with the cover. */
   .gzp .gzp-hero-stage {
     grid-template-columns: var(--gzp-card-w) var(--gzp-phone-w);
     align-items: center;
@@ -413,696 +443,27 @@
     align-self: start;
     width: 100%;
     /* Level with the cover photo, beside the phone rather than on it. */
-    margin-top: calc(var(--gzp-phone-w) * 0.42);
+    margin-block-start: calc(var(--gzp-phone-w) * 0.42);
     /* Nothing under it here, so no lift: a tone step is enough. */
-    box-shadow: none;
+    box-shadow: inset 0 0 0 1px var(--color-border);
   }
 
   .gzp .gzp-hero-art figcaption { justify-self: end; width: var(--gzp-phone-w); }
 
-  .gzp .gzp-hero-lead { max-width: 19ch; margin-top: 1.25rem; }
-  .gzp .gzp-hero-text { margin-top: 1rem; }
-  .gzp .gzp-hero-actions { margin-top: 2rem; }
-  .gzp .gzp-hero-facts { margin-top: 2rem; }
-
-  .gzp .gzp-hero-request {
-    padding: 0.95rem;
-    font-size: 0.9rem;
-  }
-
-  .gzp .gzp-hero-request-head { font-size: 0.8rem; }
-
-  .gzp .gzp-hero-request-who .gzp-avatar {
-    width: 2.25rem;
-    height: 2.25rem;
-  }
-}
-
-/* ---------- Try it ---------- */
-
-.gzp .gzp-try {
-  background:
-    radial-gradient(50rem 30rem at 70% 55%, rgb(139 108 240 / 0.1), transparent 65%),
-    var(--gzp-ground-2);
-}
-
-.gzp .gzp-try-head {
-  max-width: 64rem;
-}
-
-.gzp .gzp-tasks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--step-small);
-}
-
-.gzp .gzp-tasks li {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--gzp-muted);
-}
-
-.gzp .gzp-tasks li[data-done] {
-  color: var(--gzp-ink);
-}
-
-.gzp .gzp-task-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 50%;
-  font-size: 0.8rem;
-  transition: background-color var(--t-ui) ease, border-color var(--t-ui) ease;
-}
-
-.gzp .gzp-tasks li[data-done] .gzp-task-mark {
-  border-color: transparent;
-  background: var(--gzp-violet-fill);
-  color: #fff;
-}
-
-.gzp .gzp-try-grid {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: clamp(2rem, 4vw, 3rem);
-}
-
-@media (min-width: 1000px) {
-  .gzp .gzp-try-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "req view set";
-    align-items: start;
-  }
-
-  .gzp .gzp-requests { grid-area: req; }
-  .gzp .gzp-viewer { grid-area: view; }
-  .gzp .gzp-settings { grid-area: set; }
-}
-
-@media (min-width: 700px) and (max-width: 999px) {
-  .gzp .gzp-try-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "req view"
-      "set view";
-    align-items: start;
-  }
-
-  .gzp .gzp-requests { grid-area: req; }
-  .gzp .gzp-viewer { grid-area: view; }
-  .gzp .gzp-settings { grid-area: set; }
-}
-
-.gzp .gzp-panel {
-  padding: 1.1rem;
-  border: 1px solid var(--gzp-line);
-  border-radius: 1.25rem;
-  background: var(--gzp-raised);
-}
-
-.gzp .gzp-panel-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.9rem;
-  font-weight: 500;
-}
-
-.gzp .gzp-panel-sub {
-  flex-basis: 100%;
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-.gzp .gzp-sample {
-  margin-left: auto;
-  padding: 0.1rem 0.55rem;
-  border: 1px dashed var(--gzp-line-2);
-  border-radius: 999px;
-  color: var(--gzp-muted);
-  font-size: 0.75rem;
-}
-
-.gzp .gzp-request-list {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gzp .gzp-request-list li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.35rem 0.75rem;
-  align-items: start;
-  padding: 0.8rem;
-  border: 1px solid transparent;
-  border-radius: 0.9rem;
-  background: var(--gzp-raised-2);
-  transition: border-color var(--t-ui) ease;
-}
-
-.gzp .gzp-request-list li[data-viewing] {
-  border-color: rgb(139 108 240 / 0.55);
-}
-
-.gzp .gzp-request-who {
-  display: grid;
-  gap: 0.1rem;
-  font-size: 0.875rem;
-  line-height: 1.35;
-}
-
-.gzp .gzp-request-who strong {
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.gzp .gzp-request-who > span {
-  color: var(--gzp-muted);
-}
-
-.gzp .gzp-request-who .gzp-request-status {
-  margin-top: 0.2rem;
-  font-weight: 500;
-}
-
-.gzp .gzp-request-status[data-status="pending"] { color: var(--gzp-amber); }
-.gzp .gzp-request-status[data-status="going"] { color: var(--gzp-ok); }
-.gzp .gzp-request-status[data-status="declined"] { color: var(--gzp-no); }
-
-.gzp .gzp-request-actions {
-  grid-column: 2;
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
-}
-
-.gzp .gzp-mini {
-  min-height: 2.5rem;
-  padding: 0 1rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--gzp-ink);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background-color var(--t-hover) ease, transform var(--t-hover) var(--ease-out);
-}
-
-.gzp .gzp-mini:hover:not(:disabled) {
-  background: rgb(243 238 230 / 0.08);
-}
-
-.gzp .gzp-mini[data-tone="violet"] {
-  border-color: transparent;
-  background: var(--gzp-violet-fill);
-  color: #fff;
-}
-
-.gzp .gzp-mini[data-tone="violet"]:hover:not(:disabled) {
-  background: var(--gzp-violet-fill-hover);
-}
-
-.gzp .gzp-mini:active:not(:disabled) {
-  transform: scale(0.96);
-}
-
-.gzp button:disabled,
-.gzp input:disabled {
-  cursor: default;
-}
-
-.gzp .gzp-panel-foot {
-  margin: 0.9rem 0 0;
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-}
-
-/* The guest's phone, the clock above it and the reason below. */
-.gzp .gzp-viewer {
-  display: grid;
-  gap: 1rem;
-  justify-items: center;
-}
-
-@media (min-width: 700px) {
-  .gzp .gzp-viewer {
-    position: sticky;
-    top: calc(var(--nav-h) + 1rem);
-  }
-}
-
-.gzp .gzp-clock,
-.gzp .gzp-view-as,
-.gzp .gzp-why {
-  width: 100%;
-}
-
-.gzp .gzp-clock {
-  padding: 0.9rem 1rem 0.7rem;
-  border: 1px solid var(--gzp-line);
-  border-radius: 1rem;
-  background: var(--gzp-raised);
-}
-
-.gzp .gzp-clock-label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--gzp-muted);
-  font-size: 0.875rem;
-}
-
-.gzp .gzp-clock-label output {
-  margin-left: auto;
-  color: var(--gzp-ink);
-}
-
-.gzp .gzp-clock-label output strong {
-  font-weight: 500;
-}
-
-.gzp .gzp-clock input[type="range"] {
-  --gzp-fill: 0%;
-  width: 100%;
-  height: 2.75rem;
-  margin: 0.2rem 0 0;
-  background: transparent;
-  cursor: pointer;
-  appearance: none;
-}
-
-.gzp .gzp-clock input[type="range"]::-webkit-slider-runnable-track {
-  height: 0.35rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--gzp-violet) var(--gzp-fill), var(--gzp-line-2) var(--gzp-fill));
-}
-
-.gzp .gzp-clock input[type="range"]::-moz-range-track {
-  height: 0.35rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--gzp-violet) var(--gzp-fill), var(--gzp-line-2) var(--gzp-fill));
-}
-
-.gzp .gzp-clock input[type="range"]::-webkit-slider-thumb {
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-top: -0.575rem;
-  border: 3px solid var(--gzp-ground);
-  border-radius: 50%;
-  background: var(--gzp-ink);
-  appearance: none;
-}
-
-.gzp .gzp-clock input[type="range"]::-moz-range-thumb {
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 3px solid var(--gzp-ground);
-  border-radius: 50%;
-  background: var(--gzp-ink);
-}
-
-.gzp .gzp-clock-scale {
-  display: flex;
-  justify-content: space-between;
-  margin-top: -0.35rem;
-  color: var(--gzp-faint);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-
-/* The stop where the address opens, in the address's amber. */
-.gzp .gzp-clock-scale [data-reveal] {
-  color: var(--gzp-amber);
-  font-weight: 500;
-}
-
-.gzp .gzp-view-as {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.gzp .gzp-view-as-label {
-  margin-right: 0.25rem;
-  color: var(--gzp-muted);
-  font-size: 0.875rem;
-}
-
-.gzp .gzp-view-as label,
-.gzp .gzp-choice-options label {
-  position: relative;
-  display: inline-flex;
-}
-
-.gzp .gzp-view-as input,
-.gzp .gzp-choice-options input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.gzp .gzp-view-as span,
-.gzp .gzp-choice-options span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.5rem;
-  padding: 0 0.9rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 999px;
-  color: var(--gzp-muted);
-  font-size: 0.875rem;
-  white-space: nowrap;
-  transition: background-color var(--t-hover) ease, color var(--t-hover) ease, border-color var(--t-hover) ease;
-}
-
-.gzp .gzp-view-as input:checked + span {
-  border-color: var(--gzp-ink);
-  background: var(--gzp-ink);
-  color: var(--gzp-ground);
-}
-
-.gzp .gzp-view-as input:focus-visible + span,
-.gzp .gzp-choice-options input:focus-visible + span {
-  outline: 2px solid var(--gzp-violet-ink);
-  outline-offset: 2px;
-}
-
-.gzp .gzp-view-as input:hover:not(:checked) + span,
-.gzp .gzp-choice-options input:hover:not(:checked) + span {
-  border-color: var(--gzp-muted);
-  color: var(--gzp-ink);
-}
-
-.gzp .gzp-viewer-phone .pf-ip-wrap {
-  --ip-w: 16.5rem;
-  --field-muted: var(--gzp-muted);
-}
-
-.gzp .gzp-phone-screen {
-  --ip-bg: #0d0c10;
-  --ip-ink: #f3eee6;
-}
-
-.gzp .gzp-screen {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  min-height: 0;
-  height: 100%;
-  font-size: 0.75rem;
-  line-height: 1.4;
-}
-
-.gzp .gzp-screen :where(p) {
-  margin: 0;
-}
-
-.gzp .gzp-screen-cover {
-  display: block;
-  width: calc(100% - 1.2rem);
-  height: auto;
-  aspect-ratio: 16 / 11;
-  margin: 0.3rem auto 0;
-  border-radius: 0.8rem;
-  object-fit: cover;
-}
-
-.gzp .gzp-screen-body {
-  display: grid;
-  align-content: start;
-  gap: 0.45rem;
-  min-height: 0;
-  padding: 0.6rem 0.85rem 0;
-  overflow: hidden;
-}
-
-.gzp .gzp-screen-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gzp .gzp-screen-chips li {
-  padding: 0.1rem 0.4rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 999px;
-  color: var(--gzp-muted);
-  font-size: 0.625rem;
-}
-
-.gzp .gzp-screen-title {
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.gzp .gzp-screen-when {
-  color: var(--gzp-muted);
-}
-
-.gzp .gzp-screen-where {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.35rem;
-  padding: 0.45rem 0.55rem;
-  border-radius: 0.6rem;
-  background: rgb(243 238 230 / 0.05);
-  color: var(--gzp-muted);
-  transition: background-color var(--t-ui) ease, color var(--t-ui) ease;
-}
-
-.gzp .gzp-screen-where[data-state="shown"] {
-  background: var(--gzp-amber-deep);
-  color: #ffd9a0;
-  font-weight: 500;
-}
-
-.gzp .gzp-screen-label {
-  color: var(--gzp-faint);
-  font-size: 0.6875rem;
-}
-
-.gzp .gzp-screen-guests {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.gzp .gzp-screen-faces {
-  width: 8rem;
-  height: auto;
-}
-
-.gzp .gzp-screen-muted {
-  color: var(--gzp-faint);
-  font-style: italic;
-}
-
-.gzp .gzp-screen-about {
-  color: var(--gzp-muted);
-}
-
-.gzp .gzp-screen-action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  margin: 0.4rem 0.6rem 0 ;
-  min-height: 2.2rem;
-  padding: 0 0.6rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 0.7rem;
-  font-weight: 500;
-  text-align: center;
-}
-
-.gzp .gzp-screen-action[data-state="request"],
-.gzp .gzp-screen-action[data-state="join-with-code"] {
-  border-color: transparent;
-  background: var(--gzp-violet-fill);
-  color: #fff;
-}
-
-.gzp .gzp-screen-action[data-state="waiting"] { color: var(--gzp-amber); }
-.gzp .gzp-screen-action[data-state="going"] { color: var(--gzp-ok); }
-.gzp .gzp-screen-action[data-state="declined"] { color: var(--gzp-no); }
-
-.gzp .gzp-screen-empty {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 0.6rem;
-  height: 100%;
-  padding: 1.2rem;
-  color: var(--gzp-muted);
-  font-size: 0.8rem;
-  text-align: center;
-}
-
-.gzp .gzp-screen-empty .gzp-icon {
-  width: 1.8rem;
-  height: 1.8rem;
-}
-
-.gzp .gzp-screen-empty :where(p) {
-  margin: 0;
-}
-
-.gzp .gzp-screen-empty-title {
-  color: var(--gzp-ink);
-  font-family: var(--display);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.gzp .gzp-screen-code {
-  margin-top: 0.4rem ;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--gzp-violet);
-  border-radius: 0.7rem;
-  color: var(--gzp-violet-ink);
-}
-
-.gzp .gzp-why {
-  padding: 0.9rem 1rem;
-  border-left: 3px solid var(--gzp-violet);
-  border-radius: 0 0.9rem 0.9rem 0;
-  background: var(--gzp-raised);
-  font-size: 0.9375rem;
-}
-
-.gzp .gzp-why :where(p) {
-  margin: 0;
-}
-
-.gzp .gzp-why-db {
-  margin-top: 0.6rem ;
-  color: var(--gzp-faint);
-  font-size: 0.75rem;
-  overflow-wrap: anywhere;
-}
-
-.gzp .gzp-why-db > span {
-  display: block;
-  margin-bottom: 0.15rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.gzp code {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.95em;
-}
-
-.gzp .gzp-why-db code:last-child {
-  color: #ffd9a0;
-}
-
-.gzp .gzp-why-db code[data-empty] {
-  color: var(--gzp-muted);
-}
-
-/* Settings: labelled rows of choices. */
-.gzp .gzp-choice {
-  margin: 0;
-  padding: 0.85rem 0;
-  border: 0;
-  border-top: 1px solid var(--gzp-line);
-  min-width: 0;
-}
-
-.gzp .gzp-choice legend {
-  float: left;
-  width: 100%;
-  margin-bottom: 0.5rem;
-  padding: 0;
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.gzp .gzp-choice-options {
-  clear: both;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.gzp .gzp-choice-options input:checked + span {
-  border-color: transparent;
-  background: var(--gzp-violet-fill);
-  color: #fff;
-}
-
-.gzp .gzp-choice-hint {
-  margin: 0.45rem 0 0;
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-}
-
-.gzp .gzp-choice-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 1rem;
-}
-
-.gzp .gzp-reset {
-  min-height: 2.75rem;
-  margin-top: 0.5rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--gzp-muted);
-  font: inherit;
-  font-size: 0.875rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.gzp .gzp-reset:hover {
-  color: var(--gzp-ink);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gzp *,
-  .gzp *::before,
-  .gzp *::after {
-    transition-duration: 0.01ms ;
-  }
+  .gzp .gzp-hero-lead { margin-block-start: 1.25rem; }
+  .gzp .gzp-hero-actions { margin-block-start: 2.5rem; }
+  .gzp .gzp-hero-facts { margin-block-start: 2rem; }
 }
 
 /* ---------- Shared bits for the later sections ---------- */
 
-.gzp .gzp-h3 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
+/* Source links: a full-height tap area without changing the line's look. */
 .gzp .gzp-ext {
-  color: var(--gzp-violet-ink);
+  display: inline-block;
+  min-height: 2.75rem;
+  padding-block: 0.625rem;
+  color: var(--color-accent-text);
+  line-height: 1.5;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -1111,256 +472,18 @@
   text-decoration-thickness: 2px;
 }
 
-/* Source links: a full-height tap area without changing the line's look. */
-.gzp .gzp-ext {
-  display: inline-block;
-  min-height: 2.75rem;
-  padding-block: 0.6rem;
-  line-height: 1.5;
-}
-
-/* ---------- How it works ---------- */
-
-/* Four steps, each a real screen with a number, a title and one line. */
-.gzp .gzp-steps {
-  display: grid;
-  gap: 2.5rem 1.5rem;
-  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 700px) {
-  .gzp .gzp-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  .gzp .gzp-steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.gzp .gzp-step-art {
-  display: grid;
-  place-items: center;
-  height: clamp(19rem, 26vw, 24rem);
-  margin: 0 0 1.25rem;
-  padding: 1.25rem 1rem;
-  border: 1px solid var(--gzp-line);
-  border-radius: 1.25rem;
-  background:
-    radial-gradient(16rem 12rem at 50% 35%, rgb(139 108 240 / 0.12), transparent 70%),
-    var(--gzp-ground-2);
-  overflow: hidden;
-}
-
-.gzp .gzp-step-art img {
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-}
-
-.gzp .gzp-step-actor {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  color: var(--gzp-muted);
-  font-size: var(--step-small);
-}
-
-.gzp .gzp-step-num {
-  display: inline-grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  background: var(--gzp-raised-2);
-  color: var(--gzp-ink);
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-.gzp .gzp-step-title {
-  margin: 0.6rem 0 0;
-  font-family: var(--display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.gzp .gzp-step-body {
-  max-width: 30ch;
-  margin: 0.4rem 0 0;
-  color: var(--gzp-muted);
-  font-size: var(--step-small);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-/* Phones: one row per step, the screen beside its words. */
-@media (max-width: 699px) {
-  .gzp .gzp-steps {
-    gap: 1rem;
-    margin-top: 1.75rem;
-  }
-
-  .gzp .gzp-step-in {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    gap: 1rem;
-    align-items: center;
-  }
-
-  .gzp .gzp-step-art {
-    height: 12rem;
-    margin: 0;
-    padding: 0.6rem 0.4rem;
-    border-radius: 1rem;
-  }
-
-  .gzp .gzp-step-title {
-    margin-top: 0.45rem;
-    font-size: 1.1rem;
-  }
-}
-
-/* Who can read the address: a small table with a lock or a pin in each cell. */
-.gzp .gzp-lanes-wrap {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-
-.gzp .gzp-lanes {
-  margin: 0;
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-  border: 1px solid var(--gzp-line);
-  border-radius: 1.25rem;
-  background: var(--gzp-ground-2);
-}
-
-.gzp .gzp-lanes-title {
-  margin-bottom: 0.75rem;
-  font-family: var(--display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.gzp .gzp-lanes-sub {
-  display: block;
-  margin-top: 0.3rem;
-  color: var(--gzp-muted);
-  font-family: var(--text);
-  font-size: var(--step-small);
-  font-weight: 400;
-}
-
-/* Wide screens: the title on the left, the table on the right. */
-@media (min-width: 900px) {
-  .gzp .gzp-lanes {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
-    gap: 2.5rem;
-    align-items: start;
-  }
-
-  .gzp .gzp-lanes-title {
-    margin: 0;
-    padding-top: 0.2rem;
-    font-size: 1.4rem;
-  }
-}
-
-.gzp .gzp-lanes table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0.3rem 0.35rem;
-  margin: 0 -0.3rem;
-  font-size: var(--step-small);
-  table-layout: fixed;
-}
-
-.gzp .gzp-lanes thead th {
-  padding: 0 0.2rem 0.15rem;
-  color: var(--gzp-muted);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  text-align: left;
-}
-
-.gzp .gzp-lanes thead th:first-child {
-  width: 36%;
-}
-
-.gzp .gzp-lanes tbody th {
-  padding-right: 0.4rem;
-  font-weight: 500;
-  text-align: left;
-  line-height: 1.3;
-}
-
-.gzp .gzp-lanes td {
-  padding: 0.5rem 0.65rem;
-  border-radius: 0.6rem;
-  background: rgb(243 238 230 / 0.05);
-  color: var(--gzp-muted);
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.gzp .gzp-lanes td .gzp-icon {
-  display: inline-block;
-  margin-right: 0.4rem;
-  vertical-align: -0.15em;
-}
-
-.gzp .gzp-lanes td[data-on] {
-  background: var(--gzp-amber-deep);
-  box-shadow: inset 3px 0 0 var(--gzp-amber);
-  color: #ffd9a0;
-  font-weight: 500;
-}
-
-.gzp .gzp-lanes-note {
-  margin: 0.6rem 0 0;
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-}
-
-@media (max-width: 449px) {
-  .gzp .gzp-lanes table {
-    font-size: 0.8125rem;
-  }
-
-  .gzp .gzp-lanes thead th:first-child {
-    width: 34%;
-  }
-
-  .gzp .gzp-lanes td {
-    padding: 0.45rem 0.5rem;
-  }
-
-  .gzp .gzp-lanes td .gzp-icon {
-    margin-right: 0.3rem;
-  }
-}
-
 /* ---------- How it's built ---------- */
 
 .gzp .gzp-built {
-  background: var(--gzp-ground-2);
+  background: var(--color-surface);
 }
 
-/* Four parts in a row, split by hairlines: an icon with the title, one line,
-   and the tool in small type. Lighter than cards, like a spec sheet. */
+/* Four parts, each a card a tone above the section's surface: an icon with
+   the title, one line, and the proof in small type. */
 .gzp .gzp-built-parts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+  gap: 0.75rem;
   margin: var(--gzp-head-gap) 0 0;
   padding: 0;
   list-style: none;
@@ -1373,54 +496,56 @@
 .gzp .gzp-built-part {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  gap: 0.55rem;
-  padding: 1.25rem 0 1.5rem;
-  border-top: 1px solid var(--gzp-line-2);
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-2);
 }
 
 .gzp .gzp-built-title {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  font-family: var(--display);
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.25;
+  gap: 0.75rem;
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: var(--lh-heading);
 }
 
 .gzp .gzp-built-icon {
   display: inline-grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   flex: none;
-  border-radius: 0.6rem;
-  background: var(--gzp-raised-2);
-  color: var(--gzp-ink);
-  font-size: 1.05rem;
+  border-radius: var(--radius-field);
+  background: var(--color-surface-3);
+  color: var(--color-text);
+  font-size: 1.125rem;
 }
 
 .gzp .gzp-built-body {
   max-width: 34ch;
   margin: 0;
-  color: var(--gzp-muted);
-  font-size: var(--step-small);
-  line-height: 1.55;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--lh-body);
 }
 
 .gzp .gzp-built-detail {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  margin: 0.25rem 0 0;
-  color: var(--gzp-faint);
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--color-text-faint);
+  font-size: var(--text-small);
+  line-height: 1.5;
 }
 
 .gzp .gzp-built-detail .gzp-icon {
-  color: var(--gzp-ok);
+  color: var(--color-success);
 }
 
 .gzp .gzp-built-foot {
@@ -1429,11 +554,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 0 1.5rem;
-  margin-top: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--gzp-line);
-  color: var(--gzp-muted);
-  font-size: var(--step-small);
+  margin-block-start: 1.5rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
 }
 
 .gzp .gzp-built-foot p {
@@ -1444,24 +569,27 @@
 @media (max-width: 599px) {
   .gzp .gzp-built-parts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1rem;
+    gap: 0.5rem;
   }
 
   .gzp .gzp-built-part {
-    padding: 1rem 0 1.15rem;
+    padding: 1rem;
   }
 
   .gzp .gzp-built-title {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
+    font-size: var(--text-body);
   }
 }
 
-/* ---------- Screens and my part ---------- */
+/* ---------- Screens ----------
+   Each screen sits on its own card; the card is the button that opens it. */
 
 .gzp .gzp-gallery {
-  margin-top: var(--gzp-head-gap);
+  margin-block-start: var(--gzp-head-gap);
+  gap: 1rem;
 }
 
 @media (min-width: 900px) {
@@ -1475,15 +603,59 @@
 @media (max-width: 899px) {
   .gzp .gzp-gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem 0.75rem;
+    gap: 0.5rem;
     max-width: none;
   }
 }
 
+.gzp .gzp-gallery .vb-gallery-shot {
+  gap: 0.5rem;
+  padding: 1rem 0.75rem 0.25rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.gzp .gzp-gallery .vb-gallery-shot:hover {
+  background: var(--color-surface-2);
+}
+
+.gzp .gzp-gallery .vb-gallery-shot:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.gzp .gzp-gallery .vb-gallery-label {
+  padding-inline: 0.25rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.gzp .gzp-gallery .vb-gallery-label svg {
+  color: var(--color-text-faint);
+}
+
+.gzp .gzp-gallery .vb-gallery-shot:is(:hover, :focus-visible) .vb-gallery-label {
+  color: var(--color-text);
+}
+
+.gzp .gzp-gallery .vb-gallery-shot:is(:hover, :focus-visible) .vb-gallery-label svg {
+  color: var(--color-text-muted);
+}
+
 @media (max-width: 599px) {
+  .gzp .gzp-gallery .vb-gallery-shot {
+    padding: 0.5rem 0.5rem 0;
+    border-radius: var(--radius-field);
+  }
+
   .gzp .gzp-gallery .vb-gallery-label {
     padding-inline: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-caption);
   }
 
   .gzp .gzp-gallery .vb-gallery-label svg {
@@ -1491,76 +663,61 @@
   }
 }
 
-/* Phones: the try-it's requests stay compact so the guest's phone is close
-   below them. */
-@media (max-width: 699px) {
-  .gzp .gzp-request-list li {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    padding: 0.6rem;
-  }
-
-  .gzp .gzp-request-who > span:not(.gzp-request-status) {
-    display: none;
-  }
-
-  .gzp .gzp-request-actions {
-    grid-column: 3;
-    margin: 0;
-  }
-
-  .gzp .gzp-request-actions .gzp-mini {
-    padding: 0 0.75rem;
-  }
+/* The full-size view: a dialog on a raised tone with the one float shadow. */
+.gzp .gzp-gallery .vb-dialog {
+  border-radius: var(--radius-sheet);
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border), var(--shadow-float);
+  color: var(--color-text);
 }
 
-/* The address check: allowed + on time = address. */
-.gzp .gzp-eq {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  margin: 0 0 0.65rem;
-  padding: 0;
-  list-style: none;
-  font-size: 0.8125rem;
+.gzp .gzp-gallery .vb-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-scrim) var(--scrim-strength), transparent);
 }
 
-.gzp .gzp-eq li:not(.gzp-eq-op) {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-height: 2rem;
-  padding: 0 0.65rem;
-  border: 1px solid var(--gzp-line-2);
-  border-radius: 999px;
-  color: var(--gzp-muted);
+.gzp .gzp-gallery .vb-dialog-head h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: var(--lh-heading);
 }
 
-.gzp .gzp-eq li[data-ok] {
-  border-color: rgb(143 211 165 / 0.45);
-  color: var(--gzp-ok);
+.gzp .gzp-gallery .vb-dialog-img {
+  background: var(--color-bg);
 }
 
-.gzp .gzp-eq .gzp-eq-result[data-ok] {
-  border-color: transparent;
-  background: var(--gzp-amber-deep);
-  color: #ffd9a0;
+.gzp .gzp-gallery .vb-dialog-head .vb-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-text);
+  font-size: var(--text-small);
   font-weight: 500;
 }
 
-.gzp .gzp-eq-op {
-  color: var(--gzp-faint);
+.gzp .gzp-gallery .vb-dialog-head .vb-btn:hover {
+  background: var(--color-surface-3);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 
-/* Phones: the address check sits right under the requests, before the clock. */
-@media (max-width: 699px) {
-  .gzp .gzp-viewer .gzp-why {
-    order: -1;
-  }
+.gzp .gzp-gallery .vb-dialog-head .vb-btn:active {
+  transform: translateY(1px);
 }
 
-/* ---------- Gthrz header ---------- */
+.gzp .gzp-gallery .vb-dialog-foot {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.gzp .gzp-gallery .vb-dialog-foot a:hover {
+  color: var(--color-text);
+}
+
+/* ---------- Gthrz header ----------
+   A solid surface bar. The section in view is selected by tone and a ring,
+   never by the accent, so the violet stays free for each screen's action. */
 
 .vb .gzp-nav {
   position: sticky;
@@ -1572,51 +729,63 @@
   justify-content: space-between;
   gap: 0 1.5rem;
   min-height: var(--nav-h);
-  padding: 0 var(--gutter);
-  border-top: 3px solid #8b6cf0;
-  background: rgb(20 18 22 / 0.92);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 1px 0 rgb(243 238 230 / 0.09);
-  color: #f3eee6;
+  padding-inline: var(--gutter);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .vb .gzp-nav :focus-visible {
-  outline: 2px solid #b9a6ff;
-  outline-offset: 3px;
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
 }
 
 .vb .gzp-nav-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.75rem;
   min-height: 2.75rem;
   color: inherit;
-  font-family: var(--display);
-  font-size: 1.2rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1;
   text-decoration: none;
 }
 
 .vb .gzp-nav-brand img {
   width: 2rem;
   height: 2rem;
-  border-radius: 0.5rem;
-  box-shadow: 0 0 0 1px rgb(243 238 230 / 0.16);
+  border-radius: var(--radius-field);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .vb .gzp-nav-toggle {
   display: none;
   min-height: 2.75rem;
-  padding: 0 1rem;
+  padding-inline: 1.25rem;
   border: 0;
-  border-radius: 999px;
-  background: rgb(243 238 230 / 0.1);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border);
   color: inherit;
   font: inherit;
-  font-size: var(--step-small);
+  font-size: var(--text-small);
   font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.vb .gzp-nav-toggle:hover,
+.vb .gzp-nav-toggle[aria-expanded="true"] {
+  background: var(--color-surface-3);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.vb .gzp-nav-toggle:active {
+  transform: translateY(1px);
 }
 
 .vb .gzp-nav-menu {
@@ -1629,74 +798,81 @@
 
 .vb .gzp-nav-links {
   display: flex;
-  gap: 1.5rem;
+  gap: 0.25rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
-  font-size: var(--step-small);
+  font-size: var(--text-small);
 }
 
 .vb .gzp-nav-links a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0;
-  color: #b5aeb8;
+  padding-inline: 1rem;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-weight: 500;
   text-decoration: none;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.45em;
   white-space: nowrap;
-  transition: color var(--t-hover) ease;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
-.vb .gzp-nav-links a:hover,
-.vb .gzp-nav-links a[aria-current] {
-  color: #f3eee6;
+.vb .gzp-nav-links a:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
 }
 
 .vb .gzp-nav-links a[aria-current] {
-  text-decoration: underline;
-  text-decoration-color: #8b6cf0;
+  background: var(--color-surface-3);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  color: var(--color-text);
+  font-weight: 600;
 }
 
 .vb .gzp-nav-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
+/* The way back: a ghost button. */
 .vb .gzp-nav-back {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  color: #9a93a0;
-  font-size: 0.875rem;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.vb .gzp-nav-back:hover {
-  color: #f3eee6;
-  text-decoration: underline;
-}
-
-.vb .gzp-nav .gzp-nav-code {
-  min-height: 2.75rem;
-  padding: 0 1.05rem;
-  border-radius: 999px;
-  background: #7454e6;
-  color: #fff;
-  font-size: var(--step-small);
+  padding-inline: 1rem;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.vb .gzp-nav-back:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+/* The code link sits on every screen, so it stays secondary: each section
+   keeps its own violet action. */
+.vb .gzp-nav .gzp-nav-code {
+  gap: 0.5rem;
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-text);
+  font-size: var(--text-small);
 }
 
 .vb .gzp-nav .gzp-nav-code:hover {
-  background: #6a4bd8;
+  background: var(--color-surface-3);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 
 /* Phones and narrow tablets: a Menu button folds the sections, the code
@@ -1714,7 +890,7 @@
   }
 
   .vb .gzp-nav-brand {
-    height: calc(var(--nav-h) - 3px);
+    height: calc(var(--nav-h) - 1px);
   }
 
   .vb .gzp-nav-menu {
@@ -1723,7 +899,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 1rem;
-    padding: 0.5rem 0 1.25rem;
+    padding-block: 0.5rem 1.5rem;
   }
 
   .vb .gzp-nav[data-open] .gzp-nav-menu {
@@ -1732,21 +908,24 @@
 
   .vb .gzp-nav-links {
     flex-direction: column;
-    gap: 0;
+    gap: 0.25rem;
     margin: 0;
   }
 
   .vb .gzp-nav-links a {
     display: flex;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid rgb(243 238 230 / 0.09);
-    font-family: var(--display);
-    font-size: 1.35rem;
-    font-weight: 700;
+    min-height: 3rem;
+    font-size: var(--text-body);
   }
 
   .vb .gzp-nav-actions {
     justify-content: space-between;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .vb .gzp-nav-back {
+    margin-inline-start: -1rem;
   }
 }
 
@@ -1756,12 +935,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.5rem;
-  padding: 2rem var(--gutter) 2.5rem;
-  border-top: 1px solid rgb(243 238 230 / 0.09);
-  background: #141216;
-  color: #b5aeb8;
-  font-size: 0.875rem;
+  gap: 0.5rem 1.5rem;
+  padding: 2rem var(--gutter);
+  border-block-start: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.5;
 }
 
 .vb .gzp-footer p {
@@ -1772,23 +952,24 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #f3eee6;
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 800;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
 }
 
 .vb .gzp-footer-brand img {
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: 0.45rem;
+  border-radius: var(--radius-field);
 }
 
 .vb .gzp-footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  margin: 0 0 0 auto;
+  gap: 0 1.5rem;
+  margin: 0;
+  margin-inline-start: auto;
   padding: 0;
   list-style: none;
 }
@@ -1797,34 +978,24 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  color: #f3eee6;
+  color: var(--color-text);
+  font-weight: 500;
   text-underline-offset: 0.2em;
 }
 
 .vb .gzp-footer-links a:hover {
-  text-decoration-color: #8b6cf0;
+  text-decoration-color: var(--color-accent-text);
   text-decoration-thickness: 2px;
 }
 
 .vb .gzp-footer :focus-visible {
-  outline: 2px solid #b9a6ff;
-  outline-offset: 3px;
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
 }
 
 @media (max-width: 599px) {
   .vb .gzp-footer-links {
-    margin-left: 0;
     flex-basis: 100%;
+    margin-inline-start: 0;
   }
 }
-
-/* Marks the drawn host card as a sample, not an app capture. */
-.gzp .gzp-hero-request-tag {
-  margin-left: auto;
-  padding: 0.05rem 0.45rem;
-  border: 1px dashed var(--gzp-line-2);
-  border-radius: 999px;
-  color: var(--gzp-muted);
-  font-size: 0.6875rem;
-}
-
