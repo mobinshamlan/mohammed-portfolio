@@ -221,6 +221,28 @@
   color: var(--gzp-ok);
 }
 
+/* The host's own view: the exact address, always. Amber, since it's the address. */
+.gzp .gzt-you {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--gzp-muted);
+  font-size: 0.875rem;
+}
+
+.gzp .gzt-you .gzp-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--gzp-amber);
+}
+
+.gzp .gzt-you strong {
+  color: #ffd9a0;
+  font-weight: 600;
+}
+
 /* The host's rule, fixed: the one line to take away. */
 .gzp .gzt-rule {
   display: flex;
@@ -270,7 +292,21 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.75rem;
-  margin-top: -0.35rem;
+  margin-block: -0.4rem;
+}
+
+.gzp .gzt-quiet .gzt-tertiary:first-child {
+  padding-left: 0;
+}
+
+/* Fast-forwarding: the button stays focusable but reads as busy. */
+.gzp .gzt-primary[aria-disabled="true"] {
+  opacity: 0.8;
+  cursor: progress;
+}
+
+.gzp .gzt-intro-short {
+  display: none;
 }
 
 .gzp .gzt-brief {
@@ -432,8 +468,39 @@
   --ip-ink: #f3eee6;
   /* Type scales with the phone so both widths read the same, never under 11px. */
   --gzp-faint: #aaa3b1;
-  font-size: max(11.5px, calc(var(--ip-w) * 0.052));
+  font-size: max(12px, calc(var(--ip-w) * 0.052));
   font-family: -apple-system, BlinkMacSystemFont, var(--text), sans-serif;
+  /* Clip, not hidden: a clipped box can't be scrolled by a stray scrollIntoView or focus. */
+  overflow: clip;
+}
+
+.gzp .gzt-ip-screen .pf-ip-body {
+  overflow: clip;
+}
+
+/* The status bar scales with the phone, so the icons never run under the island. */
+.gzp .gzt-ip-screen .pf-ip-island {
+  width: calc(var(--ip-w) * 0.28);
+}
+
+.gzp .gzt-ip-screen .pf-ip-icons {
+  gap: calc(var(--ip-w) * 0.014);
+}
+
+.gzp .gzt-ip-screen .pf-ip-icons svg {
+  height: calc(var(--ip-w) * 0.038);
+}
+
+.gzp .gzt-ip-screen .pf-ip-signal {
+  width: calc(var(--ip-w) * 0.052);
+}
+
+.gzp .gzt-ip-screen .pf-ip-wifi {
+  width: calc(var(--ip-w) * 0.042);
+}
+
+.gzp .gzt-ip-screen .pf-ip-battery {
+  width: calc(var(--ip-w) * 0.07);
 }
 
 .gzp .gzt-screen {
@@ -475,7 +542,7 @@
   gap: 0.45em;
   min-height: 0;
   padding: 0 0.85em;
-  overflow: hidden;
+  overflow: clip;
   /* Long text fades out above the action row instead of touching it. */
   mask-image: linear-gradient(#000 calc(100% - 1.5em), transparent);
   -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5em), transparent);
@@ -574,7 +641,7 @@
 }
 
 /* The words wrap beside the icon, never under it. */
-.gzp .gzt-seal-face > span:last-child {
+.gzp .gzt-seal-face > .gzt-seal-text {
   flex: 1 1 0;
   min-width: 0;
 }
@@ -607,6 +674,33 @@
     repeating-linear-gradient(90deg, rgb(240 180 90 / 0.28) 0 1px, transparent 1px 1.6em),
     repeating-linear-gradient(0deg, rgb(240 180 90 / 0.28) 0 1px, transparent 1px 1.1em);
   overflow: hidden;
+}
+
+/* Sealed: the same streets in grey, and a dashed ring where the area is.
+   The exact spot isn't drawn; only the address card's amber face has a pin. */
+.gzp .gzt-map[data-sealed] {
+  margin-top: 0.4em;
+  background-color: rgb(243 238 230 / 0.03);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(243 238 230 / 0.1) 0 1px, transparent 1px 1.6em),
+    repeating-linear-gradient(0deg, rgb(243 238 230 / 0.1) 0 1px, transparent 1px 1.1em);
+}
+
+.gzp .gzt-area {
+  display: grid;
+  place-items: center;
+  width: 2.7em;
+  height: 2.7em;
+  border: 1.5px dashed rgb(243 238 230 / 0.45);
+  border-radius: 50%;
+  background: rgb(21 22 26 / 0.7);
+  color: var(--gzp-muted);
+}
+
+.gzp .gzt-area .gzp-icon {
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0;
 }
 
 .gzp .gzt-pin {
@@ -1069,6 +1163,15 @@
     border-top-right-radius: 1rem;
   }
 
+  .gzt[data-lead-up] .gzt-actions::after {
+    top: auto;
+    bottom: 50%;
+    border-top-width: 0;
+    border-bottom-width: 2px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 1rem;
+  }
+
   .gzp .gzt-phone[data-who="sara"]::after {
     right: 100%;
     top: var(--gzt-row, 50%);
@@ -1115,6 +1218,26 @@
     position: relative;
     z-index: 1;
     grid-area: more;
+  }
+}
+
+/* Mid-width desktops (about 1000-1279): the intro narrows and the phones rise
+   beside it, so the whole phone and its badge fit an 800px-tall screen. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .gzp .gzt-intro {
+    max-width: min(40ch, calc(26rem + var(--gzt-gap) - 1.5rem));
+  }
+
+  .gzp .gzt-phones {
+    margin-top: calc(-1 * var(--gzt-rise, 6.5rem));
+  }
+
+  .gzp .gzt-phone[data-who="sara"] {
+    --gzt-ip: 14.75rem;
+  }
+
+  .gzp .gzt-phone[data-who="stranger"] {
+    --gzt-ip: 13rem;
   }
 }
 
@@ -1178,7 +1301,8 @@
 
   /* The bar stays short: the steps say who's asking; the row is for wide screens. */
   .gzp .gzt-host-head,
-  .gzp .gzt-req {
+  .gzp .gzt-req,
+  .gzp .gzt-you {
     display: none;
   }
 
@@ -1489,13 +1613,35 @@
     display: none;
   }
 
+  .gzp .gzt-intro-short {
+    display: inline;
+  }
+
   .gzp .gzt-screen-body {
     padding-top: 0.5em;
   }
 
   .gzp .gzt-screen-cover {
-    aspect-ratio: 2.15 / 1;
-    object-position: 50% 0%;
+    aspect-ratio: 3 / 1;
+    object-position: 50% 8%;
+  }
+
+  .gzp .gzt-map[data-sealed] {
+    height: 2.1em;
+  }
+
+  /* Tighter stacking so Sara's address row clears the pinned bar on arrival. */
+  .gzp .gzt-stage {
+    margin-top: 1rem;
+  }
+
+  .gzp .gzt-phones {
+    gap: 0.5rem;
+  }
+
+  .gzp .gzt-area {
+    width: 2.1em;
+    height: 2.1em;
   }
 
   .gzp .gzt-head .gzp-h2 {
@@ -1507,7 +1653,7 @@
   }
 
   .gzp .gzt-intro {
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
   }
 
   .gzp .gzt-choice-pair {

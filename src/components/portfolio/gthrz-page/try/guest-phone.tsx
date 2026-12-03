@@ -70,7 +70,7 @@ function Screen({
     "going-only": (
       <>
         {status === "pending" ? <ClockIcon /> : <LockIcon />}
-        <span>
+        <span className="gzt-seal-text">
           {status === "pending"
             ? `Unlocks${at} once approved`
             : status === "declined"
@@ -82,7 +82,7 @@ function Screen({
     later: (
       <>
         <ClockIcon />
-        <span>Unlocks{at}</span>
+        <span className="gzt-seal-text">Unlocks{at}</span>
       </>
     ),
   };
@@ -133,6 +133,12 @@ function Screen({
           <p className="gzt-seal-face gzt-seal-closed" aria-hidden={view.address === "shown" || undefined}>
             <span className="gzt-seal-key">Exact address</span>
             {sealed[view.address === "shown" ? "later" : view.address]}
+            {/* The same strip of streets, greyed: the area is known, the exact spot is a dashed ring. */}
+            <span className="gzt-map" data-sealed="" aria-hidden="true">
+              <span className="gzt-area">
+                <LockIcon />
+              </span>
+            </span>
           </p>
           <p className="gzt-seal-face gzt-seal-open" aria-hidden={view.address !== "shown" || undefined}>
             <span className="gzt-seal-key">Exact address</span>

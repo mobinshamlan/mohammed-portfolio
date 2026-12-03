@@ -229,5 +229,9 @@ export function explain(
   if (settings.reveal === "now") {
     return `No wait: Sara sees the exact address as soon as you approve her. ${strangerSees}`;
   }
+  // Approved after the reveal time: no "since", the address showed the moment she was approved.
+  if (hoursBefore < settings.reveal) {
+    return "The reveal time has passed, so Sara sees the exact address as soon as you approve her.";
+  }
   return `Since ${time}, Sara’s phone shows the exact address. ${strangerSees}`;
 }

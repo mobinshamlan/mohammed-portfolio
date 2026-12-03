@@ -20,7 +20,7 @@ import {
   type RsvpStatus,
 } from "@/lib/gthrz-demo";
 import { useHydrated } from "@/lib/use-hydrated";
-import { CheckIcon, ClockIcon, GateMark } from "./icons";
+import { CheckIcon, ClockIcon, GateMark, PinIcon } from "./icons";
 import { AddressBadge, GuestPhone } from "./try/guest-phone";
 import { TrySettings } from "./try/settings";
 
@@ -31,6 +31,7 @@ const briefLabels: Record<string, string> = {
   decline: "Decline",
   approve: "Approve",
   reset: "Replay",
+  restart: "Reset",
 };
 
 /** Each beat, with a shorter label for the pinned bar on phones. */
@@ -101,7 +102,10 @@ export function GthrzTry() {
       const p = phone.getBoundingClientRect();
       const r = row.getBoundingClientRect();
       root.style.setProperty("--gzt-run", `${Math.round(p.left - a.right)}px`);
-      root.style.setProperty("--gzt-drop", `${Math.round(r.top + r.height / 2 - (a.top + a.height / 2))}px`);
+      // The address row can sit above the buttons (mid-width screens): the lead then runs up.
+      const drop = Math.round(r.top + r.height / 2 - (a.top + a.height / 2));
+      root.style.setProperty("--gzt-drop", `${Math.abs(drop)}px`);
+      root.toggleAttribute("data-lead-up", drop < 0);
       root.style.setProperty("--gzt-row", `${Math.round(r.top + r.height / 2 - p.top)}px`);
     };
     const observer = new ResizeObserver(measure);
@@ -205,7 +209,7 @@ export function GthrzTry() {
     summary?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
   }
 
-  type Action = "approve" | "decline" | "undo" | "skip" | "reset" | "rules" | "phones";
+  type Action = "approve" | "decline" | "undo" | "skip" | "reset" | "restart" | "rules" | "phones";
   const actions: Record<Action, () => void> = {
     approve: () => setStatus("going"),
     decline,
@@ -216,6 +220,7 @@ export function GthrzTry() {
     },
     skip: () => setClock(skipTo),
     reset: replay,
+    restart: resetRules,
     rules: openSettings,
     phones: () => showPhone(true, true),
   };
@@ -237,9 +242,10 @@ export function GthrzTry() {
     primaryAction = { label: "Undo decline", run: "undo" };
     if (open && beat === 2) secondaryAction = skip;
     if (open && beat === 3) quiet = [{ label: "Replay the story", run: "reset" }];
-  } else if (open && status === "pending" && beat === 3 && dial > 0) {
+  } else if (open && status === "pending" && beat === 3) {
     // "All viewers", past the reveal: the story is over; approving or declining Sara is a side note.
-    primaryAction = { label: "Replay the story", run: "reset" };
+    // With "Visible now" at the first clock stop there's nothing to replay, so the way back is the rules.
+    primaryAction = dial > 0 ? { label: "Replay the story", run: "reset" } : { label: "Reset the rules", run: "restart" };
     quiet = [
       { label: `Approve ${guestName}`, run: "approve" },
       { label: "Decline", run: "decline" },
@@ -265,6 +271,8 @@ export function GthrzTry() {
     primaryAction = { label: "Replay the story", run: "reset" };
     secondaryAction = { label: "Undo approval", run: "undo" };
   }
+  // While the clock runs toward the reveal time, Skip has nothing left to do: it says so instead.
+  const running = dial < clock && primaryAction.run === "skip";
   // Narrow screens show the rules/phones link in every beat; wide screens hide it in CSS.
   if (rulesToggle && !quiet.some((q) => q.run === rulesToggle.run)) quiet = [...quiet, rulesToggle];
 
@@ -286,6 +294,9 @@ export function GthrzTry() {
         <p className="gzp-intro gzt-intro">
           <span className="gzt-intro-long">
             You&rsquo;re the host. Approve Sara, let the clock run, and the exact address unlocks on her phone only.{" "}
+          </span>
+          <span className="gzt-intro-short">
+            Approve Sara: at the reveal time, the address unlocks for her only.{" "}
           </span>
           Sample event, the app&rsquo;s real rules.
         </p>
@@ -334,6 +345,14 @@ export function GthrzTry() {
             </span>
           </div>
 
+          {/* The host's own view: the address is never hidden from them. */}
+          <p className="gzt-you">
+            <PinIcon />
+            <span>
+              As host, you always see <strong>{demoEvent.street}</strong>
+            </span>
+          </p>
+
           {/* The rule in one fixed line, so the takeaway doesn't depend on the changing sentence. */}
           <p className="gzt-rule">{ruleLine(settings)}</p>
 
@@ -359,34 +378,7 @@ export function GthrzTry() {
             </span>
           </p>
 
-          <div className="gzt-actions">
-            <button
-              ref={primary}
-              type="button"
-              className="gzp-btn gzt-primary"
-              disabled={!hydrated}
-              onClick={(event) => {
-                actions[primaryAction.run]();
-                if (primaryAction.run === "approve" || primaryAction.run === "skip") showPhone(event.detail > 0);
-              }}
-            >
-              {primaryAction.label}
-              {primaryAction.run === "skip" ? <span aria-hidden="true">→</span> : null}
-            </button>
-            {secondaryAction ? (
-              <button
-                type="button"
-                className="gzp-btn gzp-btn-quiet gzt-secondary"
-                data-for={secondaryAction.run}
-                disabled={!hydrated}
-                onClick={actions[secondaryAction.run]}
-              >
-                {secondaryAction.label}
-              </button>
-            ) : null}
-          </div>
-
-          {/* Quiet links: a row of their own under the buttons; on phones, a short label beside the steps. */}
+          {/* Quiet links: before the buttons in reading order; on phones, short labels beside the steps. */}
           {quiet.length ? (
             <div className="gzt-quiet">
               {quiet.map((act) => (
@@ -406,6 +398,35 @@ export function GthrzTry() {
               ))}
             </div>
           ) : null}
+
+          <div className="gzt-actions">
+            <button
+              ref={primary}
+              type="button"
+              className="gzp-btn gzt-primary"
+              disabled={!hydrated}
+              aria-disabled={running || undefined}
+              onClick={(event) => {
+                if (running) return;
+                actions[primaryAction.run]();
+                if (primaryAction.run === "approve" || primaryAction.run === "skip") showPhone(event.detail > 0);
+              }}
+            >
+              {running ? "Fast-forwarding…" : primaryAction.label}
+              {primaryAction.run === "skip" && !running ? <span aria-hidden="true">→</span> : null}
+            </button>
+            {secondaryAction ? (
+              <button
+                type="button"
+                className="gzp-btn gzp-btn-quiet gzt-secondary"
+                data-for={secondaryAction.run}
+                disabled={!hydrated}
+                onClick={actions[secondaryAction.run]}
+              >
+                {secondaryAction.label}
+              </button>
+            ) : null}
+          </div>
         </div>
 
         <div className="gzt-phones">
