@@ -136,6 +136,8 @@ export type Project = {
   screens: Shot[];
   /** Site-wide credit for any third-party picture used on this project's pages. */
   credit?: string;
+  /** The product's own hand-drawn name, shown in place of the typed one, with a short line under it. */
+  wordmark?: { src: string; width: number; height: number; caption: string };
 };
 
 /** When the evidence numbers were read: test suites run on clean clones, commits counted with git log. */
@@ -1034,6 +1036,7 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS", "JavaScript", "Vercel Functions", "Vercel Blob", "Neon Postgres", "Web Push"],
     links: [{ label: "Live site", href: "https://nassercomp.com" }],
     linkNote: "Code is private",
+    wordmark: { src: publicUrl("/images/projects/nasser/signature.png"), width: 520, height: 380, caption: "ملحّن" },
     cover: {
       ...browser,
       src: publicUrl("/images/projects/nasser/desktop.jpg"),

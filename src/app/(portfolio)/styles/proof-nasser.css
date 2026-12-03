@@ -263,3 +263,23 @@
 .vb-np-title {
   font-weight: 300;
 }
+
+/* His signature in place of the typed name, «ملحّن» small and grey under it. */
+.vb-proj[data-id="nasser"] .vb-proj-wordmark {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-wordmark img {
+  width: clamp(11rem, 8rem + 12vw, 19rem);
+  height: auto;
+  margin-inline-start: -0.75rem;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-wordmark span[lang="ar"] {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 300;
+  color: var(--field-muted);
+}

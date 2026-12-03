@@ -54,6 +54,20 @@ function ProjectLinks({ project }: { project: Project }) {
 
 /** The product's icon, the name in both scripts and what the product is, in one line. */
 function Head({ project }: { project: Project }) {
+  const { wordmark } = project;
+  if (wordmark) {
+    // His own signature stands in for the name, as on his site, with his role under it.
+    return (
+      <Reveal className="vb-proj-head">
+        <h3 id={`proj-${project.id}`} className="vb-proj-name vb-proj-wordmark">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small static PNG */}
+          <img src={wordmark.src} alt={project.name} width={wordmark.width} height={wordmark.height} />
+          <span lang="ar">{wordmark.caption}</span>
+        </h3>
+        <p className="vb-proj-tagline">{project.tagline}</p>
+      </Reveal>
+    );
+  }
   return (
     <Reveal className="vb-proj-head">
       <h3 id={`proj-${project.id}`} className="vb-proj-name">
