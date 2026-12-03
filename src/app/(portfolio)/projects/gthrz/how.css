@@ -16,14 +16,14 @@
 .gzp .gzh-stage { grid-area: stage; }
 .gzp .gzh-list { grid-area: list; min-width: 0; }
 
-/* Wide: heading and settings on the start side, the screens held beside them. */
+/* Wide: the heading across the top, then the settings with the screens held
+   beside them, both starting on the same line and ending together. */
 @media (min-width: 900px) {
   .gzp .gzh-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas: "head stage" "list stage";
+    grid-template-areas: "head head" "list stage";
     column-gap: clamp(2.5rem, 5vw, 4.5rem);
-    row-gap: 0;
+    row-gap: var(--gzp-head-gap);
     align-items: start;
   }
 }
@@ -195,20 +195,62 @@
   background: var(--color-accent-text);
 }
 
-@media (min-width: 900px) {
-  .gzp .gzh-settings {
-    margin-block-start: 2.5rem;
+/* Phones: a close crop of the host's Privacy card at full width, so its
+   text reads at the app's own size; the guest's whole screen sits small
+   beside its caption underneath. The crop box matches the card's place in
+   the 455 x 952 capture (x 30-428, y 356-838). */
+@media (max-width: 899px) {
+  .gzp .gzh-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+
+  .gzp .gzh-shot {
+    aspect-ratio: 398 / 482;
+    max-width: 26rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 1px var(--color-border);
+  }
+
+  .gzp .gzh-shot img {
+    width: 114.32%;
+    max-width: none;
+    margin-block-start: -89.45%;
+    margin-inline-start: -7.54%;
+    filter: none;
+  }
+
+  .gzp .gzh-phone-guest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .gzp .gzh-phone-guest img {
+    width: 7.5rem;
+    filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.45));
+  }
+
+  .gzp .gzh-phone-guest figcaption {
+    margin: 0;
   }
 }
 
-/* Wide screens: the host's screen in front, the guest's view a step behind. */
+/* Wide screens: the host's screen in front, the guest's view a step behind.
+   The card runs the list's full height with the phones centred in it, so
+   the two columns start and end together. */
 @media (min-width: 900px) {
   .gzp .gzh-stage {
-    position: sticky;
-    top: calc(var(--nav-h, 4.5rem) + 1.5rem);
+    align-self: stretch;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-content: center;
     gap: 0;
-    min-height: 36rem;
     padding: 2.5rem 1.5rem 2rem;
   }
 
@@ -221,6 +263,11 @@
   .gzp .gzh-phone-guest {
     margin-block-end: 3.5rem;
     opacity: 0.92;
+  }
+
+  /* Clear of the host's phone, which overlaps this one's start edge. */
+  .gzp .gzh-phone-guest figcaption {
+    padding-inline-start: 2.5rem;
   }
 
   .gzp .gzh-phone-host img {

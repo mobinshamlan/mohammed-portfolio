@@ -107,9 +107,9 @@ export function GthrzHow() {
   return (
     <section id="how" className="gzp-section gzh" aria-labelledby="how-title">
       {/* Phones: heading, the two screens, then the settings. Wide: the
-          screens stay beside the settings. */}
+          heading across the top, the screens beside the settings. */}
       <div className="gzh-grid">
-      <Reveal className="gzh-head">
+        <Reveal className="gzh-head">
           <p className="gzp-kicker">How it works</p>
           <h2 id="how-title" className="gzp-h2">
             The host decides who sees what.
@@ -122,10 +122,14 @@ export function GthrzHow() {
 
         <Reveal className="gzh-stage">
           <figure className="gzh-phone gzh-phone-host">
-            <GthrzImg
-              shot={gthrzShots.privacy}
-              sizes="(min-width: 900px) 300px, 45vw"
-            />
+            {/* Phones show a close crop of the Privacy card so its text reads;
+                wide screens show the whole screen. */}
+            <div className="gzh-shot">
+              <GthrzImg
+                shot={gthrzShots.privacy}
+                sizes="(min-width: 900px) 300px, 110vw"
+              />
+            </div>
             <figcaption>
               <span className="gzh-dot" aria-hidden="true" />
               The host sets it
@@ -137,7 +141,7 @@ export function GthrzHow() {
                 ...gthrzShots.details,
                 alt: "A guest’s view of the event: Location revealed 2h before, with guest approval on.",
               }}
-              sizes="(min-width: 900px) 260px, 45vw"
+              sizes="(min-width: 900px) 260px, 8rem"
             />
             <figcaption>
               <span className="gzh-dot" aria-hidden="true" />
