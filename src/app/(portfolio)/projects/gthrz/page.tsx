@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Kufam, Vazirmatn } from "next/font/google";
+import { Martian_Mono, Mona_Sans } from "next/font/google";
 import { GthrzBuilt } from "@/components/portfolio/gthrz-page/built";
 import { GthrzEnding } from "@/components/portfolio/gthrz-page/ending";
 import { GthrzHero } from "@/components/portfolio/gthrz-page/hero";
@@ -14,16 +14,18 @@ import "./how.css";
 import "./planner.css";
 import "./try.css";
 
-// Kufam for headings, Vazirmatn for text; both carry Arabic and Latin.
-const display = Kufam({
-  subsets: ["arabic", "latin"],
-  variable: "--font-kufam",
+// Mona Sans for headings and text (headings run wider), Martian Mono for
+// times and counts. Both are variable in weight and width.
+const text = Mona_Sans({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-mona",
   display: "swap",
 });
 
-const text = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  variable: "--font-vazirmatn",
+const mono = Martian_Mono({
+  subsets: ["latin"],
+  variable: "--font-martian",
   display: "swap",
 });
 
@@ -63,7 +65,7 @@ export const viewport: Viewport = {
 
 export default function GthrzPage() {
   return (
-    <div className={`gzp-root ${display.variable} ${text.variable}`}>
+    <div className={`gzp-root ${text.variable} ${mono.variable}`}>
       <a href="#case" className="vb-skip">
         Skip to content
       </a>

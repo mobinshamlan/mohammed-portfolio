@@ -48,15 +48,19 @@
   --spotlight-color: #8b6cf0;
   --spotlight-strength: 8%;
 
-  --font-sans: var(--font-vazirmatn), "Segoe UI", Tahoma, system-ui, sans-serif;
-  --font-display: var(--font-kufam), var(--font-vazirmatn), system-ui, sans-serif;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+  /* Headings use Mona Sans set wider than the text. */
+  --stretch-display: 115%;
+  --stretch-heading: 108%;
 
   --lh-display: 1.06;
   --lh-title: 1.12;
   --lh-heading: 1.25;
   --lh-body: 1.6;
-  --track-display: -0.025em;
-  --track-title: -0.015em;
+  --track-display: -0.035em;
+  --track-title: -0.02em;
 
   --text-display: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
   --text-title: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
@@ -116,11 +120,13 @@
   color: var(--color-accent-ink);
 }
 
-/* Kufam's contextual alternates stack ي/ت over a following ح; the display
-   face always runs with calt off. */
 .gzp-root :is(h1, h2, h3, h4, .gzp-display) {
-  font-feature-settings: "calt" 0;
+  font-stretch: var(--stretch-heading);
   text-wrap: balance;
+}
+
+.gzp-root h1 {
+  font-stretch: var(--stretch-display);
 }
 
 .gzp-root p {
@@ -128,6 +134,7 @@
 }
 
 .gzp-root :is(time, [data-numeric]) {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
