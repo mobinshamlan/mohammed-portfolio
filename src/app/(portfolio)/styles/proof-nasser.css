@@ -28,7 +28,39 @@
   font-size: 0.8125rem;
 }
 
-/* ---------- His dashboard ---------- */
+/* ---------- His dashboard ----------
+   Drawn from the dashboard itself: his signature and a grey link on top,
+   a light section heading, songs on hairline rows with their state under
+   the title, and a bar with the status and an ivory publish button. */
+
+.vb-np-dash {
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: 18px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px var(--np-line);
+}
+
+.vb-np-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 0.75rem;
+  color: var(--np-grey);
+  font-size: 0.8125rem;
+}
+
+.vb-np-top img {
+  width: 3.5rem;
+  height: auto;
+}
+
+.vb-np-h {
+  margin: 0 0 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--np-line);
+  font-size: 1.125rem;
+  font-weight: 300;
+}
 
 .vb-np-rows {
   margin: 0;
@@ -42,61 +74,79 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  min-height: 3.75rem;
+  padding-block: 0.7rem;
   border-bottom: 1px solid var(--np-line);
 }
 
+.vb-np-song {
+  display: grid;
+  gap: 0.1rem;
+}
+
 .vb-np-title {
-  font-family: var(--text);
-  font-size: 1.35rem;
-  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.3;
   transition: color 180ms var(--ease-out);
+}
+
+.vb-np-state {
+  color: var(--np-grey);
+  font-size: 0.75rem;
 }
 
 .vb-np-rows li[data-hidden] .vb-np-title {
   color: #4a4946;
 }
 
+.vb-np-rows li[data-hidden] .vb-np-state {
+  color: var(--np-ink);
+}
+
 .vb .vb-np-toggle {
-  min-width: 4.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
   color: var(--np-grey);
-  font-family: var(--text);
-  font-size: 0.875rem;
-  text-align: end;
+  font-size: 0.8125rem;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.vb .vb-np-toggle[aria-pressed="true"] {
+.vb .vb-np-toggle input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--np-ink);
+  cursor: inherit;
+}
+
+.vb .vb-np-toggle:hover {
   color: var(--np-ink);
 }
 
-.vb .vb-np-toggle:enabled:hover {
-  color: var(--np-ink);
+.vb .vb-np-toggle:has(input:disabled) {
+  cursor: default;
 }
 
 .vb-np-publish {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 1.25rem;
-  margin-top: 1.5rem;
+  gap: 1rem;
+  margin-top: 1.1rem;
 }
 
 .vb .vb-np-go {
   flex: none;
-  min-width: 6rem;
   min-height: 2.75rem;
   padding: 0 1.4rem;
   border: 0;
   border-radius: 999px;
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--np-ink);
-  color: var(--np-ink);
-  font-family: var(--text);
-  font-size: 1rem;
+  background: var(--np-ink);
+  color: #000;
+  font-size: 0.9375rem;
+  font-weight: 500;
   cursor: pointer;
   transition:
     background-color 180ms var(--ease-out),
@@ -104,14 +154,12 @@
 }
 
 .vb .vb-np-go:enabled:not([aria-disabled]):hover {
-  background: var(--np-ink);
-  color: #000;
+  background: #fff;
 }
 
-/* Nothing to publish: the button rests, still focusable. */
+/* Nothing to publish: greyed, as in his dashboard, and still focusable. */
 .vb .vb-np-go:is([aria-disabled="true"], :disabled) {
-  background: none;
-  box-shadow: inset 0 0 0 1px var(--np-line);
+  background: var(--np-line);
   color: var(--np-grey);
   cursor: default;
 }
@@ -119,20 +167,16 @@
 .vb-np-status {
   margin: 0;
   color: var(--np-grey);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .vb-np-stage[data-state="draft"] .vb-np-status {
   color: var(--np-ink);
 }
 
-.vb :is(.vb-np-toggle, .vb-np-go):focus-visible {
+.vb :is(.vb-np-toggle input, .vb-np-go):focus-visible {
   outline: 2px solid var(--np-ink);
   outline-offset: 3px;
-}
-
-.vb .vb-np-toggle:disabled {
-  cursor: default;
 }
 
 /* ---------- His site, on his phone ---------- */
@@ -215,7 +259,7 @@
   font-family: var(--font-ns), var(--text);
 }
 
-.vb-proj[data-id="nasser"] :is(.vb-proj-name, .vb-proj-name span[lang="ar"], .vb-proj-answers dt, .vb-proj-answers dd, .vb-np-title, .vb-np-songs strong, .vb-np-songs span, .vb-np-go, .vb-np-toggle) {
+.vb-proj[data-id="nasser"] :is(.vb-proj-name, .vb-proj-name span[lang="ar"], .vb-proj-answers dt, .vb-proj-answers dd, .vb-np-title, .vb-np-songs strong, .vb-np-songs span, .vb-np-go, .vb-np-toggle, .vb-np-dash) {
   font-family: var(--font-ns), var(--text);
 }
 

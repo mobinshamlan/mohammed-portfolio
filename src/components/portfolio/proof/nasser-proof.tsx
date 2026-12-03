@@ -40,41 +40,50 @@ export function NasserProof() {
   return (
     <Reveal className="vb-np">
       <figure className="vb-np-stage" data-state={pending ? "draft" : "live"}>
-        {/* His dashboard: the songs and one publish button. */}
+        {/* His dashboard, as it looks at nassercomp.com/admin: his signature
+            on top, the songs, and the bar with the publish button. */}
         <div className="vb-np-edit" data-ui="">
-          <p className="vb-np-label">Dashboard · sample</p>
-          <ul className="vb-np-rows" lang="ar" dir="rtl">
-            {SONGS.map((s) => (
-              <li key={s.id} data-hidden={draft[s.id] ? undefined : "true"}>
-                <span className="vb-np-title">{s.title}</span>
-                <button
-                  type="button"
-                  className="vb-np-toggle"
-                  disabled={!hydrated}
-                  aria-pressed={draft[s.id]}
-                  aria-label={`إظهار ${s.title}`}
-                  onClick={() => setDraft({ ...draft, [s.id]: !draft[s.id] })}
-                >
-                  <span aria-hidden="true">{draft[s.id] ? "ظاهرة" : "مخفية"}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className="vb-np-publish">
-            <button
-              type="button"
-              className="vb-np-go"
-              lang="ar"
-              disabled={!hydrated}
-              aria-disabled={pending === 0 ? true : undefined}
-              aria-describedby="nasser-status"
-              onClick={publish}
-            >
-              انشر
-            </button>
-            <p id="nasser-status" className="vb-np-status" role="status" aria-atomic="true">
-              {pending ? `${pending} ${pending === 1 ? "change" : "changes"} not live` : `Live · v${version}`}
+          <p className="vb-np-label">His dashboard · sample</p>
+          <div className="vb-np-dash" lang="ar" dir="rtl">
+            <p className="vb-np-top" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element -- his signature, a small static PNG */}
+              <img src={publicUrl("/images/projects/nasser/signature.png")} alt="" width={520} height={380} />
+              <span>عرض الموقع</span>
             </p>
+            <p className="vb-np-h">الأغاني</p>
+            <ul className="vb-np-rows">
+              {SONGS.map((s) => (
+                <li key={s.id} data-hidden={draft[s.id] ? undefined : "true"}>
+                  <span className="vb-np-song">
+                    <span className="vb-np-title">{s.title}</span>
+                    <span className="vb-np-state">{draft[s.id] ? "ظاهرة" : "مخفية"}</span>
+                  </span>
+                  <label className="vb-np-toggle">
+                    <input
+                      type="checkbox"
+                      disabled={!hydrated}
+                      checked={!draft[s.id]}
+                      onChange={() => setDraft({ ...draft, [s.id]: !draft[s.id] })}
+                    />
+                    مخفية من الموقع
+                  </label>
+                </li>
+              ))}
+            </ul>
+            <div className="vb-np-publish">
+              <p className="vb-np-status" role="status" aria-atomic="true">
+                {pending ? "عندك تغييرات ما نُشرت" : version > 1 ? "نُشر" : "كل شي محفوظ"}
+              </p>
+              <button
+                type="button"
+                className="vb-np-go"
+                disabled={!hydrated}
+                aria-disabled={pending === 0 ? true : undefined}
+                onClick={publish}
+              >
+                انشر التغييرات
+              </button>
+            </div>
           </div>
         </div>
 

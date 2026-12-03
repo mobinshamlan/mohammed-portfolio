@@ -3,8 +3,9 @@ import type { CSSProperties } from "react";
 /*
  * Nasser's own world behind his chapter: a piano lying at the foot of the
  * black field, seen from above in perspective, its far end fading into the
- * dark. Ivory and black only, like his site. A short phrase plays on a slow
- * loop: a few keys press down and catch a soft light, one after another.
+ * dark. Coloured like the keys on his site: soft greys, with one blue key and
+ * one warm orange one. A short phrase plays on a slow loop: a few keys press
+ * down and catch a soft light, one after another.
  * Reduced motion: the keys stay still.
  */
 
@@ -29,6 +30,9 @@ const PHRASE: ["w" | "b", number, number][] = [
 
 const LOOP = 9;
 
+/** His site's two coloured keys. */
+const TONES: Record<number, "blue" | "orange"> = { 8: "blue", 13: "orange" };
+
 function played(kind: "w" | "b", index: number) {
   const note = PHRASE.find(([k, i]) => k === kind && i === index);
   return note ? ({ "--at": `${note[2] - LOOP}s`, "--loop": `${LOOP}s` } as CSSProperties) : undefined;
@@ -45,7 +49,15 @@ export function NasserScene() {
         <div className="ns-board">
           {Array.from({ length: WHITES }, (_, index) => {
             const style = played("w", index);
-            return <span key={`w${index}`} className="ns-white" data-plays={style ? "" : undefined} style={style} />;
+            return (
+              <span
+                key={`w${index}`}
+                className="ns-white"
+                data-tone={TONES[index]}
+                data-plays={style ? "" : undefined}
+                style={style}
+              />
+            );
           })}
           {blacks.map((after, index) => {
             const style = played("b", index);

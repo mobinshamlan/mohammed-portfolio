@@ -1,5 +1,6 @@
 /* Nasser: a piano lying at the foot of the black field, tilted away in
-   perspective. Ivory and black only. The far end fades into the field with a
+   perspective, in the greys of his site's keys with its one blue and one
+   orange key. The far end fades into the field with a
    plain gradient laid over it (no masks or blending, which iPhone Safari
    draws differently). A few keys press in turn and catch a soft light. */
 
@@ -18,7 +19,7 @@
   transform: translateX(-50%);
   perspective: 900px;
   perspective-origin: 50% -30%;
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 /* The fade from the field into the keys' far end. */
@@ -48,10 +49,24 @@
 }
 
 .ns-white {
+  --key: 120 118 114;
   flex: 1;
   border-radius: 0 0 5px 5px;
-  background: linear-gradient(to bottom, rgb(242 240 235 / 0.1), rgb(242 240 235 / 0.3));
-  box-shadow: inset 0 0 0 1px rgb(242 240 235 / 0.12);
+  background: linear-gradient(to bottom, rgb(var(--key) / 0.15), rgb(var(--key) / 0.6));
+  box-shadow: inset 0 0 0 1px rgb(242 240 235 / 0.1);
+}
+
+/* His site's two coloured keys, as strong as there. */
+.ns-white[data-tone] {
+  background: linear-gradient(to bottom, rgb(var(--key) / 0.45), rgb(var(--key) / 1));
+}
+
+.ns-white[data-tone="blue"] {
+  --key: 58 64 190;
+}
+
+.ns-white[data-tone="orange"] {
+  --key: 176 98 46;
 }
 
 .ns-black {
@@ -82,7 +97,7 @@
 .ns-white::after {
   height: 16px;
   border-radius: 0 0 4px 4px;
-  background: rgb(242 240 235 / 0.14);
+  background: rgb(var(--key) / 0.35);
 }
 
 .ns-black::after {
