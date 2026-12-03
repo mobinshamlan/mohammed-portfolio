@@ -1,4 +1,4 @@
-import { Alexandria, Readex_Pro } from "next/font/google";
+import { Alexandria, Readex_Pro, Vazirmatn } from "next/font/google";
 import "./styles/base.css";
 import "./styles/home.css";
 import "./styles/case.css";
@@ -14,12 +14,14 @@ import "./styles/scenes-seet.css";
 import "./styles/scenes-kashta.css";
 import "./styles/scenes-amanah.css";
 import "./styles/scenes-gthrz.css";
+import "./styles/scenes-nasser.css";
 import "./styles/proof-naqah.css";
 import "./styles/proof-tammeni.css";
 import "./styles/proof-seet.css";
 import "./styles/proof-kashta.css";
 import "./styles/proof-amanah.css";
 import "./styles/proof-gthrz.css";
+import "./styles/proof-nasser.css";
 
 // The portfolio: one display face and one text face, both Arabic and Latin.
 const display = Alexandria({
@@ -36,6 +38,15 @@ const text = Readex_Pro({
   display: "swap",
 });
 
+// Nasser's chapter is set in his own site's face, light and thin. Loaded only when the chapter needs it.
+const nasser = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  weight: ["200", "300", "400"],
+  variable: "--font-ns",
+  display: "swap",
+  preload: false,
+});
+
 export default function PortfolioLayout({ children }: LayoutProps<"/">) {
-  return <div className={`vb ${display.variable} ${text.variable}`}>{children}</div>;
+  return <div className={`vb ${display.variable} ${text.variable} ${nasser.variable}`}>{children}</div>;
 }

@@ -110,7 +110,7 @@ const toolMarks: Record<ToolkitMark, ReactNode> = {
   ),
 };
 
-/* Legend beside the title: the six products in the colours their names take
+/* Legend beside the title: each product in the colour their names take
    in the ledger below. Each one links to its chapter. */
 function ProjectKey() {
   return (

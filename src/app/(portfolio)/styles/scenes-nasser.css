@@ -1,0 +1,175 @@
+/* Nasser: a piano lying at the foot of the black field, tilted away in
+   perspective, in the greys of his site's keys with its one blue and one
+   orange key. The far end fades into the field with a
+   plain gradient laid over it (no masks or blending, which iPhone Safari
+   draws differently). A few keys press in turn and catch a soft light. */
+
+.ns {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ns-stage {
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  width: max(115%, 72rem);
+  height: 20rem;
+  transform: translateX(-50%);
+  perspective: 900px;
+  perspective-origin: 50% -30%;
+  opacity: 0.6;
+}
+
+/* The fade from the field into the keys' far end. */
+.ns::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22rem;
+  background: linear-gradient(to bottom, var(--field) 30%, transparent 88%);
+  pointer-events: none;
+}
+
+.ns-board {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 3px;
+  transform: rotateX(56deg);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+
+.ns-white,
+.ns-black {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.ns-white {
+  --key: 120 118 114;
+  flex: 1;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(to bottom, rgb(var(--key) / 0.15), rgb(var(--key) / 0.6));
+  box-shadow: inset 0 0 0 1px rgb(242 240 235 / 0.1);
+}
+
+/* His site's two coloured keys, as strong as there. */
+.ns-white[data-tone] {
+  background: linear-gradient(to bottom, rgb(var(--key) / 0.45), rgb(var(--key) / 1));
+}
+
+.ns-white[data-tone="blue"] {
+  --key: 58 64 190;
+}
+
+.ns-white[data-tone="orange"] {
+  --key: 176 98 46;
+}
+
+.ns-black {
+  --w: calc(100% / 21 * 0.58);
+  position: absolute;
+  top: 0;
+  left: calc(var(--at-key) * 100% - var(--w) / 2);
+  width: var(--w);
+  height: 62%;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(to bottom, #0b0b0b, #1d1d1d);
+  box-shadow: inset 0 0 0 1px rgb(242 240 235 / 0.1);
+  transform: translateZ(12px);
+}
+
+/* The near face of each key, folded down, so the keys have depth. */
+.ns-white::after,
+.ns-black::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  transform: rotateX(-90deg);
+  transform-origin: top;
+}
+
+.ns-white::after {
+  height: 16px;
+  border-radius: 0 0 4px 4px;
+  background: rgb(var(--key) / 0.35);
+}
+
+.ns-black::after {
+  height: 12px;
+  background: #050505;
+}
+
+/* The soft light a key catches while it is played. */
+.ns-white::before,
+.ns-black::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgb(242 240 235 / 0), rgb(242 240 235 / 0.55));
+  opacity: 0;
+}
+
+@media (max-width: 899px) {
+  .ns-stage {
+    width: 60rem;
+    height: 13rem;
+    opacity: 0.45;
+  }
+  .ns::after {
+    height: 15rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ns-white[data-plays] {
+    animation: ns-press var(--loop) ease-in-out var(--at) infinite;
+  }
+  .ns-black[data-plays] {
+    animation: ns-press-black var(--loop) ease-in-out var(--at) infinite;
+  }
+  :is(.ns-white, .ns-black)[data-plays]::before {
+    animation: ns-glow var(--loop) ease-out var(--at) infinite;
+  }
+
+  @keyframes ns-press {
+    0%,
+    9%,
+    100% {
+      transform: translateZ(0);
+    }
+    2%,
+    5% {
+      transform: translateZ(-8px);
+    }
+  }
+
+  @keyframes ns-press-black {
+    0%,
+    9%,
+    100% {
+      transform: translateZ(12px);
+    }
+    2%,
+    5% {
+      transform: translateZ(5px);
+    }
+  }
+
+  @keyframes ns-glow {
+    0%,
+    14%,
+    100% {
+      opacity: 0;
+    }
+    2% {
+      opacity: 1;
+    }
+  }
+}

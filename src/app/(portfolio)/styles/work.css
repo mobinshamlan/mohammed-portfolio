@@ -118,12 +118,17 @@
   }
 
   /* Tammeni: a compact page of the exercise book. The phone sits left, the
-     answers right; the chapter closes the Work section, so it keeps room for
-     the night's crest under its links. */
+     answers right. */
   .vb-proj[data-id="tammeni"] .vb-proj-inner {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     grid-template-areas: "visual head" "visual foot";
     padding-top: clamp(3rem, 5vw, 5rem);
+    padding-bottom: clamp(3rem, 5vw, 5rem);
+  }
+
+  /* Nasser closes the Work section, so it keeps room for the night's crest
+     under its links. */
+  .vb-proj[data-id="nasser"] .vb-proj-inner {
     padding-bottom: calc(clamp(3rem, 5vw, 5rem) + var(--edge));
   }
 

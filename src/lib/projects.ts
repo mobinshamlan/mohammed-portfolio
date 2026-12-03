@@ -13,6 +13,7 @@ export type ProjectId =
   | "kashta"
   | "amanah"
   | "gthrz"
+  | "nasser"
   | "experiment";
 
 export type Shot = {
@@ -135,6 +136,8 @@ export type Project = {
   screens: Shot[];
   /** Site-wide credit for any third-party picture used on this project's pages. */
   credit?: string;
+  /** The product's own hand-drawn name, shown in place of the typed one, with a short line under it. */
+  wordmark?: { src: string; width: number; height: number; caption: string };
 };
 
 /** When the evidence numbers were read: test suites run on clean clones, commits counted with git log. */
@@ -952,7 +955,119 @@ export const projects: Project[] = [
       },
     ],
   },
-
+  {
+    id: "nasser",
+    name: "Nasser",
+    arabic: "ناصر",
+    statusChip: "Live",
+    dates: "Dec 2026",
+    contribution:
+      "Solo, for a friend: the site, the dashboard he edits it from, the inbox and the phone notifications.",
+    answers: [
+      { label: "My part", text: "Solo, for a friend. The site and the dashboard he runs it from." },
+    ],
+    proof: {
+      title: "An edit, from Nasser's dashboard to the live site",
+      moments: [
+        { time: "Edit", label: "In his dashboard" },
+        { time: "Publish", label: "One tap" },
+        { time: "Live", label: "Seconds later" },
+        { time: "Undo", label: "Any of the last 30" },
+      ],
+      notes: [
+        "The dashboard is password-protected, with sign-in attempts limited, and only Nasser has the password.",
+        "Every publish keeps a copy in Postgres; restoring one loads it into the editor before anything goes live.",
+        "A message from the form becomes a notification on his phone, and the reply opens in WhatsApp.",
+      ],
+    },
+    decision: {
+      constraint:
+        "Nasser isn't technical, and his songs, credits and wording will keep changing. A site that needs me for every edit would stop changing.",
+      tradeoff:
+        "A plain page would have been finished in an hour. A dashboard meant sign-in, storage, version history and spam limits, all for one user.",
+      shipped:
+        "A dashboard at /admin where he adds, hides and reorders songs, edits every line in Arabic and English, reads messages and restores any of his last 30 publishes.",
+      changed:
+        "On launch night he rewrote the heading above the form himself, and a test notification reached his phone the same night.",
+    },
+    tagline: "A composer's songs, on one quiet page.",
+    arabicTagline: "تدوّر لحن لصوتك؟",
+    status: "Live",
+    year: "2026",
+    kind: "Artist site · dashboard",
+    role: "Developer",
+    team: "Built for Nasser, a composer",
+    field: "#050505",
+    fieldInk: "#f2f0eb",
+    fieldMuted: "#9a9893",
+    accent: "#d8d5ce",
+    light: false,
+    problem:
+      "Nasser composes and sometimes writes lyrics. His songs were spread across TikTok and YouTube, and a singer who liked one had no clear way to hear the rest or to reach him.",
+    what: "nassercomp.com is one quiet page in Arabic and English: his signature over a row of playable piano keys, his songs playing in place from YouTube or TikTok with their credits, and a short form for singers. Behind it, a private dashboard lets him edit everything himself, see visits, read messages and get them as notifications on his phone.",
+    how: [
+      {
+        actor: "Singer",
+        action: "Opens the link from TikTok and plays a song without leaving the page.",
+        note: "YouTube or TikTok embeds, loaded only when a song is opened.",
+      },
+      {
+        actor: "Singer",
+        action: "Leaves a name, a number and a short message.",
+        note: "Rate-limited per person and per hour; bots are dropped without being saved.",
+      },
+      {
+        actor: "Nasser's phone",
+        action: "Shows the new message as a notification.",
+        note: "Web Push from the dashboard saved to his home screen.",
+      },
+      {
+        actor: "Nasser",
+        action: "Replies on WhatsApp, edits a song or a line, and publishes.",
+        note: "Content in Vercel Blob; versions, messages and visits in Neon Postgres.",
+      },
+    ],
+    decisions: [
+      "No framework: plain HTML, CSS and JavaScript with a few Vercel functions, so the page opens fast on a phone.",
+      "Every publish keeps a version, and restoring one fills the editor first, so a mistake never goes live by itself.",
+      "Visits are counted without cookies or personal data, and his own visits are left out.",
+      "The logo became a transparent image after the keys behind it disappeared on a real iPhone.",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Vercel Functions", "Vercel Blob", "Neon Postgres", "Web Push"],
+    links: [{ label: "Live site", href: "https://nassercomp.com" }],
+    linkNote: "Code is private",
+    wordmark: { src: publicUrl("/images/projects/nasser/signature.png"), width: 520, height: 380, caption: "ملحّن" },
+    cover: {
+      ...browser,
+      src: publicUrl("/images/projects/nasser/desktop.jpg"),
+      alt: "Nasser's site: his white signature on black over a row of piano keys, one blue and one orange.",
+    },
+    coverPhone: {
+      ...phone,
+      src: publicUrl("/images/projects/nasser/phone.jpg"),
+      alt: "Nasser's site on a phone.",
+    },
+    screens: [
+      {
+        ...browser,
+        src: publicUrl("/images/projects/nasser/desktop.jpg"),
+        alt: "Nasser's site: the signature over the piano keys.",
+        caption: "The first screen: his signature writes itself over the keys.",
+      },
+      {
+        ...browser,
+        src: publicUrl("/images/projects/nasser/songs.jpg"),
+        alt: "Nasser's songs as a list of large Arabic titles, each with its credit.",
+        caption: "His songs, newest first, each with its lyrics and music credit.",
+      },
+      {
+        ...phone,
+        src: publicUrl("/images/projects/nasser/phone.jpg"),
+        alt: "Nasser's site on a phone.",
+        caption: "On a phone, where most of his listeners arrive from TikTok.",
+      },
+    ],
+  },
 ];
 
 projects.push({

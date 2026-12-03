@@ -9,6 +9,7 @@ import { SeetProof } from "./proof/seet-proof";
 import { KashtaProof } from "./proof/kashta-proof";
 import { AmanahProof } from "./proof/amanah-proof";
 import { GthrzProof } from "./proof/gthrz-proof";
+import { NasserProof } from "./proof/nasser-proof";
 
 import { NaqahScene } from "./scenes/naqah-scene";
 import { TammeniScene } from "./scenes/tammeni-scene";
@@ -16,6 +17,7 @@ import { SeetScene } from "./scenes/seet-scene";
 import { KashtaScene } from "./scenes/kashta-scene";
 import { AmanahScene } from "./scenes/amanah-scene";
 import { GthrzScene } from "./scenes/gthrz-scene";
+import { NasserScene } from "./scenes/nasser-scene";
 
 
 
@@ -52,6 +54,20 @@ function ProjectLinks({ project }: { project: Project }) {
 
 /** The product's icon, the name in both scripts and what the product is, in one line. */
 function Head({ project }: { project: Project }) {
+  const { wordmark } = project;
+  if (wordmark) {
+    // His own signature stands in for the name, as on his site, with his role under it.
+    return (
+      <Reveal className="vb-proj-head">
+        <h3 id={`proj-${project.id}`} className="vb-proj-name vb-proj-wordmark">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small static PNG */}
+          <img src={wordmark.src} alt={project.name} width={wordmark.width} height={wordmark.height} />
+          <span lang="ar">{wordmark.caption}</span>
+        </h3>
+        <p className="vb-proj-tagline">{project.tagline}</p>
+      </Reveal>
+    );
+  }
   return (
     <Reveal className="vb-proj-head">
       <h3 id={`proj-${project.id}`} className="vb-proj-name">
@@ -132,7 +148,7 @@ function Section({
  * room. The order runs from the strongest product down, and the try-it swaps
  * sides at every seam: Naqah right, Gthrz left, Amanah right (standing on the
  * counter), Kashta left (under the open sky), Seet right (under a masthead),
- * Tammeni left. The sizes differ on purpose: Gthrz and Tammeni are short,
+ * Tammeni left, then Nasser right, the one built for a friend. The sizes differ on purpose: Gthrz and Tammeni are short,
  * Kashta fills the window, Seet and Amanah run long. The layout name is only a note.
  */
 function Chapter({ id, layout, scene, proof }: { id: ProjectId; layout: string; scene: ReactNode; proof: ReactNode }) {
@@ -159,6 +175,7 @@ export function Covers() {
       <Chapter id="kashta" layout="night" scene={<KashtaScene />} proof={<KashtaProof />} />
       <Chapter id="seet" layout="banner" scene={<SeetScene />} proof={<SeetProof />} />
       <Chapter id="tammeni" layout="page" scene={<TammeniScene />} proof={<TammeniProof />} />
+      <Chapter id="nasser" layout="keys" scene={<NasserScene />} proof={<NasserProof />} />
     </section>
   );
 }

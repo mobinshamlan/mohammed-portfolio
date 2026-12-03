@@ -1,0 +1,329 @@
+/* Nasser on the home page, in his site's own look: black, soft white thin
+   Arabic, grey labels and hairline rows, nothing else. His dashboard's songs
+   at the left; his site on a phone at the right changes only on publish.
+   The phone frame is the shared .pf-ip in proof-naqah.css. */
+
+.vb-np {
+  --np-ink: #f2f0eb;
+  --np-grey: #8c8a85;
+  --np-line: #2a2a2a;
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: start;
+}
+
+.vb-np-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15.5rem;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  margin: 0;
+  color: var(--np-ink);
+}
+
+.vb-np-label {
+  margin: 0 0 0.75rem;
+  color: var(--np-grey);
+  font-size: 0.8125rem;
+}
+
+/* ---------- His dashboard ----------
+   Drawn from the dashboard itself: his signature and a grey link on top,
+   a light section heading, songs on hairline rows with their state under
+   the title, and a bar with the status and an ivory publish button. */
+
+.vb-np-dash {
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: 18px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px var(--np-line);
+}
+
+.vb-np-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 0.75rem;
+  color: var(--np-grey);
+  font-size: 0.8125rem;
+}
+
+.vb-np-top img {
+  width: 3.5rem;
+  height: auto;
+}
+
+.vb-np-h {
+  margin: 0 0 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--np-line);
+  font-size: 1.125rem;
+  font-weight: 300;
+}
+
+.vb-np-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--np-line);
+}
+
+.vb-np-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--np-line);
+}
+
+.vb-np-song {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.vb-np-title {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  transition: color 180ms var(--ease-out);
+}
+
+.vb-np-state {
+  color: var(--np-grey);
+  font-size: 0.75rem;
+}
+
+.vb-np-rows li[data-hidden] .vb-np-title {
+  color: #4a4946;
+}
+
+.vb-np-rows li[data-hidden] .vb-np-state {
+  color: var(--np-ink);
+}
+
+.vb .vb-np-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--np-grey);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vb .vb-np-toggle input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--np-ink);
+  cursor: inherit;
+}
+
+.vb .vb-np-toggle:hover {
+  color: var(--np-ink);
+}
+
+.vb .vb-np-toggle:has(input:disabled) {
+  cursor: default;
+}
+
+.vb-np-publish {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.vb .vb-np-go {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--np-ink);
+  color: #000;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+.vb .vb-np-go:enabled:not([aria-disabled]):hover {
+  background: #fff;
+}
+
+/* Nothing to publish: greyed, as in his dashboard, and still focusable. */
+.vb .vb-np-go:is([aria-disabled="true"], :disabled) {
+  background: var(--np-line);
+  color: var(--np-grey);
+  cursor: default;
+}
+
+.vb-np-status {
+  margin: 0;
+  color: var(--np-grey);
+  font-size: 0.8125rem;
+}
+
+.vb-np-stage[data-state="draft"] .vb-np-status {
+  color: var(--np-ink);
+}
+
+.vb :is(.vb-np-toggle input, .vb-np-go):focus-visible {
+  outline: 2px solid var(--np-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- His site, on his phone ---------- */
+
+.vb-np-phone {
+  justify-self: center;
+}
+
+.vb-np-screen {
+  --ip-bg: #000;
+  --ip-ink: var(--np-ink);
+}
+
+.vb-np-screen .pf-ip-body {
+  align-content: start;
+  padding: 1rem 0.9rem 0;
+}
+
+.vb-np-sign {
+  display: block;
+  width: 5rem;
+  height: auto;
+  margin: 0 auto 0.5rem;
+}
+
+.vb-np-songs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vb-np-songs li {
+  display: grid;
+  gap: 0.15rem;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--np-line);
+}
+
+.vb-np-songs strong {
+  font-family: var(--text);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.vb-np-songs span {
+  color: var(--np-grey);
+  font-family: var(--text);
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vb-np-songs {
+    animation: vb-np-in 420ms var(--ease-expo);
+  }
+
+  @keyframes vb-np-in {
+    from {
+      opacity: 0.2;
+      transform: translateY(0.25rem);
+    }
+  }
+}
+
+/* ---------- Phones: the songs, then the phone they publish to ---------- */
+
+@media (max-width: 599px) {
+  .vb-np-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* ---------- The chapter itself, in his site's type ----------
+   His site sets everything in Vazirmatn, light, soft white on black, with
+   grey for labels. The chapter's name, line and answers follow it. */
+
+.vb-proj[data-id="nasser"] {
+  --focus: var(--field-ink);
+  font-family: var(--font-ns), var(--text);
+}
+
+.vb-proj[data-id="nasser"] :is(.vb-proj-name, .vb-proj-name span[lang="ar"], .vb-proj-answers dt, .vb-proj-answers dd, .vb-np-title, .vb-np-songs strong, .vb-np-songs span, .vb-np-go, .vb-np-toggle, .vb-np-dash) {
+  font-family: var(--font-ns), var(--text);
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-name {
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-name span[lang="ar"] {
+  font-weight: 300;
+  color: var(--field-muted);
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-tagline {
+  font-weight: 300;
+  color: var(--field-muted);
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-answers {
+  --answer-thread: #2a2a2a;
+  border-inline-start-style: solid;
+  border-inline-start-width: 1px;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-answers > div::before {
+  display: none;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-answers dt {
+  color: var(--field-muted);
+  font-weight: 400;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-answers > div:last-child dd {
+  font-weight: 300;
+}
+
+/* A jump from the menu moves focus to the name. The name isn't a control,
+   and on his black page the ring read as a stray box, so it shows none here. */
+.vb .vb-proj[data-id="nasser"] h3[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.vb-np-songs strong,
+.vb-np-title {
+  font-weight: 300;
+}
+
+/* His signature in place of the typed name, «ملحّن» small and grey under it. */
+.vb-proj[data-id="nasser"] .vb-proj-wordmark {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-wordmark img {
+  width: clamp(11rem, 8rem + 12vw, 19rem);
+  height: auto;
+  margin-inline-start: -0.75rem;
+}
+
+.vb-proj[data-id="nasser"] .vb-proj-wordmark span[lang="ar"] {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 300;
+  color: var(--field-muted);
+}
