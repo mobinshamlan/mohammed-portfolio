@@ -11,8 +11,8 @@ import { IPhone } from "./iphone";
  * Gthrz on the home page: the host's request card and the guest's iPhone,
  * side by side. Sara asked to join Pizza Night. On her screen (the real app
  * screen, continued) the address is hidden. The host's one tap, Approve,
- * is what puts the area on Sara's screen; the exact pin still waits for the
- * host's reveal time; Sara's map under the host's card answers the same tap.
+ * makes her a going guest; the exact address still waits for the host's
+ * reveal time, as in the app; Sara's map under the host's card answers the same tap.
  * Without JavaScript it shows the hidden state, which is the app's default.
  */
 
@@ -125,7 +125,7 @@ function EventScreen({ approved, guests }: { approved: boolean; guests: Ref<HTML
           </p>
           <p className="vb-gz-where">
             {approved ? <PinIcon /> : <LockIcon />}
-            {approved ? "Al-Malqa, Riyadh · exact pin 2h before" : "Location hidden until the host approves"}
+            {approved ? "Location revealed 2h before" : "Visible to going guests only"}
           </p>
 
           <div ref={guests} className="vb-gz-event-guests" role="group" aria-label="Pizza Night guests" tabIndex={-1}>
@@ -170,8 +170,9 @@ const AREA_PIN = "M0 0 C -4 -10, -16 -18, -16 -30 A 16 16 0 1 1 16 -30 C 16 -18,
 
 /**
  * What Sara can see of the address, drawn under the host's card: a fogged,
- * ringed area with a dashed pin while she waits, the area itself once the host
- * approves. The exact pin still waits for the host's reveal time.
+ * ringed circle with a dashed pin while she waits, a clearer one once the host
+ * approves. It is a picture of the state, not a map: the app shows no partial
+ * area, and the exact address still waits for the host's reveal time.
  */
 function AddressArea({ approved }: { approved: boolean }) {
   return (
@@ -184,7 +185,7 @@ function AddressArea({ approved }: { approved: boolean }) {
       </svg>
       <p className="vb-gz-area-label">
         <span>Sara&rsquo;s map</span>
-        {approved ? "Area shown · exact pin later" : "Address hidden"}
+        {approved ? "Going · address 2h before" : "Address hidden"}
       </p>
     </div>
   );
@@ -225,7 +226,7 @@ export function GthrzProof() {
               {approved ? <PinIcon /> : <LockIcon />}
               <span>
                 {approved
-                  ? "Sara sees the area. The exact address is still hidden."
+                  ? "Sara is going. The exact address appears 2 hours before the event."
                   : "Approved guests get the address 2 hours before the event."}
               </span>
             </p>

@@ -1,0 +1,1851 @@
+/* ======================================================================
+   The host try-it (#try): the host's card, Sara's and a stranger's phones,
+   and the rules under them. Layered over gthrz.css; everything here is gzt-.
+
+   Desktop: the host's card on the left, the two phones beside it, the rules
+   under the card. Narrow screens: the phones first, the rules under them, and
+   the host's card pinned to the bottom of the screen while the section is in
+   view, so a tap and its effect are always in view together.
+   ====================================================================== */
+
+.gzp .gzt {
+  --gzt-seal-ms: 520ms;
+  --gzt-gap: clamp(2rem, 5vw, 5rem);
+  /* The streets behind the phones run past the edges; clip (not hidden) keeps the pinned card working. */
+  overflow-x: clip;
+}
+
+.gzp .gzt-head {
+  max-width: none;
+}
+
+.gzp .gzt-head .gzp-h2 {
+  max-width: 22ch;
+  text-wrap: balance;
+  font-size: clamp(1.75rem, 0.9rem + 2.2vw, 2.5rem);
+}
+
+.gzp .gzt-intro {
+  max-width: 50ch;
+  margin-top: 0.75rem;
+}
+
+/* Desktop: the heading on one line where it fits, the brief right under it. */
+@media (min-width: 1000px) {
+  .gzp .gzt-head .gzp-h2 {
+    max-width: none;
+    font-size: clamp(1.9rem, 1rem + 1.6vw, 2.5rem);
+  }
+
+  .gzp .gzt-intro {
+    max-width: 64ch;
+    margin-top: 0.5rem;
+    font-size: var(--step-small);
+  }
+}
+
+/* Taps act at once; no double-tap zoom delay on the controls. */
+.gzp .gzt button,
+.gzp .gzt label,
+.gzp .gzt summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gzp .gzt-stage {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* ---------- The host's card ---------- */
+
+.gzp .gzt-host {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--gzp-line);
+  border-radius: 1.25rem;
+  background: var(--gzp-raised);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.7);
+}
+
+.gzp .gzt-host-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.gzp .gzt-sample {
+  margin-left: auto;
+  padding: 0.1rem 0.55rem;
+  border: 1px dashed var(--gzp-line-2);
+  border-radius: 999px;
+  color: var(--gzp-muted);
+  font-family: var(--text);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* The three beats as a row: a numbered ring per beat, filled when done. */
+.gzp .gzt-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
+.gzp .gzt-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color var(--t-ui) ease;
+}
+
+.gzp .gzt-steps li[aria-current] {
+  color: var(--gzp-ink);
+  font-weight: 500;
+}
+
+.gzp .gzt-steps li[data-state="done"],
+.gzp .gzt-steps li[data-state="skipped"] {
+  color: var(--gzp-muted);
+}
+
+.gzp .gzt-step-note {
+  color: var(--gzp-faint);
+  font-weight: 400;
+}
+
+.gzp .gzt-step-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--t-ui) ease, border-color var(--t-ui) ease, color var(--t-ui) ease;
+}
+
+.gzp .gzt-steps li[aria-current] .gzt-step-mark {
+  border-color: var(--gzp-violet);
+  color: var(--gzp-violet-ink);
+  box-shadow: 0 0 0 3px rgb(139 108 240 / 0.22);
+}
+
+.gzp .gzt-steps li[data-state="done"] .gzt-step-mark {
+  border-color: transparent;
+  background: var(--gzp-violet-fill);
+  color: #fff;
+}
+
+.gzp .gzt-steps li[data-state="skipped"] .gzt-step-mark {
+  border-style: dashed;
+  color: var(--gzp-faint);
+}
+
+.gzp .gzt-steps li[data-state="done"] .gzt-step-mark .gzp-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  stroke-width: 2.4;
+}
+
+.gzp .gzt-step-short,
+.gzp .gzt-bar-sum,
+.gzp .gzt-why {
+  display: none;
+}
+
+/* Sara's request, as the app's own row. */
+.gzp .gzt-req {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--gzp-line);
+  border-radius: 0.9rem;
+  background: var(--gzp-raised-2);
+}
+
+.gzp .gzt-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #6b3f5c;
+  color: var(--gzp-ink);
+  font-weight: 600;
+}
+
+.gzp .gzt-req-who {
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.gzp .gzt-req-who strong {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.gzp .gzt-req-who span {
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+}
+
+.gzp .gzt-req-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gzp .gzt-req-status[data-status="going"] {
+  color: var(--gzp-ok);
+}
+
+/* The host's own view: the exact address, always. Amber, since it's the address. */
+.gzp .gzt-you {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--gzp-muted);
+  font-size: 0.875rem;
+}
+
+.gzp .gzt-you .gzp-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--gzp-amber);
+}
+
+.gzp .gzt-you strong {
+  color: #ffd9a0;
+  font-weight: 600;
+}
+
+/* The host's rule, fixed: the one line to take away. */
+.gzp .gzt-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.7rem;
+  background: rgb(139 108 240 / 0.16);
+  color: var(--gzp-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* The plain-words result: one sentence, kept to a steady height so the
+   buttons under it don't jump. */
+.gzp .gzt-line {
+  min-height: 2lh;
+  margin: 0;
+  color: var(--gzp-ink);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.gzp .gzt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.gzp .gzt-actions .gzp-btn {
+  min-height: 2.75rem;
+  padding-inline: 1.2rem;
+  font-size: 0.9375rem;
+}
+
+.gzp .gzt-primary {
+  min-width: 9.5rem;
+}
+
+.gzp .gzt-primary:disabled {
+  opacity: 0.75;
+}
+
+.gzp .gzt-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  margin-top: -0.35rem;
+}
+
+.gzp .gzt-quiet .gzt-tertiary:first-child {
+  padding-left: 0;
+}
+
+/* Fast-forwarding: the button stays focusable but reads as busy. */
+.gzp .gzt-primary[aria-disabled="true"] {
+  opacity: 0.8;
+  cursor: progress;
+}
+
+.gzp .gzt-intro-short {
+  display: none;
+}
+
+.gzp .gzt-brief {
+  display: none;
+}
+
+.gzp .gzt-tertiary,
+.gzp .gzt-reset {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--gzp-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.gzp .gzt-tertiary:hover:not(:disabled),
+.gzp .gzt-reset:hover:not(:disabled) {
+  color: var(--gzp-ink);
+}
+
+.gzp .gzt-reset {
+  justify-self: start;
+  margin-top: 0.5rem;
+  padding-inline: 0;
+}
+
+/* ---------- The phones ---------- */
+
+.gzp .gzt-phones {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+/* The streets behind the phones: the address is a place on a map. A texture, kept faint. */
+.gzp .gzt-phones::before {
+  content: "";
+  position: absolute;
+  inset: -12% -18%;
+  z-index: -1;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(139 108 240 / 0.14) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgb(139 108 240 / 0.14) 0 1px, transparent 1px 88px),
+    repeating-linear-gradient(90deg, rgb(139 108 240 / 0.22) 0 2px, transparent 2px 256px);
+  transform: rotate(-14deg) scale(1.15);
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, #000 20%, transparent 100%);
+  pointer-events: none;
+}
+
+.gzp .gzt-phones > * {
+  position: relative;
+}
+
+.gzp .gzt-clock {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--gzp-line);
+  border-radius: 999px;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gzp .gzt-clock strong {
+  color: var(--gzp-ink);
+  font-weight: 500;
+}
+
+.gzp .gzt-pair {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+}
+
+.gzp .gzt-phone {
+  --gzt-ip: 15.25rem;
+  position: relative;
+  display: grid;
+  /* A scroll to the phone lands it under the site nav, not behind it. */
+  scroll-margin-top: calc(var(--nav-h, 4.25rem) + 1rem);
+  justify-items: center;
+  gap: 0.6rem;
+  width: var(--gzt-ip);
+  max-width: 100%;
+}
+
+.gzp .gzt-phone .pf-ip-wrap {
+  --ip-w: var(--gzt-ip);
+  --field-muted: var(--gzp-muted);
+}
+
+/* The unlock: amber light spreads out behind the phone that got the address. */
+.gzp .gzt-phone::before {
+  content: "";
+  position: absolute;
+  inset: 5% -35% -5%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(240 180 90 / 0.34), rgb(240 180 90 / 0.1) 55%, transparent 100%);
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+.gzp .gzt-phone[data-state="shown"]::before {
+  opacity: 1;
+  transform: none;
+}
+
+.gzp .gzt-phone-sum {
+  margin: 0;
+}
+
+/* The badge: amber pin only when the address is on the screen; otherwise grey. */
+.gzp .gzt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 999px;
+  color: var(--gzp-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--t-ui) ease, color var(--t-ui) ease, border-color var(--t-ui) ease;
+}
+
+.gzp .gzt-badge[data-state="shown"] {
+  border-color: transparent;
+  background: var(--gzp-amber-deep);
+  color: #ffd9a0;
+}
+
+/* Which phone: only on narrow screens. */
+.gzp .gzt-tabs {
+  display: none;
+}
+
+/* ---------- The screen inside each phone ---------- */
+
+.gzp .gzt-ip-screen {
+  --ip-bg: #15161a;
+  --ip-ink: #f3eee6;
+  /* Type scales with the phone so both widths read the same, never under 11px. */
+  --gzp-faint: #aaa3b1;
+  font-size: max(12px, calc(var(--ip-w) * 0.052));
+  font-family: -apple-system, BlinkMacSystemFont, var(--text), sans-serif;
+  /* Clip, not hidden: a clipped box can't be scrolled by a stray scrollIntoView or focus. */
+  overflow: clip;
+}
+
+.gzp .gzt-ip-screen .pf-ip-body {
+  overflow: clip;
+}
+
+/* The status bar scales with the phone, so the icons never run under the island. */
+.gzp .gzt-ip-screen .pf-ip-island {
+  width: calc(var(--ip-w) * 0.28);
+}
+
+.gzp .gzt-ip-screen .pf-ip-icons {
+  gap: calc(var(--ip-w) * 0.014);
+}
+
+.gzp .gzt-ip-screen .pf-ip-icons svg {
+  height: calc(var(--ip-w) * 0.038);
+}
+
+.gzp .gzt-ip-screen .pf-ip-signal {
+  width: calc(var(--ip-w) * 0.052);
+}
+
+.gzp .gzt-ip-screen .pf-ip-wifi {
+  width: calc(var(--ip-w) * 0.042);
+}
+
+.gzp .gzt-ip-screen .pf-ip-battery {
+  width: calc(var(--ip-w) * 0.07);
+}
+
+.gzp .gzt-screen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  height: 100%;
+  line-height: 1.4;
+}
+
+.gzp .gzt-screen :where(p) {
+  margin: 0;
+}
+
+.gzp .gzt-screen-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.15em 0.8em 0.35em;
+}
+
+.gzp .gzt-screen-back {
+  margin-right: auto;
+  padding: 0.15em 0.6em 0.15em 0.45em;
+  border-radius: 999px;
+  background: rgb(243 238 230 / 0.08);
+}
+
+.gzp .gzt-screen-dot {
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: rgb(243 238 230 / 0.08);
+}
+
+.gzp .gzt-screen-body {
+  display: grid;
+  align-content: start;
+  gap: 0.45em;
+  min-height: 0;
+  padding: 0 0.85em;
+  overflow: clip;
+  /* Long text fades out above the action row instead of touching it. */
+  mask-image: linear-gradient(#000 calc(100% - 1.5em), transparent);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5em), transparent);
+}
+
+.gzp .gzt-screen-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The photo's top half: the oven and the pizza, clear of the title lettering below. */
+  aspect-ratio: 2.15 / 1;
+  margin-bottom: 0.2em;
+  border-radius: 0.8em;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+.gzp .gzt-screen-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.25em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gzp .gzt-screen-chips li {
+  flex: none;
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 999px;
+  color: var(--gzp-muted);
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gzp .gzt-screen-title {
+  font-family: var(--display);
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gzp .gzt-screen-when {
+  color: var(--gzp-muted);
+}
+
+.gzp .gzt-seal-key {
+  flex-basis: 100%;
+  color: var(--gzp-faint);
+  font-size: 1em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gzp .gzt-seal-open .gzt-seal-key {
+  color: rgb(255 217 160 / 0.7);
+}
+
+/* The address row: a card with two faces. Sealed is grey with a lock or a
+   clock; open is amber with the pin. It flips open like a gate. */
+.gzp .gzt-seal {
+  position: relative;
+  display: grid;
+  perspective: 40em;
+}
+
+/* Only the showing face sets the card's height; the other sits behind it. */
+.gzp .gzt-seal:not([data-open]) .gzt-seal-open,
+.gzp .gzt-seal[data-open] .gzt-seal-closed {
+  position: absolute;
+  inset: 0;
+}
+
+.gzp .gzt-seal-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.1em 0.4em;
+  font-size: 1.1em;
+  padding: 0.5em 0.6em;
+  border-radius: 0.6em;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.gzp .gzt-seal-face .gzp-icon {
+  margin-top: 0.1em;
+}
+
+/* The words wrap beside the icon, never under it. */
+.gzp .gzt-seal-face > .gzt-seal-text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.gzp .gzt-seal-closed {
+  background: rgb(243 238 230 / 0.06);
+  color: var(--gzp-muted);
+}
+
+.gzp .gzt-street {
+  flex-basis: 100%;
+  font-family: var(--display);
+  font-size: 1.45em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* The place name opens with the street: the app shows neither before access. */
+.gzp .gzt-place {
+  flex-basis: 100%;
+  color: #ffd9a0;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* A strip of streets in amber with the pin on the address. */
+.gzp .gzt-map {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-basis: 100%;
+  height: 3.4em;
+  margin-top: 0.3em;
+  border-radius: 0.4em;
+  background-color: rgb(240 180 90 / 0.08);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(240 180 90 / 0.28) 0 1px, transparent 1px 1.6em),
+    repeating-linear-gradient(0deg, rgb(240 180 90 / 0.28) 0 1px, transparent 1px 1.1em);
+  overflow: hidden;
+}
+
+/* Sealed: the same streets in grey, and a dashed ring where the area is.
+   The exact spot isn't drawn; only the address card's amber face has a pin. */
+.gzp .gzt-map[data-sealed] {
+  margin-top: 0.4em;
+  background-color: rgb(243 238 230 / 0.03);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(243 238 230 / 0.1) 0 1px, transparent 1px 1.6em),
+    repeating-linear-gradient(0deg, rgb(243 238 230 / 0.1) 0 1px, transparent 1px 1.1em);
+}
+
+.gzp .gzt-area {
+  display: grid;
+  place-items: center;
+  width: 2.7em;
+  height: 2.7em;
+  border: 1.5px dashed rgb(243 238 230 / 0.45);
+  border-radius: 50%;
+  background: rgb(21 22 26 / 0.7);
+  color: var(--gzp-muted);
+}
+
+.gzp .gzt-area .gzp-icon {
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0;
+}
+
+.gzp .gzt-pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.gzp .gzt-pin .gzp-icon {
+  width: 1.8em;
+  height: 1.8em;
+  margin: 0;
+  fill: rgb(240 180 90 / 0.35);
+  stroke-width: 2;
+}
+
+.gzp .gzt-pin-ripple {
+  position: absolute;
+  inset: 0.15em;
+  border: 1px solid var(--gzp-amber);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gzp .gzt-seal-open {
+  background: var(--gzp-amber-deep);
+  color: #ffd9a0;
+  font-weight: 600;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.gzp .gzt-seal[data-open] .gzt-seal-closed {
+  z-index: 2;
+  opacity: 0;
+}
+
+/* The gate over the amber card: two doors and the logo's violet bar as the bolt.
+   Shown only while it opens (motion allowed); otherwise it isn't drawn. */
+.gzp .gzt-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  overflow: hidden;
+  border-radius: 0.6em;
+  perspective: 28em;
+  pointer-events: none;
+}
+
+.gzp .gzt-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: #232328;
+  opacity: 0;
+}
+
+.gzp .gzt-door[data-side="l"] {
+  left: 0;
+  border-radius: 0.6em 0 0 0.6em;
+  box-shadow: inset -1px 0 0 rgb(243 238 230 / 0.12);
+  transform-origin: left center;
+}
+
+.gzp .gzt-door[data-side="r"] {
+  right: 0;
+  border-radius: 0 0.6em 0.6em 0;
+  box-shadow: inset 1px 0 0 rgb(243 238 230 / 0.12);
+  transform-origin: right center;
+}
+
+/* The bolt: the G's crossbar and dot, laid across the seam. */
+.gzp .gzt-bolt {
+  position: absolute;
+  top: 50%;
+  left: 38%;
+  width: 24%;
+  height: 0.3em;
+  margin-top: -0.15em;
+  border-radius: 999px;
+  background: var(--gzp-violet);
+  opacity: 0;
+}
+
+.gzp .gzt-bolt::after {
+  content: "";
+  position: absolute;
+  top: -0.55em;
+  right: -0.55em;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: var(--gzp-violet);
+}
+
+.gzp .gzt-seal[data-open] .gzt-seal-open {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 0 0 1px rgb(240 180 90 / 0.35), 0 0.4em 1.2em -0.4em rgb(240 180 90 / 0.45);
+}
+
+.gzp .gzt-screen-label {
+  color: var(--gzp-faint);
+  font-size: 1em;
+}
+
+.gzp .gzt-screen-guests {
+  display: grid;
+  gap: 0.25em;
+}
+
+.gzp .gzt-screen-faces {
+  width: 9.5em;
+  height: auto;
+}
+
+.gzp .gzt-screen-muted {
+  color: var(--gzp-faint);
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+.gzp .gzt-screen-about {
+  color: var(--gzp-muted);
+}
+
+.gzp .gzt-screen-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  min-height: 2.6em;
+  margin: 0.5em 0.85em 0.1em;
+  padding: 0 0.6em;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 0.8em;
+  color: var(--gzp-muted);
+  font-weight: 500;
+  text-align: center;
+}
+
+.gzp .gzt-screen-action[data-state="request"] {
+  border-color: rgb(139 108 240 / 0.55);
+  color: var(--gzp-violet-ink);
+}
+
+.gzp .gzt-screen-action[data-state="going"] {
+  color: var(--gzp-ok);
+}
+
+.gzp .gzt-screen-empty {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.6em;
+  height: 100%;
+  padding: 2.4em 1.2em 1.2em;
+  color: var(--gzp-muted);
+  font-size: max(13px, 1.12em);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.gzp .gzt-screen-empty .gzp-icon {
+  width: 2.2em;
+  height: 2.2em;
+  margin-bottom: 0.5em;
+}
+
+.gzp .gzt-screen-empty :where(p) {
+  margin: 0;
+}
+
+.gzp .gzt-screen-empty-title {
+  color: var(--gzp-ink);
+  font-family: var(--display);
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+/* A picture of the app's button, not a control here. */
+.gzp .gzt-screen-code {
+  margin-top: 0.4em;
+  padding: 0.5em 1.1em;
+  border: 1px dashed var(--gzp-line-2);
+  border-radius: 0.7em;
+  color: var(--gzp-muted);
+}
+
+/* ---------- The rules (free play) ---------- */
+
+.gzp .gzt-settings {
+  border: 1px solid var(--gzp-line);
+  border-radius: 1.25rem;
+  background: var(--gzp-raised);
+}
+
+.gzp .gzt-settings summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gzp .gzt-settings summary::-webkit-details-marker {
+  display: none;
+}
+
+.gzp .gzt-settings summary::before {
+  content: "";
+  align-self: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3rem;
+  border-right: 2px solid var(--gzp-violet-ink);
+  border-bottom: 2px solid var(--gzp-violet-ink);
+  transform: translateY(-0.1rem) rotate(-45deg);
+  transition: transform var(--t-ui) ease;
+}
+
+.gzp .gzt-settings[open] summary::before {
+  transform: translateY(-0.2rem) rotate(45deg);
+}
+
+.gzp .gzt-settings-title {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.gzp .gzt-settings-sub {
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
+.gzp .gzt-settings-body {
+  display: grid;
+  padding: 0 1.2rem 1.2rem;
+}
+
+.gzp .gzt-choice {
+  margin: 0;
+  padding: 0.8rem 0;
+  border: 0;
+  border-top: 1px solid var(--gzp-line);
+  min-width: 0;
+}
+
+.gzp .gzt-choice legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.gzp .gzt-choice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  clear: both;
+}
+
+.gzp .gzt-choice-options label {
+  position: relative;
+  display: inline-flex;
+}
+
+.gzp .gzt-choice-options input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gzp .gzt-choice-options span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--gzp-line-2);
+  border-radius: 999px;
+  color: var(--gzp-muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease, border-color var(--t-hover) ease;
+}
+
+.gzp .gzt-choice-options input:checked + span {
+  border-color: transparent;
+  background: var(--gzp-violet-fill);
+  color: #fff;
+  transition: none;
+}
+
+/* The clock: six stops on one row, like a scrubber. */
+.gzp .gzt-choice[data-tone="amber"] .gzt-choice-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.gzp .gzt-choice[data-tone="amber"] .gzt-choice-options label > span {
+  width: 100%;
+  padding: 0 0.3rem;
+  font-size: 0.8125rem;
+  letter-spacing: -0.01em;
+}
+
+/* The clock's chosen stop reads in the address's amber: it's the address's moment. */
+.gzp .gzt-choice[data-tone="amber"] input:checked + span {
+  background: var(--gzp-amber-deep);
+  color: #ffd9a0;
+  box-shadow: inset 0 0 0 1px rgb(240 180 90 / 0.5);
+}
+
+.gzp .gzt-choice-options input:focus-visible + span {
+  outline: 2px solid var(--gzp-violet-ink);
+  outline-offset: 2px;
+}
+
+.gzp .gzt-choice-options input:hover:not(:checked):not(:disabled) + span {
+  border-color: var(--gzp-muted);
+  color: var(--gzp-ink);
+}
+
+.gzp .gzt-choice-options label[data-inactive] span {
+  border-color: var(--gzp-line);
+  color: var(--gzp-faint);
+  opacity: 0.6;
+}
+
+.gzp .gzt-choice-options label[data-inactive] input {
+  cursor: not-allowed;
+}
+
+.gzp .gzt-choice-hint {
+  margin: 0.5rem 0 0;
+  color: var(--gzp-faint);
+  font-size: 0.8125rem;
+}
+
+.gzp .gzt-choice-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  column-gap: 1rem;
+}
+
+.gzp .gzt-settings-note {
+  margin-top: -0.3rem;
+}
+
+
+/* ---------- Layouts ---------- */
+
+/* Desktop: card left, phones right, rules under the card. The phones stay
+   put while the rules are open under the card, so each change shows.
+   Sara's phone is the hero; the stranger's stands a step back. */
+@media (min-width: 1000px) {
+  .gzp .gzt-stage {
+    max-width: 72rem;
+  }
+
+  .gzp .gzt-phones {
+    gap: 0.35rem;
+  }
+
+  .gzp .gzt-phone[data-who="stranger"] {
+    --gzt-ip: 13.5rem;
+    align-self: end;
+    opacity: 0.88;
+  }
+
+  .gzp .gzt-pair {
+    align-items: end;
+  }
+
+
+  .gzp .gzt-stage {
+    grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "host phones"
+      "more phones";
+    align-items: start;
+    column-gap: var(--gzt-gap);
+  }
+
+  .gzp .gzt-phones {
+    position: sticky;
+    top: calc(var(--nav-h, 4.25rem) + 1rem);
+  }
+
+  /* The rules sit right under the card; a link pointing at them is noise. */
+  .gzp .gzt-tertiary[data-for="rules"],
+  .gzp .gzt-tertiary[data-for="phones"] {
+    display: none;
+  }
+
+  /* The lead: from the Approve row, out into the gap, down, and across to Sara's
+     address row. Dotted while she waits, solid once approved, amber at the unlock. */
+  .gzp .gzt-actions {
+    position: relative;
+  }
+
+  .gzp .gzt-actions::after,
+  .gzp .gzt-phone[data-who="sara"]::after {
+    content: "";
+    position: absolute;
+    border: 0 dotted rgb(139 108 240 / 0.6);
+    pointer-events: none;
+    transition: border-color var(--t-ui) ease, opacity var(--t-ui) ease;
+  }
+
+  .gzt[data-lead="off"] :is(.gzt-actions, .gzt-phone[data-who="sara"])::after {
+    opacity: 0;
+  }
+
+  .gzp .gzt-actions::after {
+    left: 100%;
+    top: 50%;
+    width: calc(var(--gzt-run, 4rem) / 2);
+    height: var(--gzt-drop, 6rem);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-top-right-radius: 1rem;
+  }
+
+  .gzt[data-lead-up] .gzt-actions::after {
+    top: auto;
+    bottom: 50%;
+    border-top-width: 0;
+    border-bottom-width: 2px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 1rem;
+  }
+
+  .gzp .gzt-phone[data-who="sara"]::after {
+    right: 100%;
+    top: var(--gzt-row, 50%);
+    width: calc(var(--gzt-run, 4rem) / 2);
+    border-top-width: 2px;
+  }
+
+  .gzt[data-beat="2"] :is(.gzt-actions, .gzt-phone[data-who="sara"])::after,
+  .gzt[data-beat="3"] :is(.gzt-actions, .gzt-phone[data-who="sara"])::after {
+    border-style: solid;
+    border-color: rgb(164 143 245 / 0.85);
+  }
+
+  .gzt .gzt-phone[data-who="sara"][data-state="shown"]::after,
+  .gzt:has(.gzt-phone[data-who="sara"][data-state="shown"]) .gzt-actions::after {
+    border-color: var(--gzp-amber);
+    filter: drop-shadow(0 0 5px rgb(240 180 90 / 0.75));
+  }
+
+  .gzp .gzt-host {
+    position: relative;
+    grid-area: host;
+  }
+
+  .gzp .gzt-phones {
+    grid-area: phones;
+    justify-self: start;
+    justify-items: center;
+    width: auto;
+    padding-left: clamp(0.5rem, 2vw, 2rem);
+  }
+
+  .gzp .gzt-pair {
+    justify-content: start;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    width: auto;
+  }
+
+  .gzp .gzt-phone[data-who="sara"] {
+    --gzt-ip: 15.5rem;
+  }
+
+  .gzp .gzt-more {
+    position: relative;
+    z-index: 1;
+    grid-area: more;
+  }
+}
+
+/* Mid-width desktops (about 1000-1279): the intro narrows and the phones rise
+   beside it, so the whole phone and its badge fit an 800px-tall screen. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .gzp .gzt-intro {
+    max-width: min(40ch, calc(26rem + var(--gzt-gap) - 1.5rem));
+  }
+
+  .gzp .gzt-phones {
+    margin-top: calc(-1 * var(--gzt-rise, 6.5rem));
+  }
+
+  .gzp .gzt-phone[data-who="sara"] {
+    --gzt-ip: 14.75rem;
+  }
+
+  .gzp .gzt-phone[data-who="stranger"] {
+    --gzt-ip: 13rem;
+  }
+}
+
+/* Room for bigger phones: the address row is the payoff. The phones sit in
+   the middle of the space beside the card, and the lead runs out to them. */
+@media (min-width: 1280px) {
+  .gzp .gzt-phone[data-who="sara"] {
+    --gzt-ip: 16rem;
+  }
+
+  .gzp .gzt-phone[data-who="stranger"] {
+    --gzt-ip: 13.5rem;
+  }
+
+  .gzp .gzt-stage {
+    margin-top: 0.75rem;
+  }
+
+  .gzp .gzt-head .gzp-kicker {
+    margin-bottom: 0.25rem;
+  }
+
+  .gzp .gzt-intro {
+    margin-top: 0.35rem;
+  }
+
+  .gzp .gzt-phones {
+    justify-self: center;
+    gap: 0.5rem;
+  }
+
+  .gzp .gzt-phones {
+    justify-self: start;
+  }
+}
+
+/* Narrow screens and tablets: the phones lead, the rules follow, and the
+   host's card is pinned to the bottom of the screen while the section is in
+   view, so Approve and Sara's phone are on screen together. */
+@media (max-width: 999px) {
+  .gzp .gzt-stage {
+    gap: 1rem;
+  }
+
+  .gzp .gzt-host {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    order: 3;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.8rem var(--gutter) calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 1.25rem 1.25rem 0 0;
+    border-color: var(--gzp-line-2);
+    background: rgb(27 24 32 / 0.94);
+    box-shadow: 0 -1rem 2.5rem -0.5rem rgb(0 0 0 / 0.55);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    gap: 0.45rem;
+    padding-top: 0.6rem;
+  }
+
+  /* The bar stays short: the steps say who's asking; the row is for wide screens. */
+  .gzp .gzt-host-head,
+  .gzp .gzt-req,
+  .gzp .gzt-you {
+    display: none;
+  }
+
+  .gzp .gzt-line {
+    min-height: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .gzp .gzt-steps {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .gzp .gzt-steps .gzt-step-mark {
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 0.6875rem;
+  }
+
+  .gzp .gzt-step-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .gzp .gzt-step-short {
+    display: inline;
+  }
+
+  /* A skipped beat is its dashed mark alone, so the row stays one line. */
+  .gzp .gzt-steps li[data-state="skipped"] .gzt-step-short {
+    display: none;
+  }
+
+  .gzp .gzt-bar-sum {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin: 0;
+    color: var(--gzp-faint);
+    font-size: 0.75rem;
+  }
+
+  .gzp .gzt-bar-sum > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .gzp .gzt-bar-sum .gzt-badge {
+    padding: 0.05rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  /* A tap lands the whole phone just above the pinned card. */
+
+  .gzp .gzt-phone {
+    scroll-margin-bottom: calc(var(--gzt-bar, 11rem) + 0.75rem);
+    scroll-margin-top: calc(var(--nav-h) + 0.5rem);
+  }
+
+  .gzp .gzt-host {
+    max-width: 100vw;
+  }
+
+  .gzp .gzt-actions .gzp-btn {
+    flex: 1 1 8rem;
+    min-width: 0;
+    padding-inline: 0.75rem;
+    white-space: normal;
+  }
+
+  .gzp .gzt-primary {
+    min-width: 0;
+  }
+
+  .gzp .gzt-host {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .gzp .gzt-steps,
+  .gzp .gzt-bar-sum {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .gzp .gzt-quiet {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0;
+  }
+
+  /* The rule line carries the message; the changing sentence stays for screen readers. */
+  .gzp .gzt-rule {
+    grid-column: 1 / -1;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  /* After a decline the rule's line says what happened instead, so the bar keeps its height. */
+  .gzp .gzt-why {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.7rem;
+    background: var(--gzp-raised-2);
+    color: var(--gzp-ink);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .gzp .gzt-host:has(.gzt-why) .gzt-rule {
+    display: none;
+  }
+
+  .gzp .gzt-line {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .gzp .gzt-actions {
+    grid-column: 1 / -1;
+  }
+
+  .gzp .gzt-quiet {
+    gap: 0 0.4rem;
+  }
+
+  .gzp .gzt-tertiary {
+    min-height: 2.75rem;
+    margin-block: -0.625rem;
+    padding: 0 0.3rem;
+    font-size: 0.75rem;
+  }
+
+  .gzp .gzt-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .gzp .gzt-brief {
+    display: inline;
+  }
+
+  .gzp .gzt-phones {
+    order: 1;
+  }
+
+  .gzp .gzt-more {
+    order: 2;
+  }
+
+  /* The pinned card must never hide a focused control in the rules under it. */
+  .gzp .gzt-more :is(summary, input, button),
+  .gzp .gzt-tabs input {
+    scroll-margin-bottom: 12rem;
+  }
+
+  .gzp .gzt-phone {
+    --gzt-ip: 14rem;
+  }
+}
+
+/* Phones: one screen at a time, picked by the two chips above it. */
+@media (max-width: 559px) {
+  .gzp .gzt-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .gzp .gzt-tabs label {
+    position: relative;
+    display: flex;
+  }
+
+  .gzp .gzt-tabs input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .gzp .gzt-tabs label > span {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--gzp-line-2);
+    border-radius: 1rem;
+    color: var(--gzp-muted);
+    font-size: 0.875rem;
+    transition: border-color var(--t-hover) ease, background-color var(--t-hover) ease;
+  }
+
+  .gzp .gzt-tabs input:hover:not(:checked) + span {
+    border-color: var(--gzp-muted);
+    color: var(--gzp-ink);
+  }
+
+  .gzp .gzt-tabs input:checked + span {
+    border-color: var(--gzp-violet);
+    background: rgb(139 108 240 / 0.12);
+    color: var(--gzp-ink);
+  }
+
+  .gzp .gzt-tabs input:focus-visible + span {
+    outline: 2px solid var(--gzp-violet-ink);
+    outline-offset: 2px;
+  }
+
+  /* Once the address has unlocked, a small dot on the stranger's chip asks for a look. */
+  .gzp .gzt-tabs label[data-cue] input:not(:checked) + span::after {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    right: 0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--gzp-violet);
+    box-shadow: 0 0 0 2px var(--gzp-ground-2);
+  }
+
+  .gzp .gzt-tabs .gzt-badge {
+    padding: 0.1rem 0.5rem;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .gzp .gzt-tabs label > span strong {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 374px) {
+    .gzp .gzt-tabs .gzt-badge {
+      white-space: normal;
+    }
+  }
+
+  .gzp .gzt-pair[data-show="sara"] .gzt-phone[data-who="stranger"],
+  .gzp .gzt-pair[data-show="stranger"] .gzt-phone[data-who="sara"] {
+    display: none;
+  }
+
+  /* The chips above say it; no badge under the phone, none in the pinned card
+     until the rules are open and the phones have scrolled away. */
+  .gzp .gzt-phone-sum,
+  .gzp .gzt-bar-sum {
+    display: none;
+  }
+
+  .gzt[data-rules="open"] .gzt-bar-sum {
+    display: flex;
+  }
+
+  .gzt[data-rules="open"] .gzt-steps {
+    display: none;
+  }
+
+  .gzp .gzt-phone {
+    --gzt-ip: 13.5rem;
+  }
+
+  /* The narrowest phones: the steps and links tighten to keep the pinned bar short. */
+  @media (max-width: 379px) {
+    .gzp .gzt-steps {
+      gap: 0.25rem 0.5rem;
+    }
+
+    .gzp .gzt-steps li {
+      gap: 0.3rem;
+    }
+
+    .gzp .gzt-host {
+      column-gap: 0.25rem;
+    }
+  }
+
+  /* The chip above names the phone; the mock nav goes and the cover is shallow,
+     so the address row sits above the pinned card on arrival. */
+  .gzp .gzt-phone .pf-ip-label,
+  .gzp .gzt-screen-nav,
+  .gzp .gzt-intro-long {
+    display: none;
+  }
+
+  .gzp .gzt-intro-short {
+    display: inline;
+  }
+
+  .gzp .gzt-screen-body {
+    padding-top: 0.5em;
+  }
+
+  .gzp .gzt-screen-cover {
+    aspect-ratio: 3 / 1;
+    object-position: 50% 8%;
+  }
+
+  .gzp .gzt-map[data-sealed] {
+    height: 2.1em;
+  }
+
+  /* Tighter stacking so Sara's address row clears the pinned bar on arrival. */
+  .gzp .gzt-stage {
+    margin-top: 1rem;
+  }
+
+  .gzp .gzt-phones {
+    gap: 0.5rem;
+  }
+
+  .gzp .gzt-area {
+    width: 2.1em;
+    height: 2.1em;
+  }
+
+  .gzp .gzt-head .gzp-h2 {
+    font-size: 1.5rem;
+  }
+
+  .gzp .gzt-head .gzp-h2 {
+    font-size: 1.6rem;
+  }
+
+  .gzp .gzt-intro {
+    font-size: 0.9375rem;
+  }
+
+  .gzp .gzt-choice-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Motion: the seal flips, a done step pops, the stranger's lock
+   gives a small shake when Sara's address opens. Transform and opacity only. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .gzp .gzt-seal-face {
+    transition: transform var(--gzt-seal-ms) var(--ease-expo), opacity 120ms linear, box-shadow var(--gzt-seal-ms) ease;
+  }
+
+  .gzp .gzt-phone::before {
+    transition: opacity 900ms ease 300ms, transform 1200ms var(--ease-expo) 300ms;
+  }
+
+  .gzp .gzt-seal[data-open] .gzt-seal-open {
+    transition-delay: 120ms;
+  }
+
+  /* The gate opens: the bolt slides back, then the doors swing out onto the amber. */
+  .gzp .gzt-phone[data-fresh] .gzt-seal[data-open] .gzt-gate {
+    display: block;
+  }
+
+  .gzp .gzt-phone[data-fresh] .gzt-seal[data-open] .gzt-bolt {
+    animation: gzt-bolt 300ms cubic-bezier(0.4, 0, 0.6, 1) both;
+  }
+
+  .gzp .gzt-phone[data-fresh] .gzt-seal[data-open] .gzt-door[data-side="l"] {
+    animation: gzt-door-l 700ms var(--ease-expo) 260ms both;
+  }
+
+  .gzp .gzt-phone[data-fresh] .gzt-seal[data-open] .gzt-door[data-side="r"] {
+    animation: gzt-door-r 700ms var(--ease-expo) 260ms both;
+  }
+
+  @keyframes gzt-bolt {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    45% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateX(110%);
+      visibility: hidden;
+    }
+  }
+
+  @keyframes gzt-door-l {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    75% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: rotateY(-105deg);
+      visibility: hidden;
+    }
+  }
+
+  @keyframes gzt-door-r {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    75% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: rotateY(105deg);
+      visibility: hidden;
+    }
+  }
+
+  .gzp .gzt-steps li[data-state="done"] .gzt-step-mark {
+    animation: gzt-pop 420ms var(--ease-expo) both;
+  }
+
+  /* The pin drops onto Sara's unlocked address and sends out one ripple. */
+  .gzp .gzt-phone[data-fresh] .gzt-seal[data-open] .gzt-pin .gzp-icon {
+    animation: gzt-drop 520ms var(--ease-expo) 620ms both;
+  }
+
+  .gzp .gzt-phone[data-fresh] .gzt-seal[data-open] .gzt-pin-ripple {
+    animation: gzt-ripple 900ms ease-out 940ms both;
+  }
+
+  @keyframes gzt-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-1.4em);
+    }
+    70% {
+      transform: translateY(0.1em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes gzt-ripple {
+    from {
+      opacity: 0.7;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+  }
+
+  .gzt[data-beat="3"] .gzt-phone[data-state="hidden"] .gzt-seal-closed .gzp-icon {
+    animation: gzt-shake 600ms ease-in-out 700ms 1;
+  }
+
+  /* The badge opens from the middle, like the gate on the phone. */
+  .gzp .gzt-phone[data-fresh] .gzt-badge[data-state="shown"],
+  .gzp .gzt-tabs .gzt-badge[data-state="shown"] {
+    animation: gzt-badge-open 600ms var(--ease-expo) 300ms both;
+  }
+
+  @keyframes gzt-badge-open {
+    from {
+      opacity: 0;
+      transform: scaleX(0.15);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .gzp .gzt-tabs label[data-cue] input:not(:checked) + span::after {
+    animation: gzt-blink 1.2s ease-in-out 3;
+  }
+
+  @keyframes gzt-blink {
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes gzt-pop {
+    from {
+      transform: scale(0.6);
+    }
+    60% {
+      transform: scale(1.12);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes gzt-shake {
+    0%,
+    100% {
+      transform: none;
+    }
+    20%,
+    60% {
+      transform: translateX(-0.12em) rotate(-8deg);
+    }
+    40%,
+    80% {
+      transform: translateX(0.12em) rotate(8deg);
+    }
+  }
+
+  @keyframes gzt-ring {
+    50% {
+      box-shadow: 0 0 0 6px rgb(139 108 240 / 0.1);
+    }
+  }
+}
+
+/* Reduced motion: no flip, no drop; the amber face still fades in briefly so the change registers. */
+@media (prefers-reduced-motion: reduce) {
+  .gzp .gzt-seal-face {
+    transition: opacity 150ms ease;
+  }
+}
+
+/* Wide screens: the stage takes the full width, and bigger phones sit in the
+   middle of the space beside the card. */
+@media (min-width: 1600px) {
+  .gzp .gzt-stage {
+    max-width: none;
+  }
+
+  .gzp .gzt-phones {
+    justify-self: center;
+    padding-left: 0;
+  }
+
+  .gzp .gzt-phone[data-who="sara"] {
+    --gzt-ip: 17rem;
+  }
+
+  .gzp .gzt-phone[data-who="stranger"] {
+    --gzt-ip: 14.25rem;
+  }
+}

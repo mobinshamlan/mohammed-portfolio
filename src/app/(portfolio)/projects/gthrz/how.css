@@ -1,0 +1,340 @@
+/* How it works: the four privacy settings a host picks per event, anchored by
+   the real settings screen and what a guest then sees. The section frame and
+   header (.gzp-section, .gzp-kicker, .gzp-h2, .gzp-intro) come from gthrz.css.
+   Violet marks the host's choices, amber the address, green what is enforced. */
+
+/* Phones: heading, the two screens, then the settings they show. */
+.gzp .gzh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "stage" "list";
+  gap: 2rem;
+}
+
+.gzp .gzh-head { grid-area: head; }
+.gzp .gzh-stage { grid-area: stage; }
+.gzp .gzh-list { grid-area: list; min-width: 0; }
+
+/* Wide: heading and settings on the left, the screens held beside them. */
+@media (min-width: 900px) {
+  .gzp .gzh-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "head stage" "list stage";
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    row-gap: 0;
+    align-items: start;
+  }
+}
+
+/* ---------- The four settings ---------- */
+
+.gzp .gzh-settings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--gzp-line);
+}
+
+.gzp .gzh-setting {
+  border-bottom: 1px solid var(--gzp-line);
+}
+
+.gzp .gzh-setting-in {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: 1.2rem 0;
+}
+
+.gzp .gzh-setting-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  background: var(--gzp-violet-deep);
+  color: var(--gzp-violet-ink);
+  font-size: 1.3rem;
+}
+
+/* The address is the one amber thing on the page. */
+.gzp .gzh-setting[data-kind="address"] .gzh-setting-icon {
+  background: var(--gzp-amber-deep);
+  color: var(--gzp-amber);
+}
+
+.gzp .gzh-setting-label {
+  margin: 0.1rem 0 0.7rem;
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.gzp .gzh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A named decision: a short muted label, then its options. */
+.gzp .gzh-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gzp .gzh-choice + .gzh-choice {
+  margin-top: 0.45rem;
+}
+
+.gzp .gzh-choice-name {
+  width: 4.25rem;
+  flex: none;
+  color: var(--gzp-muted);
+  font-size: 0.875rem;
+}
+
+/* A host's choice: a quiet violet pill, the same role as the app's buttons. */
+.gzp .gzh-chip {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgb(139 108 240 / 0.38);
+  border-radius: 999px;
+  background: rgb(42 33 72 / 0.55);
+  color: var(--gzp-violet-ink);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.gzp .gzh-setting-note {
+  max-width: 48ch;
+  margin: 0.7rem 0 0;
+  color: var(--gzp-muted);
+  font-size: var(--step-small);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* What makes it hold: enforced on the server, not just hidden on screen. */
+.gzp .gzh-proof {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 52ch;
+  margin: 1.5rem 0 0;
+  color: var(--gzp-muted);
+  font-size: var(--step-small);
+  line-height: 1.5;
+}
+
+.gzp .gzh-proof .gzp-icon {
+  margin-top: 0.1rem;
+  color: var(--gzp-ok);
+  font-size: 1.25rem;
+}
+
+/* ---------- The two screens ---------- */
+
+.gzp .gzh-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: end;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid var(--gzp-line);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(28rem 22rem at 30% 30%, rgb(139 108 240 / 0.16), transparent 70%),
+    radial-gradient(18rem 14rem at 80% 80%, rgb(240 180 90 / 0.07), transparent 70%),
+    var(--gzp-ground-2);
+}
+
+.gzp .gzh-phone {
+  margin: 0;
+  min-width: 0;
+}
+
+.gzp .gzh-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.45));
+}
+
+.gzp .gzh-phone figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  color: var(--gzp-muted);
+  font-size: var(--step-small);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.gzp .gzh-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gzp-faint);
+}
+
+.gzp .gzh-phone-host .gzh-dot {
+  background: var(--gzp-violet);
+}
+
+@media (min-width: 900px) {
+  .gzp .gzh-settings {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+  }
+}
+
+/* Phones: a tighter frame so both screens and their labels fit one view. */
+@media (max-width: 899px) {
+  .gzp .gzh-stage {
+    gap: 0.75rem;
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  .gzp .gzh-phone figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Wide screens: the host's screen in front, the guest's view a step behind. */
+@media (min-width: 900px) {
+  .gzp .gzh-stage {
+    position: sticky;
+    top: calc(var(--nav-h, 4.5rem) + 1.5rem);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 0;
+    min-height: 36rem;
+    padding: 2.5rem 1.5rem 2rem;
+  }
+
+  .gzp .gzh-phone-host {
+    position: relative;
+    z-index: 1;
+    margin-right: -2.5rem;
+  }
+
+  .gzp .gzh-phone-guest {
+    margin-bottom: 3.5rem;
+    opacity: 0.92;
+  }
+
+  .gzp .gzh-phone-host img {
+    max-width: 18.5rem;
+    margin-inline: auto;
+  }
+
+  .gzp .gzh-phone-guest img {
+    max-width: 15rem;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- The flow, compact ---------- */
+
+.gzp .gzh-flow-wrap {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--gzp-line);
+}
+
+.gzp .gzh-flow-title {
+  margin: 0 0 1rem;
+  color: var(--gzp-muted);
+  font-family: var(--text);
+  font-size: var(--step-small);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.gzp .gzh-flow {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gzp .gzh-flow-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--gzp-ink);
+  font-size: var(--step-small);
+  line-height: 1.4;
+}
+
+.gzp .gzh-flow-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gzp-raised-2);
+  color: var(--gzp-ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.gzp .gzh-flow-step[data-who="host"] .gzh-flow-num {
+  background: var(--gzp-violet-fill);
+  color: #fff;
+}
+
+/* Phones: the hero and the try-it already tell this order, so the
+   summary row is left to wide screens and the page stays short. */
+@media (max-width: 899px) {
+  .gzp .gzh-flow-wrap {
+    display: none;
+  }
+}
+
+/* Wide screens: one row, an arrow between steps. */
+@media (min-width: 900px) {
+  .gzp .gzh-flow {
+    grid-template-columns: repeat(3, auto) minmax(0, 1.6fr);
+    gap: 0;
+    align-items: center;
+  }
+
+  .gzp .gzh-flow-step:not(:last-child)::after {
+    content: "";
+    width: clamp(1.5rem, 3vw, 3rem);
+    height: 1px;
+    margin: 0 1rem 0 0.25rem;
+    background: linear-gradient(90deg, var(--gzp-line-2), var(--gzp-faint));
+  }
+
+  .gzp .gzh-flow-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-top: 1px solid var(--gzp-faint);
+    border-right: 1px solid var(--gzp-faint);
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gzp .gzh .vb-reveal {
+    transition: none;
+  }
+}
