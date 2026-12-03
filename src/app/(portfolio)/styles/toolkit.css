@@ -11,7 +11,7 @@
   color: var(--sand);
 }
 
-/* The title, with the six products as a colour key on the far side. */
+/* The title, with the products as a colour key on the far side. */
 .vb-tools-cover {
   display: flex;
   flex-wrap: wrap;

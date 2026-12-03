@@ -21,7 +21,7 @@ export const projectThreads: Record<ToolkitProjectId, string> = {
   kashta: projectById.kashta.accent,
   amanah: projectById.amanah.field,
   gthrz: `color-mix(in srgb, ${projectById.gthrz.accent} 72%, var(--sand))`,
-  nasser: projectById.nasser.accent,
+  nasser: projectById.nasser.fieldMuted,
 };
 
 const projectEvidence = new Map(

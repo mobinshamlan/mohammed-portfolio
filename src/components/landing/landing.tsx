@@ -186,7 +186,7 @@ const milestones = [
   },
   {
     title: "Visual direction",
-    text: "A desert-night palette, Arabic names set right to left, and six projects told as stories.",
+    text: "A desert-night palette, Arabic names set right to left, and seven projects told as stories.",
   },
   {
     title: "The education route",
