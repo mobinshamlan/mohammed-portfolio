@@ -148,7 +148,7 @@
 
 .gzp {
   /* 80px on phones up to 112px on wide screens. */
-  --gzp-pad: clamp(5rem, 4rem + 3vw, 7rem);
+  --gzp-pad: clamp(4rem, 2.5rem + 4.5vw, 7rem);
   /* From the header to the section's content. */
   --gzp-head-gap: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
 }
@@ -584,6 +584,13 @@
 
 .gzp .gzp-built-foot p {
   margin: 0;
+}
+
+/* Tablets: two by two, so no part is left alone on a row. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .gzp .gzp-built-parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Phones: one list, each part a row under its icon and title, so the
