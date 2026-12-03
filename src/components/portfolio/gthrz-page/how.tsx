@@ -82,7 +82,7 @@ const settings: Setting[] = [
       { name: "When", options: ["Visible now", "Reveal later"] },
       { name: "To whom", options: ["Going only", "All viewers"] },
     ],
-    note: "Later hides it until a set time. All viewers: public events only.",
+    note: "Reveal later hides it until a set time. All viewers works on public events only.",
   },
   {
     key: "guests",

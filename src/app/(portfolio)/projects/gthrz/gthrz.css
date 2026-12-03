@@ -209,7 +209,8 @@
   --gzp-phone-w: min(15rem, 62vw);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "copy" "art" "facts";
+  /* Phones: who built it sits with the copy, on the first screen. */
+  grid-template-areas: "copy" "facts" "art";
   gap: 2.5rem;
   padding: 2rem var(--gutter) var(--gzp-pad);
   background:
