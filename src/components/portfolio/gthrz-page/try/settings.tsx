@@ -2,7 +2,7 @@ import { useId, type Ref } from "react";
 import {
   clockStops,
   demoEvent,
-  revealLabel,
+  revealWords,
   revealOptions,
   stopLabel,
   type DemoSettings,
@@ -96,7 +96,7 @@ export function TrySettings({
         />
         <Choice
           legend="When the exact address unlocks"
-          hint={settings.reveal === "now" ? "Unlocked right away." : `Hidden until ${revealLabel(settings.reveal)} the start.`}
+          hint={settings.reveal === "now" ? "Unlocked right away." : `Hidden until ${revealWords(settings.reveal)} the start.`}
           value={settings.reveal}
           options={revealOptions}
           onChange={(v) => onSettings("reveal", v)}
@@ -118,7 +118,7 @@ export function TrySettings({
           hint={
             settings.visibility === "private"
               ? "“All viewers” is for public events only."
-              : `${settings.exactAudience === "going" ? "Approved guests" : "Anyone who opens the event"}, ${settings.reveal === "now" ? "right away" : "once the time comes"}.`
+              : `${settings.exactAudience === "going" ? "Going guests" : "Anyone who opens the event"}, ${settings.reveal === "now" ? "right away" : "once the time comes"}.`
           }
           // A private event can't use "All viewers", so it reads as "Going only" there.
           value={settings.visibility === "private" ? "going" : settings.exactAudience}

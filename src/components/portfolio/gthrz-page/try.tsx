@@ -378,26 +378,6 @@ export function GthrzTry() {
             </span>
           </p>
 
-          {/* Quiet links: before the buttons in reading order; on phones, short labels beside the steps. */}
-          {quiet.length ? (
-            <div className="gzt-quiet">
-              {quiet.map((act) => (
-                <button
-                  key={act.run}
-                  type="button"
-                  className="gzt-tertiary"
-                  data-for={act.run}
-                  disabled={!hydrated}
-                  onClick={actions[act.run]}
-                >
-                  <span className="gzt-full">{act.label}</span>
-                  <span className="gzt-brief" aria-hidden="true">
-                    {briefLabels[act.run]}
-                  </span>
-                </button>
-              ))}
-            </div>
-          ) : null}
 
           <div className="gzt-actions">
             <button
@@ -427,6 +407,27 @@ export function GthrzTry() {
               </button>
             ) : null}
           </div>
+
+          {/* Quiet links: after the buttons in reading order; on phones, short labels beside the steps. */}
+          {quiet.length ? (
+            <div className="gzt-quiet">
+              {quiet.map((act) => (
+                <button
+                  key={act.run}
+                  type="button"
+                  className="gzt-tertiary"
+                  data-for={act.run}
+                  disabled={!hydrated}
+                  onClick={actions[act.run]}
+                >
+                  <span className="gzt-full">{act.label}</span>
+                  <span className="gzt-brief" aria-hidden="true">
+                    {briefLabels[act.run]}
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         <div className="gzt-phones">

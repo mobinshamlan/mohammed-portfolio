@@ -157,11 +157,10 @@ function Screen({
             />
           ) : (
             <p className="gzt-screen-muted">
-              {view.guestList === "hidden-by-host" ? "Hidden by the host" : "Only going guests see who’s coming"}
+              {view.guestList === "hidden-by-host" ? "Hidden by the host" : "Going guests only"}
             </p>
           )}
         </div>
-        <p className="gzt-screen-about">{demoEvent.about}</p>
       </div>
       <p className="gzt-screen-action" data-state={view.action}>
         {action[view.action]}

@@ -84,6 +84,13 @@ export function revealLabel(reveal: Reveal) {
   return reveal === 24 ? "1 day before" : `${reveal}h before`;
 }
 
+/** The same setting in words for sentences: "2 hours before", "1 day before". Chips keep "2h". */
+export function revealWords(reveal: Reveal) {
+  if (reveal === "now") return "now";
+  if (reveal === 24) return "1 day before";
+  return reveal === 1 ? "1 hour before" : `${reveal} hours before`;
+}
+
 /** The reveal moment as a clock time, e.g. "8 PM" or "10 PM on Sep 4". */
 export function revealTime(reveal: Reveal) {
   if (reveal === "now") return "now";
@@ -107,8 +114,8 @@ export function revealSkip(reveal: Reveal) {
 
 /** The host's rule in one fixed line, following the settings. */
 export function ruleLine(settings: DemoSettings) {
-  const who = approvalNotNeeded(settings) ? "Anyone who opens the event gets" : "Approved guests get";
-  const when = settings.reveal === "now" ? "right away" : `${revealLabel(settings.reveal)} the start`;
+  const who = approvalNotNeeded(settings) ? "Anyone who opens the event gets" : "Going guests get";
+  const when = settings.reveal === "now" ? "right away" : `${revealWords(settings.reveal)} the start`;
   return `${who} the exact address ${when}.`;
 }
 
@@ -221,7 +228,7 @@ export function explain(
     return `Sara hasn’t asked to join yet. ${strangerSees}`;
   }
   if (sara.kind === "event" && sara.address === "later") {
-    return `Sara is going. The exact address stays hidden until ${time}, ${revealLabel(settings.reveal)} the start.`;
+    return `Sara is going. The exact address stays hidden until ${time}, ${revealWords(settings.reveal)} the start.`;
   }
   if (settings.reveal === "now") {
     return `No wait: Sara sees the exact address as soon as you approve her. ${strangerSees}`;

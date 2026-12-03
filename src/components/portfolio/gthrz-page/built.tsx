@@ -34,7 +34,15 @@ const parts: Part[] = [
     body: "The server, not just the screen, keeps it hidden until it's allowed.",
     detail: (
       <>
-        <CheckIcon />9 automated tests check this
+        <CheckIcon />
+        <a
+          href="https://github.com/mobinshamlan/Gthrz/blob/main/supabase/tests/event_privacy_rls.test.sql"
+          className="gzp-ext"
+          target="_blank"
+          rel="noreferrer"
+        >
+          9 automated tests check this<span className="vb-sr"> (opens the test file in a new tab)</span>
+        </a>
       </>
     ),
   },
