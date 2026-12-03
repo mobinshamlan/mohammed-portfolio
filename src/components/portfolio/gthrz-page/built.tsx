@@ -25,13 +25,13 @@ const parts: Part[] = [
   {
     icon: <PhoneIcon />,
     title: "Phone sign-in",
-    body: "Log in with a code sent by SMS.",
-    detail: "Supabase Auth",
+    body: "No passwords. A code arrives by text message.",
+    detail: "",
   },
   {
     icon: <LockIcon />,
-    title: "Address rules",
-    body: "Enforced in the database, not just hidden on screen.",
+    title: "Address kept safe",
+    body: "The server, not just the screen, keeps it hidden until it's allowed.",
     detail: (
       <>
         <CheckIcon />9 automated tests check this
@@ -41,14 +41,14 @@ const parts: Part[] = [
   {
     icon: <SparkIcon />,
     title: "AI Smart Planner",
-    body: "One sentence in, suggestions out.",
-    detail: "OpenAI gpt-5-mini via a Supabase function",
+    body: "Describe the event, and AI suggests the details.",
+    detail: "",
   },
   {
     icon: <BellIcon />,
     title: "Live updates",
-    body: "Live event pages and push alerts.",
-    detail: "Supabase Realtime · Expo Notifications",
+    body: "Requests and changes show up instantly, with phone alerts.",
+    detail: "",
   },
 ];
 
@@ -58,7 +58,7 @@ export function GthrzBuilt() {
       <Reveal>
         <p className="gzp-kicker">How it&rsquo;s built</p>
         <h2 id="built-title" className="gzp-h2">
-          Built alone, with Expo and Supabase.
+          Built by one person, end to end.
         </h2>
       </Reveal>
 
@@ -71,14 +71,14 @@ export function GthrzBuilt() {
                 {part.title}
               </h3>
               <p className="gzp-built-body">{part.body}</p>
-              <p className="gzp-built-detail">{part.detail}</p>
+              {part.detail ? <p className="gzp-built-detail">{part.detail}</p> : null}
             </Reveal>
           </li>
         ))}
       </ul>
 
       <Reveal className="gzp-built-foot">
-        <p>Not done yet: not in the app stores, and the guest limit is checked in the app only.</p>
+        <p>Built with React Native, Expo and Supabase. Not in the app stores yet.</p>
         <a href="https://github.com/mobinshamlan/Gthrz" className="gzp-ext" target="_blank" rel="noreferrer">
           Read the code on GitHub
           <span aria-hidden="true"> ↗</span>

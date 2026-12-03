@@ -591,10 +591,6 @@
   color: var(--gzp-muted);
 }
 
-.gzp .gzt-screen-place {
-  color: var(--gzp-muted);
-}
-
 .gzp .gzt-seal-key {
   flex-basis: 100%;
   color: var(--gzp-faint);
@@ -658,6 +654,14 @@
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
+}
+
+/* The place name opens with the street: the app shows neither before access. */
+.gzp .gzt-place {
+  flex-basis: 100%;
+  color: #ffd9a0;
+  font-weight: 500;
+  opacity: 0.85;
 }
 
 /* A strip of streets in amber with the pin on the address. */
@@ -1064,29 +1068,6 @@
   margin-top: -0.3rem;
 }
 
-.gzp .gzt-db {
-  margin: 0.9rem 0 0;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--gzp-line);
-  color: var(--gzp-faint);
-  font-size: 0.75rem;
-  overflow-wrap: anywhere;
-}
-
-.gzp .gzt-db > span {
-  display: block;
-  margin-bottom: 0.25rem;
-}
-
-.gzp .gzt-db code:last-child {
-  display: block;
-  margin-top: 0.1rem;
-  color: #ffd9a0;
-}
-
-.gzp .gzt-db code[data-empty] {
-  color: var(--gzp-muted);
-}
 
 /* ---------- Layouts ---------- */
 

@@ -30,13 +30,10 @@ export const demoEvent = {
   /** Already going before the demo starts, so the count reads like a real event. */
   alreadyGoing: 4,
   code: "K7MPQ4",
-  /** The place name stays on the event for everyone; only the street address and pin are locked. */
+  /** Like the app's event screen, guests see the place name only together with the exact address. */
   place: "Al-Yasmin, Riyadh",
   street: "18 Sample St",
   address: "18 Sample St, Al-Yasmin, Riyadh",
-  /** Sample coordinates in north Riyadh, as get_event_exact_location() returns them. */
-  lat: 24.82,
-  lng: 46.64,
   about: "A simple pizza night at home with friends. We’ll order a few pizzas and put a film on.",
 } as const;
 
@@ -121,7 +118,7 @@ export function ruleLine(settings: DemoSettings) {
  * With "All viewers" on, the rule itself already says anyone gets the address.
  */
 export function phoneWhy(status: RsvpStatus, settings: DemoSettings): string | null {
-  if (status === "declined" && !approvalNotNeeded(settings)) return "You declined Sara: her phone shows only the area.";
+  if (status === "declined" && !approvalNotNeeded(settings)) return "You declined Sara: her phone shows no location.";
   return null;
 }
 
@@ -211,14 +208,14 @@ export function explain(
   }
 
   const strangerSees =
-    stranger.kind === "hidden-event" ? "A stranger can’t even find the event." : "A stranger still sees only the area.";
+    stranger.kind === "hidden-event" ? "A stranger can’t even find the event." : "A stranger still sees no location.";
   if (status === "declined") {
-    return "You declined Sara. Her phone says she can request again, and shows only the area.";
+    return "You declined Sara. Her phone shows no location, and says she can request again.";
   }
   if (status === "pending") {
     return settings.reveal === "now"
       ? "Sara asked to join. Approve her and her phone shows the exact address right away."
-      : "Sara asked to join. Until you approve her, her phone shows only the area.";
+      : "Sara asked to join. Until you approve her, her phone shows no location.";
   }
   if (status === "none") {
     return `Sara hasn’t asked to join yet. ${strangerSees}`;

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
-import { demoEvent, revealAt, type ClockStop, type DemoSettings, type GuestView, type RsvpStatus } from "@/lib/gthrz-demo";
+import { demoEvent, revealLabel, type ClockStop, type DemoSettings, type GuestView } from "@/lib/gthrz-demo";
 import { publicUrl } from "@/lib/site";
 import { IPhone } from "../../proof/iphone";
 import { CheckIcon, ClockIcon, LockIcon, PinIcon } from "../icons";
@@ -41,14 +41,10 @@ export function AddressBadge({ view, short }: { view: GuestView; short?: boolean
 function Screen({
   view,
   settings,
-  status,
-  stop,
   who,
 }: {
   view: GuestView;
   settings: DemoSettings;
-  status: RsvpStatus;
-  stop: ClockStop;
   who: string;
 }) {
   if (view.kind === "hidden-event") {
@@ -62,27 +58,19 @@ function Screen({
     );
   }
 
-  // Why it's hidden, in this viewer's terms: the app's rule, read for them.
-  // Once the reveal time has passed, only approval is missing.
-  const timePassed = settings.reveal === "now" || stop.hours <= settings.reveal;
-  const at = timePassed ? "" : ` ${revealAt(settings.reveal)}`;
+  // The app's own wording for a hidden location (app/events/[id].tsx): not allowed yet,
+  // or allowed but before the reveal time. The place name is hidden too, not just the street.
   const sealed: Record<"going-only" | "later", ReactNode> = {
     "going-only": (
       <>
-        {status === "pending" ? <ClockIcon /> : <LockIcon />}
-        <span className="gzt-seal-text">
-          {status === "pending"
-            ? `Unlocks${at} once approved`
-            : status === "declined"
-              ? "Hidden · declined"
-              : "Going guests only"}
-        </span>
+        <LockIcon />
+        <span className="gzt-seal-text">Visible to going guests only</span>
       </>
     ),
     later: (
       <>
         <ClockIcon />
-        <span className="gzt-seal-text">Unlocks{at}</span>
+        <span className="gzt-seal-text">Location revealed {revealLabel(settings.reveal)}</span>
       </>
     ),
   };
@@ -126,14 +114,12 @@ function Screen({
         </ul>
         <p className="gzt-screen-title">{demoEvent.title}</p>
         <p className="gzt-screen-when">{demoEvent.when}</p>
-        {/* The area is on the event for everyone; only the street and pin are sealed. */}
-        <p className="gzt-screen-place">{demoEvent.place}</p>
         {/* Both faces are in the DOM so the flip is a transform; only the facing one is read. */}
         <div className="gzt-seal" data-open={view.address === "shown" || undefined}>
           <p className="gzt-seal-face gzt-seal-closed" aria-hidden={view.address === "shown" || undefined}>
             <span className="gzt-seal-key">Exact address</span>
             {sealed[view.address === "shown" ? "later" : view.address]}
-            {/* The same strip of streets, greyed: the area is known, the exact spot is a dashed ring. */}
+            {/* The same strip of streets, greyed: no place, no pin, a dashed ring where the location would be. */}
             <span className="gzt-map" data-sealed="" aria-hidden="true">
               <span className="gzt-area">
                 <LockIcon />
@@ -143,6 +129,7 @@ function Screen({
           <p className="gzt-seal-face gzt-seal-open" aria-hidden={view.address !== "shown" || undefined}>
             <span className="gzt-seal-key">Exact address</span>
             <span className="gzt-street">{demoEvent.street}</span>
+            <span className="gzt-place">{demoEvent.place}</span>
             {/* A strip of map under the street, with the pin dropping onto it. */}
             <span className="gzt-map" aria-hidden="true">
               <span className="gzt-pin">
@@ -189,7 +176,6 @@ export function GuestPhone({
   possessive,
   view,
   settings,
-  status,
   stop,
 }: {
   id: string;
@@ -199,7 +185,6 @@ export function GuestPhone({
   possessive: string;
   view: GuestView;
   settings: DemoSettings;
-  status: RsvpStatus;
   stop: ClockStop;
 }) {
   const state = addressState(view);
@@ -228,7 +213,7 @@ export function GuestPhone({
           "aria-label": `What ${name.toLowerCase() === "sara" ? name : name.toLowerCase()} sees`,
         }}
       >
-        <Screen view={view} settings={settings} status={status} stop={stop} who={name === "Sara" ? "she" : "they"} />
+        <Screen view={view} settings={settings} who={name === "Sara" ? "she" : "they"} />
       </IPhone>
       <p className="gzt-phone-sum">
         <AddressBadge view={view} />

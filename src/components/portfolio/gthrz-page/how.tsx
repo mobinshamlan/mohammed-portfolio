@@ -182,8 +182,8 @@ export function GthrzHow() {
             <p className="gzh-proof">
               <ShieldIcon />
               <span>
-                The database holds every guest to these rules, so a phone never
-                downloads what it isn&rsquo;t allowed to show.
+                These rules are kept on the server too, so a guest&rsquo;s phone never
+                receives what they aren&rsquo;t allowed to see.
               </span>
             </p>
           </Reveal>

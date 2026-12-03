@@ -349,7 +349,7 @@ export function GthrzTry() {
           <p className="gzt-you">
             <PinIcon />
             <span>
-              As host, you always see <strong>{demoEvent.street}</strong>
+              You always see <strong>{demoEvent.street}, {demoEvent.place}</strong>
             </span>
           </p>
 
@@ -463,14 +463,13 @@ export function GthrzTry() {
           </div>
 
           <div className="gzt-pair" data-show={shown}>
-            <GuestPhone id="gzt-sara" name="Sara" possessive="Sara’s" view={sara} settings={settings} status={status} stop={stop} />
+            <GuestPhone id="gzt-sara" name="Sara" possessive="Sara’s" view={sara} settings={settings} stop={stop} />
             <GuestPhone
               id="gzt-stranger"
               name="A stranger"
               possessive="A stranger’s"
               view={stranger}
               settings={settings}
-              status="none"
               stop={stop}
             />
           </div>
@@ -481,7 +480,6 @@ export function GthrzTry() {
             ref={settingsPanel}
             settings={settings}
             clock={clock}
-            sara={sara}
             hydrated={hydrated}
             onSettings={change}
             onClock={setClock}

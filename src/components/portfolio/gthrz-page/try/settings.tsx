@@ -6,7 +6,6 @@ import {
   revealOptions,
   stopLabel,
   type DemoSettings,
-  type GuestView,
 } from "@/lib/gthrz-demo";
 
 /** One labelled row of choices, like the app's own two-button settings. */
@@ -60,7 +59,6 @@ export function TrySettings({
   ref,
   settings,
   clock,
-  sara,
   hydrated,
   onSettings,
   onClock,
@@ -70,18 +68,12 @@ export function TrySettings({
   ref: Ref<HTMLDetailsElement>;
   settings: DemoSettings;
   clock: number;
-  sara: GuestView;
   hydrated: boolean;
   onSettings: <K extends keyof DemoSettings>(key: K, value: DemoSettings[K]) => void;
   onClock: (index: number) => void;
   onToggle: (open: boolean) => void;
   onResetRules: () => void;
 }) {
-  const dbAnswer =
-    sara.kind === "event" && sara.address === "shown"
-      ? `{ address: "${demoEvent.address}", lat: ${demoEvent.lat}, lng: ${demoEvent.lng} }`
-      : "null";
-
   return (
     <details ref={ref} className="gzt-settings" data-ui="" onToggle={(event) => onToggle(event.currentTarget.open)}>
       <summary>
@@ -161,10 +153,6 @@ export function TrySettings({
         </div>
         <p className="gzt-choice-hint gzt-settings-note">
           The guest list shows to going guests only when both are on.
-        </p>
-        <p className="gzt-db">
-          <span>For engineers: the database answers Sara&rsquo;s phone with one function.</span>
-          <code>get_event_exact_location()</code> → <code data-empty={dbAnswer === "null" || undefined}>{dbAnswer}</code>
         </p>
         <button type="button" className="gzt-reset" onClick={onResetRules} disabled={!hydrated}>
           Reset rules
