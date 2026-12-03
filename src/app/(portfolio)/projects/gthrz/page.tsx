@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Kufam, Vazirmatn } from "next/font/google";
 import { GthrzBuilt } from "@/components/portfolio/gthrz-page/built";
 import { GthrzEnding } from "@/components/portfolio/gthrz-page/ending";
 import { GthrzHero } from "@/components/portfolio/gthrz-page/hero";
@@ -7,10 +8,25 @@ import { GthrzPlanner } from "@/components/portfolio/gthrz-page/planner";
 import { GthrzTry } from "@/components/portfolio/gthrz-page/try";
 import { GthrzFooter, GthrzNav } from "@/components/portfolio/gthrz-page/nav";
 import { MotionRoot } from "@/components/portfolio/reveal";
+import { themeScript } from "@/components/portfolio/gthrz-page/theme-script";
+import "./tokens.css";
 import "./gthrz.css";
 import "./how.css";
 import "./planner.css";
 import "./try.css";
+
+// Kufam for headings, Vazirmatn for text; both carry Arabic and Latin.
+const display = Kufam({
+  subsets: ["arabic", "latin"],
+  variable: "--font-kufam",
+  display: "swap",
+});
+
+const text = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  variable: "--font-vazirmatn",
+  display: "swap",
+});
 
 const description =
   "Gthrz, a React Native app for hosting gatherings: guests ask to join, and the host decides who sees the address and when. Try the host's side on sample data.";
@@ -42,9 +58,16 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#141216",
+};
+
 export default function GthrzPage() {
   return (
-    <>
+    // The saved theme lands on this element before React hydrates it.
+    <div className={`gzp-root ${display.variable} ${text.variable}`} suppressHydrationWarning>
+      {/* Sets the saved theme before the page paints, so it never flashes. */}
+      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       <a href="#case" className="vb-skip">
         Skip to content
       </a>
@@ -59,6 +82,6 @@ export default function GthrzPage() {
         <GthrzEnding />
       </main>
       <GthrzFooter />
-    </>
+    </div>
   );
 }

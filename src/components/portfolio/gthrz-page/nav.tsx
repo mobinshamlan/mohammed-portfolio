@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { publicUrl } from "@/lib/site";
+import { ThemeToggle } from "./theme";
 
 export const repoUrl = "https://github.com/mobinshamlan/Gthrz";
 
@@ -106,6 +107,7 @@ export function GthrzNav() {
           ))}
         </ul>
         <div className="gzp-nav-actions">
+          <ThemeToggle />
           <Link href="/#work" className="gzp-nav-back">
             <span aria-hidden="true">←&nbsp;</span>All work
           </Link>

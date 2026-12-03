@@ -1,55 +1,10 @@
-/* The Gthrz page. Its own ground, taken from the app: the near-black plum of
-   its screens, the cream of its type, and the violet of its buttons, which is
-   the host's colour here (the gate in the logo). One warm amber marks the
-   address, the thing the host is guarding. The portfolio's nav, footer and
-   type faces stay the same. */
+/* The Gthrz page. Colours, type and shape come from tokens.css, in two
+   themes: the app's night and a day version of it. */
 
 .gzp {
-  --gzp-ground: #141216;
-  --gzp-ground-2: #1b1820;
-  --gzp-raised: #221e29;
-  --gzp-raised-2: #2b2634;
-  --gzp-line: rgb(243 238 230 / 0.09);
-  --gzp-line-2: rgb(243 238 230 / 0.16);
-  --gzp-ink: #f3eee6;
-  --gzp-muted: #b5aeb8;
-  --gzp-faint: #9a93a0;
-  --gzp-violet: #8b6cf0;
-  /* Fills under white text: darker so labels reach 4.5:1. */
-  --gzp-violet-fill: #7454e6;
-  --gzp-violet-fill-hover: #6a4bd8;
-  /* Violet light enough to read as text on the ground. */
-  --gzp-violet-ink: #b9a6ff;
-  --gzp-violet-deep: #2a2148;
-  --gzp-amber: #f0b45a;
-  --gzp-amber-deep: #3a2a14;
-  --gzp-ok: #8fd3a5;
-  --gzp-no: #ff9a8a;
-
-  background: var(--gzp-ground);
-  color: var(--gzp-ink);
-}
-
-/* The page has its own header and footer; the portfolio's tokens are
-   re-pointed for its root so anything shared (the skip link, dialogs) matches. */
-.vb:has(> main.gzp) {
-  --dusk: #1b1820;
-  --dusk-2: #1f1b25;
-  --dusk-3: #2b2634;
-  --nightfall: #141216;
-  --night: #141216;
-  --night-2: #1b1820;
-  --night-3: #221e29;
-  --predawn: #1b1820;
-  --dawn: #1f1b25;
-  --dawn-ink: #f3eee6;
-  --dawn-muted: #b5aeb8;
-  --sand: #f3eee6;
-  --sand-2: #b5aeb8;
-  --ember: #b9a6ff;
-  --ember-ink: #140f26;
-  --ribbon: #8b6cf0;
-  --focus: #b9a6ff;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
 }
 
 /* Taps act at once, without the double-tap zoom wait. */
@@ -1871,4 +1826,51 @@
   border-radius: 999px;
   color: var(--gzp-muted);
   font-size: 0.6875rem;
+}
+
+/* ---------- Theme toggle ---------- */
+
+.vb .gzp-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: 500 var(--text-small) / 1 var(--font-sans);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.vb .gzp-theme:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+/* A capsule of the current palette: the ground, with accent and text dots. */
+.vb .gzp-theme-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1rem;
+  padding: 0 0.3rem;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.vb .gzp-theme-capsule > span {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.vb .gzp-theme-capsule > span + span {
+  background: var(--color-text);
 }
