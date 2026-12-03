@@ -1,44 +1,64 @@
 import type { CSSProperties } from "react";
 
 /*
- * Nasser's own world behind his chapter: the row of uneven piano keys from
- * his site, standing along the foot of the black field and drifting slowly up
- * and down. Kept faint so the copy above leads; one key is his blue and one is
- * the soft orange. Reduced motion: the keys stand still.
+ * Nasser's own world behind his chapter: a piano lying at the foot of the
+ * black field, seen from above in perspective, its far end fading into the
+ * dark. Ivory and black only, like his site. A short phrase plays on a slow
+ * loop: a few keys press down and catch a soft light, one after another.
+ * Reduced motion: the keys stay still.
  */
 
-/** [width in %, height in rem, tone]. Uneven on purpose, like keys drawn by hand. */
-const KEYS: [number, number, "white" | "black" | "blue" | "orange"][] = [
-  [3.6, 9, "white"], [2.4, 12, "black"], [4.2, 7.5, "white"], [3.1, 10.5, "white"],
-  [2.2, 13, "black"], [3.8, 8.5, "white"], [2.6, 11, "black"], [4.4, 9.5, "white"],
-  [3.0, 12.5, "blue"], [2.3, 8, "black"], [3.9, 10, "white"], [2.8, 13.5, "black"],
-  [3.4, 7, "white"], [4.1, 11.5, "white"], [2.5, 9, "black"], [3.6, 12, "white"],
-  [2.2, 8.5, "black"], [4.0, 10.5, "white"], [3.2, 13, "orange"], [2.6, 9.5, "black"],
-  [3.8, 11, "white"], [2.4, 7.5, "black"], [4.3, 12.5, "white"], [3.0, 9, "white"],
-  [2.5, 11.5, "black"], [3.7, 8, "white"], [2.8, 12, "black"], [4.0, 10, "white"],
-  [3.3, 13, "white"], [2.4, 9.5, "black"],
+const OCTAVES = 3;
+const WHITES = OCTAVES * 7;
+
+/** In each octave, a black key sits after these white keys (C D _ F G A _). */
+const BLACK_AFTER = [0, 1, 3, 4, 5];
+
+/** The phrase: [white or black, key index, when it plays in the loop, in seconds]. */
+const PHRASE: ["w" | "b", number, number][] = [
+  ["w", 7, 0],
+  ["w", 9, 0.6],
+  ["b", 6, 1.2],
+  ["w", 11, 1.8],
+  ["w", 9, 3],
+  ["w", 14, 4.2],
+  ["b", 8, 4.8],
+  ["w", 12, 5.4],
+  ["w", 10, 6.6],
 ];
+
+const LOOP = 9;
+
+function played(kind: "w" | "b", index: number) {
+  const note = PHRASE.find(([k, i]) => k === kind && i === index);
+  return note ? ({ "--at": `${note[2] - LOOP}s`, "--loop": `${LOOP}s` } as CSSProperties) : undefined;
+}
+
+const blacks = Array.from({ length: OCTAVES }, (_, octave) =>
+  BLACK_AFTER.map((after) => octave * 7 + after),
+).flat();
 
 export function NasserScene() {
   return (
     <div className="ns">
-      <div className="ns-keys">
-        {KEYS.map(([width, height, tone], index) => (
-          <span
-            key={index}
-            className="ns-key"
-            data-tone={tone}
-            style={
-              {
-                "--w": `${width}%`,
-                "--h": `${height}rem`,
-                // Each key keeps its own slow breath, so the row never moves as one.
-                "--dur": `${7 + ((index * 37) % 50) / 10}s`,
-                "--delay": `${-((index * 53) % 70) / 10}s`,
-              } as CSSProperties
-            }
-          />
-        ))}
+      <div className="ns-stage">
+        <div className="ns-board">
+          {Array.from({ length: WHITES }, (_, index) => {
+            const style = played("w", index);
+            return <span key={`w${index}`} className="ns-white" data-plays={style ? "" : undefined} style={style} />;
+          })}
+          {blacks.map((after, index) => {
+            const style = played("b", index);
+            return (
+              <span
+                key={`b${index}`}
+                className="ns-black"
+                data-plays={style ? "" : undefined}
+                style={{ "--at-key": (after + 1) / WHITES, ...style } as CSSProperties}
+              />
+            );
+          })}
+        </div>
       </div>
     </div>
   );

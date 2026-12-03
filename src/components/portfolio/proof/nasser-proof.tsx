@@ -4,6 +4,7 @@ import { useState } from "react";
 import { publicUrl } from "@/lib/site";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Reveal } from "../reveal";
+import { IPhone } from "./iphone";
 
 /*
  * Nasser on the home page: his songs as he sees them in his dashboard, and
@@ -77,22 +78,24 @@ export function NasserProof() {
           </div>
         </div>
 
-        {/* His site, on a phone. */}
-        <div className="vb-np-site">
-          <p className="vb-np-label">nassercomp.com</p>
-          <div className="vb-np-screen" lang="ar" dir="rtl">
-            {/* eslint-disable-next-line @next/next/no-img-element -- his signature, a small static PNG */}
-            <img className="vb-np-sign" src={publicUrl("/images/projects/nasser/signature.png")} alt="" width={520} height={380} />
-            <ul className="vb-np-songs" key={version}>
-              {SONGS.filter((s) => live[s.id]).map((s) => (
-                <li key={s.id}>
-                  <strong>{s.title}</strong>
-                  <span>{s.credit}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        {/* His site, on his phone. */}
+        <IPhone
+          time="9:41"
+          label="nassercomp.com"
+          className="vb-np-phone"
+          screenProps={{ className: "vb-np-screen" }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- his signature, a small static PNG */}
+          <img className="vb-np-sign" src={publicUrl("/images/projects/nasser/signature.png")} alt="" width={520} height={380} />
+          <ul className="vb-np-songs" key={version} lang="ar" dir="rtl">
+            {SONGS.filter((s) => live[s.id]).map((s) => (
+              <li key={s.id}>
+                <strong>{s.title}</strong>
+                <span>{s.credit}</span>
+              </li>
+            ))}
+          </ul>
+        </IPhone>
       </figure>
     </Reveal>
   );
