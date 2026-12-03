@@ -9,6 +9,7 @@ import { SeetProof } from "./proof/seet-proof";
 import { KashtaProof } from "./proof/kashta-proof";
 import { AmanahProof } from "./proof/amanah-proof";
 import { GthrzProof } from "./proof/gthrz-proof";
+import { NasserProof } from "./proof/nasser-proof";
 
 import { NaqahScene } from "./scenes/naqah-scene";
 import { TammeniScene } from "./scenes/tammeni-scene";
@@ -16,6 +17,7 @@ import { SeetScene } from "./scenes/seet-scene";
 import { KashtaScene } from "./scenes/kashta-scene";
 import { AmanahScene } from "./scenes/amanah-scene";
 import { GthrzScene } from "./scenes/gthrz-scene";
+import { NasserScene } from "./scenes/nasser-scene";
 
 
 
@@ -132,7 +134,7 @@ function Section({
  * room. The order runs from the strongest product down, and the try-it swaps
  * sides at every seam: Naqah right, Gthrz left, Amanah right (standing on the
  * counter), Kashta left (under the open sky), Seet right (under a masthead),
- * Tammeni left. The sizes differ on purpose: Gthrz and Tammeni are short,
+ * Tammeni left, then Nasser right, the one built for a friend. The sizes differ on purpose: Gthrz and Tammeni are short,
  * Kashta fills the window, Seet and Amanah run long. The layout name is only a note.
  */
 function Chapter({ id, layout, scene, proof }: { id: ProjectId; layout: string; scene: ReactNode; proof: ReactNode }) {
@@ -159,6 +161,7 @@ export function Covers() {
       <Chapter id="kashta" layout="night" scene={<KashtaScene />} proof={<KashtaProof />} />
       <Chapter id="seet" layout="banner" scene={<SeetScene />} proof={<SeetProof />} />
       <Chapter id="tammeni" layout="page" scene={<TammeniScene />} proof={<TammeniProof />} />
+      <Chapter id="nasser" layout="keys" scene={<NasserScene />} proof={<NasserProof />} />
     </section>
   );
 }

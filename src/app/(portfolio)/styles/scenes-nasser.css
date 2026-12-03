@@ -1,0 +1,82 @@
+/* Nasser: a row of uneven piano keys along the foot of the black field,
+   drifting slowly. Each key fades to nothing towards its top with its own
+   gradient (no masks), so the links above it stay readable. */
+
+.ns {
+  position: absolute;
+  inset: 0;
+}
+
+.ns-keys {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25%;
+  height: 16rem;
+  padding-inline: 0.5%;
+}
+
+.ns-key {
+  --tint: 242 240 235;
+  --top: 0;
+  --foot: 0.13;
+  position: relative;
+  flex: 0 0 var(--w);
+  height: var(--h);
+  margin-bottom: -2.5rem;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(to top, rgb(var(--tint) / var(--foot)), rgb(var(--tint) / var(--top)));
+}
+
+/* Black keys: near-black, lifted from the field by a faint hairline. */
+.ns-key[data-tone="black"] {
+  --tint: 26 26 26;
+  --foot: 0.95;
+  box-shadow: inset 0 0 0 1px rgb(42 42 42 / 0.7);
+}
+
+.ns-key[data-tone="blue"] {
+  --tint: 47 47 168;
+  --foot: 0.6;
+}
+
+.ns-key[data-tone="orange"] {
+  --tint: 232 146 92;
+  --foot: 0.26;
+}
+
+/* The keys hold a little further down on phones, where the links sit at the foot. */
+@media (max-width: 899px) {
+  .ns-keys {
+    height: 11rem;
+  }
+  .ns-key {
+    height: calc(var(--h) * 0.7);
+    --foot: 0.1;
+  }
+  .ns-key[data-tone="black"] {
+    --foot: 0.9;
+  }
+  .ns-key[data-tone="blue"] {
+    --foot: 0.5;
+  }
+  .ns-key[data-tone="orange"] {
+    --foot: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ns-key {
+    animation: ns-drift var(--dur) ease-in-out var(--delay) infinite alternate;
+  }
+
+  @keyframes ns-drift {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-1.6rem);
+    }
+  }
+}
