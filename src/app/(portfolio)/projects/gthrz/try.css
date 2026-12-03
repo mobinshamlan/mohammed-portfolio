@@ -1269,6 +1269,12 @@
    host's card is pinned to the bottom of the screen while the section is in
    view, so Approve and Sara's phone are on screen together. */
 @media (max-width: 999px) {
+  /* The pinned card is the section's last thing: it docks at the section's
+     end rather than floating above a strip of padding. */
+  .gzp .gzt {
+    padding-bottom: 0;
+  }
+
   .gzp .gzt-stage {
     gap: 1rem;
   }
