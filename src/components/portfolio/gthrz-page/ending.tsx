@@ -37,7 +37,7 @@ export function GthrzEnding() {
                 href={shot.src}
               >
                 <span className="vb-capture" data-ui="">
-                  <GthrzImg shot={shot} sizes="(max-width: 899px) 44vw, 200px" decorative />
+                  <GthrzImg shot={shot} sizes="(max-width: 559px) 45vw, (max-width: 899px) 30vw, 200px" decorative />
                 </span>
                 <span className="vb-gallery-label">
                   <span>

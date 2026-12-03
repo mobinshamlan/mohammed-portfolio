@@ -2171,3 +2171,33 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* Phones: the whole of Sara's phone, down to the address row, clears the
+   pinned card on arrival. The time reads as a plain line, the cover runs
+   slimmer, and the rule in the card is text rather than a boxed field. */
+@media (max-width: 559px) {
+  .gzp .gzt-clock {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .gzp .gzt-screen-cover {
+    aspect-ratio: 4 / 1;
+  }
+
+  .gzp .gzt-rule {
+    min-height: 0;
+    padding: 0 0.125rem;
+    background: none;
+    box-shadow: none;
+    font-size: var(--text-small);
+    line-height: 1.4;
+  }
+
+  .gzp .gzt-why {
+    padding: 0 0.125rem;
+    background: none;
+  }
+}
