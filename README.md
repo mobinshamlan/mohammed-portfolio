@@ -6,6 +6,17 @@ Software engineer building AI products. This is the source of my portfolio site:
 
 The home page walks through the products I built or helped build, each with a small try-it you can play with in the browser, then where I come from, my courses and certificates, the tools I use, and how to reach me.
 
+## Projects on the site
+
+| Project | What it is | My role |
+|---|---|---|
+| [Naqah](https://naqah.vercel.app) | Daily phone reports for camel ranchers | Team lead and main developer, team of five |
+| [Gthrz](https://github.com/mobinshamlan/Gthrz) | Plan a gathering; decide who joins and when they get the address | Solo |
+| [Amanah](https://amanahz.vercel.app) | A private lost-and-found desk for organisations | Led a team of three, then rebuilt it solo |
+| [Kashta](https://4kashta.vercel.app) | A weather-based camping guide for Riyadh and nearby areas | Solo |
+| [Tammeni](https://tammeni-demo.vercel.app/welcome) | School updates for parents by text or phone call | Team lead, team of four |
+| [Nasser](https://nassercomp.com) | A composer's songs on one page, with a dashboard he edits himself | Solo, built for a friend |
+
 ## Open it as an app
 
 The site installs on a phone like an app: full screen, with its own icon, and pages you've opened still work offline.
@@ -19,7 +30,7 @@ The manifest is `src/app/manifest.ts`, the offline cache is `public/sw.js`, and 
 
 - Next.js 16 (static export) and React 19, in TypeScript
 - Plain CSS, one file per area in `src/app/(portfolio)/styles/`
-- Alexandria and Readex Pro from Google Fonts
+- Alexandria, Readex Pro and Vazirmatn from Google Fonts (the Gthrz and experiment pages use their own)
 - No backend: every try-it runs on sample data in the page
 
 ## Run it locally

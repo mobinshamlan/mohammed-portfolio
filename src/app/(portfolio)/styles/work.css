@@ -8,8 +8,6 @@
   --focus: var(--field-ink);
 }
 
-/* The heading and lead sit side by side; the products are reached from the opening's tiles. */
-
 /* Each product's own world, drawn behind its chapter. Decorative; never above the content. */
 .vb-proj-scene {
   position: absolute;
@@ -88,6 +86,7 @@
 }
 
 /* ---------- Wide: the same parts, a different composition for each chapter ---------- */
+
 .vb-proj .vb-proj-visual {
   min-width: 0;
 }
@@ -209,6 +208,7 @@
 }
 
 /* ---------- Phones: name, the try-it, then the answers and the links ---------- */
+
 @media (max-width: 899px) {
   .vb-proj .vb-proj-head {
     order: 0;
@@ -271,6 +271,7 @@
 }
 
 /* ---------- The flow line that joins one product to the next ---------- */
+
 .vb-work {
   position: relative;
 }
@@ -297,7 +298,6 @@
   opacity: 0.22;
 }
 
-/* Short even stitches, like a seam sewn through each chapter. */
 /* Red as the ribbon on the degree scroll: the one thread that runs through all of it. */
 .vb-flow-line {
   stroke: var(--ribbon);
