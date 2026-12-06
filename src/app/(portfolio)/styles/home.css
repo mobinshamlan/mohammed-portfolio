@@ -8,8 +8,6 @@
   scroll-margin-top: 0;
 }
 
-/* Nightfall: what the work is, and every project in the order it was built. */
-
 /* The sky turns slowly about the pole as the night goes on. */
 @keyframes vb-sky-turn {
   from {
@@ -123,58 +121,11 @@
   color: var(--field-muted);
 }
 
-/* Product artifacts drawn in the field's ink. */
-.vb-proj .vb-art {
-  background: color-mix(in srgb, var(--field-ink) 90%, var(--field));
-  color: var(--field);
-}
-
-.vb-proj .vb-art-label,
-.vb-proj .vb-art-en,
-.vb-proj .vb-art-note {
-  color: color-mix(in srgb, var(--field) 75%, var(--field-ink));
-}
-
-.vb-proj .vb-art .vb-btn {
-  background: var(--field);
-  color: var(--field-ink);
-}
-
-.vb-proj .vb-art .vb-btn-quiet {
-  background: color-mix(in srgb, var(--field) 18%, transparent);
-  color: var(--field);
-}
-
-/* The working demo is each section's centrepiece; a little more room than a caption card. */
-
-/* Tammeni: two alert-settings screens beside the family's schedule. */
-
-/* Kashta: one real night, scored by the app's own rules. */
-.vb-proj[data-layout="score"] {
-  background:
-    radial-gradient(ellipse 60% 70% at 62% 115%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
-    var(--field);
-}
-
-/* Amanah: the same claim from each side of the desk, beside the live site. */
-.vb-proj[data-layout="views"] .vb-window {
-  box-shadow: 0 1.5rem 3rem -1.5rem color-mix(in srgb, var(--field-ink) 45%, transparent);
-}
-
-/* Gthrz: a phone app, so phones lead. */
-.vb-proj[data-layout="fan"] {
-  background:
-    radial-gradient(ellipse 50% 60% at 25% 50%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
-    var(--field);
-}
-
 /* Phones: one column, the product's picture right after its name. */
 @media (max-width: 899px) {
   .vb-proj-inner {
     gap: 1.5rem;
   }
-  /* The top of each capture carries the screen; the rest is cropped on phones. */
-  /* A bare capture has no frame to end on, so the crop fades out. */
 }
 
 /* Wide: each project composed from its own subject; no two neighbours alike. */
@@ -184,169 +135,16 @@
     row-gap: 2rem;
   }
 
-  /* Naqah: the call on the left, the story on the right. */
-  .vb-proj[data-layout="stage"] .vb-proj-inner {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-areas: "art head" "art foot";
-  }
-  .vb-proj[data-layout="stage"] .vb-proj-head {
-    grid-area: head;
-    align-self: end;
-  }
-
-  /* Tammeni: name, then the family's schedule; the real screens to the right, actions under them. */
-  .vb-proj[data-layout="schedule"] .vb-proj-inner {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-areas: "head art" "demo art" "demo foot";
-    grid-template-rows: auto auto 1fr;
-  }
-
-  /* Kashta: story, the live score, the app on a phone. */
-  .vb-proj[data-layout="score"] .vb-proj-inner {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    grid-template-areas: "head demo" "foot demo";
-  }
-
-  /* Amanah: a centred head, the claim from both sides beside the live site. */
-  .vb-proj[data-layout="views"] .vb-proj-inner {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-areas: "head head" "demo art" "foot foot";
-    column-gap: clamp(1.5rem, 3vw, 3.5rem);
-    row-gap: clamp(2rem, 4vw, 3.5rem);
-  }
-  .vb-proj[data-layout="views"] .vb-proj-head,
-  .vb-proj[data-layout="views"] .vb-proj-foot {
-    justify-items: center;
-    text-align: center;
-  }
-  .vb-proj[data-layout="views"] .vb-proj-name span[lang="ar"] {
-    margin-inline: auto;
-  }
-  
-  .vb-proj[data-layout="views"] .vb-proj-actions {
-    justify-content: center;
-  }
-
   /* Gthrz: phones fanned on the left, a guest's view state by state on the right. */
-  .vb-proj[data-layout="fan"] .vb-proj-inner {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    grid-template-areas: "art head" "art demo" "art foot";
-  }
-
   .vb-proj-head {
     grid-area: head;
   }
   .vb-proj-foot {
     grid-area: foot;
   }
-
-  
-}
-
-/* Room for Tammeni's editor beside its grid. */
-@media (min-width: 1400px) {
-  .vb-proj[data-layout="schedule"] .vb-demo-tammeni {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    column-gap: 1.5rem;
-    align-items: start;
-  }
-  .vb-proj[data-layout="schedule"] .vb-demo-tammeni > :not(.vb-demo-grid, .vb-demo-editor) {
-    grid-column: 1 / -1;
-  }
-  .vb-proj[data-layout="schedule"] .vb-demo-grid :is(tbody th, thead td) {
-    width: 6.5rem;
-  }
-  .vb-proj[data-layout="schedule"] .vb-demo-grid button {
-    padding-inline: 0.6rem;
-  }
-}
-
-/* Room for the app itself beside Kashta's score. */
-@media (min-width: 1200px) {
-  .vb-proj[data-layout="score"] .vb-proj-inner {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2.5fr);
-    grid-template-areas: "head demo art" "foot demo art";
-  }
 }
 
 /* ---------- Device frames ---------- */
-
-.vb-window {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-}
-
-.vb-window-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 2rem;
-  padding: 0 0.75rem;
-  border-radius: 0.5rem 0.5rem 0 0;
-  background: color-mix(in srgb, var(--field-ink, var(--sand)) 88%, var(--field, var(--night)));
-  color: var(--field, var(--night));
-  font-size: 0.8125rem;
-  letter-spacing: 0.01em;
-}
-
-.vb-window-dots {
-  position: relative;
-  display: inline-block;
-  flex: none;
-  width: 0.55rem;
-  margin-right: 1.8rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.55;
-}
-
-.vb-window-dots::before,
-.vb-window-dots::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.vb-window-dots::before {
-  left: 0.9rem;
-}
-
-.vb-window-dots::after {
-  left: 1.8rem;
-}
-
-.vb-window-url {
-  opacity: 0.8;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.vb-window-img {
-  width: 100%;
-  height: auto;
-  border-radius: 0 0 0.5rem 0.5rem;
-}
-
-.vb-phone {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  border: 0.45rem solid color-mix(in srgb, var(--field-ink, var(--sand)) 88%, var(--field, var(--night)));
-  border-radius: 2rem;
-  background: #000;
-}
-
-.vb-phone-img {
-  width: 100%;
-  height: auto;
-}
 
 /* A capture that carries its own drawn bezel and transparent corners: no frame, only a shadow. */
 .vb-capture {
@@ -358,17 +156,6 @@
   width: 100%;
   height: auto;
   filter: drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 0.45));
-}
-
-.vb-frame-cap {
-  padding: 0.6rem 0 0;
-  color: var(--field-muted, var(--sand-2));
-  font-size: var(--step-small);
-  line-height: 1.4;
-}
-
-.vb-phone .vb-frame-cap {
-  display: none;
 }
 
 /* Favourite artists displayed like records on a shelf. */
@@ -466,7 +253,6 @@
     column-gap: clamp(2rem, 5vw, 5rem);
     align-items: start;
   }
-  
 }
 
 /* ---------- Contact ---------- */
@@ -816,71 +602,11 @@
 
 /* ---------- Moments: the hours of an evening, side by side ---------- */
 
-/* Each moment is a block of the evening. Those that have passed are lit;
-   the current one is lit fully. No rail and no points: blocks of time. */
-.vb-dayline {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 0.3rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vb-dayline-moment {
-  display: grid;
-  align-content: start;
-  gap: 0.15rem;
-  min-width: 0;
-  padding: 0.6rem 0.7rem;
-  background: var(--hour, color-mix(in srgb, currentColor 9%, transparent));
-  transition: background-color var(--t-ui) ease, color var(--t-ui) ease;
-}
-
-.vb-dayline-moment:first-child {
-  border-radius: 0.5rem 0 0 0.5rem;
-}
-
-.vb-dayline-moment:last-child {
-  border-radius: 0 0.5rem 0.5rem 0;
-}
-
-.vb-dayline-moment[data-on="true"] {
-  background: var(--hour-on, color-mix(in srgb, var(--accent, var(--ember)) 26%, transparent));
-}
-
-.vb-dayline-moment[aria-current="step"] {
-  background: var(--hour-now, var(--accent, var(--ember)));
-  color: var(--hour-now-ink, var(--field, var(--ember-ink)));
-}
-
-.vb-dayline-dot {
-  display: none;
-}
-
-.vb-dayline-time,
-.vb-dayline-label {
-  font-size: var(--step-small);
-  line-height: 1.3;
-}
-
-.vb-dayline-time {
-  font-family: var(--display);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.vb-dayline-label {
-  opacity: 0.85;
-}
-
 /* ---------- The call demo ---------- */
 
 @media (max-width: 899px) {
   
-  
-  
+
   .vb-contact {
     gap: 2rem;
   }
@@ -897,30 +623,13 @@
     gap: 1.25rem;
     padding-block: 2rem;
   }
-  
 
-  /* One row of controls: play, back, next and the count. */
   /* Tammeni: the schedule demo stands in for the screens that set it. */
   .vb-proj-head {
     gap: 0.7rem;
   }
 
   /* Phone crops keep each capture's header and title. */
-
-  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
   .vb-footer {
     padding-top: 2.5rem;
   }
@@ -969,7 +678,6 @@
   .vb-proj .vb-proj-inner {
     padding-bottom: calc(1.75rem + var(--edge));
   }
-  
 }
 
 /* As a field comes into view its crest settles, as if walking up the dune. */
@@ -1017,9 +725,9 @@
   .vb-proj-inner {
     gap: 1rem;
   }
+
   
-  
-  
+
   .vb-proj .vb-proj-head {
     gap: 0.55rem;
   }
@@ -1037,11 +745,11 @@
     justify-content: space-between;
     gap: 0.75rem;
   }
-  
+
   .vb-proj-actions {
     margin-top: 0;
   }
-  
+
   .vb-certs,
 .vb-contact {
     padding-top: 2.25rem;
@@ -1049,6 +757,6 @@
   .vb-certs {
     padding-bottom: 2.25rem;
   }
-  
+
   
 }

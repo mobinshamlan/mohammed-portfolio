@@ -2,7 +2,6 @@ import { Alexandria, Readex_Pro, Vazirmatn } from "next/font/google";
 import "./styles/base.css";
 import "./styles/home.css";
 import "./styles/case.css";
-import "./styles/demos.css";
 import "./styles/opening.css";
 import "./styles/work.css";
 import "./styles/story.css";
