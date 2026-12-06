@@ -143,10 +143,10 @@ function Section({
 
 /*
  * Every chapter has the same parts (name, try-it, answers, links) and its own
- * room. The order runs from the strongest product down, and the try-it mostly swaps
- * sides at each seam: Naqah right, Gthrz left, Amanah right (standing on the
- * counter), Kashta left (under the open sky),
- * Tammeni left, then Nasser right, the one built for a friend. The sizes differ on purpose: Gthrz and Tammeni are short,
+ * room. The order runs from the strongest product down, and the try-it swaps
+ * sides at every seam: Naqah right, Gthrz left, Amanah right (standing on the
+ * counter), Kashta left (under the open sky), Tammeni right, then Nasser left,
+ * the one built for a friend. The sizes differ on purpose: Gthrz and Tammeni are short,
  * Kashta fills the window, Amanah runs long. The layout name is only a note.
  */
 function Chapter({ id, layout, scene, proof }: { id: ProjectId; layout: string; scene: ReactNode; proof: ReactNode }) {
