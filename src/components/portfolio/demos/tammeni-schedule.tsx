@@ -147,7 +147,7 @@ export function TammeniScheduleDemo({ compact = false }: { compact?: boolean }) 
       </p>
       {compact ? null : (
         <p className="vb-art-note">
-          Each cell is one row per parent, child and topic, kept private by row-level security.
+          Each parent sets this per child and per topic, and only that parent can see it.
         </p>
       )}
     </div>

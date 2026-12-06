@@ -80,8 +80,8 @@ export function AmanahClaimDemo({ compact = false }: { compact?: boolean }) {
 
       {compact ? null : (
         <p className="vb-art-note">
-          Staff can ask one more question when unsure. Every approve or reject is logged; the link credential is
-          stored only as a SHA-256 hash.
+          Staff can ask one more question when unsure. Every approve or reject is kept on record, and the
+          tracking link stays private to the owner.
         </p>
       )}
     </div>

@@ -152,11 +152,11 @@ export const projects: Project[] = [
     arabic: "ناقة",
     statusChip: "Working demo · sample data",
     dates: "Nov 2026",
-    contribution: "Proposed the idea, led a team of five and was the main developer: the calling server, the voice bridge to the OpenAI Realtime API, the owner dashboard and the tests.",
+    contribution: "Proposed the idea, led a team of five and was the main developer: the phone calls, the AI voice, the owner dashboard and the tests.",
     answers: [
       { label: "The trouble", text: "The owner lives in the city. Every ranch update means a call, a scroll back through a chat, or a drive." },
       { label: "What it does", text: "Phones the worker, asks the owner's questions one at a time, keeps the facts, then calls the owner." },
-      { label: "My part", text: "I proposed the idea, led a team of five and was the main developer: the calling server, the OpenAI Realtime voice bridge, the owner dashboard and the tests." },
+      { label: "My part", text: "I proposed the idea, led a team of five and was the main developer: the phone calls, the AI voice, the owner dashboard and the tests. Built with Next.js, Supabase, Twilio and OpenAI." },
       { label: "The line I drew", text: "The worker answers by phone. Naqah saves the answers and discards the audio." },
     ],
     proof: {
@@ -168,15 +168,15 @@ export const projects: Project[] = [
         { time: "Website", label: "The full record" },
       ],
       notes: [
-        "The worker's voice is processed live over the Twilio call and discarded. Nothing sensitive sits in a voice file.",
-        "Each answer becomes a row against the ranch; the owner's evening call reads from those rows.",
-        "Row-level security keeps one ranch to one owner.",
+        "The worker's voice is heard live on the call, then discarded. No recordings are kept.",
+        "Each answer is saved against the ranch, and the owner's evening call reads from those answers.",
+        "Only the owner can see their ranch.",
       ],
       evidence: [
         {
           kind: "tests",
           value: "2,908",
-          label: "automated tests pass: 2,774 in Vitest and 134 for the voice bridge. 162 database tests need Postgres and were skipped.",
+          label: "automated tests pass, covering the app and the voice calls. 162 database tests were skipped.",
           source: { label: "Test setup at fee47bd", href: "https://github.com/justAbdulaziz10/Naqah/blob/fee47bd/vitest.config.ts" },
           checked: EVIDENCE_CHECKED,
           run: { href: "https://github.com/justAbdulaziz10/Naqah/actions/runs/43485948279", date: "13 Nov 2026" },
@@ -194,11 +194,11 @@ export const projects: Project[] = [
       constraint:
         "The ranch worker has an ordinary phone and no time for an app. Anything he has to type will not get typed.",
       tradeoff:
-        "A real voice call means Twilio, a live speech bridge and Arabic turn-taking, which is far more to build and test than a form. We took that cost instead of asking the worker to change.",
+        "A real voice call that holds a conversation in Arabic is far more to build and test than a form. We took that cost instead of asking the worker to change.",
       shipped:
         "A scheduled call that asks the owner's questions one at a time, keeps the answers as records and throws the audio away. On the website the owner reads facts, not recordings.",
       changed:
-        "The worker needs nothing new. The owner gets one short call with what matters and can check the full record later, which is what an investor demo now shows as a labelled in-browser simulation.",
+        "The worker needs nothing new. The owner gets one short call with what matters and can check the full record later. The investor demo shows this as a labelled simulation.",
     },
     tagline: "Daily phone reports for camel ranchers.",
     arabicTagline: "اطمئنان، دون انشغال",
@@ -206,7 +206,7 @@ export const projects: Project[] = [
     year: "2026",
     kind: "Voice AI · web app",
     role: "Team lead · main developer",
-    team: "With Abdulaziz Alkhlaiwe, Faisal Alanazi and two more teammates",
+    team: "Team of five, with Abdulaziz Alkhlaiwe, Faisal Alanazi and two more teammates",
     field: "#efd7b3",
     fieldInk: "#2f1c0e",
     fieldMuted: "#6b4a2e",
@@ -214,17 +214,16 @@ export const projects: Project[] = [
     light: true,
     problem:
       "A ranch owner in Saudi Arabia usually lives in the city, far from the ranch. Every update about the camels means a call to the worker, a chat thread to scroll back through, or driving out. The owner wants to know what matters, without being busy with it.",
-    what: "Naqah runs private ranch operations for one owner and one ranch. At the time the owner chooses, it phones the ranch worker on an ordinary phone, asks the owner's questions one at a time, keeps only the facts, then calls the owner with what matters. The owner follows the ranch on the website.",
+    what: "Naqah is for a camel ranch owner who lives away from the ranch. At the time the owner chooses, it phones the ranch worker on an ordinary phone, asks the owner's questions one at a time, keeps only the facts, then calls the owner with what matters. The owner follows the ranch on the website.",
     how: [
       {
         actor: "Owner",
         action: "Picks the questions and the time of the daily call on the website.",
-        note: "Supabase Auth and row-level security keep one ranch to one owner.",
       },
       {
         actor: "Naqah",
         action: "Phones the worker on an ordinary phone and asks one question at a time.",
-        note: "Twilio Voice carries the call; an OpenAI Realtime bridge listens and speaks in Arabic.",
+        note: "The AI voice listens and speaks in Arabic.",
       },
       {
         actor: "Worker",
@@ -232,8 +231,7 @@ export const projects: Project[] = [
       },
       {
         actor: "Naqah",
-        action: "Keeps only the facts, never the audio, and stores them against the ranch.",
-        note: "Answers are written as structured records; the recording is not kept.",
+        action: "Keeps only the facts, never the audio, and saves them against the ranch.",
       },
       {
         actor: "Owner",
@@ -242,9 +240,9 @@ export const projects: Project[] = [
     ],
     decisions: [
       "The worker needs nothing new: a phone call works on any handset and in any signal.",
-      "Facts, not audio. The product stores answers as records, so nothing sensitive sits in a voice file.",
-      "The live site runs a labelled simulation in the browser, so investors can hear the flow without a real phone line.",
-      "Vitest covers the question flow and Playwright walks the owner's website end to end.",
+      "Facts, not audio. Answers are saved as text, so no voice recordings are kept.",
+      "The live site runs a labelled simulation, so investors can follow the flow without a real phone line.",
+      "Automated tests cover the question flow and the owner's website end to end.",
     ],
     stack: [
       "Next.js 16",
@@ -298,11 +296,11 @@ export const projects: Project[] = [
     arabic: "",
     statusChip: "Code on GitHub",
     dates: "Mar–Sep 2026",
-    contribution: "I built the mobile app, the AI planner and the privacy settings for hosts.",
+    contribution: "Solo: I built the mobile app, the AI planner and the privacy settings for hosts.",
     answers: [
       { label: "The trouble", text: "An event invite can give away a home address before the host knows who's coming." },
       { label: "What it does", text: "Guests ask to join. The host can approve them and share the address closer to the event." },
-      { label: "My part", text: "I built the app on my own, including the privacy settings and the AI planner." },
+      { label: "My part", text: "Solo: the app, the privacy settings and the AI planner. Built with React Native, Expo and Supabase." },
       { label: "The line I drew", text: "Hosts can set when the app shows the exact address and choose whether guest names and photos appear." },
     ],
     proof: {
@@ -329,7 +327,8 @@ export const projects: Project[] = [
     status: "Code on GitHub",
     year: "2025",
     kind: "Mobile app · React Native",
-    role: "Developer",
+    role: "Solo developer",
+    team: "Solo",
     field: "#141216",
     fieldInk: "#f3eee6",
     fieldMuted: "#b5aeb8",
@@ -354,7 +353,7 @@ export const projects: Project[] = [
     ],
     decisions: [
       "Privacy is a per-event setting, not a global one, so a party and a study group can differ.",
-      "Location reveal is delayed by default; approval is what unlocks it.",
+      "The address is held back by default; approval is what reveals it.",
       "The planner writes a draft, never a final event; the host still decides everything.",
     ],
     stack: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL"],
@@ -373,11 +372,11 @@ export const projects: Project[] = [
     arabic: "أمانة",
     statusChip: "Working first version",
     dates: "Oct–Nov 2026",
-    contribution: "Led it as a Tuwaiq team project with Faris Balubaid and Mohammed Almousa, then rebuilt it on my own: the Gemini matching, the hashed tracking links, the staff review and the bilingual interface.",
+    contribution: "Led it as a three-person Tuwaiq team project with Faris Balubaid and Mohammed Almousa, then rebuilt it on my own: the Gemini matching, the private tracking links, the staff review and the Arabic and English interface.",
     answers: [
       { label: "The trouble", text: "Lost things end up on a public board or group chat, which shows everyone more than it should." },
       { label: "What it does", text: "AI suggests matches. Staff check them, then send the owner a private link to prove the item is theirs." },
-      { label: "My part", text: "I led it as a Tuwaiq team project, then rebuilt it on my own, including the AI matching, private claim links and tools for staff." },
+      { label: "My part", text: "I led a three-person Tuwaiq team, then rebuilt it on my own: the AI matching, private claim links and tools for staff. Built with Next.js, Supabase and Gemini." },
       { label: "The line I drew", text: "Item details stay private. Staff decisions go in a record that can't be changed." },
     ],
     proof: {
@@ -390,14 +389,14 @@ export const projects: Project[] = [
         { time: "Decision", label: "Staff approve or reject" },
       ],
       notes: [
-        "The tracking credential lives in the URL fragment; the server stores only its SHA-256 hash.",
-        "Every staff decision is appended to a log that cannot be rewritten.",
+        "The tracking link is private to the owner who made the report.",
+        "Every staff decision is kept on record and cannot be rewritten.",
       ],
       evidence: [
         {
           kind: "tests",
           value: "211",
-          label: "automated tests pass in 55 suites, covering matching, ownership questions, Gemini and rate limits.",
+          label: "automated tests pass, covering matching, ownership questions and the AI.",
           source: { label: "Tests at 2fdaa9d", href: "https://github.com/mobinshamlan/Amanah/tree/2fdaa9d/tests" },
           checked: EVIDENCE_CHECKED,
         },
@@ -416,7 +415,7 @@ export const projects: Project[] = [
       tradeoff:
         "No public gallery means the crowd cannot help find matches. Matching has to come from the system and the decision from staff, which is slower than a noticeboard but private.",
       shipped:
-        "Gemini compares reports privately, staff approve or reject with an append-only log, and the owner proves ownership through two questions on a link whose credential is only ever stored as a hash.",
+        "Gemini compares reports privately, staff approve or reject each match on record, and the owner proves ownership by answering two questions on a private link.",
       changed:
         "Nothing about an item is public at any point. A visitor can follow the whole flow in the guided demo in about a minute.",
     },
@@ -426,6 +425,7 @@ export const projects: Project[] = [
     year: "2026",
     kind: "Lost and found · Gemini matching",
     role: "Team lead · solo rebuild",
+    team: "Three-person Tuwaiq team with Faris Balubaid and Mohammed Almousa, then solo",
     field: "#f1ead9",
     fieldInk: "#0e3b2e",
     fieldMuted: "#3b5546",
@@ -433,12 +433,11 @@ export const projects: Project[] = [
     light: true,
     problem:
       "A campus, venue or office collects lost things, then posts them on a public board or group chat, which shows everyone more than it should and still leaves staff to match reports by eye.",
-    what: "Amanah is a private lost-and-found for one organisation. There is no public gallery. Gemini compares lost and found reports privately and suggests matches; staff approve or reject each one with an append-only log. The owner answers up to two ownership questions on a private tracking link. Arabic (right to left) and English. A guided demo follows a lost blue umbrella.",
+    what: "Amanah is a private lost-and-found for one organisation. There is no public gallery. Gemini compares lost and found reports privately and suggests matches; staff approve or reject each one, and every decision is kept on record. The owner answers up to two ownership questions on a private tracking link. Arabic and English. A guided demo follows a lost blue umbrella.",
     how: [
       {
         actor: "Owner",
         action: "Reports the lost thing and gets a private tracking link.",
-        note: "The credential lives in the URL fragment; only its SHA-256 hash is stored.",
       },
       {
         actor: "Finder",
@@ -454,14 +453,13 @@ export const projects: Project[] = [
       },
       {
         actor: "Staff",
-        action: "Approve or reject. Every decision goes to an append-only log.",
-        note: "Supabase row-level security scopes everything to the organisation.",
+        action: "Approve or reject. Every decision is kept on record.",
       },
     ],
     decisions: [
       "No public gallery: a match is suggested to staff, not shown to strangers.",
-      "The tracking credential is never stored in plain text; the server keeps only a hash.",
-      "Staff decisions are append-only, so the history of a report cannot be rewritten.",
+      "The tracking link is private to the owner who made the report.",
+      "Staff decisions are kept on record, so the history of a report cannot be rewritten.",
       "The demo is a guided story, so a visitor sees the whole flow in a minute.",
     ],
     stack: [
@@ -519,38 +517,38 @@ export const projects: Project[] = [
     arabic: "كشتة",
     statusChip: "Live",
     dates: "Nov 2026",
-    contribution: "Solo: the scoring model, the forecast pipeline, the Llama guards and the Arabic and English interface.",
+    contribution: "Solo: the scoring, the forecasts, the AI explanations and the Arabic and English interface.",
     answers: [
       { label: "The trouble", text: "Picking a night for a kashta means checking wind, dust, cloud and the moon for every site by hand." },
       { label: "What it does", text: "Scores the next seven nights at 62 campsites from the real forecast, and picks the best." },
-      { label: "My part", text: "I built it on my own, from getting the forecast to scoring the nights and adding AI explanations." },
+      { label: "My part", text: "Solo: the forecasts, the scoring and the AI explanations. Built with Next.js, Open-Meteo and Llama 4 Scout." },
       { label: "The line I drew", text: "Weather rules set the score. AI explains it using only numbers from the forecast." },
     ],
     proof: {
       title: "How a night gets its Kashta Score",
       moments: [
         { time: "Forecast", label: "Temperature, wind, rain, cloud, dust, moon" },
-        { time: "Limits", label: "Each mapped to 0–100" },
+        { time: "Limits", label: "Each scored 0–100" },
         { time: "Weights", label: "Kashta or stars, your priorities" },
-        { time: "Cap", label: "35 if any reading is dangerous" },
+        { time: "Cap", label: "Held down if dangerous" },
         { time: "Score", label: "Or 'incomplete'" },
       ],
       notes: [
-        "The formula is code in src/lib/score.ts and written out on the app's About page; Llama never computes it.",
+        "The formula is fixed and written out on the app's About page; the AI never computes it.",
         "A missing measurement gives no number at all, so a night is never ranked on a guess.",
       ],
       evidence: [
         {
           kind: "scope",
           value: "62",
-          label: "camping sites in 9 regions, taken from the NCVC Camping and Caravan Guide 2025, each scored for the next 7 nights.",
+          label: "camping sites in 9 regions, from the NCVC Camping and Caravan Guide 2025, each scored for the next 7 nights.",
           source: { label: "Site list at 2f29fad", href: "https://github.com/mobinshamlan/kashta/blob/2f29fad/src/lib/destinations.ts" },
           checked: EVIDENCE_CHECKED,
         },
         {
           kind: "tests",
           value: "38",
-          label: "automated tests pass, covering the score, the AI guards, share links and the sky timeline.",
+          label: "automated tests pass, covering the score, the AI checks, share links and the sky timeline.",
           source: { label: "Tests at 2f29fad", href: "https://github.com/mobinshamlan/kashta/tree/2f29fad/tests" },
           checked: EVIDENCE_CHECKED,
           run: { href: "https://github.com/mobinshamlan/kashta/actions/runs/45579659392", date: "25 Nov 2026" },
@@ -568,9 +566,9 @@ export const projects: Project[] = [
       constraint:
         "A ranking people will drive two hours on cannot depend on a model's arithmetic, and the project brief required Llama to be central.",
       tradeoff:
-        "Llama does less than it could: it never computes the score. It turns a trip description into settings and explains a ranking that code already produced, and anything it says with a number not in the forecast is cut.",
+        "Llama does less than it could: it never computes the score. It turns a trip description into settings and explains a ranking the app already made, and anything it says with a number not in the forecast is cut.",
       shipped:
-        "A deterministic Kashta Score, documented on the app's About page, with per-measurement limits and weights, a dangerous-condition cap, and 'incomplete' instead of a guess when data is missing.",
+        "A Kashta Score worked out by fixed rules and explained on the app's About page. It is held down when any reading is dangerous and shows 'incomplete' instead of a guess when data is missing.",
       changed:
         "Any night's score can be checked by hand against the forecast. The AI is useful and never the reason a trip went wrong.",
     },
@@ -579,8 +577,8 @@ export const projects: Project[] = [
     status: "Live",
     year: "2026",
     kind: "Forecast ranking",
-    role: "Developer",
-    team: "Tuwaiq Academy AI Bootcamp · Meta tools · Project 4",
+    role: "Solo developer",
+    team: "Solo · Tuwaiq Academy AI Bootcamp, Project 4 with Meta tools",
     field: "#151b2e",
     fieldInk: "#f3ece0",
     fieldMuted: "#b9b4c4",
@@ -597,29 +595,27 @@ export const projects: Project[] = [
       {
         actor: "Llama 4 Scout",
         action: "Turns the description into settings you can edit.",
-        note: "The reply must parse against a Zod schema; unknown fields are dropped.",
       },
       {
         actor: "Open-Meteo + SunCalc",
-        action: "Seven nights of forecast and moonlight for every site, in one call.",
-        note: "Cached for 30 minutes on the server.",
+        action: "Seven nights of forecast and moonlight for every site.",
       },
       {
         actor: "Kashta Score",
-        action: "Ranks the nights. Code, not AI.",
-        note: "Straight-line limits per measurement, weighted by your priorities; a dangerous reading caps the score.",
+        action: "Ranks the nights. Fixed rules, not AI.",
+        note: "Weighted by your priorities; a dangerous reading holds the score down.",
       },
       {
         actor: "Llama 4 Scout",
         action: "Explains the ranking, using only the numbers it was sent.",
-        note: "Any sentence quoting a number not in the forecast is removed.",
+        note: "Any sentence with a number not in the forecast is removed.",
       },
     ],
     decisions: [
-      "The score is deterministic and documented in the app, so a ranking can be checked by hand against the forecast.",
+      "The score follows fixed rules written out in the app, so a ranking can be checked by hand against the forecast.",
       "Missing data gives no number: a night with no dust forecast shows 'incomplete' instead of a guess.",
       "Permit status is copied from the official guide with its URL and check date; there is no live permit API.",
-      "Without AI credentials the AI routes answer 'not configured' and the interface says so. No mock AI.",
+      "When the AI is not set up, the app says so instead of showing made-up answers.",
     ],
     stack: [
       "Next.js 16",
@@ -650,8 +646,8 @@ export const projects: Project[] = [
       {
         ...browser,
         src: publicUrl("/images/projects/kashta/score.jpg"),
-        alt: "Kashta destination page: seven nights with their scores, and a Kashta Score of 99 explained by comfortable temperature, calm wind and no rain.",
-        caption: "A destination page: seven nights scored, and why tonight is a 99.",
+        alt: "Kashta destination page: seven nights with their scores, and tonight's Kashta Score explained by temperature, wind and rain.",
+        caption: "A destination page: seven nights scored, and why tonight scores as it does.",
       },
       {
         ...browser,
@@ -679,11 +675,11 @@ export const projects: Project[] = [
     arabic: "طمّني",
     statusChip: "Live demo",
     dates: "Oct–Nov 2026",
-    contribution: "Led a team of four: I built the parents' dashboard, the per-child alert settings, the scheduling and automatic sending of updates, the Supabase preference tables and the operator demo studio.",
+    contribution: "Led a team of four and built the parents' dashboard, the alert settings for each child, the scheduled sending of updates and the demo studio.",
     answers: [
       { label: "The trouble", text: "Parents hear about attendance, grades and exams late, buried in notifications, or not at all." },
       { label: "What it does", text: "A short call or text about each child, on the schedule the parent sets. Lulwa answers questions on the call." },
-      { label: "My part", text: "I led a team of four and built the parents' dashboard, per-child alerts, scheduled sending and the demo studio. A teammate built the voice-call backend." },
+      { label: "My part", text: "I led a team of four and built the parents' dashboard, per-child alerts, scheduled sending and the demo studio. A teammate built the voice-call backend. Built with Next.js, Supabase, OpenAI and Twilio." },
       { label: "The line I drew", text: "Parents can set different alerts for each child, and for exams, attendance and grades." },
     ],
     proof: {
@@ -695,7 +691,7 @@ export const projects: Project[] = [
         { time: "Attendance", label: "Nawaf: off" },
       ],
       notes: [
-        "Every child and every topic has its own choice of timing and channel, stored per parent under row-level security.",
+        "Every child and every topic has its own choice of timing and channel, and only the parent can see them.",
         "Lulwa delivers the update by call or text at the chosen time, then answers only from that child's record.",
         "Names here are from the fictional demo data.",
       ],
@@ -703,7 +699,7 @@ export const projects: Project[] = [
         {
           kind: "tests",
           value: "47",
-          label: "automated tests pass, covering alert schedules, call data and operator access.",
+          label: "automated tests pass, covering alert schedules, calls and access to the demo studio.",
           source: { label: "Tests at 3c6fb48", href: "https://github.com/mobinshamlan/Madrasati-AI-Assistant/tree/3c6fb48/tests" },
           checked: EVIDENCE_CHECKED,
         },
@@ -720,11 +716,11 @@ export const projects: Project[] = [
       constraint:
         "Parents do not want another feed. They want to be told at a time that suits them, in a form they will actually notice.",
       tradeoff:
-        "Per-child, per-topic schedules make the settings screen heavier and the delivery logic more complex than a single daily digest. We accepted that so a family can have very different rules for an exam and for attendance.",
+        "Per-child, per-topic schedules make the settings screen heavier than a single daily digest. We accepted that so a family can have very different rules for an exam and for attendance.",
       shipped:
         "Alert choices of right away, daily, weekly or custom, by call or text, and a voice agent, Lulwa, who gives the update then answers questions only from the child's record.",
       changed:
-        "A parent can get one phone call a week and still ask a follow-up on it. The operator studio lets us replay the whole flow in front of a room.",
+        "A parent can get one phone call a week and still ask a follow-up on it. The demo studio lets us replay the whole flow in front of a room.",
     },
     tagline: "School updates for parents by text or phone call.",
     arabicTagline: "وش صار مع عيالك اليوم؟",
@@ -732,7 +728,7 @@ export const projects: Project[] = [
     year: "2026",
     kind: "Voice agent · parent dashboard",
     role: "Team lead",
-    team: "With Mohammed ALdosari, Shaima Alrewaished and Razan Alabdulhadi",
+    team: "Team of four, with Mohammed ALdosari, Shaima Alrewaished and Razan Alabdulhadi",
     field: "#0f3d33",
     fieldInk: "#f1ead9",
     fieldMuted: "#b9c9bf",
@@ -740,22 +736,21 @@ export const projects: Project[] = [
     light: false,
     problem:
       "Parents hear about attendance, grades and exams late, in a crowd of app notifications, or not at all. Some would rather get a short call at a set time than another screen to check.",
-    what: "Tammeni gives parents a dashboard of attendance, grades and upcoming exams, and lets them choose how each kind of news reaches them: right away, daily, weekly or on a custom schedule, by call or by text. A voice agent called Lulwa gives the update and answers questions from the child's record. Inspired by the Saudi Madrasati platform, not affiliated with it; all data is fictional.",
+    what: "Tammeni gives parents a dashboard of attendance, grades and upcoming exams, and lets them choose how each kind of news reaches them: right away, daily, weekly or on a custom schedule, by call or by text. A voice agent called Lulwa gives the update and answers questions from the child's record. Not affiliated with the Saudi Madrasati platform; all data is fictional.",
     how: [
       {
         actor: "Parent",
         action: "Chooses, per child and per topic, when and how to be told.",
-        note: "Supabase row-level security scopes every record to the parent.",
       },
       {
         actor: "School record",
         action: "Attendance, grades and exam dates land in the dashboard.",
-        note: "Fictional data served by a FastAPI service.",
+        note: "The demo uses fictional data.",
       },
       {
         actor: "Lulwa",
         action: "Calls or texts at the chosen time with the update.",
-        note: "OpenAI live voice over a Twilio call; text goes as an SMS.",
+        note: "Calls use OpenAI's live voice; texts go as SMS.",
       },
       {
         actor: "Parent",
@@ -763,14 +758,13 @@ export const projects: Project[] = [
       },
       {
         actor: "Operator",
-        action: "Runs the demo studio to trigger calls and watch the flow.",
+        action: "Runs the demo studio to start calls and watch the flow.",
       },
     ],
     decisions: [
       "Alert choices are per child and per topic, so one family can have very different schedules.",
-      "Lulwa only answers from the record she is given; the voice layer never guesses.",
-      "An operator studio makes the demo repeatable in front of an audience.",
-      "The web app runs on Vercel and the Python voice service on Railway.",
+      "Lulwa only answers from the record she is given; she never guesses.",
+      "A demo studio makes the demo repeatable in front of an audience.",
     ],
     stack: [
       "Next.js 16",
@@ -804,20 +798,20 @@ export const projects: Project[] = [
       {
         ...browser,
         src: publicUrl("/images/projects/tammeni/dashboard.jpg"),
-        alt: "Tammeni parent dashboard: latest grades per subject with the average, and attendance at 92% with the last recorded days.",
+        alt: "Tammeni parent dashboard: latest grades per subject with the average, and attendance with the last recorded days.",
         caption: "The parent dashboard from the demo: grades, attendance, upcoming exams.",
       },
       {
         ...phone,
         src: publicUrl("/images/projects/tammeni/prefs-when.jpg"),
-        alt: "Tammeni alert preferences, step 4 of 11: when should attendance news reach you, right away or after the school day.",
-        caption: "Step 4 of 11: when attendance news reaches you.",
+        alt: "Tammeni alert preferences: when should attendance news reach you, right away or after the school day.",
+        caption: "When attendance news reaches you.",
       },
       {
         ...phone,
         src: publicUrl("/images/projects/tammeni/prefs-how.jpg"),
-        alt: "Tammeni alert preferences, step 3 of 11: text message or a call from Lulwa.",
-        caption: "Step 3: a text, or Lulwa calls.",
+        alt: "Tammeni alert preferences: text message or a call from Lulwa.",
+        caption: "How it reaches you: a text, or Lulwa calls.",
       },
       {
         ...browser,
@@ -836,7 +830,7 @@ export const projects: Project[] = [
     contribution:
       "Solo, for a friend: the site, the dashboard he edits it from, the inbox and the phone notifications.",
     answers: [
-      { label: "My part", text: "Solo, for a friend. The site and the dashboard he runs it from." },
+      { label: "My part", text: "Solo, for a friend: the site and the dashboard he runs it from. Plain HTML, CSS and JavaScript, with Vercel Functions." },
     ],
     proof: {
       title: "An edit, from Nasser's dashboard to the live site",
@@ -847,8 +841,8 @@ export const projects: Project[] = [
         { time: "Undo", label: "Any of the last 30" },
       ],
       notes: [
-        "The dashboard is password-protected, with sign-in attempts limited, and only Nasser has the password.",
-        "Every publish keeps a copy in Postgres; restoring one loads it into the editor before anything goes live.",
+        "The dashboard is private: only Nasser can sign in.",
+        "Every publish keeps a copy; restoring one loads it into the editor before anything goes live.",
         "A message from the form becomes a notification on his phone, and the reply opens in WhatsApp.",
       ],
     },
@@ -856,9 +850,9 @@ export const projects: Project[] = [
       constraint:
         "Nasser isn't technical, and his songs, credits and wording will keep changing. A site that needs me for every edit would stop changing.",
       tradeoff:
-        "A plain page would have been finished in an hour. A dashboard meant sign-in, storage, version history and spam limits, all for one user.",
+        "A plain page would have been finished in an hour. A dashboard meant sign-in, saved versions and spam protection, all for one user.",
       shipped:
-        "A dashboard at /admin where he adds, hides and reorders songs, edits every line in Arabic and English, reads messages and restores any of his last 30 publishes.",
+        "A private dashboard where he adds, hides and reorders songs, edits every line in Arabic and English, reads messages and restores any of his last 30 publishes.",
       changed:
         "On launch night he rewrote the heading above the form himself, and a test notification reached his phone the same night.",
     },
@@ -867,8 +861,8 @@ export const projects: Project[] = [
     status: "Live",
     year: "2026",
     kind: "Artist site · dashboard",
-    role: "Developer",
-    team: "Built for Nasser, a composer",
+    role: "Solo developer",
+    team: "Solo, built for Nasser, a composer",
     field: "#050505",
     fieldInk: "#f2f0eb",
     fieldMuted: "#9a9893",
@@ -881,29 +875,24 @@ export const projects: Project[] = [
       {
         actor: "Singer",
         action: "Opens the link from TikTok and plays a song without leaving the page.",
-        note: "YouTube or TikTok embeds, loaded only when a song is opened.",
       },
       {
         actor: "Singer",
         action: "Leaves a name, a number and a short message.",
-        note: "Rate-limited per person and per hour; bots are dropped without being saved.",
       },
       {
         actor: "Nasser's phone",
         action: "Shows the new message as a notification.",
-        note: "Web Push from the dashboard saved to his home screen.",
       },
       {
         actor: "Nasser",
         action: "Replies on WhatsApp, edits a song or a line, and publishes.",
-        note: "Content in Vercel Blob; versions, messages and visits in Neon Postgres.",
       },
     ],
     decisions: [
-      "No framework: plain HTML, CSS and JavaScript with a few Vercel functions, so the page opens fast on a phone.",
+      "No framework: plain HTML, CSS and JavaScript, so the page opens fast on a phone.",
       "Every publish keeps a version, and restoring one fills the editor first, so a mistake never goes live by itself.",
       "Visits are counted without cookies or personal data, and his own visits are left out.",
-      "The logo became a transparent image after the keys behind it disappeared on a real iPhone.",
     ],
     stack: ["HTML", "CSS", "JavaScript", "Vercel Functions", "Vercel Blob", "Neon Postgres", "Web Push"],
     links: [{ label: "Live site", href: "https://nassercomp.com" }],
@@ -985,7 +974,7 @@ projects.push({
     changed: "Version B became the portfolio; the experiment became one of its projects.",
   },
   decisions: [
-    "Both versions share one data file for the facts, so the only variable is the prompt and the process.",
+    "Both versions use the same facts, so the only difference is the prompt and the process.",
     "Version B's previews on the experiment page are captures of the current site.",
   ],
   stack: ["Next.js", "TypeScript", "Tailwind CSS"],

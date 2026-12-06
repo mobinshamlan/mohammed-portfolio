@@ -8,7 +8,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 const reveal = [
   { hidden: "Shown after approval", shown: "Al-Malqa, Riyadh" },
   { hidden: "Shared at the time the host chooses", shown: "Gate 2, villa 14" },
-  { hidden: "Shown after approval", shown: "Sara, Faisal, Nouf and 9 more" },
+  { hidden: "Shown after approval", shown: "Sara, Faisal, Nouf and others" },
 ];
 
 const steps = ["Request to join", "Approve the guest", "Share the address", "Start again"];
