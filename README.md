@@ -54,10 +54,10 @@ Every push to `main` builds the site and publishes it to GitHub Pages (`.github/
 
 ## Where things are
 
-- Project text and links: `src/lib/projects.ts`
+- Project answers, colours, stacks and links: `src/lib/projects.ts`
 - Home page sections: `src/components/portfolio/`
 - Try-its: `src/components/portfolio/proof/`, with their backdrops in `scenes/`
-- Product screenshots: `public/images/projects/` (captured from the real apps)
+- Product logos and Gthrz app screens: `public/images/projects/`
 - Version A content: `data/portfolio.ts`
 
 <details>
