@@ -41,7 +41,7 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <text x="72" y="210" font-size="72" font-weight="700">Mohammed</text>
     <text x="72" y="292" font-size="72" font-weight="700">Bin Shamlan</text>
     <text x="72" y="360" font-size="32" fill="#aeb8cc">Software engineer building AI products · Riyadh</text>
-    <text x="72" y="410" font-size="26" fill="#86a9f5">Naqah · Gthrz · Amanah · Kashta · Seet · Tammeni</text>
+    <text x="72" y="410" font-size="26" fill="#86a9f5">Naqah · Gthrz · Amanah · Kashta · Tammeni</text>
   </g>
 </svg>`;
 const portrait = await sharp(new URL("../images/graduation/hero-cutout.webp", dir).pathname)

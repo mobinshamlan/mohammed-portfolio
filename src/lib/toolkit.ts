@@ -17,7 +17,6 @@ export const toolkitProjects = projects.map(({ id }) => id).filter(isWorkChapter
 export const projectThreads: Record<ToolkitProjectId, string> = {
   naqah: `color-mix(in srgb, ${projectById.naqah.field} 76%, ${projectById.naqah.accent})`,
   tammeni: `color-mix(in srgb, ${projectById.tammeni.field} 40%, ${projectById.tammeni.fieldInk})`,
-  seet: projectById.seet.field,
   kashta: projectById.kashta.accent,
   amanah: projectById.amanah.field,
   gthrz: `color-mix(in srgb, ${projectById.gthrz.accent} 72%, var(--sand))`,

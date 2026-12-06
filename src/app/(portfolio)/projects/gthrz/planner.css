@@ -1046,7 +1046,7 @@
   }
 }
 
-/* ---------- Seet visual pass: planner controls and page chrome ----------
+/* ---------- Visual pass: planner controls and page chrome ----------
    The existing plum/violet colours stay in place. The phone screen above is
    a faithful app mockup and remains outside this restyle. */
 .gzp .gzp-planner {

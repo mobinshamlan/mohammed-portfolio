@@ -1876,7 +1876,7 @@
   }
 }
 
-/* ---------- Seet visual pass: host controls and section chrome ----------
+/* ---------- Visual pass: host controls and section chrome ----------
    Keep the existing plum/violet palette; use the page's semantic roles for
    tone, edges and state. The phone mockups above remain app facsimiles. */
 .gzp .gzt-head .gzp-h2,
