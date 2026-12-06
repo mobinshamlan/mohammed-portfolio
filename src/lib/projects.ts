@@ -153,11 +153,11 @@ export const projects: Project[] = [
     arabic: "ناقة",
     statusChip: "Working demo · sample data",
     dates: "Nov 2026",
-    contribution: "Lead contributor on a three-person team: the call flow, the owner's website and the test suite.",
+    contribution: "Proposed the idea, led a team of five and was the main developer: the calling server, the voice bridge to the OpenAI Realtime API, the owner dashboard and the tests.",
     answers: [
       { label: "The trouble", text: "The owner lives in the city. Every ranch update means a call, a scroll back through a chat, or a drive." },
       { label: "What it does", text: "Phones the worker, asks the owner's questions one at a time, keeps the facts, then calls the owner." },
-      { label: "My part", text: "I led the work on calls, the owner's website and testing on a team of three." },
+      { label: "My part", text: "I proposed the idea, led a team of five and was the main developer: the calling server, the OpenAI Realtime voice bridge, the owner dashboard and the tests." },
       { label: "The line I drew", text: "The worker answers by phone. Naqah saves the answers and discards the audio." },
     ],
     proof: {
@@ -185,7 +185,7 @@ export const projects: Project[] = [
         {
           kind: "commits",
           value: "128 of 209",
-          label: "commits are mine, 5 to 13 Nov 2026, in a three-person team.",
+          label: "commits are mine, 5 to 13 Nov 2026, in a five-person team.",
           source: { label: "Commit history", href: "https://github.com/justAbdulaziz10/Naqah/commits/main?author=mobinshamlan" },
           checked: EVIDENCE_CHECKED,
         },
@@ -206,8 +206,8 @@ export const projects: Project[] = [
     status: "Investor MVP",
     year: "2026",
     kind: "Voice AI · web app",
-    role: "Lead contributor",
-    team: "With Abdulaziz Alkhlaiwe and Faisal Alanazi",
+    role: "Team lead · main developer",
+    team: "With Abdulaziz Alkhlaiwe, Faisal Alanazi and two more teammates",
     field: "#efd7b3",
     fieldInk: "#2f1c0e",
     fieldMuted: "#6b4a2e",
@@ -807,11 +807,11 @@ export const projects: Project[] = [
     arabic: "طمّني",
     statusChip: "Live demo",
     dates: "Oct–Nov 2026",
-    contribution: "Led a team of four: I built the parent dashboard, the per-child alert schedules and the Lulwa voice flow.",
+    contribution: "Led a team of four: I built the parents' dashboard, the per-child alert settings, the scheduling and automatic sending of updates, the Supabase preference tables and the operator demo studio.",
     answers: [
       { label: "The trouble", text: "Parents hear about attendance, grades and exams late, buried in notifications, or not at all." },
       { label: "What it does", text: "A short call or text about each child, on the schedule the parent sets. Lulwa answers questions on the call." },
-      { label: "My part", text: "I led a team of four and built the parents' page, the update schedules and Lulwa's calls." },
+      { label: "My part", text: "I led a team of four and built the parents' dashboard, per-child alerts, scheduled sending and the demo studio. A teammate built the voice-call backend." },
       { label: "The line I drew", text: "Parents can set different alerts for each child, and for exams, attendance and grades." },
     ],
     proof: {
