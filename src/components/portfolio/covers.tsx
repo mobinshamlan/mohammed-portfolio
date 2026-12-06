@@ -86,7 +86,7 @@ function Head({ project }: { project: Project }) {
  * seam: the trouble, what it does, my part, the line I drew. Then the links.
  */
 function Foot({ project }: { project: Project }) {
-  const answers = project.answers ?? [{ label: "My part", text: project.contribution }];
+  const answers = project.answers ?? [];
   return (
     <Reveal className="vb-proj-foot" delay={0.08}>
       <dl className="vb-proj-answers">
