@@ -24,11 +24,11 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       {
         name: "TypeScript",
-        projects: ["naqah", "tammeni", "seet", "kashta", "amanah", "gthrz"],
+        projects: ["naqah", "tammeni", "kashta", "amanah", "gthrz"],
       },
       { name: "JavaScript", projects: ["nasser"] },
       { name: "Python", projects: ["tammeni"] },
-      { name: "SQL", projects: ["naqah", "seet", "amanah", "gthrz", "nasser"] },
+      { name: "SQL", projects: ["naqah", "amanah", "gthrz", "nasser"] },
       { name: "Java" },
       { name: "C++" },
     ],
@@ -38,15 +38,15 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       {
         name: "Next.js",
-        projects: ["naqah", "tammeni", "seet", "kashta", "amanah"],
+        projects: ["naqah", "tammeni", "kashta", "amanah"],
       },
-      { name: "React", projects: ["naqah", "tammeni", "seet", "kashta", "amanah"] },
+      { name: "React", projects: ["naqah", "tammeni", "kashta", "amanah"] },
       { name: "React Native and Expo", projects: ["gthrz"] },
       {
         name: "Tailwind CSS",
         projects: ["naqah", "tammeni", "kashta", "amanah"],
       },
-      { name: "Arabic and right-to-left interfaces", projects: ["naqah", "tammeni", "seet", "kashta", "amanah", "nasser"] },
+      { name: "Arabic and right-to-left interfaces", projects: ["naqah", "tammeni", "kashta", "amanah", "nasser"] },
       { name: "zustand", projects: ["naqah"] },
       { name: "Zod", projects: ["kashta"] },
     ],
@@ -56,17 +56,15 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       {
         name: "Supabase",
-        projects: ["naqah", "tammeni", "seet", "amanah", "gthrz"],
+        projects: ["naqah", "tammeni", "amanah", "gthrz"],
       },
       {
         name: "PostgreSQL and row-level security",
-        projects: ["naqah", "tammeni", "seet", "amanah", "gthrz"],
+        projects: ["naqah", "tammeni", "amanah", "gthrz"],
       },
-      { name: "Postgres triggers and locks", projects: ["seet"] },
       { name: "FastAPI", projects: ["tammeni"] },
-      { name: "Webhooks and signatures", projects: ["seet"] },
       { name: "Open-Meteo and SunCalc", projects: ["kashta"] },
-      { name: "Vercel and Railway", projects: ["naqah", "tammeni", "seet", "amanah", "nasser"] },
+      { name: "Vercel and Railway", projects: ["naqah", "tammeni", "amanah", "nasser"] },
       { name: "Web Push notifications", projects: ["nasser"] },
     ],
   },
@@ -75,10 +73,9 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "OpenAI Realtime voice", projects: ["naqah", "tammeni"] },
       { name: "Twilio Voice", projects: ["naqah", "tammeni"] },
-      { name: "Anthropic Claude with tools", projects: ["seet"] },
       { name: "Google Gemini", projects: ["amanah"] },
       { name: "Llama 4 Scout on Cloudflare Workers AI", projects: ["kashta"] },
-      { name: "Guarding model output with schemas", projects: ["kashta", "seet"] },
+      { name: "Guarding model output with schemas", projects: ["kashta"] },
       { name: "Prompt engineering", training: true },
       { name: "AI evaluation", training: true },
     ],

@@ -1370,8 +1370,7 @@
 }
 
 .vb-art-lines,
-.vb-art-facts,
-.vb-art-chat {
+.vb-art-facts {
   display: grid;
   gap: 0.6rem;
   margin: 0;
@@ -1387,18 +1386,10 @@
   background: var(--night-3);
 }
 
-.vb-art-lines span[lang="ar"],
-.vb-art-url {
+.vb-art-lines span[lang="ar"] {
   font-size: var(--step-small);
   text-align: right;
   unicode-bidi: isolate;
-}
-
-.vb-art-chat span[lang="ar"] {
-  display: block;
-  font-size: 1.05rem;
-  font-weight: 500;
-  text-align: right;
 }
 
 .vb-art-facts li {
@@ -1478,44 +1469,6 @@
 .vb-art-sum {
   font-size: var(--step-small);
   line-height: 1.5;
-}
-
-.vb-art-state {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.vb-art-state span {
-  padding: 0.2rem 0.7rem;
-  border-radius: 999px;
-  background: var(--night-3);
-  font-size: var(--step-small);
-}
-
-.vb-art-state span[data-on="true"] {
-  background: var(--ember);
-  color: var(--ember-ink);
-  font-weight: 500;
-}
-
-.vb-art-chat li {
-  display: grid;
-  gap: 0.15rem;
-  max-width: 88%;
-  padding: 0.6rem 0.8rem;
-  border-radius: 0.75rem;
-  background: var(--night-3);
-}
-
-.vb-art-chat li[data-who="brand"] {
-  justify-self: end;
-  background: #263048;
-}
-
-.vb-art-chat li[data-who="system"] {
-  max-width: none;
-  background: color-mix(in srgb, var(--ok) 18%, var(--night-2));
 }
 
 .vb-art-controls,

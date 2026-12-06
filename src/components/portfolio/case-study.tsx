@@ -16,7 +16,7 @@ type Cue = { text: string; tone?: "off" | "held" | "done"; all?: boolean };
 
 /**
  * What changes as each case's steps go by, read the way the product reads it:
- * the evening's times, the booking's state, who can see what. Each lane holds
+ * the evening's times, the nights ranked, who can see what. Each lane holds
  * one cue per step; `null` leaves that step without one.
  */
 type HowView = {
@@ -40,22 +40,6 @@ const howViews: Partial<Record<ProjectId, HowView>> = {
           { text: `${callTimes[0].replace(" pm", "")}–${callTimes[1]}` },
           { text: callTimes[1] },
           { text: callTimes[2] },
-        ],
-      },
-    ],
-  },
-  seet: {
-    kind: "states",
-    caption: "The booking after each step.",
-    lanes: [
-      {
-        label: "Booking",
-        cues: [
-          { text: "No booking", tone: "off" },
-          { text: "No booking", tone: "off" },
-          { text: "Held", tone: "held" },
-          { text: "Held", tone: "held" },
-          { text: "Confirmed", tone: "done" },
         ],
       },
     ],
@@ -194,7 +178,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
   );
 }
 
-const openings: ReadonlySet<string> = new Set(["kashta", "seet", "amanah"]);
+const openings: ReadonlySet<string> = new Set(["kashta", "amanah"]);
 
 /**
  * How a case departs from the default order, when its own demo or artifact
@@ -214,8 +198,6 @@ type Arrangement = {
 const arrangements: Partial<Record<ProjectId, Arrangement>> = {
   // Each family's rules are the product; the grid itself is the clearest opening.
   tammeni: { demoInHero: true, proofLine: false },
-  // The chat steps through the same four states the proof would draw.
-  seet: { proofWithDecision: true, plates: true },
   // The guest demo already shows what people can see at each step.
   gthrz: { proofWithDecision: true },
   kashta: { plates: true },
@@ -262,35 +244,6 @@ function CaseOpening({ project }: { project: Project }) {
             See the working
           </Link>
           <ExternalLink href={live.href}>Open the live app</ExternalLink>
-        </p>
-      </section>
-    );
-  }
-  if (project.id === "seet") {
-    const live = evidenceLink(project, /live/i);
-    return (
-      <section className="vb-case-open vb-open-seet" aria-labelledby="open-title">
-        <h2 id="open-title" className="vb-open-title">
-          A slot is held first. Only the deposit confirms it.
-        </h2>
-        <DayLine
-          className="vb-open-line"
-          label="One booking, simulated with made-up prices"
-          moments={[
-            { time: "Held", label: "Tuesday, for two hours" },
-            { time: "Deposit", label: "2,250 SAR link sent" },
-            { time: "Confirmed", label: "Payment callback only" },
-          ]}
-        />
-        <p className="vb-open-sub">
-          Built and running locally on demo data, with an in-app simulator. Only the landing page is live: no
-          real WhatsApp number or payments yet.
-        </p>
-        <p className="vb-open-links">
-          <Link href="#decision-title" className="vb-link">
-            Step through the chat
-          </Link>
-          <ExternalLink href={live.href}>Live landing page</ExternalLink>
         </p>
       </section>
     );
@@ -626,11 +579,7 @@ export function CaseBody({
         <section className="vb-case-section vb-case-screens" aria-labelledby="screens-title">
           <Reveal>
             <h2 id="screens-title" className="vb-case-h2">
-              {project.id === "seet"
-                ? "The live landing page"
-                : project.id === "gthrz"
-                  ? "Screens from the app"
-                  : "Screens from the live app"}
+              {project.id === "gthrz" ? "Screens from the app" : "Screens from the live app"}
             </h2>
           </Reveal>
           <div className="vb-screens" data-layout={project.id}>

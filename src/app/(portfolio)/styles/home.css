@@ -135,32 +135,6 @@
   color: color-mix(in srgb, var(--field) 75%, var(--field-ink));
 }
 
-.vb-proj .vb-art-chat li {
-  background: color-mix(in srgb, var(--field) 14%, transparent);
-}
-
-.vb-proj .vb-art-chat li[data-who="brand"] {
-  background: color-mix(in srgb, var(--field) 20%, transparent);
-}
-
-/* Translations inside the bubbles read at 4.5:1 or more. */
-.vb-proj .vb-art-chat .vb-art-en {
-  color: var(--field);
-}
-
-.vb-proj .vb-art-chat li[data-who="system"] {
-  background: color-mix(in srgb, var(--ok) 22%, transparent);
-}
-
-.vb-proj .vb-art-state span {
-  background: color-mix(in srgb, var(--field) 14%, transparent);
-}
-
-.vb-proj .vb-art-state span[data-on="true"] {
-  background: var(--field);
-  color: var(--field-ink);
-}
-
 .vb-proj .vb-art .vb-btn {
   background: var(--field);
   color: var(--field-ink);
@@ -225,31 +199,6 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     grid-template-areas: "head art" "demo art" "demo foot";
     grid-template-rows: auto auto 1fr;
-  }
-
-  /* Seet: a masthead, then the facts and the live page beside the chat. */
-  .vb-proj[data-layout="masthead"] .vb-proj-inner {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas: "head head" "foot art" "foot screen";
-    row-gap: 2.5rem;
-  }
-  .vb-proj[data-layout="masthead"] .vb-proj-head {
-    grid-template-columns: auto minmax(0, 38rem);
-    grid-template-areas: "name tagline";
-    justify-content: space-between;
-    align-items: end;
-    column-gap: clamp(2rem, 6vw, 8rem);
-    padding-bottom: 2.5rem;
-    border-bottom: 2px solid var(--field-ink);
-  }
-  .vb-proj[data-layout="masthead"] .vb-proj-name {
-    grid-area: name;
-    align-self: end;
-    font-size: clamp(5rem, 2rem + 8vw, 11rem);
-  }
-  
-  .vb-proj[data-layout="masthead"] .vb-proj-tagline {
-    grid-area: tagline;
   }
 
   /* Kashta: story, the live score, the app on a phone. */
@@ -951,13 +900,6 @@
   
 
   /* One row of controls: play, back, next and the count. */
-  .vb-proj .vb-art-state {
-    gap: 0.3rem;
-  }
-  .vb-proj .vb-art-state span {
-    padding-inline: 0.5rem;
-    font-size: 0.8125rem;
-  }
   /* Tammeni: the schedule demo stands in for the screens that set it. */
   .vb-proj-head {
     gap: 0.7rem;
@@ -1009,7 +951,6 @@
   --crest: var(--crest-2);
 }
 
-.vb-proj[data-id="seet"],
 .vb-proj[data-id="gthrz"] {
   --crest: var(--crest-3);
 }
@@ -1071,7 +1012,7 @@
   }
 }
 
-/* Phones: the night marks stay one compact line; Seet's chat carries the booking states. */
+/* Phones: the night marks stay one compact line. */
 @media (max-width: 899px) {
   .vb-proj-inner {
     gap: 1rem;
