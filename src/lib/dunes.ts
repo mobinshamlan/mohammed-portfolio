@@ -50,7 +50,7 @@ export const ridges: Ridge[] = [
     lee: "M1180,128 C1210,158 1240,172 1290,176 L1320,480 L1000,480 Q1140,218 1180,128Z",
     crest: { x: 81.94, y: 30.48 },
     side: "left",
-    tint: "#a8644a",
+    tint: "#96573f",
   },
   {
     id: "tammeni",
@@ -66,6 +66,6 @@ export const ridges: Ridge[] = [
     lee: "M1000,52 C1030,74 1060,86 1110,90 L1140,480 L820,480 Q960,142 1000,52Z",
     crest: { x: 69.44, y: 12.38 },
     side: "right",
-    tint: "#8d8b90",
+    tint: "#62657f",
   },
 ];

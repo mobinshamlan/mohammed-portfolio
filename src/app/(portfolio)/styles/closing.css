@@ -36,7 +36,7 @@
   position: relative;
   z-index: 2;
   flex: 1 1 auto;
-  padding: 11rem var(--gutter) 8rem;
+  padding: 10.25rem var(--gutter) 8rem;
 }
 
 .vb .vb-close-title {
@@ -50,37 +50,11 @@
   display: block;
 }
 
-.vb-close-statuses {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.15rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
+.vb .vb-close-lead {
+  margin-top: 1rem;
   color: var(--light-muted);
-  font-size: var(--step-small);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3rem);
   line-height: 1.4;
-}
-
-.vb-close-statuses li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.vb-close-statuses li::before {
-  content: "";
-  flex: none;
-  width: 0.4rem;
-  height: 0.4rem;
-  border: 1px solid var(--light-muted);
-  border-radius: 50%;
-}
-
-.vb-close-statuses li:first-child::before {
-  border-color: var(--light-ink);
-  background: var(--light-ink);
 }
 
 .vb-close-actions {
@@ -165,6 +139,10 @@
   height: var(--dune-h);
 }
 
+.vb-close-glow {
+  fill: #ecdfd6;
+}
+
 .vb-close-warm {
   fill: var(--warm);
 }
@@ -216,7 +194,7 @@
   }
 
   .vb-close-text {
-    padding-top: 12.5rem;
+    padding-top: 11.5rem;
     padding-bottom: 9.5rem;
   }
 

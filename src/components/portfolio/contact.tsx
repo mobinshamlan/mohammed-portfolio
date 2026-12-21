@@ -49,10 +49,7 @@ export function Contact() {
         <h2 id="contact-title" className="vb-close-title">
           <span>Morning in Riyadh.</span> <span>Let&rsquo;s talk.</span>
         </h2>
-        <ul className="vb-close-statuses">
-          <li>{contact.status}</li>
-          <li>{contact.now}</li>
-        </ul>
+        <p className="vb-close-lead">Open to work in software and AI products.</p>
 
         <div className="vb-close-actions">
           <a href={`mailto:${contact.email}`} className="vb-btn vb-close-mail">
@@ -95,8 +92,9 @@ export function Contact() {
         aria-hidden="true"
         focusable="false"
       >
-        {/* The one warm line: first light behind the farthest dune. */}
-        <rect className="vb-close-warm" x="0" y="58" width={DUNE_BOX.width} height="64" />
+        {/* First light behind the farthest dune: a pale step, then the one warm line. */}
+        <rect className="vb-close-glow" x="0" y="0" width={DUNE_BOX.width} height="60" />
+        <rect className="vb-close-warm" x="0" y="26" width={DUNE_BOX.width} height="96" />
         {ridges
           .map((ridge, index) => ({ ridge, depth: index + 1 }))
           .reverse()

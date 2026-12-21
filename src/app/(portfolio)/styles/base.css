@@ -25,7 +25,7 @@
   --ember-ink: #0e1029;
   /* The thread that runs through the work: a deeper blue than the accent,
      so it reads on the sand and cream chapters as well as the dark ones. */
-  --ribbon: #5b8fe6;
+  --ribbon: #4379dc;
   /* First light, for the closing: the pale sky, its ink and the one warm line. */
   --light: #9ba8cd;
   --light-ink: #14163a;
@@ -873,17 +873,6 @@ html:has(.vb) {
   text-decoration: underline;
   text-decoration-color: var(--ember);
   text-underline-offset: 0.3em;
-}
-
-.vb-footer-links a[target="_blank"]::after {
-  content: "";
-  display: inline-block;
-  width: 0.65em;
-  height: 0.65em;
-  margin-inline-start: 0.3em;
-  background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2h6v6M10 2 2.5 9.5'/%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: 0.75;
 }
 
 @media (min-width: 900px) {

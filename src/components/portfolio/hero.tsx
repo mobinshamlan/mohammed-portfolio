@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { contact } from "@/lib/contact";
 import { DUNE_BOX, ridges } from "@/lib/dunes";
 import { projectById, projectLogo } from "@/lib/projects";
@@ -41,7 +41,19 @@ const glints: { x: number; y: number; big?: boolean }[] = [
  */
 export function Hero() {
   const [on, setOn] = useState(0);
+  const intent = useRef<number | undefined>(undefined);
   const ridge = ridges[on];
+
+  // A mouse picks a dune by resting on it, not by passing over it on the way
+  // up to the caption, which lies across the farther dunes.
+  function rest(index: number) {
+    window.clearTimeout(intent.current);
+    intent.current = window.setTimeout(() => setOn(index), 110);
+  }
+  function pass() {
+    window.clearTimeout(intent.current);
+  }
+  useEffect(() => pass, []);
   const project = projectById[ridge.id];
 
   return (
@@ -102,6 +114,29 @@ export function Hero() {
       </div>
 
       <div className="vb-open-land">
+        {/* First in the page order, so the keyboard picks a product and the caption that opens it comes next. */}
+        <ul className="vb-open-picks" aria-label="My six products">
+          {ridges.map((item, index) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                className="vb-open-pick"
+                aria-pressed={index === on}
+                onClick={() => setOn(index)}
+                onFocus={() => setOn(index)}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") {
+                    pass();
+                    setOn(index);
+                  }
+                }}
+              >
+                {projectById[item.id].name}
+              </button>
+            </li>
+          ))}
+        </ul>
+
         <div className="vb-open-dunes">
           <div
             className="vb-open-art"
@@ -126,10 +161,12 @@ export function Hero() {
                   data-on={index === on ? "true" : undefined}
                   style={{ "--tint": item.tint } as CSSProperties}
                   onPointerEnter={(event) => {
-                    if (event.pointerType === "mouse") setOn(index);
+                    if (event.pointerType === "mouse") rest(index);
                   }}
+                  onPointerLeave={pass}
                   onClick={() => {
-                    // A mouse has already picked it by pointing; a finger picks first, then opens.
+                    pass();
+                    // A mouse has already picked it by resting; a finger picks first, then opens.
                     if (index === on) jumpToSection(item.id);
                     else setOn(index);
                   }}
@@ -140,6 +177,7 @@ export function Hero() {
               ))}
           </svg>
           <span className="vb-open-pin" aria-hidden="true" />
+          <span className="vb-open-cap-hold" onPointerEnter={pass}>
           <JumpLink to={ridge.id} className="vb-open-cap">
             {/* Keyed, so the caption fades in again for each product. */}
             <span className="vb-open-cap-in" key={ridge.id}>
@@ -153,27 +191,13 @@ export function Hero() {
               </span>
             </span>
           </JumpLink>
+          </span>
           </div>
+          <p className="vb-sr" aria-live="polite">
+            {project.name}: {project.tagline}
+          </p>
         </div>
 
-        <ul className="vb-open-picks" aria-label="My six products">
-          {ridges.map((item, index) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                className="vb-open-pick"
-                aria-pressed={index === on}
-                onClick={() => setOn(index)}
-                onFocus={() => setOn(index)}
-                onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse") setOn(index);
-                }}
-              >
-                {projectById[item.id].name}
-              </button>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
