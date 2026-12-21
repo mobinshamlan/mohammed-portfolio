@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { contact } from "@/lib/contact";
 import { DUNE_BOX, ridges } from "@/lib/dunes";
@@ -142,8 +143,7 @@ export function Hero() {
           <JumpLink to={ridge.id} className="vb-open-cap">
             {/* Keyed, so the caption fades in again for each product. */}
             <span className="vb-open-cap-in" key={ridge.id}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- a small static logo */}
-              <img src={projectLogo(ridge.id)} alt="" width={40} height={40} />
+              <Image src={projectLogo(ridge.id)} alt="" width={40} height={40} />
               <span className="vb-open-cap-text">
                 <strong>
                   {project.name}
