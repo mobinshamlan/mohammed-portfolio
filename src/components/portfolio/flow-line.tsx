@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * One stitched thread through the Work chapter, like the seam of a Sadu
- * weave, in the red of the graduation ribbon. It picks up where the thread
- * from the opening leaves off, sweeps from each product's try-it to the next
+ * weave, in a blue that reads on every field. It comes down from the night
+ * of the opening, sweeps from each product's try-it to the next
  * and ties a small knot when it arrives; the chapter's try-it brightens as the
  * knot lands. The drawing follows the scroll with a little ease. Decorative;
  * wide screens only, fully drawn under reduced motion.
@@ -83,43 +83,10 @@ export function FlowLine() {
       const f = (n: number) => Math.round(n * 10) / 10;
       let d = "";
 
-      // Pick up the opening's thread where it crosses the dune edge. Sampling
-      // the actual curve keeps the hand-off aligned as the layout changes.
-      const thread = document.querySelector(".vb-open-thread")?.getBoundingClientRect();
-      const openingPath = document.querySelector<SVGPathElement>(".vb-open-thread path");
+      // The thread comes down from the night above, onto the first try-it.
       const first = stops[0];
-      // The opening clips its thread at its own edge, which is where Work begins.
-      if (thread && thread.bottom - box.top >= -1) {
-        let tx = thread.left + thread.width / 2 - box.left;
-        const ty = 0;
-        let tangent = { x: 0, y: 1 };
-        const matrix = openingPath?.getScreenCTM();
-        if (openingPath && matrix) {
-          const length = openingPath.getTotalLength();
-          const pointAt = (distance: number) => {
-            const point = openingPath.getPointAtLength(distance);
-            return new DOMPoint(point.x, point.y).matrixTransform(matrix);
-          };
-          if (pointAt(length).y >= box.top) {
-            let low = 0;
-            let high = length;
-            for (let i = 0; i < 24; i += 1) {
-              const middle = (low + high) / 2;
-              if (pointAt(middle).y < box.top) low = middle;
-              else high = middle;
-            }
-            const edge = pointAt(high);
-            const before = pointAt(Math.max(0, high - 2));
-            tx = edge.x - box.left;
-            const dx = edge.x - before.x;
-            const dy = edge.y - before.y;
-            const size = Math.hypot(dx, dy) || 1;
-            tangent = { x: dx / size, y: dy / size };
-          }
-        }
-        const k = Math.max(40, Math.min(120, (first.entry.y - ty) * 0.18));
-        d += `M ${f(tx)} ${f(ty)} C ${f(tx + tangent.x * k)} ${f(ty + tangent.y * k)}, ${f(first.entry.x)} ${f(first.entry.y - k)}, ${f(first.entry.x)} ${f(first.entry.y)}`;
-      }
+      const drop = Math.max(40, Math.min(120, first.entry.y * 0.18));
+      d += `M ${f(first.entry.x)} 0 C ${f(first.entry.x)} ${f(drop)}, ${f(first.entry.x)} ${f(first.entry.y - drop)}, ${f(first.entry.x)} ${f(first.entry.y)}`;
 
       // Between chapters: straight down from the try-it, one long sweep across
       // the seam where there is no text, then straight down onto the next.
@@ -153,12 +120,9 @@ export function FlowLine() {
     observer.observe(work);
     // A try-it that grows inside its chapter moves its own knot.
     for (const node of work.querySelectorAll(".vb-proj-visual")) observer.observe(node);
-    const openingThread = document.querySelector(".vb-open-thread");
-    openingThread?.addEventListener("animationend", build);
     window.addEventListener("resize", build);
     return () => {
       observer.disconnect();
-      openingThread?.removeEventListener("animationend", build);
       window.removeEventListener("resize", build);
       delete work.dataset.flow;
     };

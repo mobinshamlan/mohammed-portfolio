@@ -290,7 +290,7 @@
   stroke-linejoin: round;
 }
 
-/* The route ahead, pricked out faintly in the same red so it reads on cream and night alike. */
+/* The route ahead, pricked out faintly in the same blue so it reads on cream and night alike. */
 .vb-flow-ghost {
   stroke: var(--ribbon);
   stroke-width: 1.5;
@@ -298,7 +298,7 @@
   opacity: 0.22;
 }
 
-/* Red as the ribbon on the degree scroll: the one thread that runs through all of it. */
+/* The one thread that runs through all of it. */
 .vb-flow-line {
   stroke: var(--ribbon);
   stroke-width: 2;
@@ -319,7 +319,7 @@
 
 .vb-flow-head-mark {
   fill: var(--ribbon);
-  stroke: #f2ecdf;
+  stroke: var(--sand);
   stroke-width: 1.5;
   transform-box: fill-box;
   transform-origin: center;
@@ -332,7 +332,7 @@
 }
 
 /* The knots: one waits, drawn in outline, where the thread meets each try-it;
-   it fills red and gives one ring when the thread arrives and ties. */
+   it fills and gives one ring when the thread arrives and ties. */
 .vb-flow-knot-mark {
   fill: transparent;
   stroke: color-mix(in srgb, var(--ribbon) 55%, transparent);
@@ -347,7 +347,7 @@
 
 .vb-flow-knot[data-tied="true"] .vb-flow-knot-mark {
   fill: var(--ribbon);
-  stroke: #f2ecdf;
+  stroke: var(--sand);
 }
 
 .vb-flow-knot-ring {

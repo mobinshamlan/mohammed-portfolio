@@ -7,6 +7,7 @@ import "./styles/work.css";
 import "./styles/story.css";
 import "./styles/toolkit.css";
 import "./styles/certs.css";
+import "./styles/closing.css";
 import "./styles/scenes-naqah.css";
 import "./styles/scenes-tammeni.css";
 import "./styles/scenes-kashta.css";

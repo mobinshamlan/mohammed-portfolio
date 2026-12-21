@@ -2,15 +2,6 @@ import { publicUrl } from "@/lib/site";
 
 /* Paths go through publicUrl because unoptimized next/image does not add basePath. */
 
-/** The graduation photograph used as the centrepiece of the Education chapter. */
-export const graduation = {
-  src: publicUrl("/images/graduation/graduation.jpg"),
-  alt: "Mohammed Bin Shamlan in graduation dress, holding a diploma.",
-  width: 930,
-  height: 1400,
-  position: "50% 20%",
-} as const;
-
 /** The childhood photograph that opens the Education route. Shown in its own colours. */
 export const childhood = {
   src: publicUrl("/images/childhood/childhood.jpg"),

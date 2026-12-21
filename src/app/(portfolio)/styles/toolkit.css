@@ -1,10 +1,9 @@
-/* Skills: the tool ledger on its own ground, a navy lifted towards the
-   hood blue so it sits between the green certificate wall and the
-   night of Get in touch. Cream names, hood-blue marks and group titles, and
-   every product in its own colour. */
+/* Skills: the tool ledger on the last and lightest step of the night sky,
+   just before first light. Moonlight names, ice-blue marks and group titles,
+   and every product in its own colour. */
 .vb-tools {
-  --tools-ground: #172a53;
-  --tools-raise: #203768;
+  --tools-ground: var(--night-3);
+  --tools-raise: var(--dusk-3);
   --tools-rule: color-mix(in srgb, var(--sand) 10%, transparent);
   padding: clamp(3rem, 6vw, 5.5rem) var(--gutter) clamp(3.5rem, 7vw, 6.5rem);
   background: var(--tools-ground);

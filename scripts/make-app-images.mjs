@@ -25,30 +25,30 @@ await sharp(Buffer.from(maskable), { density: 384 })
   .png()
   .toFile(new URL("icon-maskable-512.png", dir).pathname);
 
-// Share card for link previews (WhatsApp, LinkedIn, X): the graduation
-// portrait on the right, name and role on the left, the red thread below.
+// Share card for link previews (WhatsApp, LinkedIn, X): the name and role in
+// the night sky, with the moon and the six dunes of the opening below.
 const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1a2848"/>
-      <stop offset="1" stop-color="#0a0f1d"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <path d="M0 630V520C260 510 520 470 720 430Q740 425 756 432C860 480 1030 500 1200 504V630Z" fill="#101a2f"/>
-  <path d="M0 520C260 510 520 470 720 430Q740 425 756 432C860 480 1030 500 1200 504" fill="none" stroke="#e0574e" stroke-width="6"/>
-  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#f2ecdf">
-    <text x="72" y="210" font-size="72" font-weight="700">Mohammed</text>
-    <text x="72" y="292" font-size="72" font-weight="700">Bin Shamlan</text>
-    <text x="72" y="360" font-size="32" fill="#aeb8cc">Software engineer building AI products · Riyadh</text>
-    <text x="72" y="410" font-size="26" fill="#86a9f5">Naqah · Gthrz · Amanah · Kashta · Tammeni</text>
+  <rect width="1200" height="630" fill="#131537"/>
+  <rect y="290" width="1200" height="110" fill="#171a40"/>
+  <rect y="400" width="1200" height="230" fill="#1c2049"/>
+  <g fill="#ece7d8">
+    <circle cx="96" cy="52" r="2"/><circle cx="420" cy="40" r="1.6"/><circle cx="690" cy="64" r="2"/>
+    <circle cx="884" cy="210" r="1.8"/><circle cx="1120" cy="60" r="2"/><circle cx="820" cy="330" r="1.6"/>
+    <circle cx="640" cy="372" r="1.6"/><circle cx="1010" cy="380" r="1.6"/>
+    <path transform="translate(1004 150) rotate(-38) scale(1.5) translate(-28 -26)" d="M28 4 A22 22 0 0 0 28 48 A24 24 0 0 1 28 4Z"/>
+  </g>
+  <g transform="translate(0 400) scale(0.8333 0.55)">
+    <path fill="#2e3467" d="M-20,97 L0,96 C300,92 700,70 1000,52 C1030,74 1060,86 1110,90 C1250,96 1350,84 1440,78 L1460,77 V480 H-20Z"/>
+    <path fill="#292e5d" d="M-20,151 L0,150 C250,140 560,112 800,92 C835,120 870,134 930,138 C1100,146 1300,120 1440,112 L1460,111 V480 H-20Z"/>
+    <path fill="#242953" d="M-20,197 L0,196 C400,190 850,160 1180,128 C1210,158 1240,172 1290,176 C1350,180 1400,172 1440,168 L1460,167 V480 H-20Z"/>
+    <path fill="#1f2349" d="M-20,253 L0,252 C200,244 430,218 620,196 C660,228 700,244 770,250 C1000,262 1250,244 1440,228 L1460,227 V480 H-20Z"/>
+    <path fill="#1a1d40" d="M-20,301 L0,300 C300,296 700,268 980,236 C1015,270 1050,288 1110,294 C1250,304 1370,290 1440,282 L1460,281 V480 H-20Z"/>
+    <path fill="#151837" d="M-20,341 L0,340 C120,334 300,308 430,290 C470,326 520,346 600,352 C900,368 1200,350 1440,332 L1460,331 V480 H-20Z"/>
+  </g>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#ece7d8">
+    <text x="72" y="176" font-size="84" font-weight="700">Mohammed Bin Shamlan</text>
+    <text x="72" y="244" font-size="34">Software engineer building AI products · Riyadh</text>
+    <text x="72" y="298" font-size="26" fill="#9fd3e6">Naqah · Gthrz · Amanah · Kashta · Tammeni · Nasser</text>
   </g>
 </svg>`;
-const portrait = await sharp(new URL("../images/graduation/hero-cutout.webp", dir).pathname)
-  .resize({ height: 600 })
-  .toBuffer();
-const { width: portraitWidth } = await sharp(portrait).metadata();
-await sharp(Buffer.from(card))
-  .composite([{ input: portrait, left: 1200 - portraitWidth - 60, top: 30 }])
-  .png()
-  .toFile(new URL("share-card.png", dir).pathname);
+await sharp(Buffer.from(card)).png().toFile(new URL("share-card.png", dir).pathname);

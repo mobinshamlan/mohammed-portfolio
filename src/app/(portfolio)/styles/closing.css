@@ -1,0 +1,216 @@
+/* ---------- Closing: first light ----------
+   The night that began in the opening ends here. The same six dunes stand
+   under a sky that steps from the last of the night to a pale dawn, with one
+   warm line behind the farthest dune and the moon low and faint. One short
+   line, then the ways to write. The footer is the ground under the last dune. */
+
+.vb-close {
+  --focus: var(--light-ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* The dunes' height; the pale steps of the sky are measured up from them. */
+  --dune-h: 10.5rem;
+  scroll-margin-top: 0;
+  /* The sky: four narrow steps out of the night, then three wide pale ones. */
+  background: linear-gradient(
+    180deg,
+    #2c3266 0 1.25rem,
+    #3f4780 1.25rem 3rem,
+    #5d6aa0 3rem 5.5rem,
+    #8491be 5.5rem 8.75rem,
+    var(--light) 8.75rem calc(100% - var(--dune-h) - 6.5rem),
+    #b6c0da calc(100% - var(--dune-h) - 6.5rem) calc(100% - var(--dune-h) - 2.75rem),
+    #d3d8e7 calc(100% - var(--dune-h) - 2.75rem) 100%
+  );
+  color: var(--light-ink);
+}
+
+.vb-close ::selection {
+  background: var(--light-ink);
+  color: var(--sand);
+}
+
+.vb-close-text {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  padding: 10.25rem var(--gutter) 8rem;
+}
+
+.vb .vb-close-title {
+  font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.vb-close-title > span {
+  display: block;
+}
+
+.vb .vb-close-lead {
+  margin-top: 1rem;
+  color: var(--light-muted);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3rem);
+  line-height: 1.4;
+}
+
+.vb-close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.vb .vb-close-mail {
+  background: var(--light-ink);
+  color: var(--sand);
+}
+
+.vb .vb-close-mail:hover {
+  background: color-mix(in srgb, var(--light-ink) 86%, var(--light));
+}
+
+/* Quiet actions: underlined words, with a full-size tap area. */
+.vb .vb-close-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--light-ink);
+  cursor: pointer;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.vb .vb-close-quiet:hover {
+  text-decoration-thickness: 2px;
+}
+
+.vb .vb-close-address {
+  margin-top: 0.6rem;
+  color: var(--light-muted);
+  font-size: 1rem;
+  overflow-wrap: break-word;
+}
+
+/* The line is always there, so the note never moves what is under it. */
+.vb .vb-close-feedback {
+  min-height: 1.5em;
+  color: var(--light-ink);
+  font-size: var(--step-small);
+  line-height: 1.5;
+}
+
+.vb-close-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The moon of the opening, now low and nearly gone. */
+.vb-close-moon {
+  position: absolute;
+  right: 12%;
+  bottom: calc(var(--dune-h) + 3.5rem);
+  width: 1.9rem;
+  height: 1.9rem;
+  rotate: 52deg;
+  scale: -1 1;
+  fill: #f1f3f9;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.vb-close-dunes {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: none;
+  width: 100%;
+  height: var(--dune-h);
+}
+
+.vb-close-glow {
+  fill: #ecdfd6;
+}
+
+.vb-close-warm {
+  fill: var(--warm);
+}
+
+.vb-close-lee {
+  fill: #0b0c26;
+  fill-opacity: 0.16;
+}
+
+/* Tone steps down to the nearest dune, which is the footer's own ground. */
+.vb-close-dunes [data-depth="6"] .vb-close-ridge { fill: #7f8ab4; }
+.vb-close-dunes [data-depth="5"] .vb-close-ridge { fill: #6a74a3; }
+.vb-close-dunes [data-depth="4"] .vb-close-ridge { fill: #565f90; }
+.vb-close-dunes [data-depth="3"] .vb-close-ridge { fill: #434a7a; }
+.vb-close-dunes [data-depth="2"] .vb-close-ridge { fill: #2c3160; }
+.vb-close-dunes [data-depth="1"] .vb-close-ridge { fill: var(--dawn); }
+.vb-close-dunes [data-depth="1"] .vb-close-lee { fill-opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vb-close-arrow {
+    transition: translate var(--t-hover) var(--ease-out);
+  }
+
+  .vb-close-quiet:is(:hover, :focus-visible) .vb-close-arrow {
+    translate: 2px -2px;
+  }
+}
+
+/* As the closing comes into view, the light comes up behind the far dune. */
+@keyframes vb-close-light {
+  from {
+    transform: translateY(40px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .vb[data-motion="on"] .vb-close-warm {
+      animation: vb-close-light linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@media (min-width: 900px) {
+  .vb-close {
+    --dune-h: 16.25rem;
+  }
+
+  .vb-close-text {
+    padding-top: 11.5rem;
+    padding-bottom: 9.5rem;
+  }
+
+  .vb-close-title > span {
+    display: inline;
+  }
+
+  .vb-close-actions {
+    margin-top: 2.25rem;
+  }
+
+  .vb-close-moon {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
