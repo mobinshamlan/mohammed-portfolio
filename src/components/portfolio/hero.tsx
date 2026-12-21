@@ -19,19 +19,16 @@ const stars: { x: number; y: number; r: number; tw?: boolean }[] = [
   { x: 1368, y: 24, r: 1 },
   { x: 1330, y: 188, r: 1.2 },
   { x: 1064, y: 232, r: 1.3, tw: true },
-  { x: 918, y: 356, r: 1.1 },
   { x: 812, y: 300, r: 1 },
-  { x: 640, y: 372, r: 1.3, tw: true },
-  { x: 524, y: 408, r: 1 },
-  { x: 760, y: 420, r: 1.1 },
   { x: 1240, y: 330, r: 1 },
+  { x: 420, y: 318, r: 1.1, tw: true },
+  { x: 236, y: 344, r: 1 },
 ];
 
 /** Four-pointed stars, the brighter ones. */
 const glints: { x: number; y: number; big?: boolean }[] = [
-  { x: 884, y: 396, big: true },
-  { x: 1150, y: 150 },
-  { x: 600, y: 340 },
+  { x: 1150, y: 150, big: true },
+  { x: 640, y: 322 },
 ];
 
 /**
@@ -42,6 +39,8 @@ const glints: { x: number; y: number; big?: boolean }[] = [
 export function Hero() {
   const [on, setOn] = useState(0);
   const intent = useRef<number | undefined>(undefined);
+  /** Whether the name being pressed by a finger was already the chosen one. */
+  const pressed = useRef<{ touch: boolean; wasOn: boolean }>({ touch: false, wasOn: false });
   const ridge = ridges[on];
 
   // A mouse picks a dune by resting on it, not by passing over it on the way
@@ -73,6 +72,7 @@ export function Hero() {
             r={star.r}
             data-tw={star.tw ? "" : undefined}
             data-low={star.y >= 280 ? "" : undefined}
+            data-high={star.y < 60 ? "" : undefined}
           />
         ))}
         {glints.map((glint) => (
@@ -122,7 +122,16 @@ export function Hero() {
                 type="button"
                 className="vb-open-pick"
                 aria-pressed={index === on}
-                onClick={() => setOn(index)}
+                onPointerDown={(event) => {
+                  pressed.current = { touch: event.pointerType !== "mouse", wasOn: index === on };
+                }}
+                onClick={(event) => {
+                  // Enter, Space or a mouse click opens the chapter: focus or hover has
+                  // already picked it. A finger picks first and opens on the second tap.
+                  const byKeyboard = event.detail === 0;
+                  if (!byKeyboard && pressed.current.touch && !pressed.current.wasOn) setOn(index);
+                  else jumpToSection(item.id);
+                }}
                 onFocus={() => setOn(index)}
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") {

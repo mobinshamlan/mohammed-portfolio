@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { contact } from "@/lib/contact";
 import { DUNE_BOX, ridges } from "@/lib/dunes";
 import { useHydrated } from "@/lib/use-hydrated";
@@ -27,6 +27,13 @@ export function Contact() {
   const hydrated = useHydrated();
   const address = useRef<HTMLParagraphElement>(null);
   const [feedback, setFeedback] = useState("");
+
+  // The note clears itself, so pressing again says it again.
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = window.setTimeout(() => setFeedback(""), 4000);
+    return () => window.clearTimeout(timer);
+  }, [feedback]);
 
   async function copyEmail() {
     try {

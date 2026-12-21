@@ -102,16 +102,19 @@
   overflow-wrap: break-word;
 }
 
-.vb-close-feedback {
+/* The line is always there, so the note never moves what is under it. */
+.vb .vb-close-feedback {
+  min-height: 1.5em;
   color: var(--light-ink);
   font-size: var(--step-small);
+  line-height: 1.5;
 }
 
 .vb-close-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;
-  margin: 0.25rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }

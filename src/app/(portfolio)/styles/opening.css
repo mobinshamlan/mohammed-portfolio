@@ -463,6 +463,11 @@
   .vb .vb-open-dunes {
     min-height: 12rem;
   }
+
+  /* The name sits close under the bar here, so the top row of stars steps aside. */
+  .vb-open-stars [data-high] {
+    display: none;
+  }
 }
 
 /* ---------- Wide screens: the name on one line, the caption beside its crest ---------- */
