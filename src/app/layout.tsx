@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/app/share-card.png",
         width: 1200,
         height: 630,
-        alt: "Mohammed Bin Shamlan in his graduation gown, beside his name and products",
+        alt: "Mohammed Bin Shamlan, software engineer building AI products, over a desert at night",
       },
     ],
   },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0f1d",
+  themeColor: "#0e1029",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

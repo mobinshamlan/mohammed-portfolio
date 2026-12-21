@@ -53,7 +53,7 @@ const versions: Version[] = [
     title: "Current portfolio",
     blurb:
       "Built with structured prompts, a clear design direction and browser reviews.",
-    alt: "Current portfolio homepage with a bold title and a graduation portrait.",
+    alt: "Current portfolio homepage: the name in a night sky over six dunes.",
     desktop: {
       src: publicUrl("/images/landing/b-desktop.webp"),
       width: 800,

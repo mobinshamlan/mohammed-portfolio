@@ -5,7 +5,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 /**
  * The road through the stops. It is measured from where the stop markers
  * actually sit, so it winds between the two rows on wide screens and runs
- * down the left on phones. The red line draws itself as the page scrolls and
+ * down the left on phones. The blue line draws itself as the page scrolls and
  * each marker lights up as the line reaches it. Decorative; fully drawn under
  * reduced motion, and the stops read in order without it.
  */

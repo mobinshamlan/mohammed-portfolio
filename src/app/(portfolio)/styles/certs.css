@@ -1,12 +1,12 @@
-/* Courses and certificates: a frame wall. A picture rail runs across a deep
-   green wall; each certificate hangs from it on a cord, in a cream mat and a
+/* Courses and certificates: a frame wall. A picture rail runs across a wall
+   in the night's own indigo; each certificate hangs from it on a cord, in a cream mat and a
    dark frame, with a small wall label beneath. Picking a frame opens the dialog. */
 .vb .vb-certs-wall {
-  --wall: #1c2a25;
+  --wall: var(--dusk-2);
   --wall-ink: var(--sand);
-  --wall-muted: #b9c4b7;
-  --wall-rail: #3b4a42;
-  --wall-cord: #8f9a8e;
+  --wall-muted: var(--sand-2);
+  --wall-rail: #3a4079;
+  --wall-cord: #8990ba;
   --wall-frame: #241a12;
   --wall-mat: #f3eee2;
   --wall-light: #e9d9a5;
