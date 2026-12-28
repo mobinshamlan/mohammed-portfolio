@@ -24,7 +24,7 @@ export function Redirect({ to, label }: { to: string; label: string }) {
         display: "grid",
         placeItems: "center",
         padding: "2rem",
-        background: "#0b0e14",
+        background: "#100d0b",
         color: "#efe6d3",
         fontFamily: "var(--font-vb-text), system-ui, sans-serif",
         textAlign: "center",
@@ -35,7 +35,7 @@ export function Redirect({ to, label }: { to: string; label: string }) {
         This page moved.{" "}
         <Link
           href={to}
-          style={{ color: "#86a9f5", textUnderlineOffset: "0.2em" }}
+          style={{ color: "#dcc49c", textUnderlineOffset: "0.2em" }}
         >
           Open {label}
         </Link>

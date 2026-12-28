@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0f1d",
+  themeColor: "#13100e",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -3,6 +3,7 @@ import "./styles/base.css";
 import "./styles/home.css";
 import "./styles/case.css";
 import "./styles/opening.css";
+import "./styles/ending.css";
 import "./styles/work.css";
 import "./styles/story.css";
 import "./styles/toolkit.css";
@@ -23,7 +24,7 @@ import "./styles/proof-nasser.css";
 // The portfolio: one display face and one text face, both Arabic and Latin.
 const display = Alexandria({
   subsets: ["arabic", "latin"],
-  weight: ["700", "800"],
+  weight: ["500", "700", "800"],
   variable: "--font-vb-display",
   display: "swap",
 });

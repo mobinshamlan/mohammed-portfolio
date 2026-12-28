@@ -1,0 +1,180 @@
+/* ---------- Ending: the pass, taken off and turned over ----------
+   The same pass from the opening lies on the ground with its lanyard loose.
+   Its back carries the address, the two profiles and the time in Riyadh. */
+
+.vb-end {
+  overflow: hidden;
+  padding: clamp(3.5rem, 9vw, 8rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--predawn);
+}
+
+.vb-end-inner {
+  display: grid;
+  justify-items: center;
+  gap: 3rem;
+  text-align: center;
+}
+
+.vb-end-copy {
+  display: grid;
+  justify-items: center;
+}
+
+.vb .vb-end-title {
+  max-width: 13em;
+  font-weight: 500;
+  font-size: clamp(2.1rem, 1.2rem + 4.6vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.vb-end-title span {
+  color: color-mix(in srgb, var(--sand) 50%, var(--predawn));
+}
+
+.vb-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.vb .vb-end-feedback {
+  min-height: 1.5em;
+  margin-top: 0.75rem;
+  color: var(--ok);
+  font-size: var(--step-small);
+}
+
+/* ---------- The pass on the ground ---------- */
+
+.vb-end-desk {
+  --pass-w: min(72vw, 17rem);
+  position: relative;
+  padding-top: calc(var(--pass-w) * 0.5);
+}
+
+.vb-end-strap {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - var(--pass-w) * 0.62);
+  width: calc(var(--pass-w) * 1.1);
+  overflow: visible;
+  translate: -50% 0;
+  fill: none;
+  stroke: var(--ribbon);
+  stroke-width: 23;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0.4rem 0.5rem rgb(3 6 16 / 0.45));
+}
+
+.vb .vb-pass-back {
+  display: grid;
+  rotate: -4deg;
+  padding-top: calc(var(--pass-w) * 0.2);
+  padding-bottom: calc(var(--pass-w) * 0.1);
+  font-size: calc(var(--pass-w) * 0.054);
+}
+
+.vb-pass-back-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3em;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.vb .vb-pass-back-mail {
+  margin-top: 0.35em;
+  overflow-wrap: anywhere;
+}
+
+.vb-pass-back-links {
+  margin: 1.1em 0 0;
+  padding: 0;
+  border-top: 1px solid color-mix(in srgb, var(--dusk) 18%, transparent);
+  list-style: none;
+}
+
+.vb .vb-pass-back-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--dusk) 18%, transparent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.vb-pass-back-links a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.vb .vb-pass-back :focus-visible {
+  outline-color: var(--dusk);
+}
+
+.vb .vb-pass-back-place {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1em;
+  margin-top: 1em;
+  color: color-mix(in srgb, var(--dusk) 62%, var(--sand));
+  font-size: 0.9em;
+}
+
+@media (min-width: 900px) {
+  .vb-end-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: start;
+    column-gap: clamp(2rem, 5vw, 6rem);
+    text-align: start;
+  }
+
+  .vb-end-copy {
+    justify-items: start;
+  }
+
+  .vb .vb-end-title {
+    max-width: 11em;
+    font-size: clamp(2.9rem, 4.7vw, 4.75rem);
+  }
+
+  .vb-end-actions {
+    justify-content: flex-start;
+  }
+
+  .vb-end-desk {
+    --pass-w: clamp(16rem, 22vw, 20rem);
+    margin-inline-end: clamp(2rem, 8vw, 9rem);
+  }
+}
+
+/* ---------- Footer: one quiet line ---------- */
+
+.vb-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 0.5rem var(--gutter) 1.5rem;
+  background: var(--predawn);
+  color: var(--sand-2);
+  font-size: 0.875rem;
+}
+
+.vb .vb-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-underline-offset: 0.3em;
+}
+
+.vb-footer a:hover {
+  color: var(--sand);
+}

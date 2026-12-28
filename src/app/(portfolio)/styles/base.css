@@ -3,26 +3,26 @@
    brings its own flat field colour, rising over the last as a dune. */
 
 .vb {
-  /* Colours taken from the graduation portrait: the navy of the studio
-     backdrop for every ground, cream for the ink, and the blue of the
-     hood as the one accent. Names are roles, kept from the first version:
+  /* A warm dark ground with cream ink and a pale sand accent, so the
+     blue studio photograph and the red ribbon are the only strong colour.
+     Names are roles, kept from the first version:
      dusk = the raised ground of the opening, night = the base ground,
      dawn = the footer, sand = ink, ember = the accent. */
-  --dusk: #111c36;
-  --dusk-2: #1a2848;
-  --dusk-3: #2b3d66;
-  --nightfall: #0d1527;
-  --night: #0a0f1d;
-  --predawn: #0f1930;
-  --dawn: #16223f;
-  --dawn-ink: #f2ecdf;
-  --dawn-muted: #aeb8cc;
-  --night-2: #101a2f;
-  --night-3: #1b2742;
-  --sand: #f2ecdf;
-  --sand-2: #aeb8cc;
-  --ember: #86a9f5;
-  --ember-ink: #08122b;
+  --dusk: #1c1815;
+  --dusk-2: #26211d;
+  --dusk-3: #3d352e;
+  --nightfall: #161311;
+  --night: #13100e;
+  --predawn: #181412;
+  --dawn: #1f1a17;
+  --dawn-ink: #efe7da;
+  --dawn-muted: #aaa093;
+  --night-2: #1a1613;
+  --night-3: #2b2520;
+  --sand: #efe7da;
+  --sand-2: #aaa093;
+  --ember: #dcc49c;
+  --ember-ink: #1c1815;
   /* The ribbon red, used sparingly. */
   --ribbon: #e0574e;
   --danger: #ff8a7a;
@@ -70,7 +70,7 @@
 }
 
 html:has(.vb) {
-  background: #0b0e14;
+  background: #100d0b;
   scroll-behavior: auto;
   scroll-padding-top: 5rem;
 }
@@ -825,179 +825,6 @@ html:has(.vb) {
   }
   .vb-nav-links {
     gap: 1.25rem;
-  }
-}
-
-/* ---------- Footer: the last dune ---------- */
-
-.vb-footer {
-  --footer-ground: var(--dusk-2);
-  --crest-fill: var(--footer-ground);
-  --hour-ink: var(--dawn-ink);
-  --hour-muted: var(--dawn-muted);
-  --hour-time: var(--dawn-ink);
-  --hour-dune: color-mix(in srgb, var(--dawn-ink) 30%, transparent);
-  position: relative;
-  isolation: isolate;
-  padding: clamp(2rem, 5vw, 4rem) var(--gutter) 2rem;
-  background: var(--footer-ground);
-  color: var(--dawn-ink);
-}
-
-/* The footer rises over the night as the last dune. */
-.vb-footer::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  right: 0;
-  bottom: calc(100% - 1px);
-  height: var(--edge);
-  background: var(--footer-ground);
-  mask: var(--crest-3) 0 0 / 100% 100% no-repeat;
-}
-
-.vb-footer-top {
-  display: grid;
-  gap: 1.25rem 2rem;
-}
-
-.vb-footer-name {
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-}
-
-.vb .vb-footer-place {
-  margin-top: 0.4rem;
-  text-wrap: balance;
-  color: var(--dawn-muted);
-  font-size: var(--step-small);
-}
-
-.vb-footer-nav ul,
-.vb-footer-out {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vb-footer :is(.vb-footer-nav, .vb-footer-out) a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--dawn-ink);
-  font-size: var(--step-small);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--ember) 45%, transparent);
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color var(--t-hover) ease;
-}
-
-.vb-footer :is(.vb-footer-nav, .vb-footer-out) a:hover {
-  text-decoration-color: var(--ember);
-  text-decoration-thickness: 2px;
-}
-
-/* The thread runs in from the left, stitched, and ends in a small knot. */
-.vb-footer-knot {
-  position: relative;
-  height: 2px;
-  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0.5rem;
-  margin-inline-end: 0.6rem;
-  background: repeating-linear-gradient(90deg, var(--ribbon) 0 7px, transparent 7px 14px);
-}
-
-.vb-footer-knot::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -0.6rem;
-  width: 0.6rem;
-  height: 0.6rem;
-  translate: 0 -50%;
-  rotate: 45deg;
-  border-radius: 1px;
-  background: var(--ribbon);
-}
-
-.vb-footer-end {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  color: var(--dawn-muted);
-  font-size: 0.875rem;
-}
-
-.vb-footer-end > p {
-  padding-block: 0.75rem;
-}
-
-@media (max-width: 599px) {
-  .vb-footer {
-    padding-block: 2.75rem 2.5rem;
-  }
-
-  .vb-footer-top {
-    gap: 1.5rem;
-  }
-
-  .vb-footer-knot {
-    margin-top: 2rem;
-  }
-
-  .vb .vb-footer-place {
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .vb-footer-end {
-    row-gap: 1rem;
-    font-size: 0.9375rem;
-  }
-
-  .vb .vb-footer .vb-footer-out a {
-    font-size: 0.9375rem;
-  }
-
-  .vb-footer-end > p {
-    padding-block: 1rem;
-  }
-}
-
-.vb-footer .vb-footer-out a {
-  font-size: 0.875rem;
-}
-
-.vb-footer-out a[target="_blank"]::after {
-  content: "";
-  display: inline-block;
-  width: 0.65em;
-  height: 0.65em;
-  margin-inline-start: 0.3em;
-  background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2h6v6M10 2 2.5 9.5'/%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: 0.75;
-}
-
-@media (max-width: 899px) {
-  .vb-footer-nav ul {
-    column-gap: 1.1rem;
-  }
-}
-
-@media (min-width: 900px) {
-  .vb-footer-top {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
   }
 }
 

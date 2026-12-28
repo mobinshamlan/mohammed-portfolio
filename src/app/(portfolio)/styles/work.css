@@ -409,12 +409,6 @@
   }
 }
 
-/* Contact section padding (layout lives in .vb-reach-* in home.css). */
-.vb .vb-talk {
-  display: block;
-  padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) clamp(3.25rem, 7vw, 6rem);
-}
-
 /* Phones: the first name only, so it never runs under Jump to. */
 .vb-wordmark-short {
   display: none;
