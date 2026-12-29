@@ -44,6 +44,8 @@ npm run build   # writes the static site to out/
 
 Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
 
+Every pull request also gets its own test copy on Vercel, kept out of search engines (`vercel.json`). Vercel never builds `main`.
+
 ## Pages
 
 - `/` — the portfolio. Press ⌘K (Ctrl K) or `/` to jump to any project or section.
