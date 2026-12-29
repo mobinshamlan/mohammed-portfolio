@@ -2,6 +2,7 @@
 
 .ms-cover {
   position: relative;
+  z-index: 6; /* over the white above the bar */
   height: 100svh;
   min-height: 560px;
   overflow: hidden;

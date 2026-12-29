@@ -59,6 +59,8 @@ export function Picture({
         className={className}
         style={style}
         loading={lazy ? "lazy" : undefined}
+        // A picture that is swapped in must change in the same frame as its words.
+        decoding={lazy ? undefined : "sync"}
         fetchPriority={priority ? "high" : undefined}
       />
     </picture>

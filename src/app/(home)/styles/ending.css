@@ -40,6 +40,9 @@
   font-stretch: var(--s);
   text-transform: uppercase;
   white-space: nowrap;
+  /* Each name is its own small layer. Safari on a phone draws one long moving
+     layer in pieces, and names came in late or cut in half. */
+  will-change: transform;
 }
 
 @keyframes ms-run {

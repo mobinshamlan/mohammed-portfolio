@@ -93,7 +93,7 @@ export function useReel(seen: boolean) {
           advance(stop);
           roll(stop);
         },
-        stopped ? between(1300, 2100) : between(170, 460),
+        stopped ? between(800, 1200) : between(170, 460),
       );
     };
     roll(current.current.stopped);

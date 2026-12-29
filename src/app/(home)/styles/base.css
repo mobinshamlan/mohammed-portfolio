@@ -188,6 +188,10 @@ html:has(.ms) {
   overflow-x: auto;
   scrollbar-width: none;
   background: var(--studio);
+  /* Safari shows the page behind the phone's clock too, above the bar. This keeps it clean. */
+  box-shadow:
+    0 -54px 0 var(--studio),
+    0 -108px 0 var(--studio);
 }
 
 .ms-bar a {
