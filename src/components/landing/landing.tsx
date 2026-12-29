@@ -53,16 +53,16 @@ const versions: Version[] = [
     title: "Current portfolio",
     blurb:
       "Built with structured prompts, a clear design direction and browser reviews.",
-    alt: "Current portfolio homepage with a bold title and a graduation portrait.",
+    alt: "Current portfolio homepage: his name in giant letters around one picture, then the six projects on white.",
     desktop: {
       src: publicUrl("/images/landing/b-desktop.webp"),
       width: 800,
-      height: 5484,
+      height: 2944,
     },
     mobile: {
       src: publicUrl("/images/landing/b-mobile.webp"),
       width: 300,
-      height: 11074,
+      height: 4402,
     },
   },
 ];
@@ -178,23 +178,23 @@ const milestones = [
   },
   {
     title: "Selected work",
-    text: "An index to scan the projects and a stage to explore them.",
+    text: "Six pictures of one size. Tapping one opens its story.",
   },
   {
-    title: "Case studies",
-    text: "Each product has its own screens, the decision that shaped it, and working links.",
+    title: "Project stories",
+    text: "The problem, what it does, my part, and working links.",
   },
   {
     title: "Visual direction",
-    text: "A desert-night palette, Arabic names set right to left, and six projects told as stories.",
+    text: "One white page and giant letters. Colour comes only from the pictures.",
   },
   {
-    title: "The education route",
-    text: "A journey from Saudi Arabia to Brighton, London and back home.",
+    title: "The road",
+    text: "From Brighton to London, Queen Mary and Tuwaiq, under a wall of certificates.",
   },
   {
     title: "The details",
-    text: "Evidence for skills, certificates shown as documents, and a contact form with clear states.",
+    text: "Skills as a stack of books, certificates in real frames, and small pictures that load fast.",
   },
 ];
 

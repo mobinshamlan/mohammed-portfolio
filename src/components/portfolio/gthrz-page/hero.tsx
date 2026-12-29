@@ -3,13 +3,12 @@ import { projectById } from "@/lib/projects";
 import { GthrzImg } from "../gthrz-img";
 import { GateMark } from "./icons";
 
-const project = projectById.gthrz;
-const repo = project.links[0].href;
+const repo = projectById.gthrz.links[0].href;
 
 /** The build in one slim line, each fact with a label for screen readers. */
 const facts = [
   { label: "My part", value: "Solo build by Mohammed Bin Shamlan" },
-  { label: "When", value: project.dates },
+  { label: "When", value: "Mar–Sep 2026" },
   { label: "Built with", value: "React Native, Expo, Supabase" },
   { label: "Status", value: "Not in the app stores" },
 ];

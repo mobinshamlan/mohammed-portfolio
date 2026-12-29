@@ -1,84 +1,81 @@
+import type { PictureName } from "@/lib/pictures";
 import { publicUrl } from "@/lib/site";
 
-export type CertificateImage = {
-  src: string;
-  width: number;
-  height: number;
-};
+/** Where something hangs on the wall, in vw. `standing` things are measured from the floor. */
+export type Spot = { left: number; width: number; top?: number; bottom?: number };
 
 export type Certificate = {
-  id: string;
+  picture: PictureName;
   name: string;
-  organisation: string;
-  completed: string | null;
-  /** One short line about the contribution the certificate recognises. */
-  note?: string;
-  /** The original PDF. */
-  href: string | null;
-  /** A page-one preview rendered from the PDF. Leave null for text-only entries. */
-  image: CertificateImage | null;
+  from: string;
+  original: string;
+  /** The frame it hangs in; see certificates.css. */
+  frame: "shemagh" | "chrome" | "black" | "wood" | "thin" | "green";
+  wide: Spot;
+  phone: Spot;
 };
 
 export const certificates: Certificate[] = [
   {
-    id: "01",
-    name: "Entrepreneurship & Innovation: Web Development Job Simulation",
-    organisation: "Moreton Bay Regional Council / Forage",
-    completed: "April 2024",
-    href: publicUrl("/certificates/moreton-bay-web-development.pdf"),
-    image: {
-      src: publicUrl("/images/certificates/moreton-bay-web-development.jpg"),
-      width: 1800,
-      height: 1271,
-    },
+    picture: "degree",
+    name: "BSc Computer Science, with Honours",
+    from: "Queen Mary University of London, 2026",
+    // The classification line is covered in this copy; the original is not published.
+    original: publicUrl("/images/education/degree-certificate.jpg"),
+    frame: "shemagh",
+    wide: { left: 36, top: 0, width: 25 },
+    phone: { left: 14, top: 0, width: 72 },
   },
   {
-    id: "02",
-    name: "Developer and Technology Job Simulation",
-    organisation: "Accenture / Forage",
-    completed: "April 2025",
-    href: publicUrl("/certificates/accenture-developer-technology.pdf"),
-    image: {
-      src: publicUrl("/images/certificates/accenture-developer-technology.jpg"),
-      width: 1800,
-      height: 1271,
-    },
+    picture: "satr-ux-ui",
+    name: "App interface design",
+    from: "Satr, Tuwaiq Academy, February 2026",
+    original: publicUrl("/certificates/satr-ux-ui.pdf"),
+    frame: "chrome",
+    wide: { left: 4, top: 3, width: 25 },
+    phone: { left: 4, top: 119, width: 57 },
   },
   {
-    id: "03",
-    name: "Information Literacy Skills",
-    organisation: "Queen Mary University of London",
-    completed: null,
-    href: publicUrl("/certificates/qmul-information-literacy.pdf"),
-    image: {
-      src: publicUrl("/images/certificates/qmul-information-literacy.jpg"),
-      width: 1400,
-      height: 989,
-    },
+    picture: "accenture-developer-technology",
+    name: "Software development",
+    from: "Accenture job simulation on Forage, April 2025",
+    original: publicUrl("/certificates/accenture-developer-technology.pdf"),
+    frame: "black",
+    wide: { left: 72, bottom: 0, width: 24 },
+    phone: { left: 53, bottom: 0, width: 43 },
   },
   {
-    id: "04",
-    name: "UX/UI",
-    organisation: "Satr / Tuwaiq Academy",
-    completed: "February 2026",
-    href: publicUrl("/certificates/satr-ux-ui.pdf"),
-    image: {
-      src: publicUrl("/images/certificates/satr-ux-ui.jpg"),
-      width: 1800,
-      height: 1271,
-    },
+    picture: "moreton-bay-web-development",
+    name: "Building a website",
+    from: "Moreton Bay job simulation on Forage, April 2024",
+    original: publicUrl("/certificates/moreton-bay-web-development.pdf"),
+    frame: "wood",
+    wide: { left: 15, bottom: 14.6, width: 15 },
+    phone: { left: 9, bottom: 26.5, width: 33 },
   },
   {
-    id: "05",
-    name: "Volunteer Appreciation — London Saudi Club 45",
-    organisation: "Eid al-Fitr 2026 · Saudi Cultural Bureau, UK",
-    completed: null,
-    note: "Volunteered to support and organise the club's Eid al-Fitr 2026 event, under the patronage of the Saudi Cultural Bureau in the UK.",
-    href: publicUrl("/images/certificates/london-saudi-club-45-eid.jpg"),
-    image: {
-      src: publicUrl("/images/certificates/london-saudi-club-45-eid.jpg"),
-      width: 1206,
-      height: 833,
-    },
+    picture: "qmul-information-literacy",
+    name: "Finding reliable sources",
+    from: "Queen Mary University of London",
+    original: publicUrl("/certificates/qmul-information-literacy.pdf"),
+    frame: "thin",
+    wide: { left: 83.5, top: 17.5, width: 12.5 },
+    phone: { left: 67, top: 124, width: 29 },
   },
+  {
+    picture: "london-saudi-club-45-eid",
+    name: "Thank you for volunteering",
+    from: "Eid al-Fitr 2026, London Saudi Club",
+    original: publicUrl("/images/certificates/london-saudi-club-45-eid.jpg"),
+    frame: "green",
+    wide: { left: 64.5, top: 0.5, width: 17 },
+    phone: { left: 42, top: 176, width: 54 },
+  },
+];
+
+/** The furniture under the certificates. Without a `phone` spot it stays off phones. */
+export const furniture: { picture: PictureName; wide: Spot; phone?: Spot }[] = [
+  { picture: "bench", wide: { left: 4, bottom: 0, width: 34 }, phone: { left: 4, bottom: 0, width: 62 } },
+  { picture: "lamp", wide: { left: 62, bottom: 0, width: 10.5 } },
+  { picture: "stool", wide: { left: 45, bottom: 0, width: 11 } },
 ];

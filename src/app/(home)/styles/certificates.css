@@ -1,0 +1,264 @@
+/* The certificate wall: mismatched frames over furniture, then the road. */
+
+.ms-hung {
+  padding: 34px 0 0;
+}
+
+.ms-hung .ms-tops,
+.ms-road {
+  margin-inline: var(--gutter);
+}
+
+.ms-walls {
+  position: relative;
+  height: 63vw;
+  margin-top: 22px;
+}
+
+.ms-walls > * {
+  position: absolute;
+  left: var(--l);
+  top: var(--t, auto);
+  bottom: var(--b, auto);
+  width: var(--w);
+}
+
+.ms-prop {
+  pointer-events: none;
+}
+
+.ms-prop img {
+  width: 100%;
+}
+
+.ms-frame {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+/* Frames that stand on something carry their words above. */
+.ms-frame[data-standing] {
+  flex-direction: column-reverse;
+  z-index: 2;
+}
+
+.ms-frame i {
+  display: block;
+  padding: var(--f);
+  background: var(--fr, var(--coat));
+  box-shadow: 0 1.1vw 1.3vw -0.8vw rgba(25, 22, 23, 0.5);
+}
+
+.ms-frame i > span {
+  display: block;
+  padding: var(--m);
+  background: #fbfaf7;
+}
+
+.ms-frame img {
+  width: 100%;
+}
+
+.ms-frame em {
+  display: block;
+  padding: 9px 0 0;
+  font-style: normal;
+}
+
+.ms-frame[data-standing] em {
+  padding: 0 0 9px;
+}
+
+.ms-frame b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ms-frame small {
+  display: block;
+  color: var(--ash);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+@media (hover: hover) {
+  .ms-frame:hover b {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* --f: how thick the frame is. --fr: what it is made of. --m: the white mat inside. */
+.ms-frame[data-frame="shemagh"] {
+  --f: 1.9vw;
+  --fr: var(--print) center / 11vw;
+  --m: 3%;
+}
+
+.ms-frame[data-frame="chrome"] {
+  --f: 0.9vw;
+  --fr: linear-gradient(115deg, #f8f8f8, #8d9096 18%, #e9eaec 32%, #5d6066 47%, #f4f4f5 60%, #a3a6ab 78%, #fdfdfd);
+  --m: 5%;
+}
+
+.ms-frame[data-frame="black"] {
+  --f: 0.8vw;
+  --m: 0;
+}
+
+.ms-frame[data-frame="wood"] {
+  --f: 1.1vw;
+  --fr: repeating-linear-gradient(92deg, #7a5230 0 5px, #8b6039 5px 11px, #6c4728 11px 14px);
+  --m: 0;
+}
+
+.ms-frame[data-frame="thin"] {
+  --f: 0.45vw;
+  --m: 15%;
+}
+
+.ms-frame[data-frame="green"] {
+  --f: 1.5vw;
+  --fr: #1d3a2c;
+  --m: 6%;
+}
+
+.ms-road {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: var(--far);
+  border-top: 3px solid var(--coat);
+}
+
+.ms-road li {
+  padding: 18px 28px 20px 0;
+}
+
+.ms-road b {
+  display: block;
+  margin-bottom: 12px;
+  font: 900 clamp(24px, 2.6vw, 40px) / 1 var(--spine);
+  font-stretch: var(--s);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ms-dialog {
+  max-width: min(1080px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow: auto;
+  background: none;
+  color: var(--coat);
+}
+
+.ms-dialog::backdrop {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.ms-dialog img {
+  width: auto;
+  max-height: calc(100dvh - 150px);
+  margin: auto;
+}
+
+.ms-dialog div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 24px;
+  padding: 14px 4px;
+}
+
+.ms-dialog p {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.ms-dialog a {
+  padding: 11px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ms-dialog .ms-shoe {
+  min-height: 48px;
+  padding: 10px 26px;
+}
+
+@media (max-width: 1040px) {
+  .ms-frame b {
+    font-size: 14px;
+  }
+
+  .ms-frame:not([data-frame="shemagh"]) small {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ms-walls {
+    height: 296vw;
+  }
+
+  .ms-walls > * {
+    left: var(--pl);
+    top: var(--pt, auto);
+    bottom: var(--pb, auto);
+    width: var(--pw);
+  }
+
+  .ms-away {
+    display: none;
+  }
+
+  .ms-frame b {
+    font-size: 15px;
+  }
+
+  .ms-frame:is([data-frame="chrome"], [data-frame="green"]) small {
+    display: block;
+  }
+
+  .ms-frame[data-frame="shemagh"] {
+    --f: 4.6vw;
+    --fr: var(--print) center / 26vw;
+  }
+
+  .ms-frame[data-frame="chrome"] {
+    --f: 2vw;
+  }
+
+  .ms-frame[data-frame="black"] {
+    --f: 1.6vw;
+  }
+
+  .ms-frame[data-frame="wood"] {
+    --f: 2vw;
+  }
+
+  .ms-frame[data-frame="thin"] {
+    --f: 1vw;
+  }
+
+  .ms-frame[data-frame="green"] {
+    --f: 3vw;
+  }
+
+  .ms-road {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ms-road b {
+    font-size: 25px;
+  }
+}

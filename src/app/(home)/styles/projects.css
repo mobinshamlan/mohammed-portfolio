@@ -1,0 +1,167 @@
+/* The projects: six pictures of one size, and the opened one's story on its colour. */
+
+.ms-work {
+  padding: 34px var(--gutter) var(--far);
+  overflow-x: clip;
+}
+
+.ms-six {
+  --p: min(16vw, 22svh);
+  display: grid;
+  grid-template-columns: repeat(3, var(--p));
+  justify-content: center;
+  gap: 30px 9vw;
+  margin-top: 18px;
+}
+
+.ms-six > button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.ms-six-name {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  padding: 6px 0;
+  white-space: nowrap;
+}
+
+.ms-six-name small {
+  color: var(--ash);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.ms-six [aria-expanded="true"] .ms-six-name {
+  padding-inline: 9px;
+  background: var(--coat);
+  color: #f0ebe2;
+}
+
+.ms-six [aria-expanded="true"] small {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .ms-six > button:hover:not([aria-expanded="true"]) .ms-six-name {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+
+.ms-turn {
+  position: relative;
+  display: block;
+}
+
+.ms-turn img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+
+.ms-turn .ms-turned {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  visibility: hidden;
+}
+
+.ms-turn .ms-turned.ms-on {
+  visibility: visible;
+}
+
+.ms-story {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(100vw - var(--gutter) * 2);
+  padding: 34px 0 56px;
+  scroll-margin-top: 60px;
+  background: var(--studio);
+  /* Paints the colour to both edges of the window. */
+  box-shadow: 0 0 0 100vmax var(--studio);
+  clip-path: inset(0 -100vmax);
+}
+
+.ms-story :focus-visible {
+  outline-color: var(--coat);
+}
+
+.ms-word {
+  position: relative;
+  height: 11.5vw;
+}
+
+.ms-about {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px clamp(24px, 5vw, 80px);
+  padding-top: calc(3.2vw + 22px);
+}
+
+.ms-about h3 {
+  font-size: var(--name);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.ms-about-links {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.ms-about a {
+  padding: 11px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ms-about dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(24px, 3vw, 48px);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.ms-about dt {
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .ms-six {
+    --p: 36vw;
+    grid-template-columns: repeat(2, var(--p));
+    gap: 5vw 10vw;
+  }
+
+  .ms-six-name {
+    flex-direction: column;
+  }
+
+  .ms-six [aria-expanded="true"] .ms-six-name {
+    padding-inline: 8px;
+  }
+
+  .ms-story {
+    padding: 24px 0 36px;
+  }
+
+  .ms-word {
+    height: 17vw;
+  }
+
+  .ms-about,
+  .ms-about dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
