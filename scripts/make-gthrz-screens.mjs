@@ -43,11 +43,11 @@ const sampleEvents = `function events() {
     {
       title: "Pizza Night", host: NOOR, date_time: at(8, 20), event_type: "gathering", cover_url: ${JSON.stringify(covers.pizza)},
       visibility: "private", approval_required: true, invite_code: "PIZZA7", capacity: 12,
-      details: "Pizza at home, then a film. Come hungry, and bring a blanket for the roof.",
+      lineup: [{ name: "Pizza", startTime: "20:30" }, { name: "Film", startTime: "21:30" }],
       location: "Villa 12, Olive Street", location_name: "Villa 12, Olive Street",
       location_visibility: "reveal", reveal_hours_before: 2,
       rsvps: [[FAISAL, "going"], [LINA, "going"], [OMAR, "going"], [MAHA, "going"], [YOUSEF, "going"], [REEM, "pending"], [HAMAD, "pending"]],
-      bring: [["Garlic bread", OMAR, "open"], ["Drinks", FAISAL, "open"], ["Ice cream", null, "open"], ["A good film", null, "open"]],
+      bring: [["Garlic bread", OMAR, "open"], ["Drinks", FAISAL, "open"], ["Ice cream", null, "open"]],
     },
     { title: "Coffee Majlis", host: FAISAL, date_time: at(10, 17), event_type: "gathering", cover_url: ${JSON.stringify(covers.coffee)}, visibility: "public", invite_code: "COFFEE", ...place, rsvps: [[NOOR, "going"], [TURKI, "going"]] },
     { title: "Sara Turns 25", host: SARA, date_time: at(15, 21), event_type: "birthday", cover_url: ${JSON.stringify(covers.disco)}, visibility: "public", invite_code: "SARA25", ...place, rsvps: [[NOOR, "going"], [LINA, "going"]] },
@@ -169,7 +169,7 @@ try {
   await go(guest, PIZZA);
   await frame("app-event", guest);
 
-  await scrollTo(guest, "Who brings what", 425);
+  await scrollTo(guest, "Who brings what", 522);
   await frame("app-bring", guest);
 } finally {
   await browser.close();

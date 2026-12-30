@@ -58,7 +58,7 @@ const screens: Screen[] = [
     word: "Share",
     cut: 0.9,
     says: "Everyone sees the plan for the night, and picks something to bring.",
-    ring: [4.6, 51, 90.8, 31.8],
+    ring: [4.6, 37.4, 90.8, 47.8],
   },
 ];
 
