@@ -2,9 +2,9 @@
 
 Software engineer building AI products. This is the source of my portfolio site:
 
-**https://mobinshamlan.github.io/mohammed-portfolio/**
+**https://mobinshamlan.vercel.app/**
 
-The home page opens on one fast-changing picture between the two halves of my name. Then come six projects (tap one for its story), my skills as a stack of books, a London door, my certificates, what I listen to, and how to reach me. The CV is always at [`/cv.pdf`](https://mobinshamlan.github.io/mohammed-portfolio/cv.pdf).
+The home page opens on one fast-changing picture between the two halves of my name. Then come six projects (tap one for its story), my skills as a stack of books, a London door, my certificates, what I listen to, and how to reach me. The CV is always at [`/cv.pdf`](https://mobinshamlan.vercel.app/cv.pdf).
 
 ## Projects on the site
 
@@ -37,14 +37,16 @@ The manifest is `src/app/manifest.ts`, the offline cache is `public/sw.js`, and 
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000/mohammed-portfolio/
+npm run dev     # http://localhost:3000/
 npm run lint
 npm run build   # writes the static site to out/
 ```
 
-Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
+Every push to `main` publishes the site on Vercel. Every pull request gets its own test copy there, kept out of search engines (`vercel.json`).
 
-Every pull request also gets its own test copy on Vercel, kept out of search engines (`vercel.json`). Vercel never builds `main`.
+The first address, on GitHub Pages, only sends visitors to the same page here. Those small pages come from `scripts/make-old-address.mjs`, published by hand with the "Old address" workflow.
+
+`/experiment/` shows pictures of both versions. After a change to the home page, take fresh ones: `npm run build && npm run capture:experiment`.
 
 ## Pages
 

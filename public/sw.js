@@ -8,7 +8,7 @@ const VERSION = "v2";
 const CACHE = `portfolio-${VERSION}`;
 const SCOPE = new URL(self.registration.scope).pathname;
 const HOME = SCOPE;
-const OFFLINE = `${SCOPE}app/offline.html`;
+const OFFLINE = `${SCOPE}app/offline/`;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

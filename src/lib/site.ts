@@ -1,25 +1,13 @@
-/** GitHub Pages project site lives under this path. Also written into public/app/offline.html. */
-export const BASE_PATH = "/mohammed-portfolio";
-
 /** Public address of the site, for link previews and the sitemap. */
-export const SITE_URL = `https://mobinshamlan.github.io${BASE_PATH}/`;
+export const SITE_URL = "https://mobinshamlan.vercel.app/";
 
-/**
- * Prefix a public-folder or downloaded file URL, including next/image src
- * (unoptimized images do not receive basePath). Do not use it on next/link
- * hrefs, which already do.
- */
+/** The address of a file in public/. Links to other sites and emails stay as they are. */
 export function publicUrl(path: string) {
-  if (!path || /^https?:\/\//.test(path) || path.startsWith("mailto:")) {
+  if (!path || path.startsWith("/") || /^(https?:\/\/|mailto:)/.test(path)) {
     return path;
   }
 
-  const normalized = path.startsWith("/") ? path : `/${path}`;
-  if (normalized === BASE_PATH || normalized.startsWith(`${BASE_PATH}/`)) {
-    return normalized;
-  }
-
-  return `${BASE_PATH}${normalized}`;
+  return `/${path}`;
 }
 
 /** Strip a trailing slash so route checks still work with trailingSlash: true. */

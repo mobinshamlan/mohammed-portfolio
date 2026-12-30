@@ -1,4 +1,4 @@
-// Serves the built site in out/ under its real base path, for scripts that photograph it.
+// Serves the built site in out/ for scripts that photograph it.
 import { createReadStream } from "node:fs";
 import { createServer } from "node:http";
 import { stat } from "node:fs/promises";
@@ -6,7 +6,6 @@ import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const outDir = resolve(fileURLToPath(new URL("../out", import.meta.url)));
-export const basePath = "/mohammed-portfolio";
 const mimeTypes = {
   ".avif": "image/avif",
   ".css": "text/css; charset=utf-8",
@@ -34,13 +33,7 @@ export async function serveStaticExport() {
   const server = createServer(async (request, response) => {
     try {
       const url = new URL(request.url ?? "/", "http://localhost");
-      let pathname = decodeURIComponent(url.pathname);
-      if (pathname === basePath) {
-        pathname = "/";
-      } else if (pathname.startsWith(`${basePath}/`)) {
-        pathname = pathname.slice(basePath.length);
-      }
-
+      const pathname = decodeURIComponent(url.pathname);
       const filePath = resolve(outDir, `.${pathname}`);
       if (filePath !== outDir && !filePath.startsWith(`${outDir}${sep}`)) {
         response.writeHead(403).end("Forbidden");

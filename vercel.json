@@ -1,17 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "git": {
-    "deploymentEnabled": {
-      "main": false
-    }
-  },
   "redirects": [
-    { "source": "/", "destination": "/mohammed-portfolio/", "permanent": false }
+    { "source": "/mohammed-portfolio", "destination": "/", "permanent": true },
+    { "source": "/mohammed-portfolio/(.*)", "destination": "/$1", "permanent": true }
   ],
   "headers": [
     {
       "source": "/(.*)",
+      "missing": [{ "type": "host", "value": "mobinshamlan.vercel.app" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]

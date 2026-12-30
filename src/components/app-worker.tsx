@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { BASE_PATH } from "@/lib/site";
 
 /**
  * Registers the service worker in public/sw.js so the installed app opens
@@ -15,7 +14,7 @@ export function AppWorker() {
     }
 
     navigator.serviceWorker
-      .register(`${BASE_PATH}/sw.js`, { scope: `${BASE_PATH}/` })
+      .register("/sw.js")
       .catch(() => {
         // The site works the same without it; nothing to tell the visitor.
       });
