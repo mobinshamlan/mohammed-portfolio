@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { AppTour } from "@/components/home/app-tour";
 import { NextProject } from "@/components/home/next-project";
 import { Tops } from "@/components/home/tops";
 import { projectById } from "@/lib/projects";
+import { publicUrl } from "@/lib/site";
 import "../../styles/gthrz.css";
 
 const testVersion = "https://gthrz-git-phone-release-fixes-mo-4c90.vercel.app";
@@ -12,10 +14,10 @@ const title = "Gthrz: plan a gathering, decide who gets the address";
 const description =
   "Gthrz is an app for getting people together. The host can make guests ask first, and pick when the address appears.";
 const card = {
-  url: "/app/share-card-gthrz.png",
+  url: "/app/gthrz-card.png",
   width: 1200,
   height: 630,
-  alt: "The Gthrz app on an iPhone, over the giant word Gthrz",
+  alt: "The Gthrz app on an iPhone, over the giant word Gthrz, on the blue of its logo",
 };
 
 export const metadata: Metadata = {
@@ -40,7 +42,7 @@ const facts = [
   },
   {
     name: "Made with",
-    text: "React Native, Expo, TypeScript and Supabase. It isn’t in the app stores yet.",
+    text: "React Native, Expo, TypeScript, Supabase and Claude. It runs on phones and in a browser. You can try a test version; the real app isn’t public or in the app stores yet.",
   },
 ];
 
@@ -62,6 +64,14 @@ export default function GthrzPage() {
           <Tops title="Made" fact="alone, 2026" hint="open code" />
           <div className="ms-about">
             <div>
+              <Image
+                className="gz-mark"
+                src={publicUrl("/images/projects/gthrz/name.svg")}
+                alt="The Gthrz logo"
+                width={400}
+                height={400}
+                unoptimized
+              />
               <h3>Invite people home without giving everyone your address.</h3>
               <p className="ms-about-links">
                 <a href={testVersion} target="_blank" rel="noopener">

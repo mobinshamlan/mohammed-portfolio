@@ -1,4 +1,4 @@
-/* The Gthrz page: the app in one iPhone over a giant word, how it was made, and the next project. */
+/* The Gthrz page: the app in one iPhone over a giant word on its logo's blue, how it was made, and the next project. */
 
 .gz-bar {
   position: absolute;
@@ -25,6 +25,7 @@
 
 /* The iPhone stays put while the page scrolls past, one mark for each screen. */
 .gz-tour {
+  --logo: #59a2e5;
   position: relative;
   height: calc(100svh + var(--screens) * 60svh);
 }
@@ -50,7 +51,11 @@
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: #fff;
+  background: var(--logo);
+}
+
+.gz-pinned :focus-visible {
+  outline-color: var(--coat);
 }
 
 /* A box as tall as the giant word may ever be, so the iPhone never moves when the word changes. */
@@ -109,12 +114,11 @@
 .gz-iphone i {
   position: absolute;
   box-sizing: border-box;
-  border: 3px solid var(--ring);
+  border: 3px solid var(--logo);
   border-radius: 10px;
 }
 
 .gz-step {
-  color: var(--ash);
   font-weight: 600;
 }
 
@@ -130,6 +134,13 @@
 
 .gz-made .ms-about {
   padding-top: clamp(34px, 5vw, 72px);
+}
+
+/* The name as the app's own logo sets it: two rows, one width. */
+.gz-mark {
+  width: clamp(112px, 13vw, 190px);
+  height: auto;
+  margin-bottom: clamp(22px, 2.6vw, 38px);
 }
 
 .gz-next {

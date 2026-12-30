@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { projectById } from "@/lib/projects";
 import { publicUrl } from "@/lib/site";
 import { fitInBox } from "@/lib/stretch";
 import { usePhone } from "@/lib/use-media";
@@ -21,45 +20,45 @@ type Screen = {
 /** Real screens of the app, in the order a get-together happens. */
 const screens: Screen[] = [
   {
-    file: "discover",
+    file: "app-home",
     word: "Gthrz",
     cut: 1,
-    says: "An app for getting people together: a pizza night, a hike, a birthday.",
+    says: "An app for getting people together: a pizza night, a coffee, a birthday.",
   },
   {
-    file: "ai-planner",
+    file: "app-planner",
     word: "Ask AI",
     cut: 0.9,
     says: "Write one sentence. AI suggests a title, a dress code and what to bring.",
-    ring: [5.5, 67.8, 89, 17],
+    ring: [4.6, 64.4, 90.8, 16.8],
   },
   {
-    file: "create-event-settings",
+    file: "app-rules",
     word: "Set rules",
     cut: 0.6,
     says: "Your home, your rules: you pick who sees the address, and when.",
-    ring: [8.5, 43.8, 84, 20.8],
+    ring: [4.6, 48, 90.8, 18.6],
   },
   {
-    file: "home",
+    file: "app-guests",
     word: "Invite",
     cut: 0.9,
-    says: "Friends join with a code. You can say yes or no to each one first.",
-    ring: [8, 25, 85, 8],
+    says: "Friends ask to join with your code. You let each one in, or say no.",
+    ring: [4.6, 37, 90.8, 17.4],
   },
   {
-    file: "event-details",
+    file: "app-event",
     word: "Reveal",
     cut: 0.8,
     says: "The address shows when you want. Here, the host picked 2 hours before.",
-    ring: [6.5, 64, 50, 3.8],
+    ring: [4.6, 76.6, 81, 5],
   },
   {
-    file: "event-details2",
+    file: "app-bring",
     word: "Share",
     cut: 0.9,
     says: "Everyone sees the plan for the night, and picks something to bring.",
-    ring: [5.8, 45.3, 88.4, 42],
+    ring: [4.6, 51, 90.8, 31.8],
   },
 ];
 
@@ -128,7 +127,7 @@ export function AppTour({ children }: { children: ReactNode }) {
                 unoptimized
               />
             ))}
-            {screen.ring && <i style={{ ...ring(screen.ring), "--ring": projectById.gthrz.colour } as CSSProperties} />}
+            {screen.ring && <i style={ring(screen.ring)} />}
           </div>
           <p className="gz-step">
             {at + 1} of {screens.length}
