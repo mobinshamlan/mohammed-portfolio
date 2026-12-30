@@ -40,6 +40,7 @@ export const certificates: Certificate[] = [
     picture: "kings-general-english",
     name: "General English",
     from: "Kings Brighton, November 2022",
+    // The class level line is taken out of this copy; the original is not published.
     original: publicUrl("/images/certificates/kings-general-english.jpg"),
     frame: "plum",
     wide: { left: 82, top: 17.5, width: 14 },

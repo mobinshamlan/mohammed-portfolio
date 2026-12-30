@@ -7,7 +7,7 @@ import { Tops } from "./tops";
 
 /** The ids are older section links that still have to land here. */
 const road = [
-  { id: "story-home", place: "Brighton", stretch: 70, text: "Six months of English." },
+  { id: "story-home", place: "Brighton", stretch: 70, text: "Six months of English, at two colleges." },
   { place: "London", stretch: 150, text: "A foundation year at Kaplan, to get ready for university." },
   { id: "journey", place: "Queen Mary", stretch: 62, text: "BSc Computer Science, on a full Saudi government scholarship." },
   { id: "story-now", place: "Tuwaiq", stretch: 125, text: "AI Bootcamp, 2026. I built four products there." },
@@ -92,7 +92,7 @@ export function Certificates() {
         <div>
           <p id="certificate-title">{open && `${open.name}. ${open.from}`}</p>
           <a href={open?.original} target="_blank" rel="noopener">
-            Open the original
+            Open full size
             <span className="ms-sr"> (opens in a new tab)</span>
           </a>
           <button type="button" className="ms-shoe" onClick={() => dialog.current?.close()}>
