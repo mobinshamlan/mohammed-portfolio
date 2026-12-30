@@ -26,6 +26,12 @@ const screens: Screen[] = [
     says: "An app for getting people together: a pizza night, a coffee, a birthday.",
   },
   {
+    file: "app-discover",
+    word: "Discover",
+    cut: 0.8,
+    says: "Find something to join: a football match, a house party, a game night.",
+  },
+  {
     file: "app-planner",
     word: "Ask AI",
     cut: 0.9,

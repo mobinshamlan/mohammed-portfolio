@@ -1,6 +1,6 @@
 // Takes the iPhone pictures on the Gthrz page from the app's test version.
 // The test version runs its own database inside the page. This gives it sample
-// events with the portfolio's own pictures as covers, and hides its test bar.
+// events with posters and the portfolio's own pictures as covers, and hides its test bar.
 // Run: node scripts/make-gthrz-screens.mjs <address of the test version>
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -23,7 +23,16 @@ const PIZZA = "/events/10000000-0000-4000-8000-000000000001";
 
 const cover = async (name) =>
   `data:image/jpeg;base64,${(await sharp(file(`pictures/${name}-900.webp`)).jpeg({ quality: 88 }).toBuffer()).toString("base64")}`;
-const covers = { pizza: await cover("pizza"), coffee: await cover("coffee"), disco: await cover("look-gthrz") };
+const poster = async (name) =>
+  `data:image/jpeg;base64,${(await readFile(new URL(`gthrz-posters/${name}.jpg`, import.meta.url))).toString("base64")}`;
+const covers = {
+  pizza: await poster("pizza-night"),
+  football: await poster("football"),
+  house: await poster("house-party"),
+  games: await poster("game-night"),
+  coffee: await cover("coffee"),
+  disco: await cover("look-gthrz"),
+};
 
 /** Guests with a profile photo. The others keep the first letter of their name, as in the app. */
 const photo = async (name) =>
@@ -49,6 +58,9 @@ const sampleEvents = `function events() {
       rsvps: [[FAISAL, "going"], [LINA, "going"], [OMAR, "going"], [MAHA, "going"], [YOUSEF, "going"], [REEM, "pending"], [HAMAD, "pending"]],
       bring: [["Garlic bread", OMAR, "open"], ["Drinks", FAISAL, "open"], ["Ice cream", null, "open"]],
     },
+    { title: "Friday Football", host: TURKI, date_time: at(1, 20), event_type: "gathering", cover_url: ${JSON.stringify(covers.football)}, visibility: "public", invite_code: "GOAL11", ...place, rsvps: [[OMAR, "going"]] },
+    { title: "House Party", host: LINA, date_time: at(7, 21), event_type: "party", cover_url: ${JSON.stringify(covers.house)}, visibility: "public", invite_code: "HOUSE1", ...place, rsvps: [[MAHA, "going"]] },
+    { title: "Game Night", host: MAHA, date_time: at(9, 20), event_type: "gathering", cover_url: ${JSON.stringify(covers.games)}, visibility: "public", invite_code: "GAMES2", ...place, rsvps: [[YOUSEF, "going"]] },
     { title: "Coffee Majlis", host: FAISAL, date_time: at(10, 17), event_type: "gathering", cover_url: ${JSON.stringify(covers.coffee)}, visibility: "public", invite_code: "COFFEE", ...place, rsvps: [[NOOR, "going"], [TURKI, "going"]] },
     { title: "Sara Turns 25", host: SARA, date_time: at(15, 21), event_type: "birthday", cover_url: ${JSON.stringify(covers.disco)}, visibility: "public", invite_code: "SARA25", ...place, rsvps: [[NOOR, "going"], [LINA, "going"]] },
   ];
@@ -149,6 +161,9 @@ try {
   const host = await open(NOOR, "Noor", "Alharbi");
   await go(host, "/");
   await frame("app-home", host);
+
+  await go(host, "/discover");
+  await frame("app-discover", host);
 
   await go(host, "/events/create");
   await host.getByText("Smart Planner", { exact: true }).click();
