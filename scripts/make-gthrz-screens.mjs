@@ -1,7 +1,8 @@
 // Takes the iPhone pictures on the Gthrz page from the app's test version.
 // The test version runs its own database inside the page. This gives it sample
-// events with the portfolio's own pictures as covers, and hides its test bar.
+// events with posters and the portfolio's own pictures as covers, and hides its test bar.
 // Run: node scripts/make-gthrz-screens.mjs <address of the test version>
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import sharp from "sharp";
@@ -22,7 +23,27 @@ const PIZZA = "/events/10000000-0000-4000-8000-000000000001";
 
 const cover = async (name) =>
   `data:image/jpeg;base64,${(await sharp(file(`pictures/${name}-900.webp`)).jpeg({ quality: 88 }).toBuffer()).toString("base64")}`;
-const covers = { pizza: await cover("pizza"), coffee: await cover("coffee"), disco: await cover("look-gthrz") };
+const poster = async (name) =>
+  `data:image/jpeg;base64,${(await readFile(new URL(`gthrz-posters/${name}.jpg`, import.meta.url))).toString("base64")}`;
+const covers = {
+  pizza: await poster("pizza-night"),
+  football: await poster("football"),
+  house: await poster("house-party"),
+  games: await poster("game-night"),
+  coffee: await cover("coffee"),
+  disco: await cover("look-gthrz"),
+};
+
+/** Guests with a profile photo. The others keep the first letter of their name, as in the app. */
+const photo = async (name) =>
+  `data:image/webp;base64,${(await readFile(new URL(`gthrz-people/${name}.webp`, import.meta.url))).toString("base64")}`;
+const photos = {
+  "Faisal Omar": await photo("faisal"),
+  "Lina Saad": await photo("lina"),
+  "Omar Khalid": await photo("omar"),
+  "Maha Fahad": await photo("maha"),
+  "Yousef Nasser": await photo("yousef"),
+};
 
 /** Replaces the test version's own events. Written as code because it runs there, beside its `at` and people. */
 const sampleEvents = `function events() {
@@ -31,12 +52,15 @@ const sampleEvents = `function events() {
     {
       title: "Pizza Night", host: NOOR, date_time: at(8, 20), event_type: "gathering", cover_url: ${JSON.stringify(covers.pizza)},
       visibility: "private", approval_required: true, invite_code: "PIZZA7", capacity: 12,
-      details: "Pizza at home, then a film. Come hungry, and bring a blanket for the roof.",
+      lineup: [{ name: "Pizza", startTime: "20:30" }, { name: "Film", startTime: "21:30" }],
       location: "Villa 12, Olive Street", location_name: "Villa 12, Olive Street",
       location_visibility: "reveal", reveal_hours_before: 2,
-      rsvps: [[FAISAL, "going"], [LINA, "going"], [OMAR, "going"], [MAHA, "going"], [SARA, "going"], [REEM, "pending"], [HAMAD, "pending"]],
-      bring: [["Garlic bread", OMAR, "open"], ["Drinks", FAISAL, "open"], ["Ice cream", null, "open"], ["A good film", null, "open"]],
+      rsvps: [[FAISAL, "going"], [LINA, "going"], [OMAR, "going"], [MAHA, "going"], [YOUSEF, "going"], [REEM, "pending"], [HAMAD, "pending"]],
+      bring: [["Garlic bread", OMAR, "open"], ["Drinks", FAISAL, "open"], ["Ice cream", null, "open"]],
     },
+    { title: "Friday Football", host: TURKI, date_time: at(1, 20), event_type: "gathering", cover_url: ${JSON.stringify(covers.football)}, visibility: "public", invite_code: "GOAL11", ...place, rsvps: [[OMAR, "going"]] },
+    { title: "House Party", host: LINA, date_time: at(7, 21), event_type: "party", cover_url: ${JSON.stringify(covers.house)}, visibility: "public", invite_code: "HOUSE1", ...place, rsvps: [[MAHA, "going"]] },
+    { title: "Game Night", host: MAHA, date_time: at(9, 20), event_type: "gathering", cover_url: ${JSON.stringify(covers.games)}, visibility: "public", invite_code: "GAMES2", ...place, rsvps: [[YOUSEF, "going"]] },
     { title: "Coffee Majlis", host: FAISAL, date_time: at(10, 17), event_type: "gathering", cover_url: ${JSON.stringify(covers.coffee)}, visibility: "public", invite_code: "COFFEE", ...place, rsvps: [[NOOR, "going"], [TURKI, "going"]] },
     { title: "Sara Turns 25", host: SARA, date_time: at(15, 21), event_type: "birthday", cover_url: ${JSON.stringify(covers.disco)}, visibility: "public", invite_code: "SARA25", ...place, rsvps: [[NOOR, "going"], [LINA, "going"]] },
   ];
@@ -53,8 +77,16 @@ async function open(phone, firstName, lastName) {
   await page.route("**/test-backend/seed.js*", async (route) => {
     const response = await route.fetch();
     const code = await response.text();
-    const ours = code.replace(/function events\(\) \{[\s\S]*?\nexport async function seed/, () => sampleEvents);
-    if (ours === code) throw new Error("The test version's sample events changed shape.");
+    const swap = (from, to) => (text) => {
+      const next = text.replace(from, () => to);
+      if (next === text) throw new Error("The test version's sample data changed shape.");
+      return next;
+    };
+    const ours = [
+      swap(/function events\(\) \{[\s\S]*?\nexport async function seed/, sampleEvents),
+      swap("(id, phone, full_name) SELECT id, $3, $4 FROM u", "(id, phone, full_name, avatar_url) SELECT id, $3, $4, $5 FROM u"),
+      swap("[id, phone.slice(1), phone, name]", `[id, phone.slice(1), phone, name, ${JSON.stringify(photos)}[name] ?? null]`),
+    ].reduce((text, change) => change(text), code);
     await route.fulfill({ response, body: ours });
   });
   await page.goto(app);
@@ -130,6 +162,9 @@ try {
   await go(host, "/");
   await frame("app-home", host);
 
+  await go(host, "/discover");
+  await frame("app-discover", host);
+
   await go(host, "/events/create");
   await host.getByText("Smart Planner", { exact: true }).click();
   await host.getByPlaceholder(/^Birthday for 20 friends/).fill("Pizza night at home for 12 friends, then a film.");
@@ -149,7 +184,7 @@ try {
   await go(guest, PIZZA);
   await frame("app-event", guest);
 
-  await scrollTo(guest, "Who brings what", 425);
+  await scrollTo(guest, "Who brings what", 522);
   await frame("app-bring", guest);
 } finally {
   await browser.close();
