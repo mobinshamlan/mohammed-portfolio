@@ -6,6 +6,7 @@ import { portfolio } from "../../../data/portfolio";
 
 export const metadata: Metadata = {
   title: "Mohammed Bin Shamlan",
+  robots: { index: false },
   description:
     "Software developer in Saudi Arabia exploring AI engineering. Computer science graduate of Queen Mary University of London, now in the AI Bootcamp at Tuwaiq Academy.",
 };

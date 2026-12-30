@@ -31,7 +31,7 @@ const list = [
   ...projects.map((id) => [`look-${id}`, `look-${id}.jpg`, picture]),
   ...projects.flatMap((id) => [1, 2, 3].map((n) => [`turn-${id}-${n}`, `turn-${id}-${n}.jpg`, [640]])),
   ...["naqah", "kashta", "gthrz", "nasser"].map((id) => [`close-${id}`, `close-${id}.jpg`, picture]),
-  ...["pizza", "coffee", "cake"].map((n) => [n, `gather-${n}.png`, picture]),
+  ...["pizza", "coffee"].map((n) => [n, `gather-${n}.png`, picture]),
   ["phonebox", "phonebox.jpg", [640]],
   ["shemagh", "cloth-shemagh.jpg", [480]],
   ["door", "room-london.jpg", [1200, 1800]],

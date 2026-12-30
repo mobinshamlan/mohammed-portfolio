@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { AppTour } from "@/components/home/app-tour";
 import { NextProject } from "@/components/home/next-project";
 import { Tops } from "@/components/home/tops";
-import { projectById, projectLogo } from "@/lib/projects";
+import { projectById } from "@/lib/projects";
 import "../../styles/gthrz.css";
 
 const code = "https://github.com/mobinshamlan/Gthrz";
@@ -62,7 +61,6 @@ export default function GthrzPage() {
           <Tops title="Made" fact="alone, 2026" hint="open code" />
           <div className="ms-about">
             <div>
-              <Image className="gz-logo" src={projectLogo("gthrz")} alt="The Gthrz app icon" width={88} height={88} />
               <h3>Invite people home without giving everyone your address.</h3>
               <p className="ms-about-links">
                 <a href={code} target="_blank" rel="noopener">

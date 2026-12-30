@@ -17,8 +17,7 @@ export type Frame = {
 const gatherings: Frame[] = [
   { picture: "look-gthrz", first: 1, last: 1, colour: projectById.gthrz.colour },
   { picture: "pizza", first: 0.4, last: 0.9, colour: "#f6c566" },
-  { picture: "coffee", first: 0.9, last: 0.2, colour: "#dfae3e" },
-  { picture: "cake", first: 0.6, last: 1, colour: projectById.gthrz.colour },
+  { picture: "coffee", first: 0.9, last: 0.2, colour: "#b79be8" },
 ].map((frame) => ({ ...frame, words: ["plans the gathering,", "hides the address"] }) as Frame);
 
 export const frames: Frame[] = [
@@ -36,7 +35,7 @@ export const frames: Frame[] = [
   ...gatherings,
 ];
 
-/** The gatherings still to come. All four are shown before one comes back. */
+/** The gatherings still to come. All three are shown before one comes back. */
 let waiting: Frame[] = [];
 
 /** One round of the opening, in a new order each time: where each of its pictures is in `frames`. */

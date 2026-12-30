@@ -62,7 +62,7 @@ const versions: Version[] = [
     mobile: {
       src: publicUrl("/images/landing/b-mobile.webp"),
       width: 300,
-      height: 4719,
+      height: 4701,
     },
   },
 ];
