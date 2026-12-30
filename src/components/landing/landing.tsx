@@ -57,12 +57,12 @@ const versions: Version[] = [
     desktop: {
       src: publicUrl("/images/landing/b-desktop.webp"),
       width: 800,
-      height: 2944,
+      height: 2976,
     },
     mobile: {
       src: publicUrl("/images/landing/b-mobile.webp"),
       width: 300,
-      height: 4402,
+      height: 4719,
     },
   },
 ];
