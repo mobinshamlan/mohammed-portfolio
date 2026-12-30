@@ -39,7 +39,7 @@ export function Certificates() {
 
   return (
     <section className="ms-hung" id="certificates">
-      <Tops title="Certificates" fact="2024 to 2026" hint="tap one" />
+      <Tops title="Certificates" fact="2022 to 2026" hint="tap one" />
       <div className="ms-walls">
         {furniture.map(({ picture, wide, phone }) => (
           <div key={picture} className={phone ? "ms-prop" : "ms-prop ms-away"} style={hang(wide, phone)}>

@@ -11,7 +11,7 @@
 
 .ms-walls {
   position: relative;
-  height: 63vw;
+  height: 67vw;
   margin-top: 22px;
 }
 
@@ -130,6 +130,18 @@
   --m: 6%;
 }
 
+.ms-frame[data-frame="brass"] {
+  --f: 1.2vw;
+  --fr: linear-gradient(125deg, #8a6420, #e9cf83 22%, #b48a35 40%, #f3e2a6 58%, #a37a2a 76%, #dcbf6c);
+  --m: 0;
+}
+
+.ms-frame[data-frame="plum"] {
+  --f: 1vw;
+  --fr: #6d2338;
+  --m: 5%;
+}
+
 .ms-road {
   position: relative;
   display: grid;
@@ -207,7 +219,7 @@
 
 @media (max-width: 760px) {
   .ms-walls {
-    height: 296vw;
+    height: 402vw;
   }
 
   .ms-walls > * {
@@ -225,7 +237,7 @@
     font-size: 15px;
   }
 
-  .ms-frame:is([data-frame="chrome"], [data-frame="green"]) small {
+  .ms-frame:is([data-frame="chrome"], [data-frame="green"], [data-frame="brass"], [data-frame="plum"]) small {
     display: block;
   }
 
@@ -252,6 +264,14 @@
 
   .ms-frame[data-frame="green"] {
     --f: 3vw;
+  }
+
+  .ms-frame[data-frame="brass"] {
+    --f: 2.6vw;
+  }
+
+  .ms-frame[data-frame="plum"] {
+    --f: 2.2vw;
   }
 
   .ms-road {

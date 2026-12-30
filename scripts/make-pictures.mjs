@@ -39,6 +39,8 @@ const list = [
   ["lamp", "cut-lamp.webp", [216]],
   ["stool", "cut-pile.webp", [338]],
   ["degree", join(root, "public/images/education/degree-certificate.jpg"), [480, 860, 1131]],
+  ["tuwaiq-ai-bootcamp", join(certs, "tuwaiq-ai-bootcamp.jpg"), [480, 960, 1800]],
+  ["kings-general-english", join(certs, "kings-general-english.jpg"), [480, 960, 1395]],
   ["satr-ux-ui", join(certs, "satr-ux-ui.jpg"), [480, 960, 1800]],
   ["accenture-developer-technology", join(certs, "accenture-developer-technology.jpg"), [480, 960, 1800]],
   ["moreton-bay-web-development", join(certs, "moreton-bay-web-development.jpg"), [480, 960, 1800]],
