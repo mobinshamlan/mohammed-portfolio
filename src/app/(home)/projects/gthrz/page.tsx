@@ -6,6 +6,7 @@ import { Tops } from "@/components/home/tops";
 import { projectById } from "@/lib/projects";
 import "../../styles/gthrz.css";
 
+const testVersion = "https://gthrz-git-phone-release-fixes-mo-4c90.vercel.app";
 const code = "https://github.com/mobinshamlan/Gthrz";
 const title = "Gthrz: plan a gathering, decide who gets the address";
 const description =
@@ -63,6 +64,9 @@ export default function GthrzPage() {
             <div>
               <h3>Invite people home without giving everyone your address.</h3>
               <p className="ms-about-links">
+                <a href={testVersion} target="_blank" rel="noopener">
+                  Try the test version<span className="ms-sr"> (opens in a new tab)</span>
+                </a>
                 <a href={code} target="_blank" rel="noopener">
                   Code<span className="ms-sr"> (opens in a new tab)</span>
                 </a>
