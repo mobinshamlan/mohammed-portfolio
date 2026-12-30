@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { alike, frames } from "@/lib/opening";
+import { alike, frames, round } from "@/lib/opening";
 import { cropsOf, type Crop } from "@/lib/pictures";
-import { between, pick, shuffle } from "@/lib/random";
+import { between, pick } from "@/lib/random";
 import { useStill } from "@/lib/use-media";
 
 /** The cutting starts once this many pictures have loaded. */
@@ -74,13 +74,13 @@ export function useReel(seen: boolean) {
   /** The next picture of the round: every one once, in a new order each time. Skips any still loading. */
   const advance = useCallback(
     (stopped: boolean, hushed = false) => {
-      if (!queue.current.length) queue.current = shuffle(frames.map((_, n) => n));
+      if (!queue.current.length) queue.current = round();
       const usable = (n: number) => ready.current.has(n) && n !== current.current.at;
       const fresh = (n: number) => usable(n) && !(stopped && filled.current && alike(frames[n].colour, filled.current));
       let i = queue.current.findLastIndex(fresh);
       if (i < 0 && stopped) {
         // Only look-alikes are left in this round, so the next one is shuffled in under them.
-        queue.current = [...shuffle(frames.map((_, n) => n)), ...queue.current];
+        queue.current = [...round(), ...queue.current];
         i = queue.current.findLastIndex(fresh);
       }
       if (i < 0) i = queue.current.findLastIndex(usable);

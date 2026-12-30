@@ -28,8 +28,9 @@
   --font-serif: var(--font-source), "Iowan Old Style", Palatino, Georgia, serif;
 }
 
+/* "only" keeps Safari from turning the white pages dark by itself. */
 html {
-  color-scheme: light;
+  color-scheme: light only;
 }
 
 html:has(.version-a) {
