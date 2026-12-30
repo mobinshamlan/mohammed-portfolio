@@ -39,6 +39,17 @@ try {
   await page.locator(".ms-pic").blur();
   await page.waitForTimeout(700);
   await page.screenshot({ path: file("share-card.png") });
+
+  // The Gthrz page has its own card: its name on its colour.
+  await page.goto(`${server.origin}${basePath}/projects/gthrz/`, { waitUntil: "networkidle" });
+  await page.locator(".gz-head .ms-word:not([data-waiting])").waitFor();
+  await page.addStyleTag({
+    content:
+      ".ms-bar { display: none; } .gz-head { height: 630px; padding: 48px 56px; } .gz-head p:not(.gz-say) { display: none; } .gz-head > div:last-child { grid-template-columns: 1fr; } .gz-head .gz-say { font-size: 82px; }",
+  });
+  await page.setViewportSize({ width: 1200, height: 631 });
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: file("share-card-gthrz.png"), clip: { x: 0, y: 0, width: 1200, height: 630 } });
 } finally {
   await browser.close();
   await server.close();

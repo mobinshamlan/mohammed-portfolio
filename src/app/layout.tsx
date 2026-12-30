@@ -4,7 +4,6 @@ import { SITE_URL, publicUrl } from "@/lib/site";
 import "./globals.css";
 
 // Each area loads only its own faces: the portfolio in src/app/(home)/layout.tsx,
-// Gthrz in src/app/projects/gthrz/layout.tsx,
 // the experiment in src/app/experiment/page.tsx, Version A in src/app/version-a/layout.tsx.
 
 const description =

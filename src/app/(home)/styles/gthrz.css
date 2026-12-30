@@ -1,0 +1,163 @@
+/* The Gthrz page: its name, one thing to try, four screens and how it was made. */
+
+.gz-head {
+  padding: 22px var(--gutter) clamp(36px, 5vw, 72px);
+  background: var(--studio);
+}
+
+.gz-head .ms-word {
+  height: 21vw;
+}
+
+.gz-head > div:last-child {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: end;
+  gap: 16px clamp(24px, 5vw, 80px);
+  padding-top: clamp(26px, 4vw, 56px);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.gz-say,
+.gz-made h2 {
+  max-width: 17em;
+  font-size: clamp(27px, 3.6vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.gz-party {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 54px);
+  min-height: 600px;
+  padding: 34px var(--gutter) 22px;
+  scroll-margin-top: 54px;
+  overflow: hidden;
+  background: var(--studio);
+}
+
+.gz-party[data-lit] :focus-visible {
+  outline-color: var(--coat);
+}
+
+.gz-stage {
+  position: relative;
+  flex: 1;
+  margin-top: 22px;
+}
+
+.gz-stage .ms-reel {
+  padding: 0;
+}
+
+.gz-stage .ms-go > * {
+  white-space: nowrap;
+}
+
+.gz-stage .ms-pic img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A hidden letter is a tile of its own width, like the mirrors on the ball. */
+.gz-stage[data-hidden] .ms-fit span:not([data-gap]) {
+  color: transparent;
+  background: linear-gradient(var(--coat), var(--coat)) 50% var(--lead) / calc(100% - 0.035em) var(--cap) no-repeat;
+}
+
+.gz-app {
+  padding: 34px var(--gutter) var(--far);
+}
+
+.gz-app ul {
+  display: grid;
+  grid-template-columns: repeat(4, min(17vw, 260px));
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.gz-app li p {
+  padding: 6px 0 9px;
+  font-weight: 600;
+}
+
+.gz-app img {
+  width: 100%;
+  height: auto;
+}
+
+.gz-made {
+  padding: clamp(36px, 5vw, 72px) var(--gutter);
+  background: var(--studio);
+}
+
+.gz-made :focus-visible {
+  outline-color: var(--coat);
+}
+
+.gz-made dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px clamp(24px, 5vw, 80px);
+  padding: clamp(28px, 4vw, 56px) 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.gz-made dt {
+  font-weight: 600;
+}
+
+.gz-made dd a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.gz-on {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+@media (max-width: 760px) {
+  .gz-head .ms-word {
+    height: 34vw;
+  }
+
+  .gz-head > div:last-child,
+  .gz-made dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gz-party {
+    min-height: 640px;
+    padding-bottom: 16px;
+  }
+
+  .gz-party .ms-tops,
+  .gz-app .ms-tops {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+  }
+
+  .gz-stage .ms-reel {
+    --p: min(25svh, 54vw);
+    grid-template-rows: auto calc(var(--p) / 0.75) auto;
+    gap: 18px 12px;
+  }
+
+  .gz-stage .ms-pic {
+    width: var(--p);
+    min-width: 0;
+  }
+
+  .gz-app ul {
+    grid-template-columns: repeat(2, 40vw);
+    gap: 24px 0;
+  }
+}

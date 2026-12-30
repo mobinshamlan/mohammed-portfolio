@@ -30,7 +30,7 @@ The manifest is `src/app/manifest.ts`, the offline cache is `public/sw.js`, and 
 
 - Next.js 16 (static export) and React 19, in TypeScript
 - Plain CSS, one file per area in `src/app/(home)/styles/`
-- Anybody and Instrument Sans from Google Fonts (the Gthrz and experiment pages use their own)
+- Anybody and Instrument Sans from Google Fonts (the experiment page uses its own)
 - No backend
 
 ## Run it locally
@@ -62,7 +62,7 @@ Every pull request also gets its own test copy on Vercel, kept out of search eng
 - The giant letters: `src/lib/stretch.ts`
 - Pictures: small copies in `public/pictures/`, made by `node scripts/make-pictures.mjs <folder of originals>`
 - The CV: `public/cv.pdf`. Replace the file and keep the name. Take the phone number out first.
-- The Gthrz page: `src/app/projects/gthrz/` and `src/components/portfolio/gthrz-page/`
+- The Gthrz page: `src/app/(home)/projects/gthrz/` and `src/components/home/party.tsx`
 - Project try-its, kept but not on any page now: `src/components/portfolio/proof/`, with their backdrops in `scenes/`
 - Product logos and Gthrz app screens: `public/images/projects/`
 - Version A content: `data/portfolio.ts`

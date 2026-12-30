@@ -5,8 +5,7 @@ import type { ProjectId } from "@/lib/projects";
  * The colours each project's try-it was drawn on. No page shows the try-its
  * (src/components/portfolio/proof and scenes) at the moment; they are kept for
  * project pages. To place one: import its two stylesheets, set these colours on
- * a wrapper inside the frame in src/app/projects/gthrz/, and put the try-it on
- * top of its scene.
+ * a wrapper, and put the try-it on top of its scene.
  */
 const fields: Record<ProjectId, { field: string; ink: string; muted: string; accent: string }> = {
   naqah: { field: "#efd7b3", ink: "#2f1c0e", muted: "#6b4a2e", accent: "#8a4b1e" },

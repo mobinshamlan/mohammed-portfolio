@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import Link from "next/link";
 import { flushSync } from "react-dom";
 import type { PictureName } from "@/lib/pictures";
-import { projects, type Project } from "@/lib/projects";
-import { fitLineAt } from "@/lib/stretch";
+import { projectPage, projects, type Project } from "@/lib/projects";
 import { usePhone, useStill } from "@/lib/use-media";
 import { Picture } from "./picture";
-import { Stretched, useLetterMetrics, usePlacement } from "./stretched";
+import { BigName } from "./stretched";
 import { Tops } from "./tops";
 
 /** The object from the left edge of the picture to the right: two turned views, the front, one more. */
@@ -125,6 +125,7 @@ function Story({ project, ref }: { project: Project; ref: React.Ref<HTMLDivEleme
         <div>
           <h3>{project.tagline}</h3>
           <p className="ms-about-links">
+            {project.id === "gthrz" && <Link href={projectPage(project)}>See how it works</Link>}
             {project.links.map(({ label, href }) => (
               <a key={href} href={href} target="_blank" rel="noopener">
                 {label}
@@ -142,26 +143,6 @@ function Story({ project, ref }: { project: Project; ref: React.Ref<HTMLDivEleme
           ))}
         </dl>
       </div>
-    </div>
-  );
-}
-
-/** Always the same height, cut as wide as the page allows. */
-function BigName({ name }: { name: string }) {
-  const word = useRef<HTMLSpanElement>(null);
-  const metrics = useLetterMetrics(word);
-  const place = useCallback(() => {
-    const box = word.current?.parentElement;
-    if (!metrics || !word.current || !box) return;
-    const size = box.clientHeight / (metrics.cap + 0.02);
-    fitLineAt(word.current, box.clientWidth, size);
-    word.current.style.top = `${size * (0.01 - metrics.lead)}px`;
-  }, [metrics]);
-  usePlacement(place);
-
-  return (
-    <div className="ms-word" aria-hidden="true" data-waiting={!metrics || undefined}>
-      <Stretched ref={word} text={name} />
     </div>
   );
 }
