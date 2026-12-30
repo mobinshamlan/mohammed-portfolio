@@ -268,7 +268,7 @@
 
   .gz-cap {
     justify-self: start;
-    min-height: 2.64em;
+    min-height: 3.96em; /* three lines, so the phone never moves */
     text-align: left;
   }
 

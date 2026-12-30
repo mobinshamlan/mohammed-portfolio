@@ -52,7 +52,7 @@ export const certificates: Certificate[] = [
     from: "Satr, Tuwaiq Academy, February 2026",
     original: publicUrl("/certificates/satr-ux-ui.pdf"),
     frame: "chrome",
-    wide: { left: 4.4, bottom: 14.6, width: 15.3 },
+    wide: { left: 5.3, bottom: 14.2, width: 15.3 },
     phone: { left: 4, top: 204, width: 47 },
   },
   {
@@ -70,8 +70,8 @@ export const certificates: Certificate[] = [
     from: "Moreton Bay job simulation on Forage, April 2024",
     original: publicUrl("/certificates/moreton-bay-web-development.pdf"),
     frame: "wood",
-    wide: { left: 20.8, bottom: 14.6, width: 13.8 },
-    phone: { left: 9, bottom: 26.5, width: 33 },
+    wide: { left: 21.6, bottom: 14.2, width: 13.8 },
+    phone: { left: 11, bottom: 19.6, width: 33 },
   },
   {
     picture: "qmul-information-literacy",
@@ -93,9 +93,9 @@ export const certificates: Certificate[] = [
   },
 ];
 
-/** The furniture under the certificates. Without a `phone` spot it stays off phones. */
+/** What stands under the certificates: the suitcases he moved with, his gown, cap and shemagh, and where he studied. Without a `phone` spot it stays off phones. */
 export const furniture: { picture: PictureName; wide: Spot; phone?: Spot }[] = [
-  { picture: "bench", wide: { left: 4, bottom: 0, width: 34 }, phone: { left: 4, bottom: 0, width: 62 } },
-  { picture: "lamp", wide: { left: 62, bottom: 0, width: 10.5 } },
+  { picture: "suitcases", wide: { left: 4, bottom: 0, width: 34 }, phone: { left: 4, bottom: 0, width: 47 } },
+  { picture: "coat-stand", wide: { left: 59.2, bottom: 0, width: 11.7 } },
   { picture: "stool", wide: { left: 45, bottom: 0, width: 11 } },
 ];

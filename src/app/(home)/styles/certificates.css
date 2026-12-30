@@ -215,6 +215,11 @@
   .ms-frame:not([data-frame="shemagh"]) small {
     display: none;
   }
+
+  /* Clear of the cap on the coat stand. */
+  .ms-frame[data-frame="shemagh"] em {
+    max-width: 21vw;
+  }
 }
 
 @media (max-width: 760px) {
@@ -239,6 +244,10 @@
 
   .ms-frame:is([data-frame="chrome"], [data-frame="green"], [data-frame="brass"], [data-frame="plum"]) small {
     display: block;
+  }
+
+  .ms-frame[data-frame="shemagh"] em {
+    max-width: none;
   }
 
   .ms-frame[data-frame="shemagh"] {

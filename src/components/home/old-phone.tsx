@@ -7,7 +7,7 @@ import { usePhone, useStill } from "@/lib/use-media";
 import { Picture } from "./picture";
 import { Stretched, useLetterMetrics, usePlacement } from "./stretched";
 
-type StepName = "rings" | "asks" | "waits" | "sent" | "refused";
+type StepName = "starts" | "asks" | "waits" | "sent" | "refused";
 
 /** What a key does now. The screen shows its short name right above it, as old phones did. */
 type Key = { label: string; says: string; to: StepName };
@@ -30,8 +30,6 @@ type Step = {
 const countdown = ["3 days", "1 day", "5 hours", "2 hours"];
 /** Slow enough to read, and never a flashing screen. */
 const COUNT_MS = 800;
-/** The page opens small and quiet, as the home page does, then her question cuts in. */
-const RING_MS = 900;
 /** A key stays down this long before its answer shows. */
 const DOWN_MS = 150;
 /** A flashing screen can hurt people, so the page colour never changes faster than this. */
@@ -41,51 +39,52 @@ const PULL = 1.3;
 
 /** The app's rule, with the host's two choices on: guests ask first, and the address appears two hours before. */
 const steps: Record<StepName, Step> = {
-  rings: {
+  starts: {
     top: "Gthrz",
-    bottom: "1 new message",
-    hushed: true,
-    says: "Plan a gathering. Decide who gets the address.",
-    from: "Message",
-    text: "1 new message from Sara",
+    bottom: "hides your address",
+    cut: [1, 0.35],
+    says: "An app for parties at home. Guests see your address only when you let them.",
+    from: "Your party",
+    text: "Friday, 10 PM. Address: hidden",
+    green: { label: "Try", says: "Try it", to: "asks" },
   },
   asks: {
-    top: "Gthrz",
-    bottom: "Where is it?",
-    cut: [1, 0.5],
-    says: "Plan a gathering. Decide who gets the address.",
+    top: "Can Sara",
+    bottom: "come over?",
+    cut: [0.8, 0.6],
+    says: "Sara got your invite. She can’t see your address yet.",
     from: "From Sara",
-    text: "Can I come to your party? Where is it?",
+    text: "Can I come on Friday? Where is it?",
     green: { label: "Yes", says: "Let her in", to: "waits" },
     red: { label: "No", says: "Say no", to: "refused" },
   },
   waits: {
-    top: "the address is hidden",
-    bottom: "until two hours before",
+    top: "your address is still hidden",
+    bottom: "until two hours before the party",
     hushed: true,
-    says: "Sara is in. You chose to show the address two hours before.",
+    says: "Sara can come. You chose to show the address two hours before.",
     from: "To Sara",
     text: "You’re in! The address comes 2 hours before.",
   },
   sent: {
     top: "18 Sample Street",
-    bottom: "2 hours before",
-    cut: [0.3, 0.7],
-    says: "Two hours before the party, Sara gets the address.",
+    bottom: "Now Sara knows",
+    cut: [0.3, 0.6],
+    says: "It’s two hours before the party, so the app shows Sara your address.",
     from: "To Sara",
     text: "18 Sample St. See you at 10!",
-    green: { label: "Again", says: "Start again", to: "rings" },
+    green: { label: "Again", says: "Start again", to: "starts" },
     red: { label: "No", says: "Say no instead", to: "refused" },
   },
   refused: {
-    top: "Sorry, Sara",
-    bottom: "no address",
+    top: "Sara is not coming",
+    bottom: "so she gets no address",
     hushed: true,
-    says: "You said no. She never sees where you live.",
+    says: "You said no, so she never sees where you live.",
     from: "To Sara",
     text: "Not this time.",
     green: { label: "Yes", says: "Say yes instead", to: "waits" },
-    red: { label: "Again", says: "Start again", to: "rings" },
+    red: { label: "Again", says: "Start again", to: "starts" },
   },
 };
 
@@ -101,7 +100,7 @@ export function OldPhone({ children }: { children: ReactNode }) {
   const metrics = useLetterMetrics(sample);
   const phone = usePhone();
   const still = useStill();
-  const [name, setName] = useState<StepName>("rings");
+  const [name, setName] = useState<StepName>("starts");
   const [count, setCount] = useState(0);
   const [down, setDown] = useState<"green" | "red" | null>(null);
   const frame = useRef(0);
@@ -114,12 +113,6 @@ export function OldPhone({ children }: { children: ReactNode }) {
   const sent = name === "sent";
   const waits = name === "waits";
   const left = countdown[sent ? countdown.length - 1 : count];
-
-  useEffect(() => {
-    if (name !== "rings") return;
-    const timer = setTimeout(() => setName("asks"), still ? 0 : RING_MS);
-    return () => clearTimeout(timer);
-  }, [name, still]);
 
   useEffect(() => {
     const button = go.current?.querySelector("button");
@@ -235,7 +228,7 @@ export function OldPhone({ children }: { children: ReactNode }) {
           <div className="gz-lcd">
             <p>
               {step.from}
-              <span aria-hidden="true">{waits || sent ? left : name === "refused" ? "" : "✉"}</span>
+              <span aria-hidden="true">{waits || sent ? left : name === "asks" ? "✉" : ""}</span>
             </p>
             <p>{step.text}</p>
             <p aria-hidden="true">

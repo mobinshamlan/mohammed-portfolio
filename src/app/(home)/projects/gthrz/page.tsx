@@ -19,7 +19,7 @@ const card = {
   url: "/app/share-card-gthrz.png",
   width: 1200,
   height: 630,
-  alt: "An old mobile phone in a cowhide cover with a message from Sara, between the giant words Gthrz and Where is it?",
+  alt: "An old mobile phone in a cowhide cover between the giant words Gthrz hides your address",
 };
 
 export const metadata: Metadata = {
@@ -31,16 +31,16 @@ export const metadata: Metadata = {
 
 const facts = [
   {
-    name: "Your rules",
-    text: "Asking first and the timed address are the host’s choices. With both on, a guest you turn down never gets the address.",
+    name: "The problem",
+    text: "You send one invite, it gets passed around, and people you don’t know have your home address.",
   },
   {
-    name: "Hidden for real",
-    text: "The server holds back the full address and the map pin until the host’s rules allow it.",
+    name: "What it does",
+    text: "You can make guests ask first, and pick when the address shows. Until then the server holds back the full address and the map pin.",
   },
   {
-    name: "Smart Planner",
-    text: "Describe the party in one sentence and AI suggests the details. Nothing changes until you tap it.",
+    name: "My part",
+    text: "All of it, alone: the app, the privacy rules, and an AI planner that suggests the details from one sentence.",
   },
   {
     name: "Made with",
@@ -52,7 +52,7 @@ export default function GthrzPage() {
   return (
     <div className={dots.variable}>
       <a href="#made" className="ms-skip">
-        Skip to how it was made
+        Skip to the short facts
       </a>
       <main>
         <OldPhone>
@@ -62,11 +62,11 @@ export default function GthrzPage() {
             <Link href="/#gthrz">All projects</Link>
           </nav>
         </OldPhone>
-        <section className="gz-made" id="made" aria-label="How it was made">
-          <Tops title="Made" fact="alone, 2026" hint="open code" />
+        <section className="gz-made" id="made" aria-label="About the app">
+          <Tops title="The app" fact="2026" hint="open code" />
           <div className="ms-about">
             <div>
-              <h3>I made all of it: the app, the privacy rules and the AI planner.</h3>
+              <h3>Invite people home without giving everyone your address.</h3>
               <p className="ms-about-links">
                 <a href={code} target="_blank" rel="noopener">
                   Code<span className="ms-sr"> (opens in a new tab)</span>

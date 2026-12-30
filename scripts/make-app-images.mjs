@@ -42,7 +42,7 @@ try {
 
   // The Gthrz page has its own card: the old phone with her question on it.
   await page.goto(`${server.origin}${basePath}/projects/gthrz/`, { waitUntil: "networkidle" });
-  await page.locator(".gz-stage[data-step=asks]:not([data-quiet])").waitFor();
+  await page.locator(".gz-stage[data-step=starts]:not([data-quiet])").waitFor();
   await page.addStyleTag({ content: ".gz-bar, .gz-go { visibility: hidden; } .gz-cap { font-size: 24px; }" });
   await page.waitForTimeout(300);
   await page.screenshot({ path: file("share-card-gthrz.png") });
