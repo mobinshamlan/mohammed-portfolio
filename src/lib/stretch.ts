@@ -96,7 +96,7 @@ export function fitLineAt(el: HTMLElement, width: number, size: number) {
 }
 
 /** A line that is too short for its box may be pulled this much wider. */
-const PULL = 1.3;
+const PULL = 1.4;
 
 /** Cuts a line to the width of its parent, never taller than it, hanging from the top or standing on the bottom. */
 export function fitInBox(el: HTMLElement, { cap, lead }: LetterMetrics, t: number, stands: boolean) {

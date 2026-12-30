@@ -32,7 +32,7 @@ const list = [
   ...projects.flatMap((id) => [1, 2, 3].map((n) => [`turn-${id}-${n}`, `turn-${id}-${n}.jpg`, [640]])),
   ...["naqah", "kashta", "gthrz", "nasser"].map((id) => [`close-${id}`, `close-${id}.jpg`, picture]),
   ["phonebox", "phonebox.jpg", [640]],
-  ["old-phone", "cut-oldphone.png", [420, 734]],
+  ...["coffee", "dinner", "birthday", "graduation", "party"].flatMap((n) => [n, `${n}-open`]).map((n) => [`najdi-${n}`, `najdi-${n}.png`, [480, 900]]),
   ["shemagh", "cloth-shemagh.jpg", [480]],
   ["door", "room-london.jpg", [1200, 1800]],
   ...[0, 1, 2, 3, 4, 5, 6].map((n) => [`books-${n}`, `books-${n}.webp`, [900, 1400]]),

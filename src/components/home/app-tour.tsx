@@ -8,12 +8,12 @@ import { usePhone } from "@/lib/use-media";
 import { Stretched, useLetterMetrics, usePlacement } from "./stretched";
 import { Tops } from "./tops";
 
-/** Real screens of the app, in the order a party happens. */
+/** Real screens of the app, in the order a gathering happens. */
 const screens = [
   {
     file: "home",
     word: "Plan it",
-    says: "All your parties are here. One button makes a new one.",
+    says: "All your gatherings are here. One button makes a new one.",
   },
   {
     file: "create-event-settings",
@@ -28,7 +28,7 @@ const screens = [
   {
     file: "event-details2",
     word: "Share",
-    says: "The plan for the night, and a list of what to bring. Each guest claims something.",
+    says: "The plan, and a list of what to bring. Each guest claims something.",
   },
 ];
 

@@ -24,7 +24,7 @@ export const frames: Frame[] = [
   { picture: "shemagh", words: ["based in", "Riyadh"], first: 0.8, last: 0.5, colour: "#e8b8b5" },
   { picture: "look-kashta", words: ["knows the best night", "to camp"], first: 0.7, last: 1, colour: projectById.kashta.colour },
   { picture: "look-tammeni", words: ["tells parents how", "school went"], first: 0.2, last: 0, colour: projectById.tammeni.colour },
-  { picture: "look-gthrz", words: ["plans the party,", "hides the address"], first: 1, last: 1, colour: projectById.gthrz.colour },
+  { picture: "look-gthrz", words: ["plans the gathering,", "hides the address"], first: 1, last: 1, colour: projectById.gthrz.colour },
 ];
 
 /** Whether two colours look like one. Two reds in a row would hide that the picture changed. */
