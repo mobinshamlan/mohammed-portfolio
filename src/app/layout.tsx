@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
   },
   icons: {
-    apple: publicUrl("/app/apple-touch-icon.png"),
+    apple: publicUrl("/app/cowhide-180.png"),
   },
 };
 

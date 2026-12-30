@@ -1,26 +1,10 @@
-// Renders the home-screen icons and the link-preview card in public/app/.
-// Run after changing icon.svg or the opening: npm run build && node scripts/make-app-images.mjs
-import { readFile } from "node:fs/promises";
+// Renders the link-preview cards in public/app/.
+// Run after changing the opening: npm run build && node scripts/make-app-images.mjs
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import sharp from "sharp";
 import { serveStaticExport } from "./serve-export.mjs";
 
 const file = (name) => fileURLToPath(new URL(`../public/app/${name}`, import.meta.url));
-
-for (const [name, size] of [
-  ["icon-192.png", 192],
-  ["icon-512.png", 512],
-  ["apple-touch-icon.png", 180],
-]) {
-  await sharp(file("icon.svg"), { density: 384 }).resize(size, size).png().toFile(file(name));
-}
-
-// Maskable: launchers may crop to a circle, so the letter shrinks into the
-// middle and the colour runs to the edges.
-const icon = await readFile(file("icon.svg"), "utf8");
-const maskable = icon.replace(/<path[^>]*\/>/, (letter) => `<g transform="translate(97 97) scale(0.62)">${letter}</g>`);
-await sharp(Buffer.from(maskable), { density: 384 }).resize(512, 512).png().toFile(file("icon-maskable-512.png"));
 
 // The card for shared links is the opening itself, stopped on one picture.
 const CAPTION = "software engineer,";
