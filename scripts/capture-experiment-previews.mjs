@@ -1,10 +1,10 @@
-// Photographs both versions for /experiment/. The live deploy runs this after the build.
+// Photographs both versions for /experiment/. Run it after the build when either one changes, and commit the pictures.
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { basePath, outDir, serveStaticExport } from "./serve-export.mjs";
+import { outDir, serveStaticExport } from "./serve-export.mjs";
 
 const publicDir = fileURLToPath(new URL("../public/images/landing", import.meta.url));
 const outputDir = join(outDir, "images", "landing");
@@ -51,7 +51,7 @@ async function capture(browser, origin, capture) {
     reducedMotion: "reduce",
   });
   const page = await context.newPage();
-  const routeUrl = `${origin}${basePath}${capture.route}`;
+  const routeUrl = `${origin}${capture.route}`;
   const response = await page.goto(routeUrl, { waitUntil: "networkidle" });
 
   if (!response || response.status() >= 400) {

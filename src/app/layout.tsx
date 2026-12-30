@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        // Resolved against metadataBase, which already holds the base path.
         url: "/app/share-card.png",
         width: 1200,
         height: 630,

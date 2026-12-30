@@ -11,7 +11,6 @@ const title = "Gthrz: plan a gathering, decide who gets the address";
 const description =
   "Gthrz is an app for getting people together. The host can make guests ask first, and pick when the address appears.";
 const card = {
-  // Resolved against metadataBase, which already holds the base path.
   url: "/app/share-card-gthrz.png",
   width: 1200,
   height: 630,
