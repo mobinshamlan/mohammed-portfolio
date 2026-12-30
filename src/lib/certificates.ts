@@ -43,7 +43,7 @@ export const certificates: Certificate[] = [
     // The class level line is taken out of this copy; the original is not published.
     original: publicUrl("/images/certificates/kings-general-english.jpg"),
     frame: "plum",
-    wide: { left: 82, top: 17.5, width: 14 },
+    wide: { left: 82.5, top: 20.5, width: 13.5 },
     phone: { left: 57, top: 199, width: 39 },
   },
   {
@@ -52,7 +52,7 @@ export const certificates: Certificate[] = [
     from: "Satr, Tuwaiq Academy, February 2026",
     original: publicUrl("/certificates/satr-ux-ui.pdf"),
     frame: "chrome",
-    wide: { left: 5, bottom: 14.6, width: 15.5 },
+    wide: { left: 4.4, bottom: 14.6, width: 15.3 },
     phone: { left: 4, top: 204, width: 47 },
   },
   {
@@ -70,7 +70,7 @@ export const certificates: Certificate[] = [
     from: "Moreton Bay job simulation on Forage, April 2024",
     original: publicUrl("/certificates/moreton-bay-web-development.pdf"),
     frame: "wood",
-    wide: { left: 21.4, bottom: 14.6, width: 14.2 },
+    wide: { left: 20.8, bottom: 14.6, width: 13.8 },
     phone: { left: 9, bottom: 26.5, width: 33 },
   },
   {
@@ -79,7 +79,7 @@ export const certificates: Certificate[] = [
     from: "Queen Mary University of London",
     original: publicUrl("/certificates/qmul-information-literacy.pdf"),
     frame: "thin",
-    wide: { left: 84.5, top: 1.5, width: 11.5 },
+    wide: { left: 82.5, top: 1.5, width: 13.5 },
     phone: { left: 64, top: 287, width: 30 },
   },
   {
@@ -88,7 +88,7 @@ export const certificates: Certificate[] = [
     from: "Eid al-Fitr 2026, London Saudi Club",
     original: publicUrl("/images/certificates/london-saudi-club-45-eid.jpg"),
     frame: "green",
-    wide: { left: 64.5, top: 0.5, width: 17 },
+    wide: { left: 63.5, top: 0.5, width: 17 },
     phone: { left: 4, top: 275, width: 54 },
   },
 ];

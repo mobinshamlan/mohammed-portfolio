@@ -13,7 +13,7 @@ The home page opens on one fast-changing picture between the two halves of my na
 | [Naqah](https://naqah.vercel.app) | Daily phone reports for camel ranchers | Team lead and main developer, team of five |
 | [Gthrz](https://github.com/mobinshamlan/Gthrz) | Plan a gathering; decide who joins and when they get the address | Solo |
 | [Amanah](https://amanahz.vercel.app) | A private lost-and-found desk for organisations | Led a team of three, then rebuilt it solo |
-| [Kashta](https://4kashta.vercel.app) | A weather-based camping guide for Riyadh and nearby areas | Solo |
+| [Kashta](https://4kashta.vercel.app) | Picks the best night and place to camp in Saudi Arabia, from the weather | Solo |
 | [Tammeni](https://tammeni-demo.vercel.app/welcome) | School updates for parents by text or phone call | Team lead, team of four |
 | [Nasser](https://nassercomp.com) | A composer's songs on one page, with a dashboard he edits himself | Solo, built for a friend |
 

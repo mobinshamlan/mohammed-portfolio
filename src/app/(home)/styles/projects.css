@@ -6,7 +6,7 @@
 }
 
 .ms-six {
-  --p: min(16vw, 22svh);
+  --p: max(min(16vw, 22svh), 116px); /* never too small for a name and its month */
   display: grid;
   grid-template-columns: repeat(3, var(--p));
   justify-content: center;

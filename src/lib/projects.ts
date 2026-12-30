@@ -74,7 +74,7 @@ export const projects: Project[] = [
   {
     id: "kashta",
     name: "Kashta",
-    tagline: "The best night to camp near Riyadh.",
+    tagline: "The best night to camp in Saudi Arabia.",
     month: "Nov",
     dates: "Nov 2026",
     colour: "#ff8a2a",
