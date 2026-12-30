@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { publicUrl } from "@/lib/site";
 
 /**
@@ -6,264 +5,129 @@ import { publicUrl } from "@/lib/site";
  * checked against each repository or live demo; add numbers only with a source.
  */
 
-export type ProjectId =
-  | "naqah"
-  | "tammeni"
-  | "kashta"
-  | "amanah"
-  | "gthrz"
-  | "nasser"
-  | "experiment";
-
-export type ProjectLink = {
-  label: string;
-  href: string;
-};
+export type ProjectId = "naqah" | "gthrz" | "amanah" | "kashta" | "tammeni" | "nasser";
 
 export type Project = {
   id: ProjectId;
   name: string;
-  arabic: string;
-  /** Month and year, from the repository's first and last commits. */
-  dates: string;
-  /**
-   * The chapter on the home page, as a few short labelled answers in plain
-   * words: the trouble, what it does, my part, the line I drew.
-   */
-  answers?: { label: string; text: string }[];
-  /** Where the project opens from the index; defaults to its chapter. */
-  href?: string;
-  /** One line, under 90 characters, said in plain words. */
+  /** One line, said in plain words. */
   tagline: string;
-  /** Flat field colour for this project's chapter, and the ink that reads on it. */
-  field: string;
-  fieldInk: string;
-  fieldMuted: string;
-  accent: string;
-  /** Whether the field is light; controls the frame chrome. */
-  light: boolean;
-  stack: string[];
-  links: ProjectLink[];
-  /** Shown when a repo is private or there is no live deploy. */
-  linkNote?: string;
-  /** The product's own hand-drawn name, shown in place of the typed one, with a short line under it. */
-  wordmark?: { src: string; width: number; height: number; caption: string };
+  /** Beside the name in the grid. */
+  month: string;
+  /** From the repository's first and last commits. */
+  dates: string;
+  /** The colour that fills the page when this project's picture stops, taken from the picture. Light enough for black words. */
+  colour: string;
+  problem?: string;
+  does: string;
+  part: string;
+  madeWith: string;
+  links: { label: string; href: string }[];
 };
 
 export const projects: Project[] = [
   {
     id: "naqah",
     name: "Naqah",
-    arabic: "ناقة",
-    dates: "Nov 2026",
-    answers: [
-      { label: "The trouble", text: "The owner lives in the city. Every ranch update means a call, a scroll back through a chat, or a drive." },
-      { label: "What it does", text: "Phones the worker, asks the owner's questions one at a time, keeps the facts, then calls the owner." },
-      { label: "My part", text: "I proposed the idea, led a team of five and was the main developer: the phone calls, the AI voice, the owner dashboard and the tests. Built with Next.js, Supabase, Twilio and OpenAI." },
-      { label: "The line I drew", text: "The worker answers by phone. Naqah saves the answers and discards the audio." },
-    ],
     tagline: "Daily phone reports for camel ranchers.",
-    field: "#efd7b3",
-    fieldInk: "#2f1c0e",
-    fieldMuted: "#6b4a2e",
-    accent: "#8a4b1e",
-    light: true,
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "Tailwind 4",
-      "zustand",
-      "Supabase",
-      "Twilio Voice",
-      "OpenAI Realtime",
-      "Vitest",
-      "Playwright",
-    ],
+    month: "Nov",
+    dates: "Nov 2026",
+    colour: "#f7ae1b",
+    problem: "The owner lives in the city. Every ranch update means a call, a scroll back through a chat, or a drive.",
+    does: "It phones the worker, asks the owner's questions one at a time, keeps the facts, then calls the owner.",
+    part: "I proposed the idea, led a team of five and was the main developer: the phone calls, the AI voice, the owner dashboard and the tests.",
+    madeWith: "Next.js, Supabase, Twilio Voice, OpenAI Realtime, Playwright",
     links: [
-      { label: "Live demo", href: "https://naqah.vercel.app" },
-      { label: "Code on GitHub", href: "https://github.com/justAbdulaziz10/Naqah" },
+      { label: "Open the demo", href: "https://naqah.vercel.app" },
+      { label: "Code", href: "https://github.com/justAbdulaziz10/Naqah" },
     ],
   },
   {
     id: "gthrz",
     name: "Gthrz",
-    arabic: "",
-    dates: "Mar–Sep 2026",
-    answers: [
-      { label: "The trouble", text: "An event invite can give away a home address before the host knows who's coming." },
-      { label: "What it does", text: "Guests ask to join. The host can approve them and share the address closer to the event." },
-      { label: "My part", text: "Solo: the app, the privacy settings and the AI planner. Built with React Native, Expo and Supabase." },
-      { label: "The line I drew", text: "Hosts can set when the app shows the exact address and choose whether guest names and photos appear." },
-    ],
-    tagline: "Plan a gathering. Decide who joins and when they get the address.",
-    field: "#141216",
-    fieldInk: "#f3eee6",
-    fieldMuted: "#b5aeb8",
-    accent: "#8b6cf0",
-    light: false,
-    stack: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL"],
-    links: [{ label: "Code on GitHub", href: "https://github.com/mobinshamlan/Gthrz" }],
+    tagline: "Plan a gathering. Decide who gets the address.",
+    month: "Sep",
+    dates: "Mar to Sep 2026",
+    colour: "#f07a92",
+    problem: "An event invite can give away a home address before the host knows who's coming.",
+    does: "Guests ask to join. The host can approve them and share the address closer to the event.",
+    part: "All of it, alone: the app, the privacy settings and the AI planner.",
+    madeWith: "React Native, Expo, TypeScript, Supabase, PostgreSQL",
+    links: [{ label: "Code", href: "https://github.com/mobinshamlan/Gthrz" }],
   },
   {
     id: "amanah",
     name: "Amanah",
-    arabic: "أمانة",
-    dates: "Oct–Nov 2026",
-    answers: [
-      { label: "The trouble", text: "Lost things end up on a public board or group chat, which shows everyone more than it should." },
-      { label: "What it does", text: "AI suggests matches. Staff check them, then send the owner a private link to prove the item is theirs." },
-      { label: "My part", text: "I led a three-person Tuwaiq team, then rebuilt it on my own: the AI matching, private claim links and tools for staff. Built with Next.js, Supabase and Gemini." },
-      { label: "The line I drew", text: "Item details stay private. Staff decisions go in a record that can't be changed." },
-    ],
-    tagline: "A private lost-and-found desk for organisations.",
-    field: "#f1ead9",
-    fieldInk: "#0e3b2e",
-    fieldMuted: "#3b5546",
-    accent: "#7a5a12",
-    light: true,
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "Google Gemini",
-      "Vercel",
-    ],
+    tagline: "A private lost-and-found desk.",
+    month: "Nov",
+    dates: "Oct to Nov 2026",
+    colour: "#1fae5b",
+    problem: "Lost things end up on a public board or group chat, which shows everyone more than it should.",
+    does: "AI suggests matches. Staff check them, then send the owner a private link to prove the item is theirs.",
+    part: "I led a three-person Tuwaiq team, then rebuilt it on my own: the AI matching, private claim links and tools for staff.",
+    madeWith: "Next.js, TypeScript, Tailwind CSS, Supabase, Google Gemini",
     links: [
-      { label: "Live site", href: "https://amanahz.vercel.app" },
-      { label: "Code on GitHub", href: "https://github.com/mobinshamlan/Amanah" },
+      { label: "Open the site", href: "https://amanahz.vercel.app" },
+      { label: "Code", href: "https://github.com/mobinshamlan/Amanah" },
     ],
   },
   {
     id: "kashta",
     name: "Kashta",
-    arabic: "كشتة",
+    tagline: "The best night to camp in Saudi Arabia.",
+    month: "Nov",
     dates: "Nov 2026",
-    answers: [
-      { label: "The trouble", text: "Picking a night for a kashta means checking wind, dust, cloud and the moon for every site by hand." },
-      { label: "What it does", text: "Scores the next seven nights at 62 campsites from the real forecast, and picks the best." },
-      { label: "My part", text: "Solo: the forecasts, the scoring and the AI explanations. Built with Next.js, Open-Meteo and Llama 4 Scout." },
-      { label: "The line I drew", text: "Weather rules set the score. AI explains it using only numbers from the forecast." },
-    ],
-    tagline: "A weather-based camping guide for Riyadh and nearby areas.",
-    field: "#151b2e",
-    fieldInk: "#f3ece0",
-    fieldMuted: "#b9b4c4",
-    accent: "#f0945a",
-    light: false,
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind 4",
-      "Zod",
-      "SunCalc",
-      "Open-Meteo",
-      "Llama 4 Scout",
-      "Cloudflare Workers AI",
-    ],
+    colour: "#ff8a2a",
+    problem: "Picking a night to camp means checking wind, dust, cloud and the moon for every site by hand.",
+    does: "It scores the next seven nights at 62 campsites from the real forecast, and picks the best.",
+    part: "All of it, alone: the forecasts, the scoring and the AI explanations.",
+    madeWith: "Next.js, Open-Meteo, SunCalc, Zod, Llama 4 Scout",
     links: [
-      { label: "Live app", href: "https://4kashta.vercel.app" },
-      { label: "Code on GitHub", href: "https://github.com/mobinshamlan/kashta" },
+      { label: "Open the app", href: "https://4kashta.vercel.app" },
+      { label: "Code", href: "https://github.com/mobinshamlan/kashta" },
     ],
   },
   {
     id: "tammeni",
     name: "Tammeni",
-    arabic: "طمّني",
-    dates: "Oct–Nov 2026",
-    answers: [
-      { label: "The trouble", text: "Parents hear about attendance, grades and exams late, buried in notifications, or not at all." },
-      { label: "What it does", text: "A short call or text about each child, on the schedule the parent sets. Lulwa answers questions on the call." },
-      { label: "My part", text: "I led a team of four and built the parents' dashboard, per-child alerts, scheduled sending and the demo studio. A teammate built the voice-call backend. Built with Next.js, Supabase, OpenAI and Twilio." },
-      { label: "The line I drew", text: "Parents can set different alerts for each child, and for exams, attendance and grades." },
-    ],
-    tagline: "School updates for parents by text or phone call.",
-    field: "#0f3d33",
-    fieldInk: "#f1ead9",
-    fieldMuted: "#b9c9bf",
-    accent: "#d9b35a",
-    light: false,
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "Tailwind 4",
-      "Supabase",
-      "FastAPI",
-      "OpenAI",
-      "Twilio",
-      "Vercel",
-      "Railway",
-    ],
+    tagline: "School news for parents, by phone or text.",
+    month: "Nov",
+    dates: "Oct to Nov 2026",
+    colour: "#f2564d",
+    problem: "Parents hear about attendance, grades and exams late, buried in notifications, or not at all.",
+    does: "A short call or text about each child, on the schedule the parent sets. Lulwa answers questions on the call.",
+    part: "I led a team of four and built the parents' dashboard, per-child alerts, scheduled sending and the demo studio. A teammate built the voice-call backend.",
+    madeWith: "Next.js, Supabase, FastAPI, OpenAI, Twilio",
     links: [
-      { label: "Live demo", href: "https://tammeni-demo.vercel.app/welcome" },
-      {
-        label: "Code on GitHub",
-        href: "https://github.com/mobinshamlan/Madrasati-AI-Assistant",
-      },
+      { label: "Open the demo", href: "https://tammeni-demo.vercel.app/welcome" },
+      { label: "Code", href: "https://github.com/mobinshamlan/Madrasati-AI-Assistant" },
     ],
   },
   {
     id: "nasser",
     name: "Nasser",
-    arabic: "ناصر",
-    dates: "Dec 2026",
-    answers: [
-      { label: "My part", text: "Solo, for a friend: the site and the dashboard he runs it from. Plain HTML, CSS and JavaScript, with Vercel Functions." },
-    ],
     tagline: "A composer's songs, on one quiet page.",
-    field: "#050505",
-    fieldInk: "#f2f0eb",
-    fieldMuted: "#9a9893",
-    accent: "#d8d5ce",
-    light: false,
-    stack: ["HTML", "CSS", "JavaScript", "Vercel Functions", "Vercel Blob", "Neon Postgres", "Web Push"],
-    links: [{ label: "Live site", href: "https://nassercomp.com" }],
-    linkNote: "Code is private",
-    wordmark: { src: publicUrl("/images/projects/nasser/signature.png"), width: 520, height: 380, caption: "ملحّن" },
+    month: "Dec",
+    dates: "Dec 2026",
+    colour: "#5cb4f5",
+    does: "It plays his songs on one quiet page. He runs it himself from a private dashboard.",
+    part: "All of it, alone, for a friend.",
+    madeWith: "HTML, CSS, JavaScript, Vercel Functions, Neon Postgres, Web Push",
+    links: [{ label: "Open the site", href: "https://nassercomp.com" }],
   },
 ];
 
-projects.push({
-  id: "experiment",
-  name: "Prompt Experiment",
-  arabic: "",
-  dates: "2026",
-  href: "/experiment",
-  tagline: "One brief, two prompts. The same portfolio built twice.",
-  field: "#ded9d0",
-  fieldInk: "#1c1c1a",
-  fieldMuted: "#55534f",
-  accent: "#4e2428",
-  light: true,
-  stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-  links: [
-    { label: "Read the experiment", href: "/experiment" },
-    { label: "Open Version A", href: "/version-a" },
-  ],
-});
+export const projectById = Object.fromEntries(projects.map((project) => [project.id, project])) as Record<
+  ProjectId,
+  Project
+>;
+
+/** Where old case-study links go: Gthrz has its own page, the rest open on the home page. */
+export function projectPage({ id }: Pick<Project, "id">) {
+  return id === "gthrz" ? "/projects/gthrz" : `/#${id}`;
+}
 
 /** The product's own app icon, taken from its live site or repo. Tammeni's is Lulu, a drawing. */
 export function projectLogo(id: ProjectId) {
   return publicUrl(`/images/projects/${id}/logo.${id === "tammeni" ? "webp" : "svg"}`);
-}
-
-/** A project's field colours as CSS variables, for its chapter. */
-export function fieldStyle(project: Project) {
-  return {
-    "--field": project.field,
-    "--field-ink": project.fieldInk,
-    "--field-muted": project.fieldMuted,
-    "--accent": project.accent,
-  } as CSSProperties;
-}
-
-export const projectById = Object.fromEntries(
-  projects.map((project) => [project.id, project]),
-) as Record<ProjectId, Project>;
-
-/** Only Gthrz, which is not deployed, keeps its own page; the rest open on the home page. */
-export function projectPage(project: Pick<Project, "id" | "href">) {
-  if (project.href) return project.href;
-  return project.id === "gthrz" ? "/projects/gthrz" : `/#${project.id}`;
 }

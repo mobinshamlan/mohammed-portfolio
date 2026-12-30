@@ -1,0 +1,114 @@
+/* The music strip and the last line. */
+
+.ms-tape {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ms-tape p {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 24px 0 var(--gutter);
+  background: var(--studio);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ms-tape div {
+  display: flex;
+  width: max-content;
+  animation: ms-run 34s linear infinite;
+}
+
+.ms-tape:hover div {
+  animation-play-state: paused;
+}
+
+.ms-tape ul {
+  display: flex;
+}
+
+.ms-tape li {
+  padding: 22px 0.32em 18px;
+  font: 900 clamp(34px, 5.4vw, 82px) / 1 var(--spine);
+  font-stretch: var(--s);
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Each name is its own small layer. Safari on a phone draws one long moving
+     layer in pieces, and names came in late or cut in half. */
+  will-change: transform;
+}
+
+@keyframes ms-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-tape {
+    overflow-x: auto;
+  }
+}
+
+.ms-open {
+  position: relative;
+  padding: clamp(120px, 17vw, 250px) 0 var(--far);
+  overflow: hidden;
+}
+
+.ms-big {
+  position: relative;
+  z-index: 2;
+  margin: 0 var(--gutter);
+}
+
+.ms-acts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  padding: 34px var(--gutter) 0;
+}
+
+.ms-acts a:not(.ms-shoe) {
+  padding: 11px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ms-drop {
+  position: absolute;
+  width: clamp(76px, var(--dw, 10vw), 220px);
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  transform: translate(-50%, -50%) rotate(var(--r));
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .ms-tape {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-tape p {
+    padding: 14px 16px 0;
+  }
+
+  .ms-acts {
+    column-gap: 18px;
+  }
+
+  .ms-acts .ms-shoe {
+    padding-inline: 18px;
+  }
+}

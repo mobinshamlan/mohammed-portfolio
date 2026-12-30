@@ -3,11 +3,11 @@ import { AppWorker } from "@/components/app-worker";
 import { SITE_URL, publicUrl } from "@/lib/site";
 import "./globals.css";
 
-// Each area loads only its own faces: the portfolio in src/app/(portfolio)/layout.tsx,
+// Each area loads only its own faces: the portfolio in src/app/(home)/layout.tsx,
 // the experiment in src/app/experiment/page.tsx, Version A in src/app/version-a/layout.tsx.
 
 const description =
-  "Software engineer in Riyadh building AI products, each with a try-it you can play with in the browser.";
+  "Software engineer in Riyadh building AI products. See the six projects, the skills and the CV. Open to work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/app/share-card.png",
         width: 1200,
         height: 630,
-        alt: "Mohammed Bin Shamlan in his graduation gown, beside his name and products",
+        alt: "The name Mohammed Bin Shamlan in giant black letters on a colour, with a small picture between them",
       },
     ],
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Mohammed",
-    statusBarStyle: "black",
+    statusBarStyle: "default",
   },
   icons: {
     apple: publicUrl("/app/apple-touch-icon.png"),
@@ -48,7 +48,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0f1d",
+  themeColor: "#ffffff",
+  colorScheme: "only light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

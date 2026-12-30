@@ -8,9 +8,7 @@ export const metadata: Metadata = {
 };
 
 export function generateStaticParams() {
-  return projects
-    .filter((project) => !project.href)
-    .map((project) => ({ slug: project.id }));
+  return projects.map(({ id }) => ({ slug: id }));
 }
 
 /** Old case-study links now open on the home page, or Gthrz's own page. */

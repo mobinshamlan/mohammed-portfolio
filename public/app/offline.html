@@ -3,41 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0f1d" />
+    <meta name="theme-color" content="#5cb4f5" />
     <title>Offline — Mohammed Bin Shamlan</title>
+    <!-- public/sw.js keeps this stylesheet for when there is no connection. -->
+    <link rel="stylesheet" href="/mohammed-portfolio/app/missing.css" />
     <style>
-      :root { color-scheme: dark; }
-      body {
-        margin: 0;
-        min-height: 100dvh;
-        display: grid;
-        place-items: center;
-        padding: 2rem 1rem;
-        box-sizing: border-box;
-        background: #0a0f1d;
-        color: #f2ecdf;
-        font-family: "Readex Pro", "Segoe UI", system-ui, sans-serif;
-        text-align: center;
-      }
-      main { max-width: 26rem; }
-      h1 { margin: 0 0 0.75rem; font-size: 1.5rem; }
-      p { margin: 0 0 1.5rem; color: #aeb8cc; line-height: 1.6; }
-      a {
-        display: inline-block;
-        padding: 0.75rem 1.25rem;
-        border-radius: 999px;
-        background: #86a9f5;
-        color: #08122b;
-        font-weight: 700;
-        text-decoration: none;
-      }
-      a:focus-visible { outline: 2px solid #f2ecdf; outline-offset: 3px; }
+      body { margin: 0; }
+      .nf { --ground: #5cb4f5; }
     </style>
   </head>
   <body>
-    <main>
-      <h1>You're offline</h1>
-      <p>This page hasn't been saved on your phone yet. Pages you've opened before still work. Reconnect to see the rest.</p>
+    <main class="nf">
+      <h1>
+        <span>You are offline</span>
+        <svg class="nf-wide" viewBox="0 0 6357 690" aria-hidden="true"><path d="M523 690Q755 690 901 602Q1047 514 1047 345Q1047 175 901 88Q755 0 523 0Q291 0 146 87Q0 174 0 345Q0 514 146 602Q292 690 523 690ZM523 509Q416 509 350 468Q283 426 283 345Q283 263 350 222Q416 181 523 181Q631 181 698 222Q764 263 764 345Q764 426 698 468Q631 509 523 509ZM1139 682H1422V475H1858V307H1422V188H1906V7H1139ZM2016 682H2299V475H2735V307H2299V188H2783V7H2016ZM2914 682H3641V501H3197V7H2914ZM3809 682H4089V7H3809ZM4280 682H4563V201H4565L4925 682H5370V7H5087V469H5086L4737 7H4280ZM5528 682H6357V501H5811V428H6306V260H5811V188H6357V7H5528Z" /></svg>
+        <svg class="nf-narrow" viewBox="0 0 2548 686" aria-hidden="true"><path d="M219 686Q404 686 422 593Q440 500 440 344Q440 187 422 94Q404 0 219 0Q35 0 17 93Q0 186 0 344Q0 500 18 593Q36 686 219 686ZM219 553Q202 553 194 537Q185 522 185 344Q185 161 194 147Q202 133 219 133Q238 133 246 147Q254 161 254 344Q254 522 246 537Q238 553 219 553ZM462 682H649V445H757V315H649V140H762V7H462ZM787 682H974V445H1082V315H974V140H1087V7H787ZM1114 682H1413V550H1301V7H1114ZM1445 682H1632V7H1445ZM1666 682H1850V142H1854L1915 682H2208V7H2023L2019 540H2018L1955 7H1666ZM2238 682H2548V548H2425V407H2542V277H2425V140H2548V7H2238Z" /></svg>
+      </h1>
+      <p>This page isn't saved on your phone yet. Pages you've opened before still work. Reconnect to see the rest.</p>
       <a href="/mohammed-portfolio/">Back to the portfolio</a>
     </main>
   </body>

@@ -1,31 +1,13 @@
-import { createReadStream } from "node:fs";
-import { createServer } from "node:http";
-import { mkdir, stat, writeFile } from "node:fs/promises";
-import { extname, join, resolve, sep } from "node:path";
+// Photographs both versions for /experiment/. The live deploy runs this after the build.
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import sharp from "sharp";
+import { basePath, outDir, serveStaticExport } from "./serve-export.mjs";
 
-const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const outDir = join(projectRoot, "out");
-const publicDir = join(projectRoot, "public", "images", "landing");
+const publicDir = fileURLToPath(new URL("../public/images/landing", import.meta.url));
 const outputDir = join(outDir, "images", "landing");
-const basePath = "/mohammed-portfolio";
-const mimeTypes = {
-  ".css": "text/css; charset=utf-8",
-  ".html": "text/html; charset=utf-8",
-  ".ico": "image/x-icon",
-  ".jpeg": "image/jpeg",
-  ".jpg": "image/jpeg",
-  ".js": "text/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".map": "application/json; charset=utf-8",
-  ".png": "image/png",
-  ".svg": "image/svg+xml",
-  ".webp": "image/webp",
-  ".woff": "font/woff",
-  ".woff2": "font/woff2",
-};
 
 const captures = [
   {
@@ -60,55 +42,6 @@ const captures = [
   },
 ];
 
-async function serveStaticExport() {
-  const server = createServer(async (request, response) => {
-    try {
-      const url = new URL(request.url ?? "/", "http://localhost");
-      let pathname = decodeURIComponent(url.pathname);
-      if (pathname === basePath) {
-        pathname = "/";
-      } else if (pathname.startsWith(`${basePath}/`)) {
-        pathname = pathname.slice(basePath.length);
-      }
-
-      const filePath = resolve(outDir, `.${pathname}`);
-      if (filePath !== outDir && !filePath.startsWith(`${outDir}${sep}`)) {
-        response.writeHead(403).end("Forbidden");
-        return;
-      }
-
-      const details = await stat(filePath);
-      const resolvedPath = details.isDirectory()
-        ? join(filePath, "index.html")
-        : filePath;
-      response.writeHead(200, {
-        "Cache-Control": "no-store",
-        "Content-Type": mimeTypes[extname(resolvedPath)] ?? "application/octet-stream",
-      });
-      createReadStream(resolvedPath).pipe(response);
-    } catch {
-      response.writeHead(404).end("Not found");
-    }
-  });
-
-  await new Promise((resolveListen, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", resolveListen);
-  });
-
-  const address = server.address();
-  if (!address || typeof address === "string") {
-    throw new Error("Could not start the static export server.");
-  }
-
-  return {
-    origin: `http://127.0.0.1:${address.port}`,
-    close: () => new Promise((resolveClose, reject) => {
-      server.close((error) => (error ? reject(error) : resolveClose()));
-    }),
-  };
-}
-
 async function capture(browser, origin, capture) {
   const context = await browser.newContext({
     viewport: capture.viewport,
@@ -131,11 +64,16 @@ async function capture(browser, origin, capture) {
   await page.waitForTimeout(2000);
 
   if (capture.side === "b") {
-    const name = await page.locator("#hero-title").innerText();
-    const role = await page.locator(".vb-open-role").innerText();
-    if (!name.includes("Mohammed") || !role.includes("Software engineer building AI products") || !role.includes("Open to work")) {
-      throw new Error("Version B opening is missing the current name, role, or Open to work status.");
-    }
+    // With less motion asked for, the opening stands still on one picture. Wait for the giant name to be cut.
+    await page.locator(".ms-cover:not([data-quiet])").waitFor({ timeout: 15000 });
+    // Scroll through once, so every picture further down has loaded.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {
+        window.scrollTo({ top: y, behavior: "instant" });
+        await new Promise((done) => setTimeout(done, 120));
+      }
+    });
+    await page.waitForLoadState("networkidle");
   }
 
   await page.addStyleTag({
@@ -143,7 +81,7 @@ async function capture(browser, origin, capture) {
       nextjs-portal { display: none !important; }
       html { scroll-behavior: auto !important; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .vb [data-rise], .vb .vb-reveal { opacity: 1 !important; transform: none !important; }
+      .ms-bar { position: static !important; }
     `,
   });
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -167,12 +105,6 @@ async function capture(browser, origin, capture) {
 }
 
 async function main() {
-  try {
-    await stat(join(outDir, "index.html"));
-  } catch {
-    throw new Error("The static export is missing. Run `npm run build` before capturing previews.");
-  }
-
   const server = await serveStaticExport();
   let browser;
 

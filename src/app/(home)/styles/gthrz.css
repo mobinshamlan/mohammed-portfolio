@@ -1,0 +1,215 @@
+/* The Gthrz page: the app in one iPhone over a giant word, how it was made, and the next project. */
+
+.gz-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: 0 var(--gutter);
+  font-weight: 600;
+}
+
+.gz-bar a {
+  padding: 15px 0;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .gz-bar a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+/* The iPhone stays put while the page scrolls past, one mark for each screen. */
+.gz-tour {
+  position: relative;
+  height: calc(100svh + var(--screens) * 60svh);
+}
+
+.gz-marks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 110svh;
+  grid-auto-rows: 60svh;
+}
+
+/* The last screen stays until the iPhone leaves the page. */
+.gz-marks > :last-child {
+  height: 110svh;
+}
+
+.gz-pinned {
+  --edge: 22px;
+  --bar: 54px;
+  --bottom: min(15vw, 24svh);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* A box as tall as the giant word may ever be, so the iPhone never moves when the word changes. */
+.gz-word {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--edge);
+  left: var(--edge);
+  height: var(--bottom);
+}
+
+/* Hidden until the display face is there to measure. */
+.gz-word[data-waiting] {
+  visibility: hidden;
+}
+
+.gz-reel {
+  position: absolute;
+  inset: calc(var(--bar) + 6px) 0 calc(var(--edge) + var(--bottom) + 26px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 34px);
+  padding: 0 var(--gutter);
+}
+
+.gz-cap {
+  justify-self: end;
+  max-width: 15em;
+  font-weight: 600;
+  line-height: 1.32;
+  text-align: right;
+  text-wrap: balance;
+}
+
+.gz-iphone {
+  position: relative;
+  height: min(100%, 80vw);
+  min-height: 0;
+  aspect-ratio: 455/952;
+}
+
+.gz-iphone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.gz-iphone .ms-on {
+  visibility: visible;
+}
+
+/* Around the part of the screen the words talk about. */
+.gz-iphone i {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid var(--ring);
+  border-radius: 10px;
+}
+
+.gz-step {
+  color: var(--ash);
+  font-weight: 600;
+}
+
+.gz-step small {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.gz-made {
+  padding: 34px var(--gutter) var(--far);
+}
+
+.gz-made .ms-about {
+  padding-top: clamp(34px, 5vw, 72px);
+}
+
+.gz-next {
+  display: block;
+  padding: var(--far) var(--gutter);
+  text-decoration: none;
+}
+
+/* Two small labels at slightly different heights, as over every section of the home page. */
+.gz-next-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+}
+
+.gz-next-top > :last-child {
+  padding-top: 12px;
+  text-align: right;
+}
+
+.gz-next .ms-word {
+  height: 15vw;
+  margin-top: 18px;
+}
+
+.gz-next:focus-visible {
+  outline-offset: -6px;
+}
+
+/* A phone on its side: the iPhone needs the height more than the giant word does. */
+@media (max-height: 480px) {
+  .gz-pinned .gz-word {
+    visibility: hidden;
+  }
+
+  .gz-pinned .gz-reel {
+    inset: 14px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .gz-pinned {
+    --edge: 12px;
+    --bottom: 13svh;
+  }
+
+  .gz-reel {
+    inset: var(--bar) 0 calc(var(--edge) + var(--bottom) + 14px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .gz-cap {
+    justify-self: start;
+    min-height: 3.96em; /* three lines, so the iPhone never moves */
+    text-align: left;
+  }
+
+  .gz-step {
+    grid-area: 1 / 2;
+    line-height: 1.32;
+    text-align: right;
+  }
+
+  .gz-iphone {
+    grid-area: 2 / 1 / auto / -1;
+    justify-self: center;
+    height: 100%;
+  }
+
+  .gz-iphone i {
+    border-width: 2px;
+    border-radius: 7px;
+  }
+
+  .gz-next .ms-word {
+    height: 22vw;
+  }
+}

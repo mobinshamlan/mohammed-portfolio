@@ -1,0 +1,82 @@
+/* The missing page and the offline page: one colour, giant words, one way home. */
+
+.nf,
+.nf * {
+  box-sizing: border-box;
+}
+
+.nf {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: 32px;
+  min-height: 100svh;
+  padding: 22px 22px 40px;
+  background: var(--ground, #ff8a2a);
+  color: #191617;
+  font: 500 clamp(18px, 1.6vw, 24px) / 1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.nf h1 {
+  width: 100%;
+  margin: 0;
+}
+
+.nf h1 span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.nf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nf .nf-narrow {
+  display: none;
+}
+
+.nf p {
+  max-width: 30em;
+  margin: 0;
+  font-weight: 600;
+}
+
+.nf a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 14px 30px 15px;
+  border-radius: 10px 26px 26px 10px / 12px 30px 22px 10px;
+  background:
+    radial-gradient(120% 60% at 78% 8%, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0.18) 17%, transparent 32%),
+    linear-gradient(180deg, #4a4546 0, #191617 38%, #0c0a0b 76%, #3a3536 100%);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.nf a:focus-visible {
+  outline: 3px solid #191617;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .nf {
+    padding: 12px 12px 28px;
+  }
+
+  .nf .nf-wide {
+    display: none;
+  }
+
+  .nf .nf-narrow {
+    display: block;
+  }
+}

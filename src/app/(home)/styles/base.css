@@ -1,0 +1,249 @@
+/* The home page: one white page, black words, and colour only when a picture
+   stops or a project opens. Shared tokens, the button and the small labels. */
+
+.ms {
+  --coat: #191617; /* all words */
+  --studio: #fff; /* the ground; a picture's own colour replaces it */
+  --ash: #67605e; /* quiet words */
+  --shoe: #1c56c9; /* the one blue: the button to press, only on white */
+
+  /* Things that belong together touch; everything else is far apart. */
+  --far: clamp(56px, 7vw, 96px);
+  --gutter: clamp(16px, 4vw, 56px);
+  --name: clamp(21px, 2.2vw, 30px);
+  --press: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --words: var(--font-words), "Helvetica Neue", Arial, sans-serif;
+  --spine: var(--font-spine), "Arial Black", Impact, sans-serif;
+
+  background: var(--studio);
+  color: var(--coat);
+  font: 500 16px/1.5 var(--words);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+html:has(.ms) {
+  background: #fff;
+}
+
+.ms :focus-visible {
+  outline: 3px solid #1746c9;
+  outline-offset: 3px;
+}
+
+.ms button {
+  cursor: pointer;
+}
+
+.ms :is(section, header, li)[id],
+.ms-six > button {
+  scroll-margin-top: 54px;
+}
+
+.ms-picture {
+  display: contents;
+}
+
+.ms-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ms-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 12px 16px;
+  background: var(--coat);
+  color: #fff;
+  font-weight: 600;
+}
+
+.ms-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* A giant word. stretch.ts sets its size and the width of each letter. */
+.ms-fit {
+  display: block;
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  font: 900 100px/1 var(--spine);
+  text-transform: uppercase;
+}
+
+.ms-fit span {
+  display: inline-block;
+}
+
+[data-waiting] > .ms-fit {
+  visibility: hidden;
+}
+
+/* The button: patent leather. Black on colour, blue on white. */
+.ms-shoe {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 14px 30px 15px;
+  border: 0;
+  border-radius: 10px 26px 26px 10px / 12px 30px 22px 10px;
+  background:
+    radial-gradient(120% 60% at 78% 8%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0.2) 17%, transparent 32%),
+    linear-gradient(180deg, #3d7be6 0, var(--shoe) 38%, #1746a8 76%, #2f69d4 100%);
+  background-size: 100% 100%;
+  box-shadow:
+    inset 0 -3px 5px rgba(13, 52, 98, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 5px 9px -5px rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    transform var(--press),
+    box-shadow var(--press),
+    background-position var(--press);
+}
+
+[data-lit] .ms-shoe {
+  background:
+    radial-gradient(120% 60% at 78% 8%, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0.18) 17%, transparent 32%),
+    linear-gradient(180deg, #4a4546 0, #191617 38%, #0c0a0b 76%, #3a3536 100%);
+}
+
+@media (hover: hover) {
+  .ms-shoe:hover {
+    background-position: -26px 0, 0 0;
+  }
+}
+
+.ms-shoe:active {
+  transform: translateY(2px) scaleY(0.96);
+  box-shadow:
+    inset 0 3px 7px rgba(13, 52, 98, 0.6),
+    0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+.ms-plain {
+  min-height: 44px;
+  padding: 12px 6px;
+  border: 0;
+  background: none;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .ms-plain:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* A section's name, a fact and a hint. */
+.ms-tops {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ms-tops h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ms-tops > :nth-child(2) {
+  padding-top: 30px;
+  text-align: center;
+}
+
+.ms-tops > :nth-child(3) {
+  padding-top: 12px;
+  text-align: right;
+}
+
+.ms-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  height: 54px;
+  padding: 0 calc(var(--gutter) - 12px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--studio);
+  /* Safari shows the page behind the phone's clock too, above the bar. This keeps it clean. */
+  box-shadow:
+    0 -54px 0 var(--studio),
+    0 -108px 0 var(--studio);
+}
+
+.ms-bar a {
+  padding: 15px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ms-bar a:first-child {
+  margin-right: auto;
+}
+
+.ms-bar a:focus-visible {
+  outline-offset: -5px;
+}
+
+.ms-bar a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .ms-bar a:hover:not([aria-current]) {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ms-bar {
+    justify-content: space-between;
+    gap: 0;
+    padding: 0 6px;
+  }
+
+  .ms-bar a {
+    padding: 15px 10px;
+  }
+
+  .ms-bar a:first-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms *,
+  .ms *::before,
+  .ms *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

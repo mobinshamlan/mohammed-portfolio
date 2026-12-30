@@ -4,7 +4,7 @@
 // Images and other files: the cached copy at once, refreshed in the background.
 // Bump VERSION when these rules change; old caches are removed on activate.
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `portfolio-${VERSION}`;
 const SCOPE = new URL(self.registration.scope).pathname;
 const HOME = SCOPE;
@@ -14,7 +14,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll([HOME, OFFLINE]))
+      .then((cache) => cache.addAll([HOME, OFFLINE, `${SCOPE}app/missing.css`]))
       .then(() => self.skipWaiting()),
   );
 });

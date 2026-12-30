@@ -4,7 +4,7 @@ Software engineer building AI products. This is the source of my portfolio site:
 
 **https://mobinshamlan.github.io/mohammed-portfolio/**
 
-The home page walks through the products I built or helped build, each with a small try-it you can play with in the browser, then where I come from, my courses and certificates, the tools I use, and how to reach me.
+The home page opens on one fast-changing picture between the two halves of my name. Then come six projects (tap one for its story), my skills as a stack of books, a London door, my certificates, what I listen to, and how to reach me. The CV is always at [`/cv.pdf`](https://mobinshamlan.github.io/mohammed-portfolio/cv.pdf).
 
 ## Projects on the site
 
@@ -13,7 +13,7 @@ The home page walks through the products I built or helped build, each with a sm
 | [Naqah](https://naqah.vercel.app) | Daily phone reports for camel ranchers | Team lead and main developer, team of five |
 | [Gthrz](https://github.com/mobinshamlan/Gthrz) | Plan a gathering; decide who joins and when they get the address | Solo |
 | [Amanah](https://amanahz.vercel.app) | A private lost-and-found desk for organisations | Led a team of three, then rebuilt it solo |
-| [Kashta](https://4kashta.vercel.app) | A weather-based camping guide for Riyadh and nearby areas | Solo |
+| [Kashta](https://4kashta.vercel.app) | Picks the best night and place to camp in Saudi Arabia, from the weather | Solo |
 | [Tammeni](https://tammeni-demo.vercel.app/welcome) | School updates for parents by text or phone call | Team lead, team of four |
 | [Nasser](https://nassercomp.com) | A composer's songs on one page, with a dashboard he edits himself | Solo, built for a friend |
 
@@ -24,14 +24,14 @@ The site installs on a phone like an app: full screen, with its own icon, and pa
 - **iPhone (Safari):** Share → Add to Home Screen.
 - **Android (Chrome):** menu → Install app.
 
-The manifest is `src/app/manifest.ts`, the offline cache is `public/sw.js`, and the icons and the link-preview card in `public/app/` are rendered with `node scripts/make-app-images.mjs`.
+The manifest is `src/app/manifest.ts`, the offline cache is `public/sw.js`, and the icons and the link-preview card in `public/app/` are rendered with `npm run build && node scripts/make-app-images.mjs`.
 
 ## Built with
 
 - Next.js 16 (static export) and React 19, in TypeScript
-- Plain CSS, one file per area in `src/app/(portfolio)/styles/`
-- Alexandria, Readex Pro and Vazirmatn from Google Fonts (the Gthrz and experiment pages use their own)
-- No backend: every try-it runs on sample data in the page
+- Plain CSS, one file per area in `src/app/(home)/styles/`
+- Anybody and Instrument Sans from Google Fonts (the experiment page uses its own)
+- No backend
 
 ## Run it locally
 
@@ -48,7 +48,7 @@ Every pull request also gets its own test copy on Vercel, kept out of search eng
 
 ## Pages
 
-- `/` — the portfolio. Press ⌘K (Ctrl K) or `/` to jump to any project or section.
+- `/` — the portfolio. `/#naqah`, `/#kashta` and so on open that project.
 - `/projects/gthrz/` — how Gthrz works. It is the one product without a public deployment; the others link to their live apps.
 - `/experiment/` — how this site was built: one brief, two prompts.
 - `/version-a/` — the result of the short first prompt, kept as it was.
@@ -56,9 +56,14 @@ Every pull request also gets its own test copy on Vercel, kept out of search eng
 
 ## Where things are
 
-- Project answers, colours, stacks and links: `src/lib/projects.ts`
-- Home page sections: `src/components/portfolio/`
-- Try-its: `src/components/portfolio/proof/`, with their backdrops in `scenes/`
+- Project stories, colours and links: `src/lib/projects.ts`
+- Home page sections: `src/components/home/`
+- The opening's pictures and words: `src/lib/opening.ts`, its rhythm in `src/components/home/use-reel.ts`
+- The giant letters: `src/lib/stretch.ts`
+- Pictures: small copies in `public/pictures/`, made by `node scripts/make-pictures.mjs <folder of originals>`
+- The CV: `public/cv.pdf`. Replace the file and keep the name. Take the phone number out first.
+- The Gthrz page: `src/app/(home)/projects/gthrz/`, with its iPhone in `src/components/home/app-tour.tsx` and the way on in `next-project.tsx`
+- Project try-its, kept but not on any page now: `src/components/portfolio/proof/`, with their backdrops in `scenes/`
 - Product logos and Gthrz app screens: `public/images/projects/`
 - Version A content: `data/portfolio.ts`
 

@@ -1,54 +1,52 @@
 // Renders the home-screen icons and the link-preview card in public/app/.
-// Run after changing icon.svg or the card: node scripts/make-app-images.mjs
+// Run after changing icon.svg or the opening: npm run build && node scripts/make-app-images.mjs
 import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
 import sharp from "sharp";
+import { basePath, serveStaticExport } from "./serve-export.mjs";
 
-const dir = new URL("../public/app/", import.meta.url);
-const svg = new URL("icon.svg", dir);
+const file = (name) => fileURLToPath(new URL(`../public/app/${name}`, import.meta.url));
 
-const sizes = [
+for (const [name, size] of [
   ["icon-192.png", 192],
   ["icon-512.png", 512],
   ["apple-touch-icon.png", 180],
-];
-
-for (const [name, size] of sizes) {
-  await sharp(svg.pathname, { density: 384 }).resize(size, size).png().toFile(new URL(name, dir).pathname);
+]) {
+  await sharp(file("icon.svg"), { density: 384 }).resize(size, size).png().toFile(file(name));
 }
 
-// Maskable: launchers may crop to a circle, so pull the letter into the
-// central safe zone and let the ground and dune run to the edges.
-const source = await readFile(svg, "utf8");
-const maskable = source.replace(/<path d="M136[^>]*\/>/, (letter) => `<g transform="translate(256 246) scale(0.78) translate(-256 -246)">${letter}</g>`);
-await sharp(Buffer.from(maskable), { density: 384 })
-  .resize(512, 512)
-  .png()
-  .toFile(new URL("icon-maskable-512.png", dir).pathname);
+// Maskable: launchers may crop to a circle, so the letter shrinks into the
+// middle and the colour runs to the edges.
+const icon = await readFile(file("icon.svg"), "utf8");
+const maskable = icon.replace(/<path[^>]*\/>/, (letter) => `<g transform="translate(97 97) scale(0.62)">${letter}</g>`);
+await sharp(Buffer.from(maskable), { density: 384 }).resize(512, 512).png().toFile(file("icon-maskable-512.png"));
 
-// Share card for link previews (WhatsApp, LinkedIn, X): the graduation
-// portrait on the right, name and role on the left, the red thread below.
-const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1a2848"/>
-      <stop offset="1" stop-color="#0a0f1d"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <path d="M0 630V520C260 510 520 470 720 430Q740 425 756 432C860 480 1030 500 1200 504V630Z" fill="#101a2f"/>
-  <path d="M0 520C260 510 520 470 720 430Q740 425 756 432C860 480 1030 500 1200 504" fill="none" stroke="#e0574e" stroke-width="6"/>
-  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#f2ecdf">
-    <text x="72" y="210" font-size="72" font-weight="700">Mohammed</text>
-    <text x="72" y="292" font-size="72" font-weight="700">Bin Shamlan</text>
-    <text x="72" y="360" font-size="32" fill="#aeb8cc">Software engineer building AI products · Riyadh</text>
-    <text x="72" y="410" font-size="26" fill="#86a9f5">Naqah · Gthrz · Amanah · Kashta · Tammeni</text>
-  </g>
-</svg>`;
-const portrait = await sharp(new URL("../images/graduation/hero-cutout.webp", dir).pathname)
-  .resize({ height: 600 })
-  .toBuffer();
-const { width: portraitWidth } = await sharp(portrait).metadata();
-await sharp(Buffer.from(card))
-  .composite([{ input: portrait, left: 1200 - portraitWidth - 60, top: 30 }])
-  .png()
-  .toFile(new URL("share-card.png", dir).pathname);
+// The card for shared links is the opening itself, stopped on one picture.
+const CAPTION = "software engineer,";
+const server = await serveStaticExport();
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce" });
+  await page.goto(`${server.origin}${basePath}/`, { waitUntil: "networkidle" });
+  await page.locator(".ms-cover:not([data-quiet])").waitFor();
+  for (let i = 0; !(await page.locator(".ms-cap").innerText()).includes(CAPTION); i++) {
+    if (i > 60) throw new Error(`The opening never stopped on "${CAPTION}".`);
+    await page.locator(".ms-pic").click();
+  }
+  await page.addStyleTag({ content: ".ms-go { visibility: hidden; }" });
+  // Moves the focus ring off the picture, and lets its colour settle.
+  await page.locator(".ms-pic").blur();
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: file("share-card.png") });
+
+  // The Gthrz page has its own card: the app on an iPhone over its name.
+  await page.goto(`${server.origin}${basePath}/projects/gthrz/`, { waitUntil: "networkidle" });
+  await page.locator(".gz-word:not([data-waiting])").waitFor();
+  await page.addStyleTag({ content: ".gz-bar, .gz-step { visibility: hidden; } .gz-cap { font-size: 24px; }" });
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: file("share-card-gthrz.png") });
+} finally {
+  await browser.close();
+  await server.close();
+}
