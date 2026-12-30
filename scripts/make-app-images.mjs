@@ -40,10 +40,10 @@ try {
   await page.waitForTimeout(700);
   await page.screenshot({ path: file("share-card.png") });
 
-  // The Gthrz page has its own card: the old phone with a message on it.
+  // The Gthrz page has its own card: the old phone with her question on it.
   await page.goto(`${server.origin}${basePath}/projects/gthrz/`, { waitUntil: "networkidle" });
-  await page.locator(".gz-word:not([data-waiting])").first().waitFor();
-  await page.addStyleTag({ content: ".gz-nav, .gz-side:last-child p { display: none; } .gz-call .gz-side p { font-size: 27px; }" });
+  await page.locator(".gz-stage[data-step=asks]:not([data-quiet])").waitFor();
+  await page.addStyleTag({ content: ".gz-bar, .gz-go { visibility: hidden; } .gz-cap { font-size: 24px; }" });
   await page.waitForTimeout(300);
   await page.screenshot({ path: file("share-card-gthrz.png") });
 } finally {

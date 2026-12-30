@@ -62,7 +62,7 @@ Every pull request also gets its own test copy on Vercel, kept out of search eng
 - The giant letters: `src/lib/stretch.ts`
 - Pictures: small copies in `public/pictures/`, made by `node scripts/make-pictures.mjs <folder of originals>`
 - The CV: `public/cv.pdf`. Replace the file and keep the name. Take the phone number out first.
-- The Gthrz page: `src/app/(home)/projects/gthrz/` and `src/components/home/old-phone.tsx`
+- The Gthrz page: `src/app/(home)/projects/gthrz/`, with its phone in `src/components/home/old-phone.tsx` and the way on in `next-project.tsx`
 - Project try-its, kept but not on any page now: `src/components/portfolio/proof/`, with their backdrops in `scenes/`
 - Product logos and Gthrz app screens: `public/images/projects/`
 - Version A content: `data/portfolio.ts`
