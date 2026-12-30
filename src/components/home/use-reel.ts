@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { frames } from "@/lib/opening";
+import { alike, frames } from "@/lib/opening";
 import { cropsOf, type Crop } from "@/lib/pictures";
 import { between, pick, shuffle } from "@/lib/random";
 import { useStill } from "@/lib/use-media";
@@ -41,6 +41,8 @@ export function useReel(seen: boolean) {
   const queue = useRef<number[]>([]);
   const ready = useRef(new Set<number>());
   const untilStop = useRef(7);
+  /** The colour of the last picture that stopped. */
+  const filled = useRef("");
   const colour = useRef({ now: "", turned: -Infinity, later: undefined as ReturnType<typeof setTimeout> | undefined });
 
   const light = useCallback(function light(on: boolean) {
@@ -68,12 +70,20 @@ export function useReel(seen: boolean) {
         round = 0;
       }
       const usable = (n: number) => ready.current.has(n) && n !== current.current.at;
-      const i = queue.current.findLastIndex(usable);
+      const fresh = (n: number) => usable(n) && !(stopped && filled.current && alike(frames[n].colour, filled.current));
+      let i = queue.current.findLastIndex(fresh);
+      if (i < 0 && stopped) {
+        // Only look-alikes are left in this round, so the next one is shuffled in under them.
+        queue.current = [...shuffle(frames.map((_, n) => n)), ...queue.current];
+        i = queue.current.findLastIndex(fresh);
+      }
+      if (i < 0) i = queue.current.findLastIndex(usable);
       if (i < 0) {
         queue.current = [];
         return;
       }
       const [at] = queue.current.splice(i, 1);
+      if (stopped) filled.current = frames[at].colour;
       current.current = { at, crop: pick(cropsOf(frames[at].picture)), round, stopped };
       setShown(current.current);
       light(stopped);
