@@ -2,6 +2,7 @@
 // The test version runs its own database inside the page. This gives it sample
 // events with the portfolio's own pictures as covers, and hides its test bar.
 // Run: node scripts/make-gthrz-screens.mjs <address of the test version>
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import sharp from "sharp";
@@ -24,6 +25,17 @@ const cover = async (name) =>
   `data:image/jpeg;base64,${(await sharp(file(`pictures/${name}-900.webp`)).jpeg({ quality: 88 }).toBuffer()).toString("base64")}`;
 const covers = { pizza: await cover("pizza"), coffee: await cover("coffee"), disco: await cover("look-gthrz") };
 
+/** Guests with a profile photo. The others keep the first letter of their name, as in the app. */
+const photo = async (name) =>
+  `data:image/webp;base64,${(await readFile(new URL(`gthrz-people/${name}.webp`, import.meta.url))).toString("base64")}`;
+const photos = {
+  "Faisal Omar": await photo("faisal"),
+  "Lina Saad": await photo("lina"),
+  "Omar Khalid": await photo("omar"),
+  "Maha Fahad": await photo("maha"),
+  "Yousef Nasser": await photo("yousef"),
+};
+
 /** Replaces the test version's own events. Written as code because it runs there, beside its `at` and people. */
 const sampleEvents = `function events() {
   const place = { location: "Al Malqa, Riyadh", location_name: "Al Malqa", location_address: "Al Malqa, Riyadh", location_visibility: "now" };
@@ -34,7 +46,7 @@ const sampleEvents = `function events() {
       details: "Pizza at home, then a film. Come hungry, and bring a blanket for the roof.",
       location: "Villa 12, Olive Street", location_name: "Villa 12, Olive Street",
       location_visibility: "reveal", reveal_hours_before: 2,
-      rsvps: [[FAISAL, "going"], [LINA, "going"], [OMAR, "going"], [MAHA, "going"], [SARA, "going"], [REEM, "pending"], [HAMAD, "pending"]],
+      rsvps: [[FAISAL, "going"], [LINA, "going"], [OMAR, "going"], [MAHA, "going"], [YOUSEF, "going"], [REEM, "pending"], [HAMAD, "pending"]],
       bring: [["Garlic bread", OMAR, "open"], ["Drinks", FAISAL, "open"], ["Ice cream", null, "open"], ["A good film", null, "open"]],
     },
     { title: "Coffee Majlis", host: FAISAL, date_time: at(10, 17), event_type: "gathering", cover_url: ${JSON.stringify(covers.coffee)}, visibility: "public", invite_code: "COFFEE", ...place, rsvps: [[NOOR, "going"], [TURKI, "going"]] },
@@ -53,8 +65,16 @@ async function open(phone, firstName, lastName) {
   await page.route("**/test-backend/seed.js*", async (route) => {
     const response = await route.fetch();
     const code = await response.text();
-    const ours = code.replace(/function events\(\) \{[\s\S]*?\nexport async function seed/, () => sampleEvents);
-    if (ours === code) throw new Error("The test version's sample events changed shape.");
+    const swap = (from, to) => (text) => {
+      const next = text.replace(from, () => to);
+      if (next === text) throw new Error("The test version's sample data changed shape.");
+      return next;
+    };
+    const ours = [
+      swap(/function events\(\) \{[\s\S]*?\nexport async function seed/, sampleEvents),
+      swap("(id, phone, full_name) SELECT id, $3, $4 FROM u", "(id, phone, full_name, avatar_url) SELECT id, $3, $4, $5 FROM u"),
+      swap("[id, phone.slice(1), phone, name]", `[id, phone.slice(1), phone, name, ${JSON.stringify(photos)}[name] ?? null]`),
+    ].reduce((text, change) => change(text), code);
     await route.fulfill({ response, body: ours });
   });
   await page.goto(app);
