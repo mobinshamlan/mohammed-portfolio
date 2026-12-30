@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { VT323 } from "next/font/google";
 import Link from "next/link";
+import { AppTour } from "@/components/home/app-tour";
 import { NextProject } from "@/components/home/next-project";
 import { OldPhone } from "@/components/home/old-phone";
 import { Tops } from "@/components/home/tops";
@@ -62,8 +63,9 @@ export default function GthrzPage() {
             <Link href="/#gthrz">All projects</Link>
           </nav>
         </OldPhone>
+        <AppTour />
         <section className="gz-made" id="made" aria-label="About the app">
-          <Tops title="The app" fact="2026" hint="open code" />
+          <Tops title="Made" fact="alone, 2026" hint="open code" />
           <div className="ms-about">
             <div>
               <h3>Invite people home without giving everyone your address.</h3>

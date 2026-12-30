@@ -95,6 +95,25 @@ export function fitLineAt(el: HTMLElement, width: number, size: number) {
   fitLine(el, real * Math.min(1, width / real), low, size);
 }
 
+/** A line that is too short for its box may be pulled this much wider. */
+const PULL = 1.3;
+
+/** Cuts a line to the width of its parent, never taller than it, hanging from the top or standing on the bottom. */
+export function fitInBox(el: HTMLElement, { cap, lead }: LetterMetrics, t: number, stands: boolean) {
+  const box = el.parentElement;
+  if (!box) return;
+  let size = fitLine(el, box.clientWidth, t);
+  const most = box.clientHeight / cap;
+  if (size > most) {
+    size = most;
+    fitLineAt(el, box.clientWidth, size);
+    // Its widest letters may still fall short of the page.
+    const wide = el.getBoundingClientRect().width;
+    if (wide < box.clientWidth - 1) fitLine(el, Math.min(box.clientWidth, wide * PULL), 1, size);
+  }
+  el.style.top = `${stands ? box.clientHeight - size * (cap + lead) : -size * lead}px`;
+}
+
 /** The letters near `x` swell and the others make room. Without `x` the line settles again. */
 export function swellLine(el: HTMLElement, x?: number) {
   const line = lines.get(el);

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { projectById } from "@/lib/projects";
-import { fitLine, fitLineAt, swellLine } from "@/lib/stretch";
+import { fitInBox, swellLine } from "@/lib/stretch";
 import { usePhone, useStill } from "@/lib/use-media";
 import { Picture } from "./picture";
 import { Stretched, useLetterMetrics, usePlacement } from "./stretched";
@@ -34,8 +34,6 @@ const COUNT_MS = 800;
 const DOWN_MS = 150;
 /** A flashing screen can hurt people, so the page colour never changes faster than this. */
 const COLOUR_GAP_MS = 450;
-/** A giant line that is too short for the page may be pulled this much wider. */
-const PULL = 1.3;
 
 /** The app's rule, with the host's two choices on: guests ask first, and the address appears two hours before. */
 const steps: Record<StepName, Step> = {
@@ -176,20 +174,9 @@ export function OldPhone({ children }: { children: ReactNode }) {
   const place = useCallback(() => {
     if (!metrics || step.hushed) return;
     [top.current, bottom.current].forEach((line, i) => {
-      const box = line?.parentElement;
-      if (!line || !box) return;
       const t = step.cut?.[i] ?? 0.5;
-      let size = fitLine(line, box.clientWidth, phone ? 0.08 + t * 0.3 : t);
-      const most = box.clientHeight / metrics.cap;
-      if (size > most) {
-        size = most;
-        fitLineAt(line, box.clientWidth, size);
-        // Its widest letters may still fall short of the page.
-        const wide = line.getBoundingClientRect().width;
-        if (wide < box.clientWidth - 1) fitLine(line, Math.min(box.clientWidth, wide * PULL), 1, size);
-      }
       // The first line hangs from the top of its box, the last one stands on the bottom.
-      line.style.top = `${i ? box.clientHeight - size * (metrics.cap + metrics.lead) : -size * metrics.lead}px`;
+      if (line) fitInBox(line, metrics, phone ? 0.08 + t * 0.3 : t, !!i);
     });
   }, [metrics, phone, step]);
   usePlacement(place);
