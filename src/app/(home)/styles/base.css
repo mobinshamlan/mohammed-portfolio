@@ -6,7 +6,6 @@
   --studio: #fff; /* the ground; a picture's own colour replaces it */
   --ash: #67605e; /* quiet words */
   --shoe: #1c56c9; /* the one blue: the button to press, only on white */
-  --print: url("/mohammed-portfolio/pictures/shemagh-480.webp");
 
   /* Things that belong together touch; everything else is far apart. */
   --far: clamp(56px, 7vw, 96px);

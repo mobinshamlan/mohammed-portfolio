@@ -39,6 +39,7 @@ const list = [
   ["suitcases", "cut-cases.png", [640, 1064]],
   ["coat-stand", "cut-stand.png", [420]],
   ["stool", "cut-pile.webp", [338]],
+  ...["shemagh", "najdi", "rock", "foil", "mirror", "wave", "books", "beads"].map((n) => [`frame-${n}`, `frame-${n}.png`, [480, 900]]),
   ["degree", join(root, "public/images/education/degree-certificate.jpg"), [480, 860, 1131]],
   ["tuwaiq-ai-bootcamp", join(certs, "tuwaiq-ai-bootcamp.jpg"), [480, 960, 1800]],
   ["kings-general-english", join(certs, "kings-general-english.jpg"), [480, 960, 1395]],

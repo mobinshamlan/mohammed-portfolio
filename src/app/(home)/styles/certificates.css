@@ -48,15 +48,12 @@
 
 .ms-frame i {
   display: block;
-  padding: var(--f);
-  background: var(--fr, var(--coat));
-  box-shadow: 0 1.1vw 1.3vw -0.8vw rgba(25, 22, 23, 0.5);
+  position: relative;
+  filter: drop-shadow(0 0.7vw 0.6vw rgba(25, 22, 23, 0.3));
 }
 
 .ms-frame i > span {
-  display: block;
-  padding: var(--m);
-  background: #fbfaf7;
+  position: absolute;
 }
 
 .ms-frame img {
@@ -93,53 +90,6 @@
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-}
-
-/* --f: how thick the frame is. --fr: what it is made of. --m: the white mat inside. */
-.ms-frame[data-frame="shemagh"] {
-  --f: 1.9vw;
-  --fr: var(--print) center / 11vw;
-  --m: 3%;
-}
-
-.ms-frame[data-frame="chrome"] {
-  --f: 0.9vw;
-  --fr: linear-gradient(115deg, #f8f8f8, #8d9096 18%, #e9eaec 32%, #5d6066 47%, #f4f4f5 60%, #a3a6ab 78%, #fdfdfd);
-  --m: 5%;
-}
-
-.ms-frame[data-frame="black"] {
-  --f: 0.8vw;
-  --m: 0;
-}
-
-.ms-frame[data-frame="wood"] {
-  --f: 1.1vw;
-  --fr: repeating-linear-gradient(92deg, #7a5230 0 5px, #8b6039 5px 11px, #6c4728 11px 14px);
-  --m: 0;
-}
-
-.ms-frame[data-frame="thin"] {
-  --f: 0.45vw;
-  --m: 15%;
-}
-
-.ms-frame[data-frame="green"] {
-  --f: 1.5vw;
-  --fr: #1d3a2c;
-  --m: 6%;
-}
-
-.ms-frame[data-frame="brass"] {
-  --f: 1.2vw;
-  --fr: linear-gradient(125deg, #8a6420, #e9cf83 22%, #b48a35 40%, #f3e2a6 58%, #a37a2a 76%, #dcbf6c);
-  --m: 0;
-}
-
-.ms-frame[data-frame="plum"] {
-  --f: 1vw;
-  --fr: #6d2338;
-  --m: 5%;
 }
 
 .ms-road {
@@ -212,12 +162,12 @@
     font-size: 14px;
   }
 
-  .ms-frame:not([data-frame="shemagh"]) small {
+  .ms-frame:not([data-frame="frame-shemagh"]) small {
     display: none;
   }
 
   /* Clear of the cap on the coat stand. */
-  .ms-frame[data-frame="shemagh"] em {
+  .ms-frame[data-frame="frame-shemagh"] em {
     max-width: 21vw;
   }
 }
@@ -242,45 +192,12 @@
     font-size: 15px;
   }
 
-  .ms-frame:is([data-frame="chrome"], [data-frame="green"], [data-frame="brass"], [data-frame="plum"]) small {
+  .ms-frame:is([data-frame="frame-foil"], [data-frame="frame-beads"], [data-frame="frame-najdi"], [data-frame="frame-rock"]) small {
     display: block;
   }
 
-  .ms-frame[data-frame="shemagh"] em {
+  .ms-frame[data-frame="frame-shemagh"] em {
     max-width: none;
-  }
-
-  .ms-frame[data-frame="shemagh"] {
-    --f: 4.6vw;
-    --fr: var(--print) center / 26vw;
-  }
-
-  .ms-frame[data-frame="chrome"] {
-    --f: 2vw;
-  }
-
-  .ms-frame[data-frame="black"] {
-    --f: 1.6vw;
-  }
-
-  .ms-frame[data-frame="wood"] {
-    --f: 2vw;
-  }
-
-  .ms-frame[data-frame="thin"] {
-    --f: 1vw;
-  }
-
-  .ms-frame[data-frame="green"] {
-    --f: 3vw;
-  }
-
-  .ms-frame[data-frame="brass"] {
-    --f: 2.6vw;
-  }
-
-  .ms-frame[data-frame="plum"] {
-    --f: 2.2vw;
   }
 
   .ms-road {

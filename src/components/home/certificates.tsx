@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
-import { certificates, furniture, type Certificate, type Spot } from "@/lib/certificates";
+import { certificates, frames, furniture, type Certificate, type Spot } from "@/lib/certificates";
+import type { Crop } from "@/lib/pictures";
 import { Picture } from "./picture";
 import { Tops } from "./tops";
 
@@ -26,6 +27,9 @@ function hang(wide: Spot, phone?: Spot) {
     "--pb": vw(phone?.bottom),
   } as CSSProperties;
 }
+
+const part = (value: number) => `${value * 100}%`;
+const paper = ([left, top, width, height]: Crop) => ({ left: part(left), top: part(top), width: part(width), height: part(height) });
 
 /** Mismatched frames, some standing on furniture, over the road that led here. */
 export function Certificates() {
@@ -60,7 +64,8 @@ export function Certificates() {
               onClick={() => show(certificate)}
             >
               <i>
-                <span>
+                <Picture name={frame} sizes={`(max-width: 760px) ${phone.width}vw, ${wide.width}vw`} lazy />
+                <span style={paper(frames[frame])}>
                   <Picture name={picture} sizes={`(max-width: 760px) ${phone.width}vw, ${wide.width}vw`} lazy />
                 </span>
               </i>
