@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppTour } from "@/components/home/app-tour";
-import { FrontDoor } from "@/components/home/front-door";
 import { NextProject } from "@/components/home/next-project";
 import { Tops } from "@/components/home/tops";
 import { projectById } from "@/lib/projects";
@@ -10,13 +9,13 @@ import "../../styles/gthrz.css";
 const code = "https://github.com/mobinshamlan/Gthrz";
 const title = "Gthrz: plan a gathering, decide who gets the address";
 const description =
-  "Gthrz is an app for hosting at home. The host can make guests ask first, and pick when the address appears.";
+  "Gthrz is an app for getting people together. The host can make guests ask first, and pick when the address appears.";
 const card = {
   // Resolved against metadataBase, which already holds the base path.
   url: "/app/share-card-gthrz.png",
   width: 1200,
   height: 630,
-  alt: "A painted Najdi front door with a coffee pot on its step, between the giant words Gthrz and Gathering",
+  alt: "The Gthrz app on an iPhone, over the giant word Gthrz",
 };
 
 export const metadata: Metadata = {
@@ -33,7 +32,7 @@ const facts = [
   },
   {
     name: "What it does",
-    text: "Plan a gathering, dinner, birthday, graduation or party. You can make guests ask first, and pick when the address shows. Until then the server holds back the full address and the map pin.",
+    text: "Plan a gathering, dinner, birthday, graduation, wedding or party. You can make guests ask first, and pick when the address shows. Until then the server holds back the full address and the map pin.",
   },
   {
     name: "My part",
@@ -52,14 +51,13 @@ export default function GthrzPage() {
         Skip to the short facts
       </a>
       <main>
-        <FrontDoor>
+        <AppTour>
           <h1 className="ms-sr">Gthrz</h1>
           <nav className="gz-bar" aria-label="Main">
             <Link href="/">Mohammed Bin Shamlan</Link>
             <Link href="/#gthrz">All projects</Link>
           </nav>
-        </FrontDoor>
-        <AppTour />
+        </AppTour>
         <section className="gz-made" id="made" aria-label="About the app">
           <Tops title="Made" fact="alone, 2026" hint="open code" />
           <div className="ms-about">

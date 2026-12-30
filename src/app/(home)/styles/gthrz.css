@@ -1,20 +1,4 @@
-/* The Gthrz page: a front door between two giant lines, how it was made, and the next project. */
-
-.gz-stage {
-  --edge: 22px;
-  --bar: 54px;
-  --tall: max(100svh, 600px);
-  --top: min(12.5vw, var(--tall) * 0.2);
-  --bottom: min(9vw, var(--tall) * 0.15);
-  position: relative;
-  height: var(--tall);
-  overflow: hidden;
-  background: var(--studio);
-}
-
-.gz-stage[data-lit] :focus-visible {
-  outline-color: var(--coat);
-}
+/* The Gthrz page: the app in one iPhone over a giant word, how it was made, and the next project. */
 
 .gz-bar {
   position: absolute;
@@ -39,31 +23,47 @@
   }
 }
 
-/* Each giant line has a box as tall as it may ever be, so the door never moves when the words change. */
+/* The iPhone stays put while the page scrolls past, one mark for each screen. */
+.gz-tour {
+  position: relative;
+  height: calc(100svh + 240svh);
+}
+
+.gz-marks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 110svh 60svh 60svh 1fr;
+}
+
+.gz-pinned {
+  --edge: 22px;
+  --bar: 54px;
+  --bottom: min(15vw, 24svh);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* A box as tall as the giant word may ever be, so the iPhone never moves when the word changes. */
 .gz-word {
   position: absolute;
   right: var(--edge);
-  left: var(--edge);
-  height: var(--top);
-}
-
-.gz-word-top {
-  top: var(--bar);
-}
-
-.gz-word-bottom {
   bottom: var(--edge);
+  left: var(--edge);
   height: var(--bottom);
 }
 
 /* Hidden until the display face is there to measure. */
-.gz-stage[data-waiting] .ms-fit {
+.gz-word[data-waiting] {
   visibility: hidden;
 }
 
 .gz-reel {
   position: absolute;
-  inset: calc(var(--bar) + var(--top) + 26px) 0 calc(var(--edge) + var(--bottom) + 26px);
+  inset: calc(var(--bar) + 6px) 0 calc(var(--edge) + var(--bottom) + 26px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -80,69 +80,9 @@
   text-wrap: balance;
 }
 
-.gz-door {
-  position: relative;
-  height: min(100%, 46vw);
-  aspect-ratio: 1146/1375;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.gz-door > span:not(.ms-on),
-.gz-shut {
-  visibility: hidden;
-}
-
-.gz-door img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.gz-go .ms-shoe {
-  white-space: nowrap;
-}
-
-.gz-go {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-}
-
-/* The app's own screens in one iPhone. It stays put while the page scrolls past, one mark for each screen. */
-.gz-tour {
-  position: relative;
-  height: calc(100svh + 240svh);
-}
-
-.gz-marks {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-rows: 110svh 60svh 60svh 1fr;
-}
-
-.gz-pinned {
-  --edge: 22px;
-  --bottom: min(11vw, 20svh);
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  padding: 34px var(--gutter) 0;
-  overflow: hidden;
-  background: #fff;
-}
-
-.gz-tour-reel {
-  inset: 108px 0 calc(var(--edge) + var(--bottom) + 26px);
-}
-
 .gz-iphone {
   position: relative;
-  height: min(100%, 72vw);
+  height: min(100%, 80vw);
   min-height: 0;
   aspect-ratio: 455/952;
 }
@@ -159,9 +99,23 @@
   visibility: visible;
 }
 
+/* Around the part of the screen the words talk about. */
+.gz-iphone i {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid var(--ring);
+  border-radius: 10px;
+}
+
 .gz-step {
   color: var(--ash);
   font-weight: 600;
+}
+
+.gz-step small {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .gz-made {
@@ -200,23 +154,13 @@
   outline-offset: -6px;
 }
 
-/* A short window: smaller words, so the phone can still be read. */
-@media (min-width: 761px) and (max-height: 720px) {
-  .gz-stage {
-    --tall: max(100svh, 620px);
-    --top: min(12.5vw, var(--tall) * 0.19);
-    --bottom: min(9vw, var(--tall) * 0.11);
-  }
-}
-
 /* A phone on its side: the iPhone needs the height more than the giant word does. */
 @media (max-height: 480px) {
-  .gz-pinned .gz-word,
-  .gz-pinned .ms-tops > :nth-child(2) {
+  .gz-pinned .gz-word {
     visibility: hidden;
   }
 
-  .gz-pinned .gz-tour-reel {
+  .gz-pinned .gz-reel {
     inset: 14px 0;
   }
 }
@@ -224,55 +168,39 @@
 @media (max-width: 760px) {
   .gz-pinned {
     --edge: 12px;
-    --bottom: 12svh;
-  }
-
-  .gz-stage {
-    --edge: 12px;
-    --tall: max(100svh, 540px);
-    --top: calc(var(--tall) * 0.13);
-    --bottom: calc(var(--tall) * 0.09);
+    --bottom: 13svh;
   }
 
   .gz-reel {
-    inset: calc(var(--bar) + var(--top) + 14px) 0 calc(var(--edge) + var(--bottom) + 12px);
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    inset: var(--bar) 0 calc(var(--edge) + var(--bottom) + 14px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
     gap: 12px;
     padding: 0 16px;
   }
 
-  .gz-tour-reel {
-    inset: 104px 0 calc(var(--edge) + var(--bottom) + 14px);
+  .gz-cap {
+    justify-self: start;
+    min-height: 3.96em; /* three lines, so the iPhone never moves */
+    text-align: left;
+  }
+
+  .gz-step {
+    grid-area: 1 / 2;
+    line-height: 1.32;
+    text-align: right;
   }
 
   .gz-iphone {
+    grid-area: 2 / 1 / auto / -1;
     justify-self: center;
     height: 100%;
   }
 
-  .gz-step {
-    position: absolute;
-    right: 16px;
-    bottom: 0;
-  }
-
-  .gz-cap {
-    justify-self: start;
-    min-height: 3.96em; /* three lines, so the phone never moves */
-    text-align: left;
-  }
-
-  .gz-door {
-    justify-self: center;
-    align-self: center;
-    height: auto;
-    width: min(100%, (var(--tall) - var(--bar) - var(--top) - var(--bottom) - 200px) * 0.833);
-  }
-
-  .gz-go {
-    flex-direction: row-reverse;
-    min-height: 56px;
+  .gz-iphone i {
+    border-width: 2px;
+    border-radius: 7px;
   }
 
   .gz-next .ms-word {
