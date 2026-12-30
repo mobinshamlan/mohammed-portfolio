@@ -40,16 +40,12 @@ try {
   await page.waitForTimeout(700);
   await page.screenshot({ path: file("share-card.png") });
 
-  // The Gthrz page has its own card: its name on its colour.
+  // The Gthrz page has its own card: the old phone with a message on it.
   await page.goto(`${server.origin}${basePath}/projects/gthrz/`, { waitUntil: "networkidle" });
-  await page.locator(".gz-head .ms-word:not([data-waiting])").waitFor();
-  await page.addStyleTag({
-    content:
-      ".ms-bar { display: none; } .gz-head { height: 630px; padding: 48px 56px; } .gz-head p:not(.gz-say) { display: none; } .gz-head > div:last-child { grid-template-columns: 1fr; } .gz-head .gz-say { font-size: 82px; }",
-  });
-  await page.setViewportSize({ width: 1200, height: 631 });
+  await page.locator(".gz-word:not([data-waiting])").first().waitFor();
+  await page.addStyleTag({ content: ".gz-nav, .gz-side:last-child p { display: none; } .gz-call .gz-side p { font-size: 27px; }" });
   await page.waitForTimeout(300);
-  await page.screenshot({ path: file("share-card-gthrz.png"), clip: { x: 0, y: 0, width: 1200, height: 630 } });
+  await page.screenshot({ path: file("share-card-gthrz.png") });
 } finally {
   await browser.close();
   await server.close();

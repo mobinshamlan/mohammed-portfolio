@@ -1,110 +1,228 @@
-/* The Gthrz page: its name, one thing to try, four screens and how it was made. */
+/* The Gthrz page: an old phone that explains the app, how it was made, and the next project. */
 
-.gz-head {
-  padding: 22px var(--gutter) clamp(36px, 5vw, 72px);
-  background: var(--studio);
+.gz-top {
+  position: relative;
 }
 
-.gz-head .ms-word {
-  height: 21vw;
-}
-
-.gz-head > div:last-child {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  align-items: end;
-  gap: 16px clamp(24px, 5vw, 80px);
-  padding-top: clamp(26px, 4vw, 56px);
-  font-size: 17px;
-  line-height: 1.45;
-}
-
-.gz-say,
-.gz-made h2 {
-  max-width: 17em;
-  font-size: clamp(27px, 3.6vw, 52px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  text-wrap: balance;
-}
-
-.gz-party {
+.gz-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
-  height: calc(100svh - 54px);
+  justify-content: space-between;
+  padding: 5px var(--gutter);
+  font-weight: 600;
+}
+
+.gz-nav a {
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .gz-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+.gz-call {
+  --tall: min(100svh, 66vw);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: clamp(20px, 3.4vw, 56px);
+  height: 100svh;
   min-height: 600px;
-  padding: 34px var(--gutter) 22px;
-  scroll-margin-top: 54px;
+  padding: 0 var(--gutter);
   overflow: hidden;
   background: var(--studio);
 }
 
-.gz-party[data-lit] :focus-visible {
+.gz-call :focus-visible {
   outline-color: var(--coat);
 }
 
-.gz-stage {
+.gz-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding-top: 16svh;
+}
+
+.gz-side:last-child {
+  justify-content: flex-end;
+  padding: 0 0 9svh;
+}
+
+/* The hint sits over its word on the right, so the two sides hang at different heights. */
+.gz-side:last-child p {
+  order: -1;
+}
+
+.gz-side p {
+  max-width: 21em;
+  min-height: 2.6em;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.gz-word {
   position: relative;
-  flex: 1;
-  margin-top: 22px;
+  max-height: 44svh;
 }
 
-.gz-stage .ms-reel {
-  padding: 0;
+/* The phone hangs from the bottom edge, a little crooked. */
+.gz-phone {
+  position: relative;
+  align-self: end;
+  height: var(--tall);
+  aspect-ratio: 734/1581;
+  margin-bottom: calc(var(--tall) * -0.11);
+  transform: rotate(-3deg);
+  container-type: inline-size;
 }
 
-.gz-stage .ms-go > * {
-  white-space: nowrap;
+[data-step="sent"] .gz-phone,
+[data-step="refused"] .gz-phone {
+  transform: rotate(3deg);
 }
 
-.gz-stage .ms-pic img {
-  inset: 0;
+.gz-phone img {
   width: 100%;
   height: 100%;
 }
 
-/* A hidden letter is a tile of its own width, like the mirrors on the ball. */
-.gz-stage[data-hidden] .ms-fit span:not([data-gap]) {
-  color: transparent;
-  background: linear-gradient(var(--coat), var(--coat)) 50% var(--lead) / calc(100% - 0.035em) var(--cap) no-repeat;
-}
-
-.gz-app {
-  padding: 34px var(--gutter) var(--far);
-}
-
-.gz-app ul {
+.gz-lcd {
+  position: absolute;
+  top: 23.4%;
+  left: 18.4%;
   display: grid;
-  grid-template-columns: repeat(4, min(17vw, 260px));
+  grid-template-rows: auto 1fr auto;
+  width: 63.2%;
+  height: 23.8%;
+  overflow: hidden;
+  color: #1b210b;
+  font: 400 8.4cqw/0.92 var(--font-dots), monospace;
+}
+
+.gz-lcd p {
+  padding: 0 1.5cqw;
+}
+
+.gz-lcd p:first-child,
+.gz-lcd p:last-child {
+  display: flex;
   justify-content: space-between;
-  margin-top: 30px;
 }
 
-.gz-app li p {
-  padding: 6px 0 9px;
-  font-weight: 600;
+.gz-lcd p:first-child {
+  border-bottom: 0.6cqw solid;
 }
 
-.gz-app img {
-  width: 100%;
-  height: auto;
+.gz-lcd p:nth-child(2) {
+  padding-top: 1.6cqw;
+}
+
+.gz-lcd p:last-child span:not(:empty) {
+  padding: 0 1.6cqw;
+  background: #1b210b;
+  color: #b7c95a;
+}
+
+.gz-key {
+  position: absolute;
+  top: 52.2%;
+  width: 32.5%;
+  height: 7.8%;
+  padding: 0;
+  border: 0;
+  border-radius: 5cqw;
+  background: none;
+}
+
+.gz-green {
+  left: 14.3%;
+}
+
+.gz-red {
+  right: 14.3%;
+}
+
+/* The key is easy to hit with a thumb, a little past its edges. */
+.gz-key::before {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.gz-key[aria-disabled="true"] {
+  cursor: default;
+}
+
+.gz-key:active:not([aria-disabled="true"]) {
+  background: rgb(0 0 0 / 0.35);
+}
+
+/* The key to press blinks its light, slowly. */
+[data-step="rings"] .gz-green::after,
+[data-step="asks"] .gz-key::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.4cqw #fff;
+  animation: gz-blink 1.4s steps(1) infinite;
+}
+
+@keyframes gz-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+[data-step="rings"] .gz-phone {
+  animation: gz-ring 2.4s steps(1) 4;
+}
+
+@keyframes gz-ring {
+  0%,
+  8%,
+  16%,
+  24% {
+    transform: rotate(-5deg);
+  }
+
+  4%,
+  12%,
+  20% {
+    transform: rotate(-1deg);
+  }
+
+  28% {
+    transform: rotate(-3deg);
+  }
 }
 
 .gz-made {
-  padding: clamp(36px, 5vw, 72px) var(--gutter);
-  background: var(--studio);
+  padding: var(--far) var(--gutter);
 }
 
-.gz-made :focus-visible {
-  outline-color: var(--coat);
+.gz-made h2 {
+  max-width: 13em;
+  font-size: clamp(27px, 3.6vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .gz-made dl {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px clamp(24px, 5vw, 80px);
-  padding: clamp(28px, 4vw, 56px) 0;
+  padding: clamp(28px, 4vw, 56px) 0 28px;
   font-size: 17px;
   line-height: 1.45;
 }
@@ -113,51 +231,117 @@
   font-weight: 600;
 }
 
-.gz-made dd a {
+.gz-made dd a,
+.gz-made summary {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.gz-on {
-  display: flex;
-  align-items: center;
-  gap: 22px;
+.gz-made summary {
+  width: max-content;
+  padding: 11px 0;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.gz-made summary::-webkit-details-marker {
+  display: none;
+}
+
+.gz-made ul {
+  display: grid;
+  grid-template-columns: repeat(4, min(17vw, 260px));
+  justify-content: space-between;
+  padding-top: 24px;
+}
+
+.gz-made li p {
+  padding: 6px 0 9px;
+  font-weight: 600;
+}
+
+.gz-made img {
+  width: 100%;
+  height: auto;
+}
+
+.gz-next {
+  display: block;
+  padding: 34px var(--gutter) 40px;
+  background: var(--studio);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gz-next .ms-word {
+  height: 15vw;
+  margin-top: 32px;
+}
+
+.gz-next:focus-visible {
+  outline-color: var(--coat);
+  outline-offset: -6px;
+}
+
+@media (hover: hover) {
+  .gz-next:hover > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+
+/* Upright screens: the words on top, the phone rising from the bottom edge. */
+@media (max-width: 760px), (orientation: portrait) {
+  .gz-call {
+    --tall: min(70svh, 145vw);
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 8px;
+    padding-top: 56px;
+  }
+
+  .gz-side,
+  .gz-side:last-child {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .gz-side:last-child {
+    grid-row: 2;
+  }
+
+  .gz-side:first-child {
+    display: contents;
+  }
+
+  /* It stays where it is while the words around it change. */
+  .gz-phone {
+    position: absolute;
+    top: calc(25svh + 178px);
+    right: 0;
+    left: 0;
+    margin: 0 auto;
+  }
+
+  .gz-word {
+    max-height: 12.5svh;
+  }
 }
 
 @media (max-width: 760px) {
-  .gz-head .ms-word {
-    height: 34vw;
-  }
-
-  .gz-head > div:last-child,
   .gz-made dl {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .gz-party {
-    min-height: 640px;
-    padding-bottom: 16px;
-  }
-
-  .gz-party .ms-tops,
-  .gz-app .ms-tops {
-    grid-template-columns: auto auto auto;
-    justify-content: space-between;
-  }
-
-  .gz-stage .ms-reel {
-    --p: min(25svh, 54vw);
-    grid-template-rows: auto calc(var(--p) / 0.75) auto;
-    gap: 18px 12px;
-  }
-
-  .gz-stage .ms-pic {
-    width: var(--p);
-    min-width: 0;
-  }
-
-  .gz-app ul {
+  .gz-made ul {
     grid-template-columns: repeat(2, 40vw);
     gap: 24px 0;
+  }
+
+  .gz-next .ms-word {
+    height: 22vw;
   }
 }

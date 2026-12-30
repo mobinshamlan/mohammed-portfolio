@@ -1,15 +1,18 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { VT323 } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { Party } from "@/components/home/party";
+import { OldPhone } from "@/components/home/old-phone";
 import { BigName } from "@/components/home/stretched";
-import { Tops } from "@/components/home/tops";
 import { projectById } from "@/lib/projects";
 import { publicUrl } from "@/lib/site";
 import "../../styles/gthrz.css";
 
-const { colour, tagline } = projectById.gthrz;
+// The letters on the old phone's screen.
+const dots = VT323({ subsets: ["latin"], weight: "400", variable: "--font-dots", display: "swap" });
+
+const next = projectById.amanah;
 const code = "https://github.com/mobinshamlan/Gthrz";
 const title = "Gthrz: plan a gathering, decide who gets the address";
 const description =
@@ -19,7 +22,7 @@ const card = {
   url: "/app/share-card-gthrz.png",
   width: 1200,
   height: 630,
-  alt: "The name Gthrz in giant black letters on pink, above the words: plan a gathering, decide who gets the address",
+  alt: "An old mobile phone in a cowhide cover on pink, with one new message, beside the name Gthrz in giant letters",
 };
 
 export const metadata: Metadata = {
@@ -38,47 +41,28 @@ const screens = [
 
 export default function GthrzPage() {
   return (
-    <>
-      <a href="#try" className="ms-skip">
-        Skip to the party
+    <div className={dots.variable}>
+      <a href="#made" className="ms-skip">
+        Skip to how it was made
       </a>
-      <nav className="ms-bar" aria-label="Main">
-        <Link href="/">Mohammed Bin Shamlan</Link>
-        <Link href="/#gthrz">All projects</Link>
-        <a href={code} target="_blank" rel="noopener">
-          Code<span className="ms-sr"> (opens in a new tab)</span>
-        </a>
-      </nav>
       <main>
-        <header className="gz-head" style={{ "--studio": colour } as CSSProperties}>
+        <header className="gz-top">
           <h1 className="ms-sr">Gthrz</h1>
-          <BigName name="Gthrz" />
-          <div>
-            <p className="gz-say">{tagline}</p>
-            <p>An invite can give away your home before you know who&rsquo;s coming. In Gthrz, you can make guests ask first.</p>
-          </div>
+          <nav className="gz-nav" aria-label="Main">
+            <Link href="/">Mohammed Bin Shamlan</Link>
+            <Link href="/#gthrz">All projects</Link>
+          </nav>
+          <OldPhone />
         </header>
-        <Party />
-        <section className="gz-app" id="app">
-          <Tops title="The app" fact="on a phone" hint="real screens" />
-          <ul>
-            {screens.map(({ file, name, alt }) => (
-              <li key={file}>
-                <p>{name}</p>
-                <Image src={publicUrl(`/images/projects/gthrz/${file}.webp`)} alt={alt} width={455} height={952} unoptimized />
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="gz-made" id="made" style={{ "--studio": colour } as CSSProperties}>
-          <h2>Made by me, alone, in 2026.</h2>
+        <section className="gz-made" id="made">
+          <h2>I made all of it, alone, in 2026.</h2>
           <dl>
             <div>
-              <dt>Really hidden</dt>
+              <dt>Hidden for real</dt>
               <dd>
                 The server holds back the full address and the map pin until the host&rsquo;s rules allow it.{" "}
                 <a href={`${code}/blob/main/supabase/tests/event_privacy_rls.test.sql`} target="_blank" rel="noopener">
-                  Tests check it<span className="ms-sr"> (opens in a new tab)</span>
+                  Tests check&nbsp;it<span className="ms-sr"> (opens in a new tab)</span>
                 </a>
                 .
               </dd>
@@ -89,19 +73,33 @@ export default function GthrzPage() {
             </div>
             <div>
               <dt>Made with</dt>
-              <dd>React Native, Expo, TypeScript and Supabase. It isn&rsquo;t in the app stores yet.</dd>
+              <dd>
+                React Native, Expo, TypeScript and Supabase. It isn&rsquo;t in the app stores yet, but{" "}
+                <a href={code} target="_blank" rel="noopener">
+                  the code is open<span className="ms-sr"> (opens in a new tab)</span>
+                </a>
+                .
+              </dd>
             </div>
           </dl>
-          <p className="gz-on" data-lit="">
-            <Link className="ms-shoe" href="/#amanah">
-              Next: Amanah
-            </Link>
-            <Link className="ms-plain" href="/#work">
-              All projects
-            </Link>
-          </p>
+          <details>
+            <summary>See the real app</summary>
+            <ul>
+              {screens.map(({ file, name, alt }) => (
+                <li key={file}>
+                  <p>{name}</p>
+                  <Image src={publicUrl(`/images/projects/gthrz/${file}.webp`)} alt={alt} width={455} height={952} unoptimized />
+                </li>
+              ))}
+            </ul>
+          </details>
         </section>
+        <Link className="gz-next" href={`/#${next.id}`} style={{ "--studio": next.colour } as CSSProperties}>
+          <span>Next project: {next.tagline}</span>
+          <BigName name={next.name} />
+          <span className="ms-sr">{next.name}</span>
+        </Link>
       </main>
-    </>
+    </div>
   );
 }

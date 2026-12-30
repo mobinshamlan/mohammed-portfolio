@@ -8,7 +8,7 @@ export function Stretched({ text, ref }: { text: string; ref: Ref<HTMLSpanElemen
   return (
     <span ref={ref} className="ms-fit" aria-hidden="true">
       {[...text].map((letter, i) => (
-        <span key={i} data-gap={letter === " " || undefined}>{letter === " " ? " " : letter}</span>
+        <span key={i}>{letter === " " ? " " : letter}</span>
       ))}
     </span>
   );
