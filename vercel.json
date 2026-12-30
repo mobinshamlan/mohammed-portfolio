@@ -3,7 +3,7 @@
   "framework": "nextjs",
   "redirects": [
     { "source": "/mohammed-portfolio", "destination": "/", "permanent": true },
-    { "source": "/mohammed-portfolio/:path*", "destination": "/:path*", "permanent": true }
+    { "source": "/mohammed-portfolio/(.*)", "destination": "/$1", "permanent": true }
   ],
   "headers": [
     {
