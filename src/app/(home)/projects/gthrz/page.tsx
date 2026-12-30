@@ -8,6 +8,7 @@ import { projectById } from "@/lib/projects";
 import { publicUrl } from "@/lib/site";
 import "../../styles/gthrz.css";
 
+const testVersion = "https://gthrz-git-phone-release-fixes-mo-4c90.vercel.app";
 const code = "https://github.com/mobinshamlan/Gthrz";
 const title = "Gthrz: plan a gathering, decide who gets the address";
 const description =
@@ -41,7 +42,7 @@ const facts = [
   },
   {
     name: "Made with",
-    text: "React Native, Expo, TypeScript, Supabase and Claude. It runs on phones and in a browser. It isn’t public or in the app stores yet.",
+    text: "React Native, Expo, TypeScript, Supabase and Claude. It runs on phones and in a browser. You can try a test version; the real app isn’t public or in the app stores yet.",
   },
 ];
 
@@ -73,6 +74,9 @@ export default function GthrzPage() {
               />
               <h3>Invite people home without giving everyone your address.</h3>
               <p className="ms-about-links">
+                <a href={testVersion} target="_blank" rel="noopener">
+                  Try the test version<span className="ms-sr"> (opens in a new tab)</span>
+                </a>
                 <a href={code} target="_blank" rel="noopener">
                   Code<span className="ms-sr"> (opens in a new tab)</span>
                 </a>

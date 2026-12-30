@@ -4,7 +4,7 @@ import type { PictureName } from "@/lib/pictures";
 export const skills: { name: string; tools: string; pulled: PictureName; spine: [number, number] }[] = [
   {
     name: "Languages",
-    tools: "TypeScript, SQL, JavaScript, Python, Java, C++",
+    tools: "TypeScript, SQL, JavaScript, Python, Java",
     pulled: "books-1",
     spine: [0.149, 0.27],
   },

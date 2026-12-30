@@ -114,8 +114,13 @@
 
 .ms-about-links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 0 24px;
   margin-top: 12px;
+}
+
+.ms-about-links a {
+  white-space: nowrap;
 }
 
 .ms-about a {

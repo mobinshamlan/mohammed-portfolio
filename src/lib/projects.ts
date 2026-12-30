@@ -53,7 +53,10 @@ export const projects: Project[] = [
     does: "The host can make guests ask first, and picks when the address shows.",
     part: "All of it, alone: the app, the privacy settings and the AI planner.",
     madeWith: "React Native, Expo, TypeScript, Supabase, PostgreSQL, Claude",
-    links: [{ label: "Code", href: "https://github.com/mobinshamlan/Gthrz" }],
+    links: [
+      { label: "Try the test version", href: "https://gthrz-git-phone-release-fixes-mo-4c90.vercel.app" },
+      { label: "Code", href: "https://github.com/mobinshamlan/Gthrz" },
+    ],
   },
   {
     id: "amanah",
