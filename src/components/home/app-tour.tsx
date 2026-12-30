@@ -27,25 +27,39 @@ const screens: Screen[] = [
     says: "An app for getting people together: a pizza night, a hike, a birthday.",
   },
   {
+    file: "ai-planner",
+    word: "Ask AI",
+    cut: 0.9,
+    says: "Write one sentence. AI suggests a title, a dress code and what to bring.",
+    ring: [5.5, 67.8, 89, 17],
+  },
+  {
     file: "create-event-settings",
     word: "Set rules",
     cut: 0.6,
-    says: "It’s your home, so you choose: guests see the address now, or later.",
-    ring: [8.5, 43.8, 84, 10.6],
+    says: "Your home, your rules: you pick who sees the address, and when.",
+    ring: [8.5, 43.8, 84, 20.8],
+  },
+  {
+    file: "home",
+    word: "Invite",
+    cut: 0.9,
+    says: "Friends join with a code. You can say yes or no to each one first.",
+    ring: [8, 25, 85, 8],
   },
   {
     file: "event-details",
-    word: "Invite",
-    cut: 0.9,
-    says: "Guests see the plan, but not the address. It shows two hours before.",
+    word: "Reveal",
+    cut: 0.8,
+    says: "The address shows when you want. Here, the host picked 2 hours before.",
     ring: [6.5, 64, 50, 3.8],
   },
   {
     file: "event-details2",
     word: "Share",
     cut: 0.9,
-    says: "Guests see the plan for the night, and each one picks something to bring.",
-    ring: [5.8, 64.4, 88.4, 22.8],
+    says: "Everyone sees the plan for the night, and picks something to bring.",
+    ring: [5.8, 45.3, 88.4, 42],
   },
 ];
 
@@ -84,7 +98,7 @@ export function AppTour({ children }: { children: ReactNode }) {
   usePlacement(place);
 
   return (
-    <header className="gz-tour">
+    <header className="gz-tour" style={{ "--screens": screens.length } as CSSProperties}>
       <div ref={marks} className="gz-marks" aria-hidden="true">
         {screens.map(({ file }) => (
           <span key={file} />

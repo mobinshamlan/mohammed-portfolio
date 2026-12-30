@@ -32,11 +32,11 @@ const facts = [
   },
   {
     name: "What it does",
-    text: "Plan a gathering, dinner, birthday, graduation, wedding or party. You can make guests ask first, and pick when the address shows. Until then the server holds back the full address and the map pin.",
+    text: "Plan a gathering, dinner, birthday, graduation, wedding or party. You can make guests ask first, and pick when the address shows: a day before, an hour before, any time. Until then the server holds back the full address and the map pin.",
   },
   {
     name: "My part",
-    text: "All of it, alone: the app, the privacy rules, and an AI planner that suggests the details from one sentence.",
+    text: "All of it, alone: the app, the privacy rules, and the AI planner.",
   },
   {
     name: "Made with",

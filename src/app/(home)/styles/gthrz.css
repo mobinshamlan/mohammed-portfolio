@@ -26,14 +26,20 @@
 /* The iPhone stays put while the page scrolls past, one mark for each screen. */
 .gz-tour {
   position: relative;
-  height: calc(100svh + 240svh);
+  height: calc(100svh + var(--screens) * 60svh);
 }
 
 .gz-marks {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: 110svh 60svh 60svh 1fr;
+  grid-template-rows: 110svh;
+  grid-auto-rows: 60svh;
+}
+
+/* The last screen stays until the iPhone leaves the page. */
+.gz-marks > :last-child {
+  height: 110svh;
 }
 
 .gz-pinned {
