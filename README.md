@@ -51,7 +51,7 @@ The first address, on GitHub Pages, only sends visitors to the same page here. T
 ## Pages
 
 - `/` — the portfolio. `/#naqah`, `/#kashta` and so on open that project.
-- `/projects/gthrz/` — how Gthrz works. It is the one product without a public deployment; the others link to their live apps.
+- `/projects/gthrz/` — how Gthrz works. It links to a [public test version](https://gthrz-git-phone-release-fixes-mo-4c90.vercel.app) with made-up data; the other products link to their live apps.
 - `/experiment/` — how this site was built: one brief, two prompts.
 - `/version-a/` — the result of the short first prompt, kept as it was.
 - `/version-b/…` — old links that forward to the current pages.
