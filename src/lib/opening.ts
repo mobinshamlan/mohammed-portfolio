@@ -15,7 +15,7 @@ export type Frame = {
 
 /** Gthrz is for any gathering, so it has a few pictures. They take turns: one in each round. */
 const gatherings: Frame[] = [
-  { picture: "look-gthrz", first: 1, last: 1, colour: projectById.gthrz.colour },
+  { picture: "look-gthrz", first: 1, last: 1, colour: "#f07a92" },
   { picture: "pizza", first: 0.4, last: 0.9, colour: "#f6c566" },
   { picture: "coffee", first: 0.9, last: 0.2, colour: "#b79be8" },
 ].map((frame) => ({ ...frame, words: ["plans the gathering,", "hides the address"] }) as Frame);

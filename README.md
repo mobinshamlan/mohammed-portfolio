@@ -66,7 +66,7 @@ The first address, on GitHub Pages, only sends visitors to the same page here. T
 - The CV: `public/cv.pdf`. Replace the file and keep the name. Take the phone number out first.
 - The Gthrz page: `src/app/(home)/projects/gthrz/`, with its iPhone in `src/components/home/app-tour.tsx` and the way on in `next-project.tsx`
 - Project try-its, kept but not on any page now: `src/components/portfolio/proof/`, with their backdrops in `scenes/`
-- Product logos and Gthrz app screens: `public/images/projects/`
+- Product logos and Gthrz app screens: `public/images/projects/`. The screens come from the app's test version: `node scripts/make-gthrz-screens.mjs <its address>`
 - Version A content: `data/portfolio.ts`
 
 <details>

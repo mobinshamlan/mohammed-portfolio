@@ -29,7 +29,7 @@ try {
   await page.locator(".gz-word:not([data-waiting])").waitFor();
   await page.addStyleTag({ content: ".gz-bar, .gz-step { visibility: hidden; } .gz-cap { font-size: 24px; }" });
   await page.waitForTimeout(300);
-  await page.screenshot({ path: file("share-card-gthrz.png") });
+  await page.screenshot({ path: file("gthrz-card.png") });
 } finally {
   await browser.close();
   await server.close();

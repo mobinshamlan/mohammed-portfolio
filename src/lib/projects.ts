@@ -16,7 +16,7 @@ export type Project = {
   month: string;
   /** From the repository's first and last commits. */
   dates: string;
-  /** The colour that fills the page when this project's picture stops, taken from the picture. Light enough for black words. */
+  /** The colour behind this project's story, from its picture or its logo. Light enough for black words. */
   colour: string;
   problem?: string;
   does: string;
@@ -46,13 +46,13 @@ export const projects: Project[] = [
     id: "gthrz",
     name: "Gthrz",
     tagline: "Plan a gathering. Decide who gets the address.",
-    month: "Sep",
-    dates: "Mar to Sep 2026",
-    colour: "#f07a92",
+    month: "Dec",
+    dates: "Mar to Dec 2026",
+    colour: "#59a2e5",
     problem: "An event invite can give away a home address before the host knows who’s coming.",
     does: "The host can make guests ask first, and picks when the address shows.",
     part: "All of it, alone: the app, the privacy settings and the AI planner.",
-    madeWith: "React Native, Expo, TypeScript, Supabase, PostgreSQL",
+    madeWith: "React Native, Expo, TypeScript, Supabase, PostgreSQL, Claude",
     links: [{ label: "Code", href: "https://github.com/mobinshamlan/Gthrz" }],
   },
   {
