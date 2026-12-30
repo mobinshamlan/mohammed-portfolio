@@ -61,7 +61,7 @@ export default function GthrzPage() {
           </nav>
         </AppTour>
         <section className="gz-made" id="made" aria-label="About the app">
-          <Tops title="Made" fact="alone, 2026" hint="open code" />
+          <Tops title="Made" fact="since 2025" hint="open code" />
           <div className="ms-about">
             <div>
               <Image

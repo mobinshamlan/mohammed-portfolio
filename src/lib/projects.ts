@@ -47,7 +47,7 @@ export const projects: Project[] = [
     name: "Gthrz",
     tagline: "Plan a gathering. Decide who gets the address.",
     month: "Dec",
-    dates: "Mar to Dec 2026",
+    dates: "Sep 2025 to Dec 2026",
     colour: "#59a2e5",
     problem: "An event invite can give away a home address before the host knows who’s coming.",
     does: "The host can make guests ask first, and picks when the address shows.",
