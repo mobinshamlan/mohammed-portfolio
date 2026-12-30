@@ -51,7 +51,9 @@ export function Projects() {
     flushSync(() => setOpen(i === open ? -1 : i));
     window.scrollBy({ top: card.getBoundingClientRect().top - top, behavior: "instant" });
     if (story.current && story.current.getBoundingClientRect().top > window.innerHeight * 0.6) {
-      story.current.scrollIntoView({ block: "center", behavior: still ? "instant" : "smooth" });
+      // A story taller than the screen starts at its name; centred, the name would hide under the bar.
+      const tall = story.current.offsetHeight > window.innerHeight - 120;
+      story.current.scrollIntoView({ block: tall ? "start" : "center", behavior: still ? "instant" : "smooth" });
     }
   }
 
