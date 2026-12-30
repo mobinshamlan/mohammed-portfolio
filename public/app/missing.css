@@ -14,7 +14,7 @@
   padding: 22px 22px 40px;
   background: var(--ground, #ff8a2a);
   color: #191617;
-  font: 500 clamp(18px, 1.6vw, 24px) / 1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  font: 500 clamp(18px, 1.6vw, 24px) / 1.4 var(--font-words, "Instrument Sans"), "Helvetica Neue", Arial, sans-serif;
 }
 
 .nf h1 {
@@ -34,6 +34,7 @@
   display: block;
   width: 100%;
   height: auto;
+  fill: currentColor;
 }
 
 .nf .nf-narrow {

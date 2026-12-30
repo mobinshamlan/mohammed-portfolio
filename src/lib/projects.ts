@@ -34,7 +34,7 @@ export const projects: Project[] = [
     dates: "Nov 2026",
     colour: "#f7ae1b",
     problem: "The owner lives in the city. Every ranch update means a call, a scroll back through a chat, or a drive.",
-    does: "It phones the worker, asks the owner's questions one at a time, keeps the facts, then calls the owner.",
+    does: "It phones the worker, asks the owner’s questions one at a time, keeps the facts, then calls the owner.",
     part: "I proposed the idea, led a team of five and was the main developer: the phone calls, the AI voice, the owner dashboard and the tests.",
     madeWith: "Next.js, Supabase, Twilio Voice, OpenAI Realtime, Playwright",
     links: [
@@ -49,8 +49,8 @@ export const projects: Project[] = [
     month: "Sep",
     dates: "Mar to Sep 2026",
     colour: "#f07a92",
-    problem: "An event invite can give away a home address before the host knows who's coming.",
-    does: "Guests ask to join. The host can approve them and share the address closer to the event.",
+    problem: "An event invite can give away a home address before the host knows who’s coming.",
+    does: "The host can make guests ask first, and picks when the address shows.",
     part: "All of it, alone: the app, the privacy settings and the AI planner.",
     madeWith: "React Native, Expo, TypeScript, Supabase, PostgreSQL",
     links: [{ label: "Code", href: "https://github.com/mobinshamlan/Gthrz" }],
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     part: "All of it, alone: the forecasts, the scoring and the AI explanations.",
     madeWith: "Next.js, Open-Meteo, SunCalc, Zod, Llama 4 Scout",
     links: [
-      { label: "Open the app", href: "https://4kashta.vercel.app" },
+      { label: "Open the app", href: "https://kashtah.vercel.app" },
       { label: "Code", href: "https://github.com/mobinshamlan/kashta" },
     ],
   },
@@ -96,7 +96,7 @@ export const projects: Project[] = [
     colour: "#f2564d",
     problem: "Parents hear about attendance, grades and exams late, buried in notifications, or not at all.",
     does: "A short call or text about each child, on the schedule the parent sets. Lulwa answers questions on the call.",
-    part: "I led a team of four and built the parents' dashboard, per-child alerts, scheduled sending and the demo studio. A teammate built the voice-call backend.",
+    part: "I led a team of four and built the parents’ dashboard, per-child alerts, scheduled sending and the demo studio. A teammate built the voice-call backend.",
     madeWith: "Next.js, Supabase, FastAPI, OpenAI, Twilio",
     links: [
       { label: "Open the demo", href: "https://tammeni-demo.vercel.app/welcome" },
@@ -106,7 +106,7 @@ export const projects: Project[] = [
   {
     id: "nasser",
     name: "Nasser",
-    tagline: "A composer's songs, on one quiet page.",
+    tagline: "A composer’s songs, on one quiet page.",
     month: "Dec",
     dates: "Dec 2026",
     colour: "#5cb4f5",

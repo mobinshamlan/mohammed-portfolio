@@ -104,6 +104,11 @@
     padding: 14px 16px 0;
   }
 
+  /* The first name starts under the words above it. */
+  .ms-tape div {
+    margin-left: 5px;
+  }
+
   .ms-acts {
     column-gap: 18px;
   }

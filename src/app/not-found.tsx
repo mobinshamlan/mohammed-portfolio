@@ -1,10 +1,19 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
+import { Instrument_Sans } from "next/font/google";
 import Link from "next/link";
 
 /** Shared with the offline page. Written into this page, so no other page fetches it. */
 const styles = readFileSync(join(process.cwd(), "public/app/missing.css"), "utf8");
+
+// Not preloaded: this page is part of every other one, and they should not fetch it early.
+const words = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-words",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -12,12 +21,12 @@ export const metadata: Metadata = {
 
 /**
  * The words are drawn as outlines, cut wide for computers and narrow for
- * phones, so this page needs no font. Inside the installed app there is no
+ * phones, so only the small words need a font. Inside the installed app there is no
  * browser back button, so it always offers a way home.
  */
 export default function NotFound() {
   return (
-    <main className="nf">
+    <main className={`nf ${words.variable}`}>
       <style dangerouslySetInnerHTML={{ __html: styles }} />
       <h1>
         <span>This page is not here</span>

@@ -18,6 +18,7 @@ const sans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "How this site was built",
+  robots: { index: false },
   description:
     "One brief, two builds. Compare the first portfolio draft with the current site, shaped through structured prompts, a design direction and browser reviews.",
 };

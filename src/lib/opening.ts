@@ -1,5 +1,6 @@
 import type { PictureName } from "@/lib/pictures";
 import { projectById } from "@/lib/projects";
+import { shuffle } from "@/lib/random";
 
 /** The opening's pictures: who he is, mixed with the things he made. */
 export type Frame = {
@@ -11,6 +12,13 @@ export type Frame = {
   /** One colour that is really in the picture. It fills the page when the picture stops. Light enough for black words. */
   colour: string;
 };
+
+/** Gthrz is for any gathering, so it has a few pictures. They take turns: one in each round. */
+const gatherings: Frame[] = [
+  { picture: "look-gthrz", first: 1, last: 1, colour: projectById.gthrz.colour },
+  { picture: "pizza", first: 0.4, last: 0.9, colour: "#f6c566" },
+  { picture: "coffee", first: 0.9, last: 0.2, colour: "#b79be8" },
+].map((frame) => ({ ...frame, words: ["plans the gathering,", "hides the address"] }) as Frame);
 
 export const frames: Frame[] = [
   { picture: "childhood", words: ["grew up in", "Saudi Arabia"], first: 1, last: 0, colour: "#ff5a4a" },
@@ -24,8 +32,18 @@ export const frames: Frame[] = [
   { picture: "shemagh", words: ["based in", "Riyadh"], first: 0.8, last: 0.5, colour: "#e8b8b5" },
   { picture: "look-kashta", words: ["knows the best night", "to camp"], first: 0.7, last: 1, colour: projectById.kashta.colour },
   { picture: "look-tammeni", words: ["tells parents how", "school went"], first: 0.2, last: 0, colour: projectById.tammeni.colour },
-  { picture: "look-gthrz", words: ["plans the gathering,", "hides the address"], first: 1, last: 1, colour: projectById.gthrz.colour },
+  ...gatherings,
 ];
+
+/** The gatherings still to come. All three are shown before one comes back. */
+let waiting: Frame[] = [];
+
+/** One round of the opening, in a new order each time: where each of its pictures is in `frames`. */
+export function round() {
+  if (!waiting.length) waiting = shuffle(gatherings);
+  const turn = waiting.pop();
+  return shuffle(frames.flatMap((frame, at) => (gatherings.includes(frame) && frame !== turn ? [] : [at])));
+}
 
 /** Whether two colours look like one. Two reds in a row would hide that the picture changed. */
 export function alike(a: string, b: string) {
