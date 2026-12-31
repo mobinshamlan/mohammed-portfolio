@@ -54,7 +54,7 @@ export const projects: Project[] = [
     part: "All of it, alone: the app, the privacy settings and the AI planner.",
     madeWith: "React Native, Expo, TypeScript, Supabase, PostgreSQL, Claude",
     links: [
-      { label: "Try the test version", href: "https://gthrz-git-phone-release-fixes-mo-4c90.vercel.app" },
+      { label: "Try the test version", href: "https://gthrz-demo.vercel.app" },
       { label: "Code", href: "https://github.com/mobinshamlan/Gthrz" },
     ],
   },

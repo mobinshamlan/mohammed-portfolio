@@ -8,7 +8,7 @@ import { projectById } from "@/lib/projects";
 import { publicUrl } from "@/lib/site";
 import "../../styles/gthrz.css";
 
-const testVersion = "https://gthrz-git-phone-release-fixes-mo-4c90.vercel.app";
+const testVersion = "https://gthrz-demo.vercel.app";
 const code = "https://github.com/mobinshamlan/Gthrz";
 const title = "Gthrz: plan a gathering, decide who gets the address";
 const description =
